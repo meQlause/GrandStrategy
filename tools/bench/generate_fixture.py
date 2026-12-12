@@ -13,7 +13,7 @@ def main():
     root = pathlib.Path(__file__).resolve().parents[2]
     output = pathlib.Path(sys.argv[2]).resolve()
     output.mkdir(parents=True, exist_ok=True)
-    countries = json.loads((root / "data" / "countries.json").read_text(encoding="utf-8"))
+    countries = json.loads((root / "data" / "proto3" / "countries.json").read_text(encoding="utf-8"))
     templates = [copy.deepcopy(item) for item in countries]
     generated = []
     for index in range(count):
@@ -38,7 +38,7 @@ def main():
         generated.append(country)
     (output / "countries.json").write_text(json.dumps(generated, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (output / "fixture.json").write_text(json.dumps({"seed": 135, "countries": count, "profile_cycle": ["resource_rich", "dense_population", "high_technology"], "small_distant_every": 5, "local_chain_neighbors": True, "trade_links": "preserve existing static links only"}, indent=2) + "\n", encoding="utf-8")
-    for path in (root / "data").glob("*.json"):
+    for path in (root / "data" / "proto3").glob("*.json"):
         if path.name not in ("countries.json",):
             if path.name == "trade.json":
                 trade = json.loads(path.read_text(encoding="utf-8"))

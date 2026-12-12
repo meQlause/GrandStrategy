@@ -12,7 +12,7 @@ namespace GS.Data
             DirectoryInfo? current = new DirectoryInfo(AppContext.BaseDirectory);
             while (current != null)
             {
-                string candidate = Path.Combine(current.FullName, "data");
+                string candidate = Path.Combine(current.FullName, "data", "proto3");
                 if (File.Exists(Path.Combine(candidate, ContentFiles.Stocks)))
                 {
                     return candidate;

@@ -14,7 +14,7 @@ TAU = 2 * math.pi
 
 
 def load_provinces():
-    path = os.path.join(gs.ROOT, "data", "countries.json")
+    path = os.path.join(gs.ROOT, "data", "proto3", "countries.json")
     with open(path, encoding="utf-8") as handle:
         countries = json.load(handle)
     return {p["id"]: set(p["neighbours"]) for c in countries for p in c["provinces"]}
@@ -130,7 +130,7 @@ def check_adjacency(objects, adjacency):
         for name in names:
             touching[name] |= names - {name}
     if touching != adjacency:
-        raise ValueError("generated borders differ from data/countries.json: %s" % touching)
+        raise ValueError("generated borders differ from data/proto3/countries.json: %s" % touching)
 
 
 def set_flat_mask_look(scene):

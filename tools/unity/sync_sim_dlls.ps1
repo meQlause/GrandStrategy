@@ -9,8 +9,9 @@ Get-ChildItem -Path $simBin -Filter 'GS.*.dll' | ForEach-Object {
     Copy-Item $_.FullName -Destination $pluginDir -Force
 }
 
-foreach ($scenario in @('data_world2000', 'data_world2000_subset')) {
-    $src = Join-Path $root $scenario
+$scenarios = @{ 'data_world2000' = 'data\world2000'; 'data_world2000_subset' = 'data\world2000_subset' }
+foreach ($scenario in $scenarios.Keys) {
+    $src = Join-Path $root $scenarios[$scenario]
     $dst = Join-Path $streamDir $scenario
     if (Test-Path $src) {
         New-Item -ItemType Directory -Force -Path $dst | Out-Null

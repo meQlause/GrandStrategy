@@ -10,7 +10,7 @@ from PIL import Image
 REPO = Path(__file__).resolve().parents[2]
 ID_PNG = REPO / "unity" / "Assets" / "Resources" / "Map" / "world_z0_id.png"
 ID_TABLE = REPO / "unity" / "Assets" / "Resources" / "Map" / "world_id_table.json"
-OUT_DATA = REPO / "data_world2000" / "country_colors.json"
+OUT_DATA = REPO / "data" / "world2000" / "country_colors.json"
 OUT_UNITY = REPO / "unity" / "Assets" / "Resources" / "Map" / "country_colors.json"
 
 HUES = [0, 14, 28, 42, 56, 78, 116, 160, 262, 282, 302, 322, 342, 200]

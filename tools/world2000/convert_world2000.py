@@ -418,9 +418,9 @@ def build_scenario(raw_countries, base_data_dir, out_dir):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", default="sources/world2000/normalized/countries_2000.json")
-    parser.add_argument("--base", default="data")
-    parser.add_argument("--subset-out", default="data_world2000_subset")
-    parser.add_argument("--full-out", default="data_world2000")
+    parser.add_argument("--base", default="data/proto3")
+    parser.add_argument("--subset-out", default="data/world2000_subset")
+    parser.add_argument("--full-out", default="data/world2000")
     args = parser.parse_args()
 
     raw_all = json.loads(Path(args.source).read_text(encoding="utf-8"))["countries"]

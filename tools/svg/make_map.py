@@ -145,7 +145,7 @@ def render(cfg, countries, rings):
 
 def main():
     cfg = load(HERE / "placeholder.json")
-    countries = load(ROOT / "data" / "countries.json")
+    countries = load(ROOT / "data" / "proto3" / "countries.json")
     listing = province_list(countries)
     ids = [i for _, i, _ in listing]
     rings = polygons(cfg, len(ids))

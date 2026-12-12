@@ -12,10 +12,10 @@ namespace GS.Tests.Sim
         [Test]
         public void World2000FullDatasetLoadsAndReportsTimingBreakdown()
         {
-            string dir = Path.GetFullPath(Path.Combine(DataDirectory.Find(), "..", "data_world2000"));
+            string dir = Path.GetFullPath(Path.Combine(DataDirectory.Find(), "..", "world2000"));
             if (!Directory.Exists(dir))
             {
-                Assert.Ignore("data_world2000 not generated");
+                Assert.Ignore("data/world2000 not generated");
             }
 
             ContentSet content = ContentLoader.Load(dir);
