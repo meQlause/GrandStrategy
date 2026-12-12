@@ -1,0 +1,17 @@
+{"shots":[
+{"name":"v11_01_port","uvX":0.5026,"uvY":0.8291,"zoom":0.0155,"focus":"port_container"},
+{"name":"v11_02_airport","uvX":0.5008,"uvY":0.8188,"zoom":0.0155,"focus":"airport_hub"},
+{"name":"v11_03_rail","uvX":0.5053,"uvY":0.8241,"zoom":0.0155,"focus":"rail_highspeed"},
+{"name":"v11_04_nuclear","uvX":0.5087,"uvY":0.8253,"zoom":0.0155,"focus":"nuclear"},
+{"name":"v11_05_industry","uvX":0.5152,"uvY":0.8385,"zoom":0.0155,"focus":"factory"},
+{"name":"v11_06_windfarm","uvX":0.5087,"uvY":0.8253,"zoom":0.0155,"focus":"wind_land"},
+{"name":"v11_07_farmland","uvX":0.5088,"uvY":0.8284,"zoom":0.0155,"focus":"farmland"},
+{"name":"v11_08_village","uvX":0.5079,"uvY":0.8305,"zoom":0.0155,"focus":"village"},
+{"name":"v11_09_army_base","uvX":0.5064,"uvY":0.8137,"zoom":0.0155,"focus":"army_base"},
+{"name":"v11_10_overview","uvX":0.5052,"uvY":0.8243,"zoom":0.114,"focus":""},
+{"name":"v11_12_rail_train","uvX":0.5053,"uvY":0.8241,"zoom":0.0155,"focus":"train_electric"},
+{"name":"v11_13_airport_close","uvX":0.5008,"uvY":0.8188,"zoom":0.0,"focus":"airport_hub"},
+{"name":"v11_14_city_centre","uvX":0.5052,"uvY":0.8243,"zoom":0.0,"focus":""},
+{"name":"v11_15_port_close","uvX":0.5026,"uvY":0.8291,"zoom":0.0,"focus":"port_container"},
+{"name":"v11_16_highway","uvX":0.5053,"uvY":0.8241,"zoom":0.0155,"focus":"highway"}
+]}

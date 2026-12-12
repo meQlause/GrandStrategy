@@ -1,0 +1,1382 @@
+{
+ "size": 2048,
+ "variants_per_material": 3,
+ "normal_strength": 18.0,
+ "materials": [
+  {
+   "id": "forest_tropical",
+   "kind": "forest",
+   "land_cover": [
+    "evergreen_broadleaf"
+   ],
+   "regions": [
+    "all"
+   ],
+   "params": {
+    "cells": 420,
+    "coverage": 0.97,
+    "canopy_ramp": [
+     [
+      0.0,
+      [
+       22,
+       44,
+       20
+      ]
+     ],
+     [
+      0.5,
+      [
+       38,
+       74,
+       30
+      ]
+     ],
+     [
+      1.0,
+      [
+       70,
+       108,
+       46
+      ]
+     ]
+    ],
+    "species_ramp": [
+     [
+      0.0,
+      [
+       30,
+       66,
+       28
+      ]
+     ],
+     [
+      0.5,
+      [
+       52,
+       88,
+       36
+      ]
+     ],
+     [
+      1.0,
+      [
+       84,
+       112,
+       50
+      ]
+     ]
+    ],
+    "floor_ramp": [
+     [
+      0.0,
+      [
+       40,
+       50,
+       30
+      ]
+     ],
+     [
+      1.0,
+      [
+       70,
+       74,
+       44
+      ]
+     ]
+    ]
+   },
+   "jitter": {
+    "coverage": [
+     0.92,
+     1.03
+    ],
+    "cells": [
+     0.85,
+     1.2
+    ]
+   }
+  },
+  {
+   "id": "forest_temperate",
+   "kind": "forest",
+   "land_cover": [
+    "deciduous_broadleaf",
+    "mixed_forest"
+   ],
+   "regions": [
+    "all"
+   ],
+   "params": {
+    "cells": 340,
+    "coverage": 0.9,
+    "canopy_ramp": [
+     [
+      0.0,
+      [
+       36,
+       52,
+       28
+      ]
+     ],
+     [
+      0.5,
+      [
+       62,
+       86,
+       42
+      ]
+     ],
+     [
+      1.0,
+      [
+       104,
+       122,
+       62
+      ]
+     ]
+    ],
+    "species_ramp": [
+     [
+      0.0,
+      [
+       52,
+       76,
+       38
+      ]
+     ],
+     [
+      0.45,
+      [
+       86,
+       100,
+       50
+      ]
+     ],
+     [
+      0.8,
+      [
+       112,
+       110,
+       58
+      ]
+     ],
+     [
+      1.0,
+      [
+       126,
+       104,
+       60
+      ]
+     ]
+    ],
+    "floor_ramp": [
+     [
+      0.0,
+      [
+       70,
+       74,
+       48
+      ]
+     ],
+     [
+      1.0,
+      [
+       104,
+       100,
+       70
+      ]
+     ]
+    ]
+   },
+   "jitter": {
+    "coverage": [
+     0.92,
+     1.03
+    ],
+    "cells": [
+     0.85,
+     1.2
+    ]
+   }
+  },
+  {
+   "id": "forest_boreal",
+   "kind": "forest",
+   "land_cover": [
+    "evergreen_needleleaf",
+    "deciduous_needleleaf"
+   ],
+   "regions": [
+    "all"
+   ],
+   "params": {
+    "cells": 520,
+    "coverage": 0.78,
+    "canopy_ramp": [
+     [
+      0.0,
+      [
+       24,
+       36,
+       28
+      ]
+     ],
+     [
+      0.5,
+      [
+       38,
+       54,
+       38
+      ]
+     ],
+     [
+      1.0,
+      [
+       62,
+       78,
+       52
+      ]
+     ]
+    ],
+    "species_ramp": [
+     [
+      0.0,
+      [
+       30,
+       44,
+       32
+      ]
+     ],
+     [
+      0.6,
+      [
+       48,
+       62,
+       42
+      ]
+     ],
+     [
+      1.0,
+      [
+       80,
+       86,
+       56
+      ]
+     ]
+    ],
+    "floor_ramp": [
+     [
+      0.0,
+      [
+       92,
+       92,
+       64
+      ]
+     ],
+     [
+      0.6,
+      [
+       124,
+       118,
+       80
+      ]
+     ],
+     [
+      1.0,
+      [
+       146,
+       136,
+       96
+      ]
+     ]
+    ]
+   },
+   "jitter": {
+    "coverage": [
+     0.92,
+     1.03
+    ],
+    "cells": [
+     0.85,
+     1.2
+    ]
+   }
+  },
+  {
+   "id": "cropland_small",
+   "kind": "cropland",
+   "land_cover": [
+    "cropland",
+    "cropland_mosaic"
+   ],
+   "regions": [
+    "east_asia",
+    "south_asia",
+    "southeast_asia"
+   ],
+   "params": {
+    "layout": "organic",
+    "cells": 190,
+    "edge_width": 0.1,
+    "edge_strength": 0.55,
+    "edge_height": 0.15,
+    "palette": [
+     [
+      74,
+      118,
+      46
+     ],
+     [
+      92,
+      134,
+      54
+     ],
+     [
+      112,
+      146,
+      62
+     ],
+     [
+      66,
+      108,
+      58
+     ],
+     [
+      90,
+      120,
+      96
+     ],
+     [
+      120,
+      138,
+      70
+     ]
+    ],
+    "edge_ramp": [
+     [
+      0.0,
+      [
+       58,
+       82,
+       40
+      ]
+     ],
+     [
+      1.0,
+      [
+       86,
+       100,
+       56
+      ]
+     ]
+    ],
+    "uniformity": 0.25,
+    "furrow": 0.04,
+    "zone_palette": [
+     [
+      96,
+      138,
+      58
+     ],
+     [
+      80,
+      124,
+      52
+     ],
+     [
+      110,
+      140,
+      70
+     ],
+     [
+      88,
+      130,
+      90
+     ]
+    ],
+    "wood_color": [
+     48,
+     70,
+     38
+    ],
+    "village_color": [
+     128,
+     118,
+     104
+    ],
+    "wood_share": 0.1,
+    "village_cells": 30,
+    "village_radius": 2.4499999999999997
+   },
+   "jitter": {
+    "wood_share": [
+     0.5,
+     1.6
+    ],
+    "village_cells": [
+     0.7,
+     1.4
+    ],
+    "uniformity": [
+     0.6,
+     1.4
+    ],
+    "cells": [
+     0.8,
+     1.25
+    ]
+   }
+  },
+  {
+   "id": "cropland_medium",
+   "kind": "cropland",
+   "land_cover": [
+    "cropland",
+    "cropland_mosaic"
+   ],
+   "regions": [
+    "europe",
+    "middle_east",
+    "africa",
+    "oceania"
+   ],
+   "params": {
+    "layout": "organic",
+    "cells": 130,
+    "edge_width": 0.09,
+    "edge_strength": 0.85,
+    "edge_height": 0.3,
+    "palette": [
+     [
+      98,
+      128,
+      56
+     ],
+     [
+      122,
+      140,
+      66
+     ],
+     [
+      168,
+      156,
+      92
+     ],
+     [
+      188,
+      170,
+      108
+     ],
+     [
+      132,
+      110,
+      78
+     ],
+     [
+      150,
+      150,
+      84
+     ],
+     [
+      84,
+      112,
+      50
+     ]
+    ],
+    "edge_ramp": [
+     [
+      0.0,
+      [
+       38,
+       56,
+       30
+      ]
+     ],
+     [
+      1.0,
+      [
+       60,
+       78,
+       40
+      ]
+     ]
+    ],
+    "uniformity": 0.3,
+    "furrow": 0.05,
+    "zone_palette": [
+     [
+      120,
+      140,
+      66
+     ],
+     [
+      170,
+      158,
+      96
+     ],
+     [
+      100,
+      128,
+      58
+     ],
+     [
+      150,
+      130,
+      90
+     ]
+    ],
+    "wood_color": [
+     48,
+     70,
+     38
+    ],
+    "village_color": [
+     128,
+     118,
+     104
+    ],
+    "wood_share": 0.18,
+    "village_cells": 20,
+    "village_radius": 2.8
+   },
+   "jitter": {
+    "wood_share": [
+     0.5,
+     1.6
+    ],
+    "village_cells": [
+     0.7,
+     1.4
+    ],
+    "uniformity": [
+     0.6,
+     1.4
+    ],
+    "cells": [
+     0.7,
+     1.3
+    ]
+   }
+  },
+  {
+   "id": "cropland_large",
+   "kind": "cropland",
+   "land_cover": [
+    "cropland"
+   ],
+   "regions": [
+    "north_america",
+    "russia",
+    "central_asia",
+    "south_america"
+   ],
+   "params": {
+    "layout": "sections",
+    "sections": 48,
+    "edge_width": 0.05,
+    "edge_strength": 0.5,
+    "edge_height": 0.05,
+    "pivot_share": 0.08,
+    "palette": [
+     [
+      112,
+      136,
+      62
+     ],
+     [
+      176,
+      162,
+      100
+     ],
+     [
+      196,
+      178,
+      120
+     ],
+     [
+      140,
+      118,
+      84
+     ],
+     [
+      156,
+      152,
+      90
+     ],
+     [
+      96,
+      120,
+      56
+     ],
+     [
+      182,
+      150,
+      104
+     ]
+    ],
+    "pivot_palette": [
+     [
+      86,
+      126,
+      50
+     ],
+     [
+      108,
+      142,
+      60
+     ],
+     [
+      150,
+      146,
+      84
+     ]
+    ],
+    "edge_ramp": [
+     [
+      0.0,
+      [
+       150,
+       140,
+       110
+      ]
+     ],
+     [
+      1.0,
+      [
+       172,
+       160,
+       128
+      ]
+     ]
+    ],
+    "uniformity": 0.3,
+    "furrow": 0.05,
+    "zone_palette": [
+     [
+      180,
+      164,
+      104
+     ],
+     [
+      120,
+      140,
+      66
+     ],
+     [
+      196,
+      176,
+      120
+     ],
+     [
+      150,
+      140,
+      90
+     ]
+    ],
+    "wood_color": [
+     48,
+     70,
+     38
+    ],
+    "village_color": [
+     128,
+     118,
+     104
+    ],
+    "wood_share": 0.05,
+    "village_cells": 7,
+    "village_radius": 3.5
+   },
+   "jitter": {
+    "wood_share": [
+     0.5,
+     1.6
+    ],
+    "village_cells": [
+     0.7,
+     1.4
+    ],
+    "uniformity": [
+     0.6,
+     1.4
+    ],
+    "sections": [
+     0.75,
+     1.3
+    ]
+   }
+  },
+  {
+   "id": "grassland",
+   "kind": "grassland",
+   "land_cover": [
+    "grassland"
+   ],
+   "regions": [
+    "all"
+   ],
+   "params": {
+    "tree_cells": 600,
+    "tree_coverage": 0.04,
+    "ramp": [
+     [
+      0.0,
+      [
+       104,
+       120,
+       62
+      ]
+     ],
+     [
+      0.5,
+      [
+       132,
+       140,
+       76
+      ]
+     ],
+     [
+      1.0,
+      [
+       158,
+       156,
+       96
+      ]
+     ]
+    ],
+    "tree_ramp": [
+     [
+      0.0,
+      [
+       70,
+       92,
+       46
+      ]
+     ],
+     [
+      1.0,
+      [
+       52,
+       74,
+       38
+      ]
+     ]
+    ],
+    "track_color": [
+     150,
+     140,
+     108
+    ]
+   },
+   "jitter": {
+    "tree_coverage": [
+     0.3,
+     2.5
+    ]
+   }
+  },
+  {
+   "id": "savanna",
+   "kind": "grassland",
+   "land_cover": [
+    "savanna",
+    "woody_savanna"
+   ],
+   "regions": [
+    "all"
+   ],
+   "params": {
+    "tree_cells": 520,
+    "tree_coverage": 0.22,
+    "ramp": [
+     [
+      0.0,
+      [
+       150,
+       136,
+       86
+      ]
+     ],
+     [
+      0.5,
+      [
+       176,
+       158,
+       104
+      ]
+     ],
+     [
+      1.0,
+      [
+       196,
+       176,
+       124
+      ]
+     ]
+    ],
+    "tree_ramp": [
+     [
+      0.0,
+      [
+       96,
+       104,
+       58
+      ]
+     ],
+     [
+      1.0,
+      [
+       66,
+       80,
+       44
+      ]
+     ]
+    ],
+    "track_color": [
+     196,
+     168,
+     128
+    ]
+   },
+   "jitter": {
+    "tree_coverage": [
+     0.5,
+     1.6
+    ]
+   }
+  },
+  {
+   "id": "shrubland",
+   "kind": "shrubland",
+   "land_cover": [
+    "closed_shrubland",
+    "open_shrubland"
+   ],
+   "regions": [
+    "all"
+   ],
+   "params": {
+    "cells": 700,
+    "coverage": 0.35,
+    "soil_ramp": [
+     [
+      0.0,
+      [
+       140,
+       120,
+       90
+      ]
+     ],
+     [
+      0.5,
+      [
+       166,
+       146,
+       110
+      ]
+     ],
+     [
+      1.0,
+      [
+       188,
+       168,
+       130
+      ]
+     ]
+    ],
+    "shrub_color": [
+     102,
+     104,
+     70
+    ],
+    "gully_color": [
+     120,
+     100,
+     76
+    ]
+   },
+   "jitter": {
+    "coverage": [
+     0.6,
+     1.5
+    ]
+   }
+  },
+  {
+   "id": "wetland",
+   "kind": "wetland",
+   "land_cover": [
+    "permanent_wetland"
+   ],
+   "regions": [
+    "all"
+   ],
+   "params": {
+    "cells": 640,
+    "water_level": 0.5,
+    "veg_ramp": [
+     [
+      0.0,
+      [
+       60,
+       76,
+       46
+      ]
+     ],
+     [
+      1.0,
+      [
+       108,
+       112,
+       70
+      ]
+     ]
+    ],
+    "reed_ramp": [
+     [
+      0.0,
+      [
+       104,
+       104,
+       62
+      ]
+     ],
+     [
+      1.0,
+      [
+       138,
+       128,
+       84
+      ]
+     ]
+    ],
+    "water_color": [
+     44,
+     62,
+     64
+    ]
+   },
+   "jitter": {
+    "water_level": [
+     0.85,
+     1.15
+    ]
+   }
+  },
+  {
+   "id": "desert_dunes",
+   "kind": "dunes",
+   "land_cover": [
+    "barren"
+   ],
+   "regions": [
+    "all"
+   ],
+   "params": {
+    "ridges": 110,
+    "skew": 7,
+    "sand_ramp": [
+     [
+      0.0,
+      [
+       196,
+       156,
+       106
+      ]
+     ],
+     [
+      0.5,
+      [
+       218,
+       180,
+       126
+      ]
+     ],
+     [
+      1.0,
+      [
+       236,
+       204,
+       152
+      ]
+     ]
+    ],
+    "shadow_color": [
+     168,
+     126,
+     86
+    ],
+    "cross_ridges": 37,
+    "flat_color": [
+     200,
+     170,
+     130
+    ]
+   },
+   "jitter": {
+    "ridges": [
+     0.7,
+     1.4
+    ],
+    "cross_ridges": [
+     0.6,
+     1.5
+    ]
+   }
+  },
+  {
+   "id": "desert_rock",
+   "kind": "rock_plain",
+   "land_cover": [
+    "barren"
+   ],
+   "regions": [
+    "all"
+   ],
+   "params": {
+    "rock_ramp": [
+     [
+      0.0,
+      [
+       120,
+       92,
+       70
+      ]
+     ],
+     [
+      0.5,
+      [
+       160,
+       128,
+       94
+      ]
+     ],
+     [
+      1.0,
+      [
+       190,
+       160,
+       120
+      ]
+     ]
+    ],
+    "wadi_color": [
+     206,
+     184,
+     146
+    ]
+   }
+  },
+  {
+   "id": "mountain_rock",
+   "kind": "mountains",
+   "land_cover": [
+    "barren",
+    "open_shrubland"
+   ],
+   "regions": [
+    "all"
+   ],
+   "params": {
+    "rock_ramp": [
+     [
+      0.0,
+      [
+       74,
+       70,
+       62
+      ]
+     ],
+     [
+      0.45,
+      [
+       108,
+       100,
+       88
+      ]
+     ],
+     [
+      0.8,
+      [
+       140,
+       132,
+       120
+      ]
+     ],
+     [
+      1.0,
+      [
+       160,
+       154,
+       144
+      ]
+     ]
+    ],
+    "scree_color": [
+     128,
+     120,
+     108
+    ],
+    "vegetation_ramp": [
+     [
+      0.0,
+      [
+       62,
+       78,
+       46
+      ]
+     ],
+     [
+      1.0,
+      [
+       92,
+       100,
+       62
+      ]
+     ]
+    ],
+    "erosion_size": 512,
+    "erosion_passes": 3
+   },
+   "normal_strength": 42.0,
+   "jitter": {
+    "erosion_passes": [
+     0.67,
+     1.34
+    ]
+   }
+  },
+  {
+   "id": "snow_ice",
+   "kind": "ice",
+   "land_cover": [
+    "snow_ice"
+   ],
+   "regions": [
+    "all"
+   ],
+   "params": {
+    "ice_ramp": [
+     [
+      0.0,
+      [
+       206,
+       216,
+       228
+      ]
+     ],
+     [
+      0.5,
+      [
+       228,
+       234,
+       242
+      ]
+     ],
+     [
+      1.0,
+      [
+       246,
+       248,
+       252
+      ]
+     ]
+    ],
+    "hollow_color": [
+     196,
+     212,
+     230
+    ]
+   }
+  },
+  {
+   "id": "urban_dense",
+   "kind": "city",
+   "land_cover": [
+    "urban"
+   ],
+   "regions": [
+    "all"
+   ],
+   "params": {
+    "major": 18,
+    "road_width": 0.0007,
+    "roof_cells": 900,
+    "green_share": 0.12,
+    "roof_coverage": 0.9,
+    "roof_palette": [
+     [
+      132,
+      128,
+      124
+     ],
+     [
+      146,
+      140,
+      134
+     ],
+     [
+      124,
+      118,
+      112
+     ],
+     [
+      156,
+      148,
+      140
+     ],
+     [
+      140,
+      122,
+      110
+     ]
+    ],
+    "ground_ramp": [
+     [
+      0.0,
+      [
+       90,
+       104,
+       70
+      ]
+     ],
+     [
+      1.0,
+      [
+       140,
+       136,
+       126
+      ]
+     ]
+    ],
+    "road_color": [
+     132,
+     128,
+     122
+    ],
+    "district_cells": 70,
+    "industrial_color": [
+     176,
+     176,
+     172
+    ],
+    "industrial_share": 0.22,
+    "planned_share": 0.55,
+    "centres": 3,
+    "rays": 7,
+    "reach": 0.35,
+    "arterial_width": 0.0022
+   },
+   "jitter": {
+    "green_share": [
+     0.6,
+     1.5
+    ],
+    "industrial_share": [
+     0.5,
+     1.6
+    ],
+    "planned_share": [
+     0.7,
+     1.3
+    ]
+   },
+   "macro_variation": 0.05
+  },
+  {
+   "id": "urban_suburban",
+   "kind": "city",
+   "land_cover": [
+    "urban"
+   ],
+   "regions": [
+    "all"
+   ],
+   "params": {
+    "major": 12,
+    "road_width": 0.0006,
+    "roof_cells": 1100,
+    "green_share": 0.45,
+    "roof_coverage": 0.55,
+    "roof_palette": [
+     [
+      160,
+      150,
+      140
+     ],
+     [
+      176,
+      120,
+      96
+     ],
+     [
+      140,
+      136,
+      132
+     ],
+     [
+      190,
+      182,
+      170
+     ],
+     [
+      120,
+      104,
+      96
+     ]
+    ],
+    "ground_ramp": [
+     [
+      0.0,
+      [
+       84,
+       108,
+       60
+      ]
+     ],
+     [
+      1.0,
+      [
+       124,
+       132,
+       84
+      ]
+     ]
+    ],
+    "road_color": [
+     132,
+     128,
+     122
+    ],
+    "district_cells": 70,
+    "industrial_color": [
+     176,
+     176,
+     172
+    ],
+    "industrial_share": 0.08,
+    "planned_share": 0.45,
+    "centres": 2,
+    "rays": 5,
+    "reach": 0.3,
+    "arterial_width": 0.0022
+   },
+   "jitter": {
+    "green_share": [
+     0.6,
+     1.5
+    ],
+    "industrial_share": [
+     0.5,
+     1.6
+    ],
+    "planned_share": [
+     0.7,
+     1.3
+    ]
+   },
+   "macro_variation": 0.05
+  }
+ ]
+}

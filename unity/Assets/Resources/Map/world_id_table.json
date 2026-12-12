@@ -1,0 +1,1348 @@
+{
+  "countries": [
+    {
+      "index": 1,
+      "id": "afg",
+      "name": "Afghanistan",
+      "uvX": 0.6647,
+      "uvY": 0.7407
+    },
+    {
+      "index": 2,
+      "id": "alb",
+      "name": "Albania",
+      "uvX": 0.5472,
+      "uvY": 0.7791
+    },
+    {
+      "index": 3,
+      "id": "dza",
+      "name": "Algeria",
+      "uvX": 0.5045,
+      "uvY": 0.7033
+    },
+    {
+      "index": 4,
+      "id": "and",
+      "name": "Andorra",
+      "uvX": 0.5036,
+      "uvY": 0.7877
+    },
+    {
+      "index": 5,
+      "id": "ago",
+      "name": "Angola",
+      "uvX": 0.5483,
+      "uvY": 0.4165
+    },
+    {
+      "index": 6,
+      "id": "atg",
+      "name": "Antigua and Barbuda",
+      "uvX": 0.3379,
+      "uvY": 0.6212
+    },
+    {
+      "index": 7,
+      "id": "arg",
+      "name": "Argentina",
+      "uvX": 0.3408,
+      "uvY": 0.2494
+    },
+    {
+      "index": 8,
+      "id": "arm",
+      "name": "Armenia",
+      "uvX": 0.6069,
+      "uvY": 0.7732
+    },
+    {
+      "index": 9,
+      "id": "aus",
+      "name": "Australia",
+      "uvX": 0.8461,
+      "uvY": 0.336
+    },
+    {
+      "index": 10,
+      "id": "aut",
+      "name": "Austria",
+      "uvX": 0.5301,
+      "uvY": 0.8171
+    },
+    {
+      "index": 11,
+      "id": "aze",
+      "name": "Azerbaijan",
+      "uvX": 0.6117,
+      "uvY": 0.7742
+    },
+    {
+      "index": 12,
+      "id": "bhs",
+      "name": "Bahamas",
+      "uvX": 0.3034,
+      "uvY": 0.6856
+    },
+    {
+      "index": 13,
+      "id": "bhr",
+      "name": "Bahrain",
+      "uvX": 0.6287,
+      "uvY": 0.6827
+    },
+    {
+      "index": 14,
+      "id": "bgd",
+      "name": "Bangladesh",
+      "uvX": 0.7322,
+      "uvY": 0.667
+    },
+    {
+      "index": 15,
+      "id": "brb",
+      "name": "Barbados",
+      "uvX": 0.3422,
+      "uvY": 0.5938
+    },
+    {
+      "index": 16,
+      "id": "blr",
+      "name": "Belarus",
+      "uvX": 0.56,
+      "uvY": 0.8494
+    },
+    {
+      "index": 17,
+      "id": "bel",
+      "name": "Belgium",
+      "uvX": 0.5103,
+      "uvY": 0.8339
+    },
+    {
+      "index": 18,
+      "id": "blz",
+      "name": "Belize",
+      "uvX": 0.2674,
+      "uvY": 0.6232
+    },
+    {
+      "index": 19,
+      "id": "ben",
+      "name": "Benin",
+      "uvX": 0.5063,
+      "uvY": 0.5693
+    },
+    {
+      "index": 20,
+      "id": "btn",
+      "name": "Bhutan",
+      "uvX": 0.7293,
+      "uvY": 0.6917
+    },
+    {
+      "index": 21,
+      "id": "bol",
+      "name": "Bolivia",
+      "uvX": 0.3278,
+      "uvY": 0.3818
+    },
+    {
+      "index": 22,
+      "id": "bih",
+      "name": "Bosnia and Herzegovina",
+      "uvX": 0.5418,
+      "uvY": 0.7968
+    },
+    {
+      "index": 23,
+      "id": "bwa",
+      "name": "Botswana",
+      "uvX": 0.564,
+      "uvY": 0.3399
+    },
+    {
+      "index": 24,
+      "id": "bra",
+      "name": "Brazil",
+      "uvX": 0.3508,
+      "uvY": 0.4262
+    },
+    {
+      "index": 25,
+      "id": "brn",
+      "name": "Brunei",
+      "uvX": 0.8077,
+      "uvY": 0.5324
+    },
+    {
+      "index": 26,
+      "id": "bgr",
+      "name": "Bulgaria",
+      "uvX": 0.5581,
+      "uvY": 0.7882
+    },
+    {
+      "index": 27,
+      "id": "bfa",
+      "name": "Burkina Faso",
+      "uvX": 0.4957,
+      "uvY": 0.5854
+    },
+    {
+      "index": 28,
+      "id": "bdi",
+      "name": "Burundi",
+      "uvX": 0.5807,
+      "uvY": 0.4781
+    },
+    {
+      "index": 29,
+      "id": "khm",
+      "name": "Cambodia",
+      "uvX": 0.7792,
+      "uvY": 0.5906
+    },
+    {
+      "index": 30,
+      "id": "cmr",
+      "name": "Cameroon",
+      "uvX": 0.5348,
+      "uvY": 0.5447
+    },
+    {
+      "index": 31,
+      "id": "can",
+      "name": "Canada",
+      "uvX": 0.3122,
+      "uvY": 0.8801
+    },
+    {
+      "index": 32,
+      "id": "cpv",
+      "name": "Cape Verde",
+      "uvX": 0.4376,
+      "uvY": 0.6076
+    },
+    {
+      "index": 33,
+      "id": "caf",
+      "name": "Central African Republic",
+      "uvX": 0.5538,
+      "uvY": 0.5458
+    },
+    {
+      "index": 34,
+      "id": "tcd",
+      "name": "Chad",
+      "uvX": 0.5503,
+      "uvY": 0.591
+    },
+    {
+      "index": 35,
+      "id": "chl",
+      "name": "Chile",
+      "uvX": 0.3294,
+      "uvY": 0.2221
+    },
+    {
+      "index": 36,
+      "id": "chn",
+      "name": "China",
+      "uvX": 0.7549,
+      "uvY": 0.7465
+    },
+    {
+      "index": 37,
+      "id": "col",
+      "name": "Colombia",
+      "uvX": 0.305,
+      "uvY": 0.5249
+    },
+    {
+      "index": 38,
+      "id": "com",
+      "name": "Comoros",
+      "uvX": 0.6158,
+      "uvY": 0.4163
+    },
+    {
+      "index": 39,
+      "id": "cog",
+      "name": "Congo (Republic)",
+      "uvX": 0.5387,
+      "uvY": 0.4918
+    },
+    {
+      "index": 40,
+      "id": "cod",
+      "name": "Congo (Democratic Republic)",
+      "uvX": 0.5636,
+      "uvY": 0.4674
+    },
+    {
+      "index": 41,
+      "id": "cri",
+      "name": "Costa Rica",
+      "uvX": 0.2759,
+      "uvY": 0.5697
+    },
+    {
+      "index": 42,
+      "id": "civ",
+      "name": "Cote d'Ivoire",
+      "uvX": 0.4844,
+      "uvY": 0.5574
+    },
+    {
+      "index": 43,
+      "id": "hrv",
+      "name": "Croatia",
+      "uvX": 0.5379,
+      "uvY": 0.803
+    },
+    {
+      "index": 44,
+      "id": "cub",
+      "name": "Cuba",
+      "uvX": 0.2948,
+      "uvY": 0.6526
+    },
+    {
+      "index": 45,
+      "id": "cyp",
+      "name": "Cyprus",
+      "uvX": 0.5817,
+      "uvY": 0.7425
+    },
+    {
+      "index": 46,
+      "id": "cze",
+      "name": "Czech Republic",
+      "uvX": 0.534,
+      "uvY": 0.8299
+    },
+    {
+      "index": 47,
+      "id": "dnk",
+      "name": "Denmark",
+      "uvX": 0.4259,
+      "uvY": 0.928
+    },
+    {
+      "index": 48,
+      "id": "dji",
+      "name": "Djibouti",
+      "uvX": 0.6133,
+      "uvY": 0.5839
+    },
+    {
+      "index": 49,
+      "id": "dma",
+      "name": "Dominica",
+      "uvX": 0.3382,
+      "uvY": 0.6098
+    },
+    {
+      "index": 50,
+      "id": "dom",
+      "name": "Dominican Republic",
+      "uvX": 0.3158,
+      "uvY": 0.6334
+    },
+    {
+      "index": 51,
+      "id": "ecu",
+      "name": "Ecuador",
+      "uvX": 0.2886,
+      "uvY": 0.4855
+    },
+    {
+      "index": 52,
+      "id": "egy",
+      "name": "Egypt",
+      "uvX": 0.5779,
+      "uvY": 0.6931
+    },
+    {
+      "index": 53,
+      "id": "slv",
+      "name": "El Salvador",
+      "uvX": 0.265,
+      "uvY": 0.5987
+    },
+    {
+      "index": 54,
+      "id": "gnq",
+      "name": "Equatorial Guinea",
+      "uvX": 0.5274,
+      "uvY": 0.5107
+    },
+    {
+      "index": 55,
+      "id": "eri",
+      "name": "Eritrea",
+      "uvX": 0.6035,
+      "uvY": 0.6072
+    },
+    {
+      "index": 56,
+      "id": "est",
+      "name": "Estonia",
+      "uvX": 0.5526,
+      "uvY": 0.8745
+    },
+    {
+      "index": 57,
+      "id": "eth",
+      "name": "Ethiopia",
+      "uvX": 0.6038,
+      "uvY": 0.5654
+    },
+    {
+      "index": 58,
+      "id": "fji",
+      "name": "Fiji",
+      "uvX": 0.9745,
+      "uvY": 0.3813
+    },
+    {
+      "index": 59,
+      "id": "fin",
+      "name": "Finland",
+      "uvX": 0.5484,
+      "uvY": 0.9023
+    },
+    {
+      "index": 60,
+      "id": "fra",
+      "name": "France",
+      "uvX": 0.506,
+      "uvY": 0.8114
+    },
+    {
+      "index": 61,
+      "id": "gab",
+      "name": "Gabon",
+      "uvX": 0.5313,
+      "uvY": 0.4938
+    },
+    {
+      "index": 62,
+      "id": "gmb",
+      "name": "Gambia",
+      "uvX": 0.4589,
+      "uvY": 0.5958
+    },
+    {
+      "index": 63,
+      "id": "geo",
+      "name": "Georgia",
+      "uvX": 0.6024,
+      "uvY": 0.7849
+    },
+    {
+      "index": 64,
+      "id": "deu",
+      "name": "Germany",
+      "uvX": 0.5224,
+      "uvY": 0.8342
+    },
+    {
+      "index": 65,
+      "id": "gha",
+      "name": "Ghana",
+      "uvX": 0.4971,
+      "uvY": 0.5593
+    },
+    {
+      "index": 66,
+      "id": "grc",
+      "name": "Greece",
+      "uvX": 0.5546,
+      "uvY": 0.7689
+    },
+    {
+      "index": 67,
+      "id": "grd",
+      "name": "Grenada",
+      "uvX": 0.3361,
+      "uvY": 0.5863
+    },
+    {
+      "index": 68,
+      "id": "gtm",
+      "name": "Guatemala",
+      "uvX": 0.2622,
+      "uvY": 0.6106
+    },
+    {
+      "index": 69,
+      "id": "gin",
+      "name": "Guinea",
+      "uvX": 0.4715,
+      "uvY": 0.5722
+    },
+    {
+      "index": 70,
+      "id": "gnb",
+      "name": "Guinea-Bissau",
+      "uvX": 0.4598,
+      "uvY": 0.5847
+    },
+    {
+      "index": 71,
+      "id": "guy",
+      "name": "Guyana",
+      "uvX": 0.3421,
+      "uvY": 0.5314
+    },
+    {
+      "index": 72,
+      "id": "hti",
+      "name": "Haiti",
+      "uvX": 0.31,
+      "uvY": 0.6333
+    },
+    {
+      "index": 73,
+      "id": "hnd",
+      "name": "Honduras",
+      "uvX": 0.2722,
+      "uvY": 0.6041
+    },
+    {
+      "index": 74,
+      "id": "hun",
+      "name": "Hungary",
+      "uvX": 0.5437,
+      "uvY": 0.8151
+    },
+    {
+      "index": 75,
+      "id": "isl",
+      "name": "Iceland",
+      "uvX": 0.4623,
+      "uvY": 0.9049
+    },
+    {
+      "index": 76,
+      "id": "ind",
+      "name": "India",
+      "uvX": 0.711,
+      "uvY": 0.6746
+    },
+    {
+      "index": 77,
+      "id": "idn",
+      "name": "Indonesia",
+      "uvX": 0.7727,
+      "uvY": 0.5004
+    },
+    {
+      "index": 78,
+      "id": "irn",
+      "name": "Iran",
+      "uvX": 0.6304,
+      "uvY": 0.7316
+    },
+    {
+      "index": 79,
+      "id": "irq",
+      "name": "Iraq",
+      "uvX": 0.6094,
+      "uvY": 0.7334
+    },
+    {
+      "index": 80,
+      "id": "irl",
+      "name": "Ireland",
+      "uvX": 0.4821,
+      "uvY": 0.8492
+    },
+    {
+      "index": 81,
+      "id": "isr",
+      "name": "Israel",
+      "uvX": 0.5873,
+      "uvY": 0.7213
+    },
+    {
+      "index": 82,
+      "id": "ita",
+      "name": "Italy",
+      "uvX": 0.5275,
+      "uvY": 0.7954
+    },
+    {
+      "index": 83,
+      "id": "jam",
+      "name": "Jamaica",
+      "uvX": 0.2977,
+      "uvY": 0.6285
+    },
+    {
+      "index": 84,
+      "id": "jpn",
+      "name": "Japan",
+      "uvX": 0.8326,
+      "uvY": 0.752
+    },
+    {
+      "index": 85,
+      "id": "jor",
+      "name": "Jordan",
+      "uvX": 0.5913,
+      "uvY": 0.7176
+    },
+    {
+      "index": 86,
+      "id": "kaz",
+      "name": "Kazakhstan",
+      "uvX": 0.6477,
+      "uvY": 0.8186
+    },
+    {
+      "index": 87,
+      "id": "ken",
+      "name": "Kenya",
+      "uvX": 0.6009,
+      "uvY": 0.5048
+    },
+    {
+      "index": 88,
+      "id": "kir",
+      "name": "Kiribati",
+      "uvX": 0.0767,
+      "uvY": 0.5135
+    },
+    {
+      "index": 89,
+      "id": "prk",
+      "name": "North Korea",
+      "uvX": 0.8007,
+      "uvY": 0.7749
+    },
+    {
+      "index": 90,
+      "id": "kor",
+      "name": "South Korea",
+      "uvX": 0.8087,
+      "uvY": 0.7481
+    },
+    {
+      "index": 91,
+      "id": "kwt",
+      "name": "Kuwait",
+      "uvX": 0.6197,
+      "uvY": 0.7046
+    },
+    {
+      "index": 92,
+      "id": "kgz",
+      "name": "Kyrgyzstan",
+      "uvX": 0.6724,
+      "uvY": 0.7786
+    },
+    {
+      "index": 93,
+      "id": "lao",
+      "name": "Laos",
+      "uvX": 0.7713,
+      "uvY": 0.6306
+    },
+    {
+      "index": 94,
+      "id": "lva",
+      "name": "Latvia",
+      "uvX": 0.5525,
+      "uvY": 0.8664
+    },
+    {
+      "index": 95,
+      "id": "lbn",
+      "name": "Lebanon",
+      "uvX": 0.5883,
+      "uvY": 0.734
+    },
+    {
+      "index": 96,
+      "id": "lso",
+      "name": "Lesotho",
+      "uvX": 0.5715,
+      "uvY": 0.2908
+    },
+    {
+      "index": 97,
+      "id": "lbr",
+      "name": "Liberia",
+      "uvX": 0.4756,
+      "uvY": 0.55
+    },
+    {
+      "index": 98,
+      "id": "lby",
+      "name": "Libya",
+      "uvX": 0.5445,
+      "uvY": 0.6966
+    },
+    {
+      "index": 99,
+      "id": "lie",
+      "name": "Liechtenstein",
+      "uvX": 0.5215,
+      "uvY": 0.8146
+    },
+    {
+      "index": 100,
+      "id": "ltu",
+      "name": "Lithuania",
+      "uvX": 0.551,
+      "uvY": 0.8574
+    },
+    {
+      "index": 101,
+      "id": "lux",
+      "name": "Luxembourg",
+      "uvX": 0.5134,
+      "uvY": 0.8293
+    },
+    {
+      "index": 102,
+      "id": "mkd",
+      "name": "Macedonia (FYROM)",
+      "uvX": 0.5507,
+      "uvY": 0.7824
+    },
+    {
+      "index": 103,
+      "id": "mdg",
+      "name": "Madagascar",
+      "uvX": 0.6235,
+      "uvY": 0.3722
+    },
+    {
+      "index": 104,
+      "id": "mwi",
+      "name": "Malawi",
+      "uvX": 0.5907,
+      "uvY": 0.4083
+    },
+    {
+      "index": 105,
+      "id": "mys",
+      "name": "Malaysia",
+      "uvX": 0.8083,
+      "uvY": 0.5265
+    },
+    {
+      "index": 106,
+      "id": "mdv",
+      "name": "Maldives",
+      "uvX": 0.6973,
+      "uvY": 0.5234
+    },
+    {
+      "index": 107,
+      "id": "mli",
+      "name": "Mali",
+      "uvX": 0.4856,
+      "uvY": 0.6053
+    },
+    {
+      "index": 108,
+      "id": "mlt",
+      "name": "Malta",
+      "uvX": 0.5351,
+      "uvY": 0.7468
+    },
+    {
+      "index": 109,
+      "id": "mhl",
+      "name": "Marshall Islands",
+      "uvX": 0.9584,
+      "uvY": 0.5509
+    },
+    {
+      "index": 110,
+      "id": "mrt",
+      "name": "Mauritania",
+      "uvX": 0.4701,
+      "uvY": 0.6397
+    },
+    {
+      "index": 111,
+      "id": "mus",
+      "name": "Mauritius",
+      "uvX": 0.6508,
+      "uvY": 0.3553
+    },
+    {
+      "index": 112,
+      "id": "mex",
+      "name": "Mexico",
+      "uvX": 0.2368,
+      "uvY": 0.6689
+    },
+    {
+      "index": 113,
+      "id": "fsm",
+      "name": "Micronesia",
+      "uvX": 0.9238,
+      "uvY": 0.5492
+    },
+    {
+      "index": 114,
+      "id": "mda",
+      "name": "Moldova",
+      "uvX": 0.5642,
+      "uvY": 0.8143
+    },
+    {
+      "index": 115,
+      "id": "mco",
+      "name": "Monaco",
+      "uvX": 0.5171,
+      "uvY": 0.795
+    },
+    {
+      "index": 116,
+      "id": "mng",
+      "name": "Mongolia",
+      "uvX": 0.7303,
+      "uvY": 0.818
+    },
+    {
+      "index": 117,
+      "id": "mar",
+      "name": "Morocco",
+      "uvX": 0.4771,
+      "uvY": 0.6986
+    },
+    {
+      "index": 118,
+      "id": "moz",
+      "name": "Mozambique",
+      "uvX": 0.5933,
+      "uvY": 0.3764
+    },
+    {
+      "index": 119,
+      "id": "mmr",
+      "name": "Myanmar (Burma)",
+      "uvX": 0.7519,
+      "uvY": 0.641
+    },
+    {
+      "index": 120,
+      "id": "nam",
+      "name": "Namibia",
+      "uvX": 0.5473,
+      "uvY": 0.3449
+    },
+    {
+      "index": 121,
+      "id": "nru",
+      "name": "Nauru",
+      "uvX": 0.9493,
+      "uvY": 0.4963
+    },
+    {
+      "index": 122,
+      "id": "npl",
+      "name": "Nepal",
+      "uvX": 0.7128,
+      "uvY": 0.6963
+    },
+    {
+      "index": 123,
+      "id": "nld",
+      "name": "Netherlands",
+      "uvX": 0.5121,
+      "uvY": 0.8404
+    },
+    {
+      "index": 124,
+      "id": "nzl",
+      "name": "New Zealand",
+      "uvX": 0.9009,
+      "uvY": 0.2007
+    },
+    {
+      "index": 125,
+      "id": "nic",
+      "name": "Nicaragua",
+      "uvX": 0.2752,
+      "uvY": 0.5932
+    },
+    {
+      "index": 126,
+      "id": "ner",
+      "name": "Niger",
+      "uvX": 0.5167,
+      "uvY": 0.609
+    },
+    {
+      "index": 127,
+      "id": "nga",
+      "name": "Nigeria",
+      "uvX": 0.5207,
+      "uvY": 0.5617
+    },
+    {
+      "index": 128,
+      "id": "nor",
+      "name": "Norway",
+      "uvX": 0.5281,
+      "uvY": 0.9037
+    },
+    {
+      "index": 129,
+      "id": "omn",
+      "name": "Oman",
+      "uvX": 0.6447,
+      "uvY": 0.649
+    },
+    {
+      "index": 130,
+      "id": "pak",
+      "name": "Pakistan",
+      "uvX": 0.6742,
+      "uvY": 0.7097
+    },
+    {
+      "index": 131,
+      "id": "plw",
+      "name": "Palau",
+      "uvX": 0.8601,
+      "uvY": 0.5538
+    },
+    {
+      "index": 132,
+      "id": "pan",
+      "name": "Panama",
+      "uvX": 0.2857,
+      "uvY": 0.5608
+    },
+    {
+      "index": 133,
+      "id": "png",
+      "name": "Papua New Guinea",
+      "uvX": 0.8899,
+      "uvY": 0.4453
+    },
+    {
+      "index": 134,
+      "id": "pry",
+      "name": "Paraguay",
+      "uvX": 0.3507,
+      "uvY": 0.3314
+    },
+    {
+      "index": 135,
+      "id": "per",
+      "name": "Peru",
+      "uvX": 0.3018,
+      "uvY": 0.4466
+    },
+    {
+      "index": 136,
+      "id": "phl",
+      "name": "Philippines",
+      "uvX": 0.8215,
+      "uvY": 0.6073
+    },
+    {
+      "index": 137,
+      "id": "pol",
+      "name": "Poland",
+      "uvX": 0.5415,
+      "uvY": 0.8381
+    },
+    {
+      "index": 138,
+      "id": "prt",
+      "name": "Portugal",
+      "uvX": 0.4813,
+      "uvY": 0.7721
+    },
+    {
+      "index": 139,
+      "id": "qat",
+      "name": "Qatar",
+      "uvX": 0.6308,
+      "uvY": 0.677
+    },
+    {
+      "index": 140,
+      "id": "rou",
+      "name": "Romania",
+      "uvX": 0.5557,
+      "uvY": 0.8071
+    },
+    {
+      "index": 141,
+      "id": "rus",
+      "name": "Russia",
+      "uvX": 0.688,
+      "uvY": 0.875
+    },
+    {
+      "index": 142,
+      "id": "rwa",
+      "name": "Rwanda",
+      "uvX": 0.5805,
+      "uvY": 0.4856
+    },
+    {
+      "index": 143,
+      "id": "kna",
+      "name": "Saint Kitts and Nevis",
+      "uvX": 0.3354,
+      "uvY": 0.6229
+    },
+    {
+      "index": 144,
+      "id": "lca",
+      "name": "Saint Lucia",
+      "uvX": 0.3387,
+      "uvY": 0.599
+    },
+    {
+      "index": 145,
+      "id": "vct",
+      "name": "Saint Vincent and the Grenadines",
+      "uvX": 0.3379,
+      "uvY": 0.5944
+    },
+    {
+      "index": 146,
+      "id": "wsm",
+      "name": "Samoa",
+      "uvX": 0.0409,
+      "uvY": 0.4024
+    },
+    {
+      "index": 147,
+      "id": "smr",
+      "name": "San Marino",
+      "uvX": 0.5287,
+      "uvY": 0.7961
+    },
+    {
+      "index": 148,
+      "id": "stp",
+      "name": "Sao Tome and Principe",
+      "uvX": 0.5177,
+      "uvY": 0.5016
+    },
+    {
+      "index": 149,
+      "id": "sau",
+      "name": "Saudi Arabia",
+      "uvX": 0.6171,
+      "uvY": 0.6647
+    },
+    {
+      "index": 150,
+      "id": "sen",
+      "name": "Senegal",
+      "uvX": 0.462,
+      "uvY": 0.5999
+    },
+    {
+      "index": 151,
+      "id": "syc",
+      "name": "Seychelles",
+      "uvX": 0.6492,
+      "uvY": 0.4663
+    },
+    {
+      "index": 152,
+      "id": "sle",
+      "name": "Sierra Leone",
+      "uvX": 0.4683,
+      "uvY": 0.5617
+    },
+    {
+      "index": 153,
+      "id": "sgp",
+      "name": "Singapore",
+      "uvX": 0.7793,
+      "uvY": 0.5098
+    },
+    {
+      "index": 154,
+      "id": "svk",
+      "name": "Slovakia",
+      "uvX": 0.5436,
+      "uvY": 0.8242
+    },
+    {
+      "index": 155,
+      "id": "svn",
+      "name": "Slovenia",
+      "uvX": 0.5337,
+      "uvY": 0.8088
+    },
+    {
+      "index": 156,
+      "id": "slb",
+      "name": "Solomon Islands",
+      "uvX": 0.927,
+      "uvY": 0.4422
+    },
+    {
+      "index": 157,
+      "id": "som",
+      "name": "Somalia",
+      "uvX": 0.6245,
+      "uvY": 0.5427
+    },
+    {
+      "index": 158,
+      "id": "zaf",
+      "name": "South Africa",
+      "uvX": 0.5621,
+      "uvY": 0.3013
+    },
+    {
+      "index": 159,
+      "id": "esp",
+      "name": "Spain",
+      "uvX": 0.4907,
+      "uvY": 0.7779
+    },
+    {
+      "index": 160,
+      "id": "lka",
+      "name": "Sri Lanka",
+      "uvX": 0.7156,
+      "uvY": 0.5592
+    },
+    {
+      "index": 161,
+      "id": "sdn",
+      "name": "Sudan (undivided)",
+      "uvX": 0.5796,
+      "uvY": 0.5993
+    },
+    {
+      "index": 162,
+      "id": "sur",
+      "name": "Suriname",
+      "uvX": 0.3494,
+      "uvY": 0.5267
+    },
+    {
+      "index": 163,
+      "id": "swz",
+      "name": "Swaziland",
+      "uvX": 0.5811,
+      "uvY": 0.3126
+    },
+    {
+      "index": 164,
+      "id": "swe",
+      "name": "Sweden",
+      "uvX": 0.5339,
+      "uvY": 0.8924
+    },
+    {
+      "index": 165,
+      "id": "syr",
+      "name": "Syria",
+      "uvX": 0.5926,
+      "uvY": 0.7418
+    },
+    {
+      "index": 166,
+      "id": "tjk",
+      "name": "Tajikistan",
+      "uvX": 0.6686,
+      "uvY": 0.7655
+    },
+    {
+      "index": 167,
+      "id": "tha",
+      "name": "Thailand",
+      "uvX": 0.7664,
+      "uvY": 0.5982
+    },
+    {
+      "index": 168,
+      "id": "tgo",
+      "name": "Togo",
+      "uvX": 0.5019,
+      "uvY": 0.5622
+    },
+    {
+      "index": 169,
+      "id": "ton",
+      "name": "Tonga",
+      "uvX": 0.0418,
+      "uvY": 0.3493
+    },
+    {
+      "index": 170,
+      "id": "tto",
+      "name": "Trinidad and Tobago",
+      "uvX": 0.3366,
+      "uvY": 0.5747
+    },
+    {
+      "index": 171,
+      "id": "tun",
+      "name": "Tunisia",
+      "uvX": 0.5239,
+      "uvY": 0.7363
+    },
+    {
+      "index": 172,
+      "id": "tur",
+      "name": "Turkey",
+      "uvX": 0.5854,
+      "uvY": 0.764
+    },
+    {
+      "index": 173,
+      "id": "tkm",
+      "name": "Turkmenistan",
+      "uvX": 0.6387,
+      "uvY": 0.7694
+    },
+    {
+      "index": 174,
+      "id": "tuv",
+      "name": "Tuvalu",
+      "uvX": 0.9805,
+      "uvY": 0.4389
+    },
+    {
+      "index": 175,
+      "id": "uga",
+      "name": "Uganda",
+      "uvX": 0.5864,
+      "uvY": 0.5099
+    },
+    {
+      "index": 176,
+      "id": "ukr",
+      "name": "Ukraine",
+      "uvX": 0.5688,
+      "uvY": 0.8236
+    },
+    {
+      "index": 177,
+      "id": "are",
+      "name": "United Arab Emirates",
+      "uvX": 0.6397,
+      "uvY": 0.6701
+    },
+    {
+      "index": 178,
+      "id": "gbr",
+      "name": "United Kingdom",
+      "uvX": 0.4932,
+      "uvY": 0.8529
+    },
+    {
+      "index": 179,
+      "id": "tza",
+      "name": "Tanzania",
+      "uvX": 0.5923,
+      "uvY": 0.4526
+    },
+    {
+      "index": 180,
+      "id": "usa",
+      "name": "United States",
+      "uvX": 0.2846,
+      "uvY": 0.7586
+    },
+    {
+      "index": 181,
+      "id": "ury",
+      "name": "Uruguay",
+      "uvX": 0.3596,
+      "uvY": 0.2733
+    },
+    {
+      "index": 182,
+      "id": "uzb",
+      "name": "Uzbekistan",
+      "uvX": 0.6544,
+      "uvY": 0.78
+    },
+    {
+      "index": 183,
+      "id": "vut",
+      "name": "Vanuatu",
+      "uvX": 0.9429,
+      "uvY": 0.3915
+    },
+    {
+      "index": 184,
+      "id": "ven",
+      "name": "Venezuela",
+      "uvX": 0.3232,
+      "uvY": 0.551
+    },
+    {
+      "index": 185,
+      "id": "vnm",
+      "name": "Vietnam",
+      "uvX": 0.7784,
+      "uvY": 0.6177
+    },
+    {
+      "index": 186,
+      "id": "yem",
+      "name": "Yemen",
+      "uvX": 0.6238,
+      "uvY": 0.6142
+    },
+    {
+      "index": 187,
+      "id": "yug",
+      "name": "FR Yugoslavia (Serbia and Montenegro)",
+      "uvX": 0.5477,
+      "uvY": 0.7979
+    },
+    {
+      "index": 188,
+      "id": "zmb",
+      "name": "Zambia",
+      "uvX": 0.5768,
+      "uvY": 0.4103
+    },
+    {
+      "index": 189,
+      "id": "zwe",
+      "name": "Zimbabwe",
+      "uvX": 0.5779,
+      "uvY": 0.3634
+    },
+    {
+      "index": 190,
+      "id": "che",
+      "name": "Switzerland",
+      "uvX": 0.5188,
+      "uvY": 0.8123
+    },
+    {
+      "index": 191,
+      "id": "vat",
+      "name": "Vatican City (Holy See)",
+      "uvX": 0.5291,
+      "uvY": 0.784
+    },
+    {
+      "index": 192,
+      "id": "twn",
+      "name": "Taiwan",
+      "uvX": 0.811,
+      "uvY": 0.6664
+    }
+  ]
+}

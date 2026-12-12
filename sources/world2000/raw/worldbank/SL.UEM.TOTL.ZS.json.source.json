@@ -1,0 +1,8 @@
+{
+  "url": "https://api.worldbank.org/v2/country/all/indicator/SL.UEM.TOTL.ZS?date=1995:2005&format=json&per_page=20000",
+  "retrieved": "2026-12-06",
+  "licence": "CC BY 4.0 (World Bank Open Data; underlying provider may differ, see source field)",
+  "citation": "World Bank, World Development Indicators, indicator SL.UEM.TOTL.ZS",
+  "name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+  "provider": "ILO Modelled Estimates database (ILOEST), International Labour Organization (ILO), uri: https://ilostat.ilo.org/data/bulk/, publisher: ILOSTAT, type: external database, date accessed: January 17, 2026"
+}

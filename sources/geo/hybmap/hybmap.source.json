@@ -1,0 +1,42 @@
+{
+  "name": "HYBMAP IGBP land cover 2000 (LC layer)",
+  "role": "land cover year 2000 (replaces GLC2000/MCD12Q1, see notes)",
+  "provider": "Zhu Z., Luo Y., Zhao W., Li M., Zhao P. (Peking University); Chen J. (National Geomatics Center of China)",
+  "url": "https://zenodo.org/records/7095045",
+  "doi": "10.5281/zenodo.7095045",
+  "direct_url": "https://zenodo.org/records/7095045/files/HYBMAP_IGBP_2000_LC.tif?download=1",
+  "version": "v1.0 (2022-08-10)",
+  "epoch": 2000,
+  "resolution": "30 arc-second (~1 km), EPSG:4326, extent 180W..180E, 90N..60S (no Antarctica), 43200x18000 int8",
+  "classes": "IGBP 17 classes (1..17, 127=nodata/ocean); see raw/Legend.docx",
+  "derivation": "Hybrid of MODIS-IGBP, ESA CCI, GLC_FCS30 and GlobeLand30",
+  "licence": {
+    "name": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "sentence": "Zenodo record licence field: \"Creative Commons Attribution 4.0 International\".",
+    "commercial_ok": true,
+    "attribution_required": true,
+    "caveat": "Derived from several third-party products (incl. GlobeLand30). Zenodo states CC BY 4.0 for the HYBMAP files, but upstream terms were not independently verified; re-check before commercial release."
+  },
+  "attribution": "Zhu et al., HYBMAP: Global hybrid land-cover maps from 2000 to 2020 at ~1 km, Zenodo, doi:10.5281/zenodo.7095045 (CC BY 4.0)",
+  "download_date": "2026-12-10",
+  "files": [
+    {
+      "path": "raw/HYBMAP_IGBP_2000_LC.tif",
+      "bytes": 38791990,
+      "sha256": "2acc784996ce968234d444e46ffe5ebf517d73112166093dbce20e020946c552",
+      "md5_zenodo_verified": "f7d6980525a9ea4576f1a80caf4e09ce"
+    },
+    {
+      "path": "raw/Legend.docx",
+      "bytes": 17960,
+      "sha256": "fffe359c931436fa6425888f73990cc2bf419dbac78cdfb6a151a12a9e243517"
+    }
+  ],
+  "preview": "preview.png",
+  "notes": [
+    "GLC2000 (JRC) rejected: JRC disclaimer says a commercial licence must be requested from JRC for commercial purposes; web redistribution needs written permission.",
+    "MODIS MCD12C1/MCD12Q1 rejected for now: download needs a NASA Earthdata login (registration not done on the user behalf). NASA data are otherwise open; HYBMAP already incorporates MODIS-IGBP.",
+    "HYBMAP_IGBP_2000_Aff.tif (432 MB confidence layer) not downloaded."
+  ]
+}

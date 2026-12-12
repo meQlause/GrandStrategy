@@ -1,0 +1,155 @@
+{
+  "bilateral": {
+    "maxAlliances": 2,
+    "maxTradePacts": 3,
+    "actionCooldownYears": 2,
+    "offerExpiryYears": 2,
+    "allianceMinRelation": 0.15,
+    "tradePactMinRelation": 0.0,
+    "proposeAllianceCost": 1.0,
+    "breakAllianceCost": 0.8,
+    "proposeTradePactCost": 0.7,
+    "breakTradePactCost": 0.5,
+    "tradePactLinkDiscount": 0.4,
+    "tradePactTariffDiscount": 0.5,
+    "tradePactMonthlyRelationDrift": 0.004,
+    "allyCombatContribution": 0.35,
+    "allyLossShare": 0.25,
+    "allyWarRelationGain": 0.02,
+    "betrayalRelationPenalty": 0.35,
+    "betrayalReputationPenalty": 10.0,
+    "breakPactRelationPenalty": 0.15
+  },
+  "balancing": {
+    "superpowerMinScore": 0.7,
+    "challengerMinScore": 0.45,
+    "gapThreshold": 0.2,
+    "rivalryPenalty": 0.03,
+    "threatWeight": 1.2,
+    "allianceBalanceWeight": 1.0
+  },
+  "organizations": {
+    "maxTotal": 6,
+    "maxPerCountry": 2,
+    "actionCooldownYears": 2,
+    "overstretch": {
+      "freeAllies": 2,
+      "capitalPerExtraAlly": 0.05,
+      "duesPerExtraAlly": 0.002
+    },
+    "types": [
+      {
+        "id": "aliansi_militer",
+        "minMembers": 2,
+        "maxMembers": 5,
+        "minRelation": 0.15,
+        "createCost": 1.2,
+        "joinCost": 0.6,
+        "leaveCost": 0.7,
+        "sharedDefense": true,
+        "tradeLinkDiscount": 0.0,
+        "tradeTariffDiscount": 0.0,
+        "researchBonus": 0.0,
+        "duesShare": 0.005,
+        "researchMultiplier": 1.0,
+        "defenseMultiplier": 1.15,
+        "stabilityAddend": 0.005,
+        "sovereigntyCapitalPenalty": 0.05
+      },
+      {
+        "id": "blok_ekonomi",
+        "minMembers": 2,
+        "maxMembers": 6,
+        "minRelation": 0.0,
+        "createCost": 1.0,
+        "joinCost": 0.5,
+        "leaveCost": 0.5,
+        "sharedDefense": false,
+        "tradeLinkDiscount": 0.3,
+        "tradeTariffDiscount": 0.4,
+        "researchBonus": 0.0,
+        "duesShare": 0.003,
+        "researchMultiplier": 1.0,
+        "defenseMultiplier": 1.0,
+        "stabilityAddend": 0.01,
+        "sovereigntyCapitalPenalty": 0.04
+      },
+      {
+        "id": "badan_riset",
+        "minMembers": 2,
+        "maxMembers": 6,
+        "minRelation": 0.05,
+        "createCost": 0.9,
+        "joinCost": 0.5,
+        "leaveCost": 0.4,
+        "sharedDefense": false,
+        "tradeLinkDiscount": 0.0,
+        "tradeTariffDiscount": 0.0,
+        "researchBonus": 0.12,
+        "duesShare": 0.004,
+        "researchMultiplier": 1.12,
+        "defenseMultiplier": 1.0,
+        "stabilityAddend": 0.005,
+        "sovereigntyCapitalPenalty": 0.03
+      }
+    ],
+    "proceduralNaming": {
+      "prefixesByType": {
+        "aliansi_militer": ["Pakta", "Koalisi", "Liga Pertahanan", "Dewan Keamanan"],
+        "blok_ekonomi": ["Pasar Bersama", "Uni Ekonomi", "Blok Dagang", "Komunitas Ekonomi"],
+        "badan_riset": ["Konsorsium Riset", "Akademi Sains", "Lembaga Inovasi", "Pusat Teknologi"]
+      },
+      "descriptors": ["Utara", "Selatan", "Samudra", "Kontinental", "Nusantara", "Eurasia", "Merdeka", "Harapan"],
+      "suffixes": ["Terpadu", "Bersama", "Regional", "Strategis", "Global"]
+    },
+    "initial": []
+  },
+  "espionage": {
+    "actionCooldownYears": 2,
+    "maxTargetsPerTurn": 2,
+    "aiBranchId": "kecerdasan_buatan",
+    "reputationStockId": "reputasi",
+    "propagandaDurationYears": 2,
+    "sabotageTargets": ["barang_industri", "energi", "peralatan", "amunisi"],
+    "techEdgeWeight": 0.15,
+    "defenseWeight": 0.15,
+    "detectDefenseWeight": 0.2,
+    "detectAttackerWeight": 0.1,
+    "minSuccessChance": 0.05,
+    "maxSuccessChance": 0.9,
+    "minDetectChance": 0.05,
+    "maxDetectChance": 0.95,
+    "operations": [
+      {
+        "id": "curi_teknologi",
+        "capitalCost": 1.0,
+        "moneyCost": 30.0,
+        "baseSuccess": 0.45,
+        "baseDetect": 0.3,
+        "relationPenalty": 0.2,
+        "reputationPenalty": 0.1,
+        "effectMagnitude": 0.25
+      },
+      {
+        "id": "sabotase",
+        "capitalCost": 1.2,
+        "moneyCost": 40.0,
+        "baseSuccess": 0.4,
+        "baseDetect": 0.35,
+        "relationPenalty": 0.25,
+        "reputationPenalty": 0.15,
+        "effectMagnitude": 0.15
+      },
+      {
+        "id": "propaganda",
+        "capitalCost": 0.8,
+        "moneyCost": 20.0,
+        "baseSuccess": 0.55,
+        "baseDetect": 0.25,
+        "relationPenalty": 0.15,
+        "reputationPenalty": 0.08,
+        "effectMagnitude": 0.12
+      }
+    ]
+  }
+}

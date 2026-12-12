@@ -1,0 +1,4 @@
+#!/bin/sh
+if git diff --cached --name-only | grep -Eq '\.(cs|csproj|props)$|(^|/)\.editorconfig$'; then
+  exec powershell -NoProfile -ExecutionPolicy Bypass -File tools/lint/lint.ps1
+fi

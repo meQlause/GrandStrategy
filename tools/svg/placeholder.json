@@ -1,0 +1,27 @@
+{
+  "width": 1280,
+  "height": 720,
+  "centre": [640, 360],
+  "radii": [500, 290],
+  "inner_ratio": 0.36,
+  "coast_wobble": 0.2,
+  "inner_wobble": 0.3,
+  "border_wobble": 0.03,
+  "border_points": 4,
+  "coast_points": 12,
+  "start_angle": -100,
+  "seed": 11,
+  "sea": "#bcd9ea",
+  "shade_spread": 0.16,
+  "province_stroke": 1.5,
+  "country_stroke": 5,
+  "coast_stroke": 2,
+  "border_colour": "#1c2630",
+  "label_size": 38,
+  "label_colour": "#10151b",
+  "countries": {
+    "ardenia": {"colour": "#0072B2", "name": "ARDENIA"},
+    "bumira": {"colour": "#E69F00", "name": "BUMIRA"},
+    "cyrenex": {"colour": "#009E73", "name": "CYRENEX"}
+  }
+}

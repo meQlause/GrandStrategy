@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="GS.Tests.Sim" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Core\Core.csproj" />
+    <ProjectReference Include="..\Economy\Economy.csproj" />
+    <ProjectReference Include="..\Trade\Trade.csproj" />
+    <ProjectReference Include="..\Society\Society.csproj" />
+    <ProjectReference Include="..\Actors\Actors.csproj" />
+    <ProjectReference Include="..\War\War.csproj" />
+    <ProjectReference Include="..\Events\Events.csproj" />
+    <ProjectReference Include="..\Research\Research.csproj" />
+    <ProjectReference Include="..\Data\Data.csproj" />
+  </ItemGroup>
+</Project>

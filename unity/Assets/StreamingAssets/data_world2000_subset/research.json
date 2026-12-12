@@ -1,0 +1,861 @@
+{
+  "people": {
+    "researcherShare": 0.05,
+    "maxPull": 0.5,
+    "payScale": 0.02
+  },
+  "money": {
+    "scale": 0.04,
+    "boost": 1.5
+  },
+  "catchUp": 0.3,
+  "brainDrain": {
+    "rate": 0.04,
+    "maxLossShare": 0.35,
+    "budgetWeight": 0.45,
+    "stabilityWeight": 0.35,
+    "directionWeight": 0.2,
+    "decay": 0.05
+  },
+  "variants": {
+    "traditionStep": 0.08,
+    "maxTraditionBonus": 0.25,
+    "stealDegrade": 0.9
+  },
+  "educatedStock": "pendidikan",
+  "moneyStock": "uang",
+  "budgetLevel": 2,
+  "militaryEffects": [
+    {
+      "branch": "rudal",
+      "axis": "daya",
+      "scale": 0.02
+    },
+    {
+      "branch": "kecerdasan_buatan",
+      "axis": "kapabilitas",
+      "scale": 0.004
+    }
+  ],
+  "levels": [
+    {
+      "name": "sangat_rendah",
+      "gdpShare": 0.002
+    },
+    {
+      "name": "rendah",
+      "gdpShare": 0.005
+    },
+    {
+      "name": "normal",
+      "gdpShare": 0.01
+    },
+    {
+      "name": "tinggi",
+      "gdpShare": 0.02
+    },
+    {
+      "name": "sangat_tinggi",
+      "gdpShare": 0.04
+    }
+  ],
+  "branches": [
+    {
+      "id": "transportasi",
+      "tiers": [
+        {
+          "threshold": 8,
+          "name": "jalan_dan_rel",
+          "gains": {
+            "daya": {
+              "min": 0.8,
+              "max": 1.2
+            },
+            "kecepatan": {
+              "min": 0.8,
+              "max": 1.2
+            },
+            "jangkauan": {
+              "min": 0.8,
+              "max": 1.2
+            }
+          }
+        }
+      ],
+      "directions": [
+        {
+          "name": "seimbang",
+          "weights": {
+            "daya": 1,
+            "kecepatan": 1,
+            "jangkauan": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "nuklir_hulu_ledak",
+      "tiers": [
+        {
+          "threshold": 10,
+          "name": "fisi",
+          "gains": {
+            "daya": {
+              "min": 0.8,
+              "max": 1.2
+            },
+            "kecepatan": {
+              "min": 0.8,
+              "max": 1.2
+            },
+            "jangkauan": {
+              "min": 0.8,
+              "max": 1.2
+            }
+          }
+        },
+        {
+          "threshold": 40,
+          "name": "fisi_boosted",
+          "gains": {
+            "daya": {
+              "min": 2.4,
+              "max": 3.6
+            },
+            "kecepatan": {
+              "min": 1.2,
+              "max": 1.8
+            },
+            "jangkauan": {
+              "min": 1.6,
+              "max": 2.4
+            }
+          }
+        },
+        {
+          "threshold": 120,
+          "name": "termonuklir",
+          "gains": {
+            "daya": {
+              "min": 6.4,
+              "max": 9.6
+            },
+            "kecepatan": {
+              "min": 2.4,
+              "max": 3.6
+            },
+            "jangkauan": {
+              "min": 3.2,
+              "max": 4.8
+            }
+          }
+        },
+        {
+          "threshold": 300,
+          "name": "multi_hulu_ledak",
+          "gains": {
+            "daya": {
+              "min": 16.0,
+              "max": 24.0
+            },
+            "kecepatan": {
+              "min": 4.8,
+              "max": 7.2
+            },
+            "jangkauan": {
+              "min": 6.4,
+              "max": 9.6
+            }
+          }
+        }
+      ],
+      "directions": [
+        {
+          "name": "seimbang",
+          "weights": {
+            "daya": 1,
+            "kecepatan": 1,
+            "jangkauan": 1
+          }
+        },
+        {
+          "name": "berat",
+          "weights": {
+            "daya": 1.6,
+            "kecepatan": 0.7,
+            "jangkauan": 0.7
+          }
+        },
+        {
+          "name": "cepat",
+          "weights": {
+            "daya": 0.7,
+            "kecepatan": 1.6,
+            "jangkauan": 0.7
+          }
+        },
+        {
+          "name": "jauh",
+          "weights": {
+            "daya": 0.7,
+            "kecepatan": 0.7,
+            "jangkauan": 1.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "rudal",
+      "tiers": [
+        {
+          "threshold": 8,
+          "name": "roket_balistik",
+          "gains": {
+            "daya": {
+              "min": 0.8,
+              "max": 1.2
+            },
+            "kecepatan": {
+              "min": 0.8,
+              "max": 1.2
+            },
+            "jangkauan": {
+              "min": 0.8,
+              "max": 1.2
+            }
+          }
+        },
+        {
+          "threshold": 30,
+          "name": "jarak_menengah",
+          "gains": {
+            "daya": {
+              "min": 1.2,
+              "max": 1.8
+            },
+            "kecepatan": {
+              "min": 1.6,
+              "max": 2.4
+            },
+            "jangkauan": {
+              "min": 2.4,
+              "max": 3.6
+            }
+          }
+        },
+        {
+          "threshold": 90,
+          "name": "antarbenua",
+          "gains": {
+            "daya": {
+              "min": 2.0,
+              "max": 3.0
+            },
+            "kecepatan": {
+              "min": 3.2,
+              "max": 4.8
+            },
+            "jangkauan": {
+              "min": 4.8,
+              "max": 7.2
+            }
+          }
+        },
+        {
+          "threshold": 250,
+          "name": "jelajah_hipersonik",
+          "gains": {
+            "daya": {
+              "min": 3.2,
+              "max": 4.8
+            },
+            "kecepatan": {
+              "min": 6.4,
+              "max": 9.6
+            },
+            "jangkauan": {
+              "min": 9.6,
+              "max": 14.4
+            }
+          }
+        }
+      ],
+      "directions": [
+        {
+          "name": "seimbang",
+          "weights": {
+            "daya": 1,
+            "kecepatan": 1,
+            "jangkauan": 1
+          }
+        },
+        {
+          "name": "berat",
+          "weights": {
+            "daya": 1.6,
+            "kecepatan": 0.7,
+            "jangkauan": 0.7
+          }
+        },
+        {
+          "name": "cepat",
+          "weights": {
+            "daya": 0.7,
+            "kecepatan": 1.6,
+            "jangkauan": 0.7
+          }
+        },
+        {
+          "name": "jauh",
+          "weights": {
+            "daya": 0.7,
+            "kecepatan": 0.7,
+            "jangkauan": 1.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "reaktor",
+      "tiers": [
+        {
+          "threshold": 12,
+          "name": "fisi_gen_2",
+          "gains": {
+            "keluaran": {
+              "min": 0.8,
+              "max": 1.2
+            },
+            "keselamatan": {
+              "min": 0.8,
+              "max": 1.2
+            }
+          }
+        },
+        {
+          "threshold": 50,
+          "name": "fisi_gen_3",
+          "gains": {
+            "keluaran": {
+              "min": 1.6,
+              "max": 2.4
+            },
+            "keselamatan": {
+              "min": 1.6,
+              "max": 2.4
+            }
+          }
+        },
+        {
+          "threshold": 150,
+          "name": "fusi",
+          "gains": {
+            "keluaran": {
+              "min": 3.2,
+              "max": 4.8
+            },
+            "keselamatan": {
+              "min": 3.2,
+              "max": 4.8
+            }
+          }
+        }
+      ],
+      "directions": [
+        {
+          "name": "seimbang",
+          "weights": {
+            "keluaran": 1,
+            "keselamatan": 1
+          }
+        },
+        {
+          "name": "besar",
+          "weights": {
+            "keluaran": 1.5,
+            "keselamatan": 0.75
+          }
+        },
+        {
+          "name": "aman",
+          "weights": {
+            "keluaran": 0.75,
+            "keselamatan": 1.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "kereta_api",
+      "tiers": [
+        {
+          "threshold": 10,
+          "name": "lokomotif_uap",
+          "gains": {
+            "kecepatan": {
+              "min": 0.8,
+              "max": 1.2
+            },
+            "kapasitas_angkut": {
+              "min": 0.8,
+              "max": 1.2
+            },
+            "efisiensi_biaya": {
+              "min": 0.8,
+              "max": 1.2
+            }
+          }
+        },
+        {
+          "threshold": 40,
+          "name": "listrik",
+          "gains": {
+            "kecepatan": {
+              "min": 1.6,
+              "max": 2.4
+            },
+            "kapasitas_angkut": {
+              "min": 1.6,
+              "max": 2.4
+            },
+            "efisiensi_biaya": {
+              "min": 1.2,
+              "max": 1.8
+            }
+          }
+        },
+        {
+          "threshold": 120,
+          "name": "kereta_cepat",
+          "gains": {
+            "kecepatan": {
+              "min": 4.0,
+              "max": 6.0
+            },
+            "kapasitas_angkut": {
+              "min": 2.4,
+              "max": 3.6
+            },
+            "efisiensi_biaya": {
+              "min": 1.6,
+              "max": 2.4
+            }
+          }
+        },
+        {
+          "threshold": 300,
+          "name": "maglev",
+          "gains": {
+            "kecepatan": {
+              "min": 8.0,
+              "max": 12.0
+            },
+            "kapasitas_angkut": {
+              "min": 3.2,
+              "max": 4.8
+            },
+            "efisiensi_biaya": {
+              "min": 2.4,
+              "max": 3.6
+            }
+          }
+        },
+        {
+          "threshold": 700,
+          "name": "vactrain",
+          "gains": {
+            "kecepatan": {
+              "min": 20.0,
+              "max": 30.0
+            },
+            "kapasitas_angkut": {
+              "min": 4.8,
+              "max": 7.2
+            },
+            "efisiensi_biaya": {
+              "min": 3.2,
+              "max": 4.8
+            }
+          }
+        }
+      ],
+      "directions": [
+        {
+          "name": "seimbang",
+          "weights": {
+            "kecepatan": 1,
+            "kapasitas_angkut": 1,
+            "efisiensi_biaya": 1
+          }
+        },
+        {
+          "name": "kargo_berat",
+          "weights": {
+            "kecepatan": 0.7,
+            "kapasitas_angkut": 1.6,
+            "efisiensi_biaya": 0.9
+          }
+        },
+        {
+          "name": "penumpang_cepat",
+          "weights": {
+            "kecepatan": 1.6,
+            "kapasitas_angkut": 0.7,
+            "efisiensi_biaya": 0.8
+          }
+        },
+        {
+          "name": "murah_merata",
+          "weights": {
+            "kecepatan": 0.7,
+            "kapasitas_angkut": 1,
+            "efisiensi_biaya": 1.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "pertanian",
+      "tiers": [
+        {
+          "threshold": 8,
+          "name": "bajak_dan_irigasi",
+          "gains": {
+            "hasil": {
+              "min": 0.8,
+              "max": 1.2
+            },
+            "tahan_kekeringan": {
+              "min": 0.8,
+              "max": 1.2
+            },
+            "hemat_air": {
+              "min": 0.8,
+              "max": 1.2
+            }
+          }
+        },
+        {
+          "threshold": 30,
+          "name": "pupuk_sintetis",
+          "gains": {
+            "hasil": {
+              "min": 2.0,
+              "max": 3.0
+            },
+            "tahan_kekeringan": {
+              "min": 0.8,
+              "max": 1.2
+            },
+            "hemat_air": {
+              "min": 0.8,
+              "max": 1.2
+            }
+          }
+        },
+        {
+          "threshold": 90,
+          "name": "revolusi_hijau",
+          "gains": {
+            "hasil": {
+              "min": 4.0,
+              "max": 6.0
+            },
+            "tahan_kekeringan": {
+              "min": 1.6,
+              "max": 2.4
+            },
+            "hemat_air": {
+              "min": 1.6,
+              "max": 2.4
+            }
+          }
+        },
+        {
+          "threshold": 250,
+          "name": "rekayasa_genetika",
+          "gains": {
+            "hasil": {
+              "min": 6.4,
+              "max": 9.6
+            },
+            "tahan_kekeringan": {
+              "min": 4.0,
+              "max": 6.0
+            },
+            "hemat_air": {
+              "min": 3.2,
+              "max": 4.8
+            }
+          }
+        }
+      ],
+      "directions": [
+        {
+          "name": "seimbang",
+          "weights": {
+            "hasil": 1,
+            "tahan_kekeringan": 1,
+            "hemat_air": 1
+          }
+        },
+        {
+          "name": "panen_besar",
+          "weights": {
+            "hasil": 1.6,
+            "tahan_kekeringan": 0.7,
+            "hemat_air": 0.7
+          }
+        },
+        {
+          "name": "tahan_kering",
+          "weights": {
+            "hasil": 0.8,
+            "tahan_kekeringan": 1.6,
+            "hemat_air": 0.9
+          }
+        },
+        {
+          "name": "hemat_air",
+          "weights": {
+            "hasil": 0.8,
+            "tahan_kekeringan": 0.9,
+            "hemat_air": 1.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "kedokteran",
+      "tiers": [
+        {
+          "threshold": 10,
+          "name": "sanitasi_dan_vaksin",
+          "gains": {
+            "harapan_hidup": {
+              "min": 0.8,
+              "max": 1.2
+            },
+            "cakupan": {
+              "min": 0.8,
+              "max": 1.2
+            },
+            "biaya": {
+              "min": 0.8,
+              "max": 1.2
+            }
+          }
+        },
+        {
+          "threshold": 40,
+          "name": "antibiotik",
+          "gains": {
+            "harapan_hidup": {
+              "min": 2.0,
+              "max": 3.0
+            },
+            "cakupan": {
+              "min": 1.2,
+              "max": 1.8
+            },
+            "biaya": {
+              "min": 0.8,
+              "max": 1.2
+            }
+          }
+        },
+        {
+          "threshold": 120,
+          "name": "bedah_modern",
+          "gains": {
+            "harapan_hidup": {
+              "min": 3.2,
+              "max": 4.8
+            },
+            "cakupan": {
+              "min": 2.0,
+              "max": 3.0
+            },
+            "biaya": {
+              "min": 1.6,
+              "max": 2.4
+            }
+          }
+        },
+        {
+          "threshold": 300,
+          "name": "terapi_gen",
+          "gains": {
+            "harapan_hidup": {
+              "min": 5.6,
+              "max": 8.4
+            },
+            "cakupan": {
+              "min": 3.2,
+              "max": 4.8
+            },
+            "biaya": {
+              "min": 3.2,
+              "max": 4.8
+            }
+          }
+        }
+      ],
+      "directions": [
+        {
+          "name": "seimbang",
+          "weights": {
+            "harapan_hidup": 1,
+            "cakupan": 1,
+            "biaya": 1
+          }
+        },
+        {
+          "name": "unggul_klinis",
+          "weights": {
+            "harapan_hidup": 1.6,
+            "cakupan": 0.7,
+            "biaya": 1.5
+          }
+        },
+        {
+          "name": "layanan_luas",
+          "weights": {
+            "harapan_hidup": 0.8,
+            "cakupan": 1.6,
+            "biaya": 0.9
+          }
+        },
+        {
+          "name": "hemat_biaya",
+          "weights": {
+            "harapan_hidup": 0.8,
+            "cakupan": 0.9,
+            "biaya": 1.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "kecerdasan_buatan",
+      "tiers": [
+        {
+          "threshold": 12,
+          "name": "ai_sempit",
+          "gains": {
+            "kapabilitas": {
+              "min": 0.8,
+              "max": 1.2
+            },
+            "efisiensi": {
+              "min": 0.8,
+              "max": 1.2
+            },
+            "keamanan": {
+              "min": 0.8,
+              "max": 1.2
+            }
+          }
+        },
+        {
+          "threshold": 100,
+          "name": "ai_generatif",
+          "gains": {
+            "kapabilitas": {
+              "min": 1.6,
+              "max": 2.4
+            },
+            "efisiensi": {
+              "min": 1.4,
+              "max": 2.1
+            },
+            "keamanan": {
+              "min": 1.2,
+              "max": 1.8
+            }
+          }
+        },
+        {
+          "threshold": 350,
+          "name": "agen_otonom",
+          "gains": {
+            "kapabilitas": {
+              "min": 3.2,
+              "max": 4.8
+            },
+            "efisiensi": {
+              "min": 2.8,
+              "max": 4.2
+            },
+            "keamanan": {
+              "min": 2.0,
+              "max": 3.0
+            }
+          }
+        },
+        {
+          "threshold": 6500,
+          "name": "agi",
+          "gains": {
+            "kapabilitas": {
+              "min": 6.4,
+              "max": 9.6
+            },
+            "efisiensi": {
+              "min": 5.2,
+              "max": 7.8
+            },
+            "keamanan": {
+              "min": 3.6,
+              "max": 5.4
+            }
+          }
+        },
+        {
+          "threshold": 36000,
+          "name": "superintelijen",
+          "gains": {
+            "kapabilitas": {
+              "min": 12.0,
+              "max": 18.0
+            },
+            "efisiensi": {
+              "min": 9.0,
+              "max": 13.5
+            },
+            "keamanan": {
+              "min": 6.0,
+              "max": 9.0
+            }
+          }
+        }
+      ],
+      "directions": [
+        {
+          "name": "seimbang",
+          "weights": {
+            "kapabilitas": 1,
+            "efisiensi": 1,
+            "keamanan": 1
+          }
+        },
+        {
+          "name": "akselerasi",
+          "weights": {
+            "kapabilitas": 1.6,
+            "efisiensi": 1.2,
+            "keamanan": 0.6
+          }
+        },
+        {
+          "name": "aman",
+          "weights": {
+            "kapabilitas": 0.7,
+            "efisiensi": 0.9,
+            "keamanan": 1.6
+          }
+        }
+      ]
+    }
+  ]
+}

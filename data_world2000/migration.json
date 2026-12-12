@@ -1,0 +1,60 @@
+{
+  "stocks": {
+    "pool": "pendatang",
+    "education": "pendidikan",
+    "half": 1.0,
+    "tolerance": 0.05
+  },
+  "push": {
+    "maxRate": 0.04,
+    "refugeeFactor": 3.0,
+    "factors": [
+      {
+        "key": "standar_hidup",
+        "threshold": 0.8,
+        "floor": 0.1,
+        "weight": 1.0
+      },
+      {
+        "key": "stabilitas",
+        "threshold": 0.5,
+        "floor": 0.15,
+        "weight": 1.0
+      },
+      {
+        "key": "pekerjaan",
+        "threshold": 0.95,
+        "floor": 0.6,
+        "weight": 1.0
+      }
+    ]
+  },
+  "pull": {
+    "weights": {
+      "standar_hidup": 1.0,
+      "stabilitas": 1.0,
+      "pekerjaan": 0.5,
+      "hubungan": 0.5,
+      "jarak": 2.0
+    }
+  },
+  "levels": [
+    {
+      "name": "tertutup",
+      "cap": 0.0,
+      "selectivity": 0.0
+    },
+    {
+      "name": "selektif",
+      "cap": 0.006,
+      "selectivity": 3.0
+    },
+    {
+      "name": "terbuka",
+      "cap": 0.02,
+      "selectivity": 0.0
+    }
+  ],
+  "notableShare": 0.01
+}
+

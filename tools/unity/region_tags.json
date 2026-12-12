@@ -1,0 +1,26 @@
+{
+  "subregionToTag": {
+    "Eastern Asia": "east_asia",
+    "Southern Asia": "south_asia",
+    "South-Eastern Asia": "southeast_asia",
+    "Western Europe": "europe",
+    "Southern Europe": "europe",
+    "Northern Europe": "europe",
+    "Western Asia": "middle_east",
+    "Northern Africa": "africa",
+    "Western Africa": "africa",
+    "Eastern Africa": "africa",
+    "Middle Africa": "africa",
+    "Southern Africa": "africa",
+    "Australia and New Zealand": "oceania",
+    "Melanesia": "oceania",
+    "Micronesia": "oceania",
+    "Polynesia": "oceania",
+    "Northern America": "north_america",
+    "Central America": "south_america",
+    "Caribbean": "south_america",
+    "South America": "south_america",
+    "Eastern Europe": "russia",
+    "Central Asia": "central_asia"
+  }
+}

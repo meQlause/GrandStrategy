@@ -1,0 +1,5428 @@
+{
+  "layout": {
+    "w": 640,
+    "h": 360,
+    "motif": {
+      "x": 185,
+      "y": 52,
+      "scale": 1.35,
+      "box_w": 200,
+      "shadow_y": 138
+    },
+    "badge": {
+      "cx": 86,
+      "cy": 78,
+      "r": 46,
+      "scale": 0.42,
+      "box_w": 200,
+      "box_h": 150
+    },
+    "safe": {
+      "y": 296,
+      "h": 64
+    },
+    "scrim": 0.78,
+    "shade": {
+      "day": 0,
+      "dusk": 0.1,
+      "night": 0.32
+    },
+    "sheet": {
+      "cols": 4,
+      "cell_w": 330,
+      "cell_h": 218,
+      "scale": 0.5,
+      "pad": 5,
+      "label_size": 11
+    },
+    "mock": {
+      "w": 640,
+      "title_h": 54,
+      "btn_h": 62,
+      "gap": 8,
+      "pad": 14,
+      "tip_size": 11,
+      "label_size": 15
+    },
+    "preview_per_category": 3
+  },
+  "scopes": [
+    [
+      "provinsi|daerah|lokal|kota",
+      "provinsi"
+    ],
+    [
+      "regional|kawasan|benua|region",
+      "regional"
+    ],
+    [
+      "global|dunia",
+      "global"
+    ],
+    [
+      "negara|nasional|national",
+      "negara"
+    ]
+  ],
+  "default_scope": "negara",
+  "severity": [
+    [
+      "bad",
+      "krisis|bencana|perang|serang|wabah|konflik|ancaman|ledakan|kolaps|runtuh|musibah|malapetaka|darurat|negatif|buruk"
+    ],
+    [
+      "good",
+      "peluang|kemajuan|terobosan|panen raya|damai|bantuan|kemakmuran|penemuan|positif|berkah|kesempatan|bonus"
+    ],
+    [
+      "warn",
+      "tekanan|dilema|risiko|tuntutan|skandal|protes|politik|sosial|tegang|gejolak|ketegangan"
+    ]
+  ],
+  "default_tone": "info",
+  "tones": {
+    "bad": {
+      "atlas": "#a8322a",
+      "digital": "#e5483b",
+      "hologram": "#ff5d73",
+      "vig": 0.34
+    },
+    "warn": {
+      "atlas": "#c0841a",
+      "digital": "#f0a020",
+      "hologram": "#ffc247",
+      "vig": 0.26
+    },
+    "good": {
+      "atlas": "#2f7d4f",
+      "digital": "#28b878",
+      "hologram": "#5dffb0",
+      "vig": 0.16
+    },
+    "info": {
+      "atlas": "#3b6f7a",
+      "digital": "#3d8fd8",
+      "hologram": "#4fd0ff",
+      "vig": 0.12
+    }
+  },
+  "tod_pick": [
+    "day",
+    "day",
+    "dusk",
+    "night"
+  ],
+  "mood_rules": [
+    [
+      "rain",
+      "hujan|banjir|badai|topan|siklon"
+    ],
+    [
+      "ember",
+      "kebakaran|api|terbakar|bara|membara"
+    ],
+    [
+      "smoke",
+      "asap|pabrik|polusi|ledakan|bom|kabut|jelaga|emisi"
+    ],
+    [
+      "dust",
+      "debu|gurun|kekeringan|kemarau|pasir"
+    ]
+  ],
+  "eras": {
+    "atlas": {
+      "w": 2.4,
+      "glow": 0,
+      "overlay": false,
+      "vars": {
+        "paper": "#e4dcc0",
+        "ink": "#1f3d2b",
+        "body": "#efe8cf",
+        "w": "#f8f3de",
+        "bo": "1",
+        "ao": "1",
+        "sea": "#8dbdb4",
+        "lst": "#1f3d2b",
+        "txt": "#1f3d2b"
+      },
+      "tod": {
+        "day": {
+          "sky1": "#f1ead2",
+          "sky2": "#d8d2ac",
+          "land": "#a7c08f",
+          "far": "#c3d0a3"
+        },
+        "dusk": {
+          "sky1": "#ead9b4",
+          "sky2": "#d9b48e",
+          "land": "#8fae7e",
+          "far": "#b9bf93"
+        },
+        "night": {
+          "sky1": "#4d6f6a",
+          "sky2": "#2c4743",
+          "land": "#5f8a63",
+          "far": "#4c7060"
+        }
+      },
+      "ui": {
+        "page": "#e4dcc0",
+        "panel": "#efe8cf",
+        "line": "#1f3d2b",
+        "text": "#1f3d2b",
+        "tip": "#4a6a55",
+        "btn": "#f8f3de",
+        "font": "Georgia, 'Times New Roman', serif"
+      }
+    },
+    "digital": {
+      "w": 1.8,
+      "glow": 0,
+      "overlay": false,
+      "vars": {
+        "paper": "#e9eef2",
+        "ink": "#233443",
+        "body": "#ffffff",
+        "w": "#ffffff",
+        "bo": "0.92",
+        "ao": "1",
+        "sea": "#9fc4e0",
+        "lst": "none",
+        "txt": "#18232d"
+      },
+      "tod": {
+        "day": {
+          "sky1": "#f6fafd",
+          "sky2": "#c4d6e5",
+          "land": "#a9bfce",
+          "far": "#c3d3df"
+        },
+        "dusk": {
+          "sky1": "#f4e6dc",
+          "sky2": "#b9a6c8",
+          "land": "#93a6b8",
+          "far": "#b2b4c8"
+        },
+        "night": {
+          "sky1": "#2b3d52",
+          "sky2": "#121c2a",
+          "land": "#40586d",
+          "far": "#33485c"
+        }
+      },
+      "ui": {
+        "page": "#e9eef2",
+        "panel": "#ffffff",
+        "line": "#9db0c0",
+        "text": "#18232d",
+        "tip": "#52677a",
+        "btn": "#f1f5f8",
+        "font": "'Segoe UI', Arial, sans-serif"
+      }
+    },
+    "hologram": {
+      "w": 1.6,
+      "glow": 0.34,
+      "overlay": true,
+      "vars": {
+        "paper": "#03090d",
+        "ink": "#7fe6ff",
+        "body": "#4fd8ff",
+        "w": "#ffffff",
+        "bo": "0.13",
+        "ao": "0.42",
+        "sea": "rgba(60,200,235,0.14)",
+        "lst": "#5fd2ee",
+        "txt": "#8fe9ff"
+      },
+      "tod": {
+        "day": {
+          "sky1": "#06202a",
+          "sky2": "#020c11",
+          "land": "rgba(60,200,235,0.12)",
+          "far": "rgba(60,200,235,0.06)"
+        },
+        "dusk": {
+          "sky1": "#12182e",
+          "sky2": "#03070f",
+          "land": "rgba(120,140,255,0.12)",
+          "far": "rgba(120,140,255,0.06)"
+        },
+        "night": {
+          "sky1": "#02070b",
+          "sky2": "#000204",
+          "land": "rgba(60,200,235,0.09)",
+          "far": "rgba(60,200,235,0.04)"
+        }
+      },
+      "ui": {
+        "page": "#03090d",
+        "panel": "#071a22",
+        "line": "#2bb4d6",
+        "text": "#8fe9ff",
+        "tip": "#5fb8cf",
+        "btn": "#0a2630",
+        "font": "'Segoe UI Light', 'Segoe UI', sans-serif"
+      }
+    }
+  },
+  "css": ".b{fill:var(--body);fill-opacity:var(--bo);stroke:var(--ink)}.w{fill:var(--w);fill-opacity:var(--bo);stroke:var(--ink)}.a{fill:var(--a);fill-opacity:var(--ao);stroke:var(--ink)}.k{fill:none;stroke:var(--ink)}.l{fill:none;stroke:var(--a)}.s{fill:var(--ink);stroke:none}.m{fill:var(--ink);fill-opacity:.22;stroke:none}.h{fill:var(--a);stroke:none}.g{fill:var(--land);stroke:var(--lst)}.f{fill:var(--far);stroke:none}.v{fill:var(--sea);stroke:var(--ink)}.t{fill:none;stroke:var(--ink);stroke-opacity:.35;stroke-width:1}.d{fill:none;stroke:var(--ink);stroke-dasharray:6 5}.gl *{fill:none!important}.gl{stroke:var(--ink);stroke-opacity:.3}@keyframes fl{0%,100%{transform:scale(1,1);opacity:1}30%{transform:scale(.9,1.14);opacity:.85}60%{transform:scale(1.06,.93)}}@keyframes dr{0%{transform:translateY(8px) scale(.8);opacity:0}30%{opacity:.8}100%{transform:translateY(-36px) scale(1.4);opacity:0}}@keyframes bl{0%,49%{opacity:1}50%,100%{opacity:.1}}@keyframes wv{0%,100%{transform:translateX(0)}50%{transform:translateX(-16px)}}@keyframes dw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}@keyframes sp{to{transform:rotate(360deg)}}@keyframes bo{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes mv{0%{transform:translateX(-14px)}100%{transform:translateX(14px)}}@keyframes pu{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.5);opacity:0}}@keyframes pg{0%,100%{opacity:.5}50%{opacity:1}}@keyframes fa{0%{transform:translate(8px,-20px);opacity:0}30%{opacity:.8}100%{transform:translate(-14px,34px);opacity:0}}@keyframes rt{0%{transform:scaleX(1)}100%{transform:scaleX(.35)}}@keyframes fw{0%{transform:skewY(-5deg)}100%{transform:skewY(5deg)}}@keyframes ln{to{stroke-dashoffset:-22}}@keyframes sc{0%{transform:translateY(-20px)}100%{transform:translateY(380px)}}.an{transform-box:fill-box;transform-origin:50% 50%}.fl{transform-origin:50% 100%;animation:fl .9s ease-in-out infinite}.dr{animation:dr 3s ease-out infinite}.bl{animation:bl 1s linear infinite}.wv{animation:wv 3s ease-in-out infinite}.dw{stroke-dasharray:1;animation:dw 3s ease-out infinite}.sp{animation:sp 4s linear infinite}.bo{animation:bo 3s ease-in-out infinite}.mv{animation:mv 4s ease-in-out infinite alternate}.pu{animation:pu 2s ease-out infinite}.pg{animation:pg 3s ease-in-out infinite}.fa{animation:fa 1s linear infinite}.rt{animation:rt .25s linear infinite alternate}.fw{transform-origin:0 50%;animation:fw 1.5s ease-in-out infinite alternate}.ln{animation:ln 1.5s linear infinite}.sc{animation:sc 4s linear infinite}.an{animation-delay:calc(var(--d,0s) - var(--o,0s))}",
+  "parts": {
+    "person": [
+      [
+        "s",
+        "c",
+        0,
+        -36,
+        5
+      ],
+      [
+        "s",
+        "p",
+        "M-5 -29H5L7 -11H-7Z"
+      ],
+      [
+        "k",
+        "p",
+        "M-3 -11L-4 0M3 -11L4 0"
+      ]
+    ],
+    "truck": [
+      [
+        "b",
+        "r",
+        0,
+        -20,
+        32,
+        18,
+        1
+      ],
+      [
+        "b",
+        "p",
+        "M32 -14H42L46 -6V-2H32Z"
+      ],
+      [
+        "s",
+        "c",
+        9,
+        0,
+        4
+      ],
+      [
+        "s",
+        "c",
+        38,
+        0,
+        4
+      ]
+    ],
+    "house": [
+      [
+        "b",
+        "r",
+        -9,
+        -13,
+        18,
+        13
+      ],
+      [
+        "a",
+        "p",
+        "M-11 -13L0 -24L11 -13Z"
+      ],
+      [
+        "k",
+        "r",
+        -2,
+        -8,
+        4,
+        8
+      ]
+    ],
+    "tree": [
+      [
+        "k",
+        "p",
+        "M0 0V-9"
+      ],
+      [
+        "g",
+        "c",
+        0,
+        -15,
+        8
+      ]
+    ],
+    "star": [
+      [
+        "a",
+        "p",
+        "M0 -10L3 -3H10L4 2L6 9L0 5L-6 9L-4 2L-10 -3H-3Z"
+      ]
+    ],
+    "wheat": [
+      [
+        "k",
+        "p",
+        "M0 0V-60"
+      ],
+      [
+        "a",
+        "e",
+        -5,
+        -52,
+        3,
+        7,
+        -25
+      ],
+      [
+        "a",
+        "e",
+        5,
+        -52,
+        3,
+        7,
+        25
+      ],
+      [
+        "a",
+        "e",
+        -5,
+        -40,
+        3,
+        7,
+        -25
+      ],
+      [
+        "a",
+        "e",
+        5,
+        -40,
+        3,
+        7,
+        25
+      ],
+      [
+        "a",
+        "e",
+        -5,
+        -28,
+        3,
+        7,
+        -25
+      ],
+      [
+        "a",
+        "e",
+        5,
+        -28,
+        3,
+        7,
+        25
+      ],
+      [
+        "a",
+        "e",
+        0,
+        -63,
+        3,
+        7,
+        0
+      ]
+    ],
+    "container": [
+      [
+        "a",
+        "r",
+        0,
+        -14,
+        30,
+        14,
+        1
+      ],
+      [
+        "k",
+        "p",
+        "M6 -14V0M12 -14V0M18 -14V0M24 -14V0"
+      ]
+    ],
+    "cloud": [
+      [
+        "w",
+        "p",
+        "M-30 0Q-34 -14 -18 -14Q-14 -26 2 -22Q18 -28 24 -14Q38 -12 32 0Z"
+      ]
+    ],
+    "tower": [
+      [
+        "b",
+        "r",
+        0,
+        -40,
+        22,
+        40
+      ],
+      [
+        "k",
+        "p",
+        "M5 -32H17M5 -22H17M5 -12H17"
+      ]
+    ]
+  },
+  "backdrops": {
+    "provinsi": {
+      "base": "sky",
+      "items": [
+        [
+          "P",
+          "cloud",
+          150,
+          70,
+          1.3,
+          {
+            "an": "wv"
+          }
+        ],
+        [
+          "P",
+          "cloud",
+          500,
+          50,
+          1.0,
+          {
+            "an": "wv",
+            "d": "-1.5s"
+          }
+        ],
+        [
+          "f",
+          "p",
+          "M0 232V190C80 150 150 200 240 175C330 150 400 205 500 170C560 150 600 175 640 165V232Z"
+        ],
+        [
+          "g",
+          "p",
+          "M0 232V212C100 192 180 226 300 206C420 186 520 226 640 202V232Z"
+        ],
+        [
+          "g",
+          "p",
+          "M0 232H640V360H0Z"
+        ],
+        [
+          "P",
+          "house",
+          30,
+          236,
+          1.5
+        ],
+        [
+          "P",
+          "house",
+          66,
+          232,
+          1.2
+        ],
+        [
+          "P",
+          "house",
+          100,
+          238,
+          1.6
+        ],
+        [
+          "P",
+          "house",
+          138,
+          232,
+          1.2
+        ],
+        [
+          "P",
+          "house",
+          482,
+          232,
+          1.3
+        ],
+        [
+          "P",
+          "house",
+          520,
+          238,
+          1.6
+        ],
+        [
+          "P",
+          "house",
+          560,
+          232,
+          1.2
+        ],
+        [
+          "P",
+          "house",
+          598,
+          236,
+          1.5
+        ],
+        [
+          "P",
+          "tree",
+          10,
+          230,
+          1.6
+        ],
+        [
+          "P",
+          "tree",
+          168,
+          232,
+          1.5
+        ],
+        [
+          "P",
+          "tree",
+          462,
+          230,
+          1.5
+        ],
+        [
+          "P",
+          "tree",
+          626,
+          232,
+          1.6
+        ],
+        [
+          "t",
+          "p",
+          "M0 300Q320 262 640 300"
+        ],
+        [
+          "t",
+          "p",
+          "M0 330Q320 296 640 330"
+        ]
+      ]
+    },
+    "negara": {
+      "base": "sea",
+      "items": [
+        [
+          "t",
+          "p",
+          "M0 60H640M0 130H640M0 200H640M0 270H640M80 0V360M200 0V360M320 0V360M440 0V360M560 0V360"
+        ],
+        [
+          "g",
+          "p",
+          "M130 120C150 70 220 60 270 75C320 40 400 50 440 90C500 100 530 150 505 200C520 250 470 290 410 280C360 300 300 270 250 285C190 295 120 260 135 205C100 180 110 140 130 120Z"
+        ],
+        [
+          "t",
+          "p",
+          "M270 75C285 130 250 190 290 280M270 140C340 150 400 130 440 90M300 205C380 190 440 220 505 200"
+        ],
+        [
+          "v",
+          "p",
+          "M150 215C200 200 240 230 290 215",
+          {
+            "an": "ln"
+          }
+        ],
+        [
+          "P",
+          "star",
+          330,
+          168,
+          1.7
+        ],
+        [
+          "k",
+          "c",
+          330,
+          168,
+          22,
+          {
+            "an": "pu"
+          }
+        ],
+        [
+          "P",
+          "tree",
+          200,
+          130,
+          1.3
+        ],
+        [
+          "P",
+          "tree",
+          440,
+          250,
+          1.3
+        ],
+        [
+          "P",
+          "tree",
+          195,
+          245,
+          1.2
+        ]
+      ]
+    },
+    "regional": {
+      "base": "sea",
+      "items": [
+        [
+          "t",
+          "p",
+          "M0 60H640M0 130H640M0 200H640M0 270H640M80 0V360M200 0V360M320 0V360M440 0V360M560 0V360"
+        ],
+        [
+          "g",
+          "p",
+          "M40 140C60 100 130 90 170 120C190 150 170 200 120 215C70 220 30 190 40 140Z"
+        ],
+        [
+          "g",
+          "p",
+          "M470 80C510 50 590 70 610 110C620 150 580 190 540 185C490 180 450 120 470 80Z"
+        ],
+        [
+          "g",
+          "p",
+          "M250 240C290 215 370 225 400 255C420 285 390 320 330 322C270 322 230 280 250 240Z"
+        ],
+        [
+          "d",
+          "p",
+          "M110 160Q300 90 540 120",
+          {
+            "an": "ln"
+          }
+        ],
+        [
+          "d",
+          "p",
+          "M110 160Q150 260 325 275",
+          {
+            "an": "ln"
+          }
+        ],
+        [
+          "d",
+          "p",
+          "M540 120Q470 240 325 275",
+          {
+            "an": "ln"
+          }
+        ],
+        [
+          "P",
+          "star",
+          110,
+          160,
+          1.3
+        ],
+        [
+          "P",
+          "star",
+          540,
+          120,
+          1.3
+        ],
+        [
+          "P",
+          "star",
+          325,
+          275,
+          1.3
+        ]
+      ]
+    },
+    "global": {
+      "base": "sea",
+      "items": [
+        [
+          "v",
+          "c",
+          320,
+          190,
+          165
+        ],
+        [
+          "t",
+          "e",
+          320,
+          190,
+          165,
+          48
+        ],
+        [
+          "t",
+          "e",
+          320,
+          190,
+          165,
+          100
+        ],
+        [
+          "t",
+          "e",
+          320,
+          190,
+          70,
+          165
+        ],
+        [
+          "t",
+          "e",
+          320,
+          190,
+          125,
+          165
+        ],
+        [
+          "t",
+          "p",
+          "M155 190H485M320 25V355"
+        ],
+        [
+          "g",
+          "p",
+          "M230 110C260 85 310 90 330 115C335 140 300 160 270 155C240 150 215 135 230 110Z"
+        ],
+        [
+          "g",
+          "p",
+          "M350 180C390 160 440 180 450 215C455 250 420 275 385 265C350 252 335 210 350 180Z"
+        ],
+        [
+          "g",
+          "p",
+          "M215 220C240 205 275 220 280 250C282 280 255 300 235 290C212 275 200 240 215 220Z"
+        ],
+        [
+          "G",
+          {
+            "an": "sp"
+          },
+          [
+            [
+              "d",
+              "c",
+              320,
+              190,
+              215
+            ],
+            [
+              "a",
+              "c",
+              320,
+              -25,
+              7
+            ]
+          ]
+        ]
+      ]
+    }
+  },
+  "moods": {
+    "none": {
+      "layer": "over",
+      "items": []
+    },
+    "glow": {
+      "layer": "under",
+      "items": [
+        [
+          "h",
+          "c",
+          320,
+          170,
+          150,
+          {
+            "an": "pg",
+            "o": 0.2
+          }
+        ]
+      ]
+    },
+    "smoke": {
+      "layer": "over",
+      "items": [
+        [
+          "m",
+          "c",
+          110,
+          120,
+          34,
+          {
+            "an": "dr"
+          }
+        ],
+        [
+          "m",
+          "c",
+          160,
+          100,
+          44,
+          {
+            "an": "dr",
+            "d": "-1s"
+          }
+        ],
+        [
+          "m",
+          "c",
+          500,
+          110,
+          40,
+          {
+            "an": "dr",
+            "d": "-2s"
+          }
+        ],
+        [
+          "m",
+          "c",
+          540,
+          140,
+          30,
+          {
+            "an": "dr",
+            "d": "-0.5s"
+          }
+        ],
+        [
+          "m",
+          "c",
+          320,
+          70,
+          36,
+          {
+            "an": "dr",
+            "d": "-1.5s"
+          }
+        ]
+      ]
+    },
+    "rain": {
+      "layer": "over",
+      "items": [
+        [
+          "k",
+          "p",
+          "M60 20l-10 26",
+          {
+            "an": "fa"
+          }
+        ],
+        [
+          "k",
+          "p",
+          "M130 10l-10 26",
+          {
+            "an": "fa",
+            "d": "-0.3s"
+          }
+        ],
+        [
+          "k",
+          "p",
+          "M200 30l-10 26",
+          {
+            "an": "fa",
+            "d": "-0.6s"
+          }
+        ],
+        [
+          "k",
+          "p",
+          "M270 5l-10 26",
+          {
+            "an": "fa",
+            "d": "-0.1s"
+          }
+        ],
+        [
+          "k",
+          "p",
+          "M340 40l-10 26",
+          {
+            "an": "fa",
+            "d": "-0.8s"
+          }
+        ],
+        [
+          "k",
+          "p",
+          "M410 15l-10 26",
+          {
+            "an": "fa",
+            "d": "-0.5s"
+          }
+        ],
+        [
+          "k",
+          "p",
+          "M480 35l-10 26",
+          {
+            "an": "fa",
+            "d": "-0.2s"
+          }
+        ],
+        [
+          "k",
+          "p",
+          "M550 10l-10 26",
+          {
+            "an": "fa",
+            "d": "-0.7s"
+          }
+        ],
+        [
+          "k",
+          "p",
+          "M600 50l-10 26",
+          {
+            "an": "fa",
+            "d": "-0.4s"
+          }
+        ],
+        [
+          "k",
+          "p",
+          "M30 120l-10 26",
+          {
+            "an": "fa",
+            "d": "-0.9s"
+          }
+        ],
+        [
+          "k",
+          "p",
+          "M590 150l-10 26",
+          {
+            "an": "fa",
+            "d": "-0.35s"
+          }
+        ],
+        [
+          "k",
+          "p",
+          "M25 200l-10 26",
+          {
+            "an": "fa",
+            "d": "-0.65s"
+          }
+        ]
+      ]
+    },
+    "ember": {
+      "layer": "over",
+      "items": [
+        [
+          "h",
+          "c",
+          120,
+          220,
+          3,
+          {
+            "an": "dr"
+          }
+        ],
+        [
+          "h",
+          "c",
+          160,
+          230,
+          2.5,
+          {
+            "an": "dr",
+            "d": "-1s"
+          }
+        ],
+        [
+          "h",
+          "c",
+          480,
+          225,
+          3,
+          {
+            "an": "dr",
+            "d": "-2s"
+          }
+        ],
+        [
+          "h",
+          "c",
+          520,
+          215,
+          2.5,
+          {
+            "an": "dr",
+            "d": "-0.5s"
+          }
+        ],
+        [
+          "h",
+          "c",
+          300,
+          150,
+          3,
+          {
+            "an": "dr",
+            "d": "-1.5s"
+          }
+        ],
+        [
+          "h",
+          "c",
+          350,
+          170,
+          2.5,
+          {
+            "an": "dr",
+            "d": "-2.5s"
+          }
+        ]
+      ]
+    },
+    "dust": {
+      "layer": "over",
+      "items": [
+        [
+          "t",
+          "p",
+          "M20 250Q80 238 140 250T260 250",
+          {
+            "an": "wv"
+          }
+        ],
+        [
+          "t",
+          "p",
+          "M380 262Q440 250 500 262T620 262",
+          {
+            "an": "wv",
+            "d": "-1.5s"
+          }
+        ],
+        [
+          "t",
+          "p",
+          "M200 200Q260 190 320 200T440 200",
+          {
+            "an": "wv",
+            "d": "-0.8s"
+          }
+        ]
+      ]
+    }
+  },
+  "fallback": {
+    "perang-diplomasi": "front",
+    "ekonomi-teknologi": "factory",
+    "alam-kesehatan": "storm",
+    "sosial-politik": "crowd"
+  },
+  "rules": [
+    [
+      "mushroom",
+      "nuklir|jamur|termonuklir|mushroom|hulu ledak"
+    ],
+    [
+      "submarine",
+      "kapal selam|submarine"
+    ],
+    [
+      "tanker",
+      "tanker|selat|kapal minyak|jalur pelayaran|tersumbat"
+    ],
+    [
+      "warship",
+      "kapal perang|armada|blokade|angkatan laut|destroyer|kapal induk|warship|fleet"
+    ],
+    [
+      "missile",
+      "rudal|misil|missile|peluru kendali|icbm|busur"
+    ],
+    [
+      "convoy",
+      "konvoi|truk|convoy"
+    ],
+    [
+      "drone",
+      "drone|nirawak|uav"
+    ],
+    [
+      "aircraft",
+      "pesawat|jet|pembom|serangan udara|aircraft|bomber|wilayah udara"
+    ],
+    [
+      "tank",
+      "tank|panzer|lapis baja|armor|senjata|ordnans|ranjau"
+    ],
+    [
+      "refugees",
+      "pengungsi|eksodus|refugee|mengungsi|migran|perahu"
+    ],
+    [
+      "handshake",
+      "jabat tangan|handshake|rekonsiliasi|normalisasi"
+    ],
+    [
+      "treaty",
+      "perjanjian|traktat|treaty|kesepakatan|gencatan|piagam|pakta|perundingan|mediasi|meja|sengketa|veto|dewan|aneksasi|integrasi"
+    ],
+    [
+      "sanction",
+      "sanksi|embargo|rantai|boikot|sanction"
+    ],
+    [
+      "alliance",
+      "aliansi|koalisi|alliance|persekutuan"
+    ],
+    [
+      "radar",
+      "spionase|mata-mata|intelijen|radar|pengintaian|sadap|agen"
+    ],
+    [
+      "cyber",
+      "siber|peretas|hack|cyber|ransomware|gembok|paten|lisensi|pencurian teknologi"
+    ],
+    [
+      "sun",
+      "badai matahari|flare|matahari"
+    ],
+    [
+      "volcano",
+      "gunung api|letusan|vulkan|erupsi|supervolcano|supervulkan|lava"
+    ],
+    [
+      "tsunami",
+      "tsunami|gelombang pasang|gelombang raksasa"
+    ],
+    [
+      "quake",
+      "gempa|lempeng|seismik|retakan tanah|longsor|tanah bergerak"
+    ],
+    [
+      "flood",
+      "banjir|meluap|air bah|bendungan|tanggul|tenggelam|karang|muka laut|salinisasi"
+    ],
+    [
+      "storm",
+      "badai|topan|siklon|angin puting|hurricane|taifun|pusaran"
+    ],
+    [
+      "meteor",
+      "asteroid|meteor|komet|benda langit"
+    ],
+    [
+      "drought",
+      "kekeringan|paceklik|kemarau|gurun|drought|tanah retak|monsun|gagal musim"
+    ],
+    [
+      "drop",
+      "air bersih|krisis air|desalinasi|waduk|akuifer|tetesan|tetes air|sengketa air"
+    ],
+    [
+      "fire",
+      "kebakaran|terbakar|karhutla|wildfire|kobaran"
+    ],
+    [
+      "snow",
+      "salju|musim dingin|membeku|blizzard"
+    ],
+    [
+      "heat",
+      "suhu|panas ekstrem|pemanasan|gelombang panas|iklim|kutub|es mencair|termometer|gletser|hulu sungai"
+    ],
+    [
+      "forest",
+      "hutan|deforestasi|penebangan|ekosistem|spesies|kepunahan|penyerbuk"
+    ],
+    [
+      "virus",
+      "virus|pandemi|wabah|epidemi|flu|menular|patogen"
+    ],
+    [
+      "wheat",
+      "gagal panen|panen|gandum|pangan|lumbung|kelaparan|pertanian|padi|dapur|keranjang|pokok"
+    ],
+    [
+      "reactor",
+      "reaktor|fusi|pembangkit nuklir|energi atom|menara pendingin"
+    ],
+    [
+      "chip",
+      "chip|semikonduktor|mikroprosesor|prosesor|litografi|\\bcip\\b|kelangkaan cip"
+    ],
+    [
+      "ai",
+      "\\bai\\b|kecerdasan buatan|agi|superintelijen|neural|otak digital|inti ai|pikiran digital"
+    ],
+    [
+      "satellite",
+      "satelit|orbit|gps"
+    ],
+    [
+      "rocket",
+      "roket|peluncuran|antariksa|luar angkasa|stasiun luar"
+    ],
+    [
+      "colony",
+      "koloni|kubah|mars|bulan|terraform|habitat"
+    ],
+    [
+      "lab",
+      "laboratorium|riset|eksperimen|farmasi|obat baru|biotek|kloning|genetik|flask|labu|tubuh yang ditingkatkan|ditingkatkan"
+    ],
+    [
+      "robot",
+      "robot|otomasi|otomatisasi|lengan mekanik|pekerjaan|pekerja|makna tanpa"
+    ],
+    [
+      "train",
+      "kereta|rel|hyperloop|lokomotif"
+    ],
+    [
+      "wind",
+      "angin|turbin|surya|panel|terbarukan|hijau"
+    ],
+    [
+      "bulb",
+      "blackout|pemadaman|listrik|bohlam|byarpet|krisis energi|lampu"
+    ],
+    [
+      "oil",
+      "minyak|barel|opec|bbm|kartel|sumur"
+    ],
+    [
+      "port",
+      "pelabuhan|peti kemas|kontainer|dermaga|derek pelabuhan|dagang laut"
+    ],
+    [
+      "crash",
+      "anjlok|resesi|jatuh pasar|krisis finansial|crash|bursa jatuh|depresi|grafik turun|panah turun|merah|deflasi|stagnasi|krisis keuangan|penularan krisis"
+    ],
+    [
+      "boom",
+      "boom|pertumbuhan|bursa naik|surplus|grafik naik|panah naik|melonjak|lonjakan"
+    ],
+    [
+      "coins",
+      "inflasi|uang cetak|koin|mata uang|hiperinflasi|harga naik|komoditas|biaya hidup|dana kekayaan|penjatahan|harga|cadangan"
+    ],
+    [
+      "bank",
+      "utang|bank|bailout|obligasi|gagal bayar|moneter|pajak|anggaran"
+    ],
+    [
+      "factory",
+      "pabrik|industri|manufaktur|tambang|smelter|cerobong|produksi|pencemaran|limbah|sampah|tumpahan|beracun|semburan|mikroplastik"
+    ],
+    [
+      "landmark",
+      "landmark|monumen|menara|megaproyek|candi|piramida|patung"
+    ],
+    [
+      "crane",
+      "pembangunan ulang|rekonstruksi|derek|bangun kembali|proyek infrastruktur"
+    ],
+    [
+      "ruins",
+      "reruntuhan|puing|hancur|runtuh|pascaperang|kehancuran|bangunan rusak"
+    ],
+    [
+      "skyline",
+      "kota|urbanisasi|megapolitan|pencakar langit|pembangunan|properti|permukiman|gedung|desa|risiko|tak berizin|kelas menengah"
+    ],
+    [
+      "scales",
+      "hukum|keadilan|pengadilan|konstitusi|reformasi|korupsi|hak asasi|undang-undang|timbangan|birokrasi|kebijakan|etis|kubu|arah negara|bangsa"
+    ],
+    [
+      "book",
+      "pendidikan|sekolah|universitas|literasi|budaya|buku|ilmu|perpustakaan|seni|bahasa|tradisi|gagasan|ijazah|kelas tanpa|wajah baru"
+    ],
+    [
+      "megaphone",
+      "propaganda|media|berita|disinformasi|sensor|siaran|pengeras suara"
+    ],
+    [
+      "flag",
+      "bendera|kemerdekaan|separatis|merdeka|referendum|nasionalisme|kedaulatan"
+    ],
+    [
+      "family",
+      "penduduk|populasi|kelahiran|lansia|penuaan|keluarga|demografi|anak|bayi|pensiun|generasi tua"
+    ],
+    [
+      "podium",
+      "pidato|pemimpin|presiden|raja|kudeta|diktator|podium|kampanye|tahta|dinasti|pelantikan|mimbar"
+    ],
+    [
+      "crowd",
+      "protes|demonstrasi|unjuk rasa|kerusuhan|massa|rakyat|mogok|revolusi|pemberontakan|kerumunan|spanduk|penolakan|gelisah|pembangkangan|menuntut|gengsi"
+    ],
+    [
+      "hospital",
+      "rumah sakit|klinik|kesehatan|vaksin|perawatan|medis|dokter|penyakit|gaya hidup|kronis"
+    ],
+    [
+      "arrows",
+      "ofensif|panah|serbu|invasi|serangan darat|maju"
+    ],
+    [
+      "front",
+      "front|garis depan|pertempuran|pengepungan|perbatasan|perang"
+    ]
+  ],
+  "motifs": {
+    "front": {
+      "mood": "smoke",
+      "tod": "dusk",
+      "i": [
+        [
+          "d",
+          "p",
+          "M100 12V138",
+          {
+            "an": "ln"
+          }
+        ],
+        [
+          "a",
+          "p",
+          "M8 52H68V40L96 62L68 84V72H8Z"
+        ],
+        [
+          "b",
+          "p",
+          "M192 100H132V88L104 110L132 132V120H192Z"
+        ],
+        [
+          "a",
+          "p",
+          "M96 128C86 108 100 104 98 86C112 102 118 116 108 130Z",
+          {
+            "an": "fl"
+          }
+        ],
+        [
+          "b",
+          "r",
+          14,
+          100,
+          18,
+          12,
+          2
+        ],
+        [
+          "b",
+          "r",
+          40,
+          100,
+          18,
+          12,
+          2
+        ],
+        [
+          "b",
+          "r",
+          150,
+          44,
+          18,
+          12,
+          2
+        ],
+        [
+          "b",
+          "r",
+          172,
+          44,
+          18,
+          12,
+          2
+        ]
+      ]
+    },
+    "arrows": {
+      "mood": "smoke",
+      "i": [
+        [
+          "l",
+          "p",
+          "M8 128C50 118 90 88 132 62",
+          {
+            "an": "dw"
+          }
+        ],
+        [
+          "a",
+          "p",
+          "M126 48L158 56L138 80Z"
+        ],
+        [
+          "l",
+          "p",
+          "M8 92C50 84 90 60 120 40",
+          {
+            "an": "dw",
+            "d": "-1s"
+          }
+        ],
+        [
+          "a",
+          "p",
+          "M114 26L146 32L128 56Z"
+        ],
+        [
+          "l",
+          "p",
+          "M40 138C80 130 120 108 160 92",
+          {
+            "an": "dw",
+            "d": "-2s"
+          }
+        ],
+        [
+          "a",
+          "p",
+          "M156 78L188 84L170 108Z"
+        ]
+      ]
+    },
+    "missile": {
+      "mood": "glow",
+      "tod": "night",
+      "i": [
+        [
+          "l",
+          "p",
+          "M14 126Q100 -26 182 120",
+          {
+            "an": "dw"
+          }
+        ],
+        [
+          "G",
+          {
+            "t": "rotate(35 128 40)"
+          },
+          [
+            [
+              "b",
+              "p",
+              "M120 22L136 22L136 56L128 66L120 56Z"
+            ],
+            [
+              "a",
+              "p",
+              "M120 22L128 8L136 22Z"
+            ],
+            [
+              "a",
+              "p",
+              "M120 50L110 62L120 58ZM136 50L146 62L136 58Z"
+            ]
+          ]
+        ],
+        [
+          "b",
+          "r",
+          4,
+          120,
+          22,
+          14,
+          2
+        ],
+        [
+          "l",
+          "c",
+          182,
+          128,
+          8,
+          {
+            "an": "pu"
+          }
+        ],
+        [
+          "l",
+          "c",
+          182,
+          128,
+          16,
+          {
+            "an": "pu",
+            "d": "-1s"
+          }
+        ],
+        [
+          "a",
+          "c",
+          182,
+          128,
+          4
+        ]
+      ]
+    },
+    "mushroom": {
+      "mood": "smoke",
+      "tod": "dusk",
+      "i": [
+        [
+          "b",
+          "p",
+          "M85 136C90 112 88 96 80 80H120C112 96 110 112 115 136Z"
+        ],
+        [
+          "m",
+          "e",
+          100,
+          138,
+          62,
+          8
+        ],
+        [
+          "G",
+          {
+            "an": "bo"
+          },
+          [
+            [
+              "a",
+              "p",
+              "M52 80C36 50 72 22 100 28C130 20 164 50 148 80C128 70 72 70 52 80Z"
+            ],
+            [
+              "w",
+              "c",
+              100,
+              52,
+              14,
+              {
+                "an": "pu"
+              }
+            ]
+          ]
+        ]
+      ]
+    },
+    "warship": {
+      "mood": "none",
+      "i": [
+        [
+          "G",
+          {
+            "an": "bo"
+          },
+          [
+            [
+              "b",
+              "p",
+              "M10 100H182L166 122H30Z"
+            ],
+            [
+              "b",
+              "r",
+              66,
+              80,
+              54,
+              20,
+              1
+            ],
+            [
+              "b",
+              "r",
+              88,
+              64,
+              20,
+              16,
+              1
+            ],
+            [
+              "k",
+              "p",
+              "M128 94H168M148 94V84M98 64V46"
+            ],
+            [
+              "a",
+              "p",
+              "M98 46H112V53H98Z"
+            ],
+            [
+              "a",
+              "c",
+              40,
+              94,
+              4
+            ]
+          ]
+        ],
+        [
+          "v",
+          "p",
+          "M0 124Q12 116 25 124T50 124T75 124T100 124T125 124T150 124T175 124T200 124V150H0Z",
+          {
+            "an": "wv"
+          }
+        ]
+      ]
+    },
+    "submarine": {
+      "mood": "none",
+      "tod": "night",
+      "i": [
+        [
+          "v",
+          "p",
+          "M0 20H200V150H0Z"
+        ],
+        [
+          "G",
+          {
+            "an": "bo"
+          },
+          [
+            [
+              "b",
+              "p",
+              "M20 90Q20 68 56 68H150Q186 68 186 90Q186 112 150 112H56Q20 112 20 90Z"
+            ],
+            [
+              "b",
+              "r",
+              90,
+              52,
+              26,
+              16,
+              2
+            ],
+            [
+              "k",
+              "p",
+              "M108 52V38H122"
+            ],
+            [
+              "a",
+              "c",
+              40,
+              90,
+              6
+            ],
+            [
+              "k",
+              "p",
+              "M186 80L198 70M186 100L198 110"
+            ]
+          ]
+        ],
+        [
+          "w",
+          "c",
+          60,
+          60,
+          4,
+          {
+            "an": "dr"
+          }
+        ],
+        [
+          "w",
+          "c",
+          72,
+          54,
+          3,
+          {
+            "an": "dr",
+            "d": "-1s"
+          }
+        ],
+        [
+          "w",
+          "c",
+          44,
+          48,
+          3,
+          {
+            "an": "dr",
+            "d": "-2s"
+          }
+        ]
+      ]
+    },
+    "convoy": {
+      "mood": "smoke",
+      "i": [
+        [
+          "k",
+          "p",
+          "M0 124H200"
+        ],
+        [
+          "G",
+          {
+            "an": "mv"
+          },
+          [
+            [
+              "P",
+              "truck",
+              10,
+              120,
+              1
+            ],
+            [
+              "P",
+              "truck",
+              70,
+              120,
+              1
+            ],
+            [
+              "P",
+              "truck",
+              130,
+              120,
+              1
+            ]
+          ]
+        ],
+        [
+          "m",
+          "c",
+          60,
+          80,
+          10,
+          {
+            "an": "dr"
+          }
+        ],
+        [
+          "m",
+          "c",
+          120,
+          76,
+          12,
+          {
+            "an": "dr",
+            "d": "-1.2s"
+          }
+        ],
+        [
+          "a",
+          "p",
+          "M180 40L190 62H170Z",
+          {
+            "an": "bl"
+          }
+        ]
+      ]
+    },
+    "aircraft": {
+      "mood": "none",
+      "i": [
+        [
+          "k",
+          "p",
+          "M92 120V148M108 120V148",
+          {
+            "an": "dw"
+          }
+        ],
+        [
+          "G",
+          {
+            "an": "bo"
+          },
+          [
+            [
+              "b",
+              "p",
+              "M100 8L110 60L162 92V104L110 90L106 118L122 130V138L100 132L78 138V130L94 118L90 90L38 104V92L90 60Z"
+            ],
+            [
+              "a",
+              "p",
+              "M100 16L104 36H96Z"
+            ]
+          ]
+        ]
+      ]
+    },
+    "drone": {
+      "mood": "none",
+      "i": [
+        [
+          "G",
+          {
+            "an": "bo"
+          },
+          [
+            [
+              "k",
+              "p",
+              "M85 66L40 40M115 66L160 40M85 72L40 98M115 72L160 98"
+            ],
+            [
+              "b",
+              "r",
+              82,
+              56,
+              36,
+              20,
+              7
+            ],
+            [
+              "a",
+              "c",
+              100,
+              66,
+              5,
+              {
+                "an": "bl"
+              }
+            ],
+            [
+              "a",
+              "e",
+              40,
+              38,
+              22,
+              4,
+              0,
+              {
+                "an": "rt"
+              }
+            ],
+            [
+              "a",
+              "e",
+              160,
+              38,
+              22,
+              4,
+              0,
+              {
+                "an": "rt"
+              }
+            ],
+            [
+              "a",
+              "e",
+              40,
+              100,
+              22,
+              4,
+              0,
+              {
+                "an": "rt"
+              }
+            ],
+            [
+              "a",
+              "e",
+              160,
+              100,
+              22,
+              4,
+              0,
+              {
+                "an": "rt"
+              }
+            ]
+          ]
+        ],
+        [
+          "l",
+          "p",
+          "M82 118Q100 134 118 118",
+          {
+            "an": "dw"
+          }
+        ],
+        [
+          "l",
+          "p",
+          "M70 128Q100 150 130 128",
+          {
+            "an": "dw",
+            "d": "-1s"
+          }
+        ]
+      ]
+    },
+    "tank": {
+      "mood": "smoke",
+      "i": [
+        [
+          "b",
+          "p",
+          "M30 104H162L152 126H40Z"
+        ],
+        [
+          "s",
+          "r",
+          34,
+          120,
+          124,
+          8,
+          4
+        ],
+        [
+          "b",
+          "p",
+          "M70 104L78 84H122L134 104Z"
+        ],
+        [
+          "b",
+          "r",
+          122,
+          90,
+          56,
+          6,
+          1
+        ],
+        [
+          "a",
+          "p",
+          "M180 80L198 74L190 88L200 98L182 94Z",
+          {
+            "an": "bl"
+          }
+        ],
+        [
+          "m",
+          "c",
+          40,
+          80,
+          10,
+          {
+            "an": "dr"
+          }
+        ]
+      ]
+    },
+    "refugees": {
+      "mood": "dust",
+      "i": [
+        [
+          "d",
+          "p",
+          "M0 128H200"
+        ],
+        [
+          "G",
+          {
+            "an": "mv"
+          },
+          [
+            [
+              "P",
+              "person",
+              20,
+              126,
+              1
+            ],
+            [
+              "P",
+              "person",
+              48,
+              126,
+              0.65
+            ],
+            [
+              "P",
+              "person",
+              74,
+              126,
+              1.05
+            ],
+            [
+              "P",
+              "person",
+              104,
+              126,
+              0.95
+            ],
+            [
+              "P",
+              "person",
+              130,
+              126,
+              0.6
+            ],
+            [
+              "P",
+              "person",
+              156,
+              126,
+              1
+            ],
+            [
+              "P",
+              "person",
+              184,
+              126,
+              0.9
+            ]
+          ]
+        ],
+        [
+          "a",
+          "r",
+          12,
+          92,
+          14,
+          12,
+          2
+        ],
+        [
+          "a",
+          "r",
+          78,
+          88,
+          12,
+          12,
+          2
+        ],
+        [
+          "a",
+          "p",
+          "M150 64H172V76H150Z",
+          {
+            "an": "wv"
+          }
+        ],
+        [
+          "k",
+          "p",
+          "M150 64V100"
+        ]
+      ]
+    },
+    "handshake": {
+      "mood": "glow",
+      "i": [
+        [
+          "b",
+          "p",
+          "M0 64H44L84 58L122 78L92 100L62 96L44 88H0Z"
+        ],
+        [
+          "w",
+          "p",
+          "M200 64H156L116 58L78 78L108 100L138 96L156 88H200Z"
+        ],
+        [
+          "k",
+          "p",
+          "M84 88L98 100M98 82L112 96M110 76L124 90"
+        ],
+        [
+          "P",
+          "star",
+          100,
+          30,
+          1.8,
+          {
+            "an": "bl"
+          }
+        ]
+      ]
+    },
+    "treaty": {
+      "mood": "none",
+      "i": [
+        [
+          "b",
+          "p",
+          "M40 30H160V110H40Z"
+        ],
+        [
+          "b",
+          "e",
+          100,
+          30,
+          62,
+          8
+        ],
+        [
+          "b",
+          "e",
+          100,
+          110,
+          62,
+          8
+        ],
+        [
+          "k",
+          "p",
+          "M58 52H142M58 64H142M58 76H120M58 88H132"
+        ],
+        [
+          "a",
+          "c",
+          100,
+          96,
+          14,
+          {
+            "an": "bo"
+          }
+        ],
+        [
+          "a",
+          "p",
+          "M92 106L84 134L100 126L116 134L108 106Z"
+        ],
+        [
+          "b",
+          "p",
+          "M150 134L180 82L188 88L160 140Z"
+        ]
+      ]
+    },
+    "sanction": {
+      "mood": "glow",
+      "i": [
+        [
+          "b",
+          "r",
+          14,
+          54,
+          66,
+          42,
+          20
+        ],
+        [
+          "b",
+          "r",
+          120,
+          54,
+          66,
+          42,
+          20
+        ],
+        [
+          "k",
+          "p",
+          "M72 75H88M112 75H128"
+        ],
+        [
+          "a",
+          "p",
+          "M82 68L92 52L98 76L106 54L120 72",
+          {
+            "an": "bl"
+          }
+        ],
+        [
+          "l",
+          "p",
+          "M70 108L86 124M130 108L114 124M100 106V132",
+          {
+            "an": "dw"
+          }
+        ]
+      ]
+    },
+    "alliance": {
+      "mood": "none",
+      "i": [
+        [
+          "l",
+          "p",
+          "M84 46L56 86M116 46L144 86M70 108H130",
+          {
+            "an": "dw"
+          }
+        ],
+        [
+          "b",
+          "c",
+          100,
+          30,
+          22
+        ],
+        [
+          "b",
+          "c",
+          44,
+          108,
+          22
+        ],
+        [
+          "b",
+          "c",
+          156,
+          108,
+          22
+        ],
+        [
+          "P",
+          "star",
+          100,
+          30,
+          1.2
+        ],
+        [
+          "P",
+          "star",
+          44,
+          108,
+          1.2
+        ],
+        [
+          "P",
+          "star",
+          156,
+          108,
+          1.2
+        ]
+      ]
+    },
+    "radar": {
+      "mood": "glow",
+      "tod": "night",
+      "i": [
+        [
+          "b",
+          "c",
+          100,
+          76,
+          56
+        ],
+        [
+          "t",
+          "c",
+          100,
+          76,
+          38
+        ],
+        [
+          "t",
+          "c",
+          100,
+          76,
+          20
+        ],
+        [
+          "t",
+          "p",
+          "M44 76H156M100 20V132"
+        ],
+        [
+          "G",
+          {
+            "an": "sp"
+          },
+          [
+            [
+              "a",
+              "p",
+              "M100 76L100 20A56 56 0 0 1 140 36Z"
+            ]
+          ]
+        ],
+        [
+          "a",
+          "c",
+          126,
+          54,
+          4,
+          {
+            "an": "bl"
+          }
+        ],
+        [
+          "a",
+          "c",
+          72,
+          96,
+          4,
+          {
+            "an": "bl",
+            "d": "-0.5s"
+          }
+        ]
+      ]
+    },
+    "cyber": {
+      "mood": "glow",
+      "tod": "night",
+      "i": [
+        [
+          "b",
+          "r",
+          60,
+          66,
+          80,
+          60,
+          6
+        ],
+        [
+          "k",
+          "p",
+          "M76 66V46Q76 26 100 26Q124 26 124 46V66"
+        ],
+        [
+          "a",
+          "c",
+          100,
+          92,
+          8
+        ],
+        [
+          "a",
+          "p",
+          "M97 96H103L106 114H94Z"
+        ],
+        [
+          "l",
+          "p",
+          "M12 40H48M152 54H190M8 100H42M160 112H196",
+          {
+            "an": "bl"
+          }
+        ],
+        [
+          "l",
+          "p",
+          "M20 56H36M170 80H186",
+          {
+            "an": "bl",
+            "d": "-0.5s"
+          }
+        ]
+      ]
+    },
+    "factory": {
+      "mood": "smoke",
+      "tod": "dusk",
+      "i": [
+        [
+          "b",
+          "p",
+          "M14 134V84L50 98V72L88 88V64H152V134Z"
+        ],
+        [
+          "b",
+          "r",
+          104,
+          22,
+          16,
+          44
+        ],
+        [
+          "b",
+          "r",
+          130,
+          34,
+          16,
+          32
+        ],
+        [
+          "k",
+          "p",
+          "M106 90H146M106 104H146M106 118H146M26 112H40M62 112H76"
+        ],
+        [
+          "m",
+          "c",
+          112,
+          14,
+          9,
+          {
+            "an": "dr"
+          }
+        ],
+        [
+          "m",
+          "c",
+          138,
+          24,
+          9,
+          {
+            "an": "dr",
+            "d": "-1.2s"
+          }
+        ],
+        [
+          "m",
+          "c",
+          124,
+          8,
+          11,
+          {
+            "an": "dr",
+            "d": "-2.2s"
+          }
+        ],
+        [
+          "a",
+          "r",
+          160,
+          100,
+          26,
+          34,
+          2
+        ],
+        [
+          "k",
+          "p",
+          "M160 118H186"
+        ]
+      ]
+    },
+    "crash": {
+      "mood": "glow",
+      "tone": "bad",
+      "i": [
+        [
+          "k",
+          "p",
+          "M16 12V132H192"
+        ],
+        [
+          "a",
+          "r",
+          30,
+          28,
+          12,
+          24
+        ],
+        [
+          "k",
+          "p",
+          "M36 18V70"
+        ],
+        [
+          "a",
+          "r",
+          54,
+          42,
+          12,
+          28
+        ],
+        [
+          "k",
+          "p",
+          "M60 34V84"
+        ],
+        [
+          "a",
+          "r",
+          78,
+          62,
+          12,
+          24
+        ],
+        [
+          "k",
+          "p",
+          "M84 52V94"
+        ],
+        [
+          "a",
+          "r",
+          102,
+          78,
+          12,
+          26
+        ],
+        [
+          "k",
+          "p",
+          "M108 68V112"
+        ],
+        [
+          "a",
+          "r",
+          126,
+          92,
+          12,
+          22
+        ],
+        [
+          "k",
+          "p",
+          "M132 84V124"
+        ],
+        [
+          "a",
+          "r",
+          150,
+          104,
+          12,
+          20
+        ],
+        [
+          "k",
+          "p",
+          "M156 96V130"
+        ],
+        [
+          "l",
+          "p",
+          "M24 22L80 56L104 48L170 112",
+          {
+            "an": "dw"
+          }
+        ],
+        [
+          "a",
+          "p",
+          "M180 122L158 118L172 100Z"
+        ]
+      ]
+    },
+    "boom": {
+      "mood": "glow",
+      "tone": "good",
+      "i": [
+        [
+          "k",
+          "p",
+          "M16 12V132H192"
+        ],
+        [
+          "a",
+          "r",
+          30,
+          104,
+          12,
+          20
+        ],
+        [
+          "k",
+          "p",
+          "M36 96V132"
+        ],
+        [
+          "a",
+          "r",
+          54,
+          92,
+          12,
+          24
+        ],
+        [
+          "k",
+          "p",
+          "M60 84V124"
+        ],
+        [
+          "a",
+          "r",
+          78,
+          78,
+          12,
+          24
+        ],
+        [
+          "k",
+          "p",
+          "M84 70V112"
+        ],
+        [
+          "a",
+          "r",
+          102,
+          60,
+          12,
+          26
+        ],
+        [
+          "k",
+          "p",
+          "M108 52V96"
+        ],
+        [
+          "a",
+          "r",
+          126,
+          44,
+          12,
+          24
+        ],
+        [
+          "k",
+          "p",
+          "M132 36V80"
+        ],
+        [
+          "a",
+          "r",
+          150,
+          26,
+          12,
+          22
+        ],
+        [
+          "k",
+          "p",
+          "M156 18V62"
+        ],
+        [
+          "l",
+          "p",
+          "M22 118L70 90L100 96L168 24",
+          {
+            "an": "dw"
+          }
+        ],
+        [
+          "a",
+          "p",
+          "M180 14L158 18L174 36Z"
+        ]
+      ]
+    },
+    "coins": {
+      "mood": "none",
+      "i": [
+        [
+          "w",
+          "p",
+          "M30 130V118A32 10 0 0 0 94 118V130A32 10 0 0 1 30 130Z"
+        ],
+        [
+          "w",
+          "e",
+          62,
+          118,
+          32,
+          10
+        ],
+        [
+          "w",
+          "p",
+          "M30 112V100A32 10 0 0 0 94 100V112A32 10 0 0 1 30 112Z"
+        ],
+        [
+          "w",
+          "e",
+          62,
+          100,
+          32,
+          10
+        ],
+        [
+          "w",
+          "p",
+          "M30 94V82A32 10 0 0 0 94 82V94A32 10 0 0 1 30 94Z"
+        ],
+        [
+          "w",
+          "e",
+          62,
+          82,
+          32,
+          10
+        ],
+        [
+          "G",
+          {
+            "an": "bo"
+          },
+          [
+            [
+              "a",
+              "p",
+              "M140 130V60H122L150 20L178 60H160V130Z"
+            ]
+          ]
+        ],
+        [
+          "a",
+          "c",
+          62,
+          50,
+          14,
+          {
+            "an": "bo",
+            "d": "-1s"
+          }
+        ],
+        [
+          "k",
+          "p",
+          "M56 50H68"
+        ]
+      ]
+    },
+    "bank": {
+      "mood": "none",
+      "i": [
+        [
+          "b",
+          "p",
+          "M24 52L100 14L176 52Z"
+        ],
+        [
+          "b",
+          "r",
+          40,
+          58,
+          16,
+          56
+        ],
+        [
+          "b",
+          "r",
+          72,
+          58,
+          16,
+          56
+        ],
+        [
+          "b",
+          "r",
+          112,
+          58,
+          16,
+          56
+        ],
+        [
+          "b",
+          "r",
+          144,
+          58,
+          16,
+          56
+        ],
+        [
+          "b",
+          "r",
+          20,
+          114,
+          160,
+          10
+        ],
+        [
+          "b",
+          "r",
+          12,
+          124,
+          176,
+          10
+        ],
+        [
+          "a",
+          "c",
+          100,
+          38,
+          8,
+          {
+            "an": "pg"
+          }
+        ]
+      ]
+    },
+    "oil": {
+      "mood": "smoke",
+      "tod": "dusk",
+      "i": [
+        [
+          "b",
+          "r",
+          24,
+          56,
+          54,
+          76,
+          10
+        ],
+        [
+          "k",
+          "p",
+          "M24 76H78M24 112H78"
+        ],
+        [
+          "G",
+          {
+            "an": "bo"
+          },
+          [
+            [
+              "a",
+              "p",
+              "M140 20C140 20 118 54 118 74A22 22 0 0 0 162 74C162 54 140 20 140 20Z"
+            ]
+          ]
+        ],
+        [
+          "b",
+          "p",
+          "M110 132L128 94H156L174 132Z"
+        ],
+        [
+          "k",
+          "p",
+          "M130 112H154"
+        ],
+        [
+          "a",
+          "p",
+          "M44 52C38 40 48 36 46 26C56 36 60 44 56 52Z",
+          {
+            "an": "fl"
+          }
+        ]
+      ]
+    },
+    "tanker": {
+      "mood": "none",
+      "i": [
+        [
+          "G",
+          {
+            "an": "bo"
+          },
+          [
+            [
+              "b",
+              "p",
+              "M4 100H196L180 122H24Z"
+            ],
+            [
+              "b",
+              "r",
+              150,
+              74,
+              30,
+              26,
+              1
+            ],
+            [
+              "b",
+              "r",
+              162,
+              60,
+              12,
+              14,
+              1
+            ],
+            [
+              "a",
+              "r",
+              20,
+              86,
+              20,
+              14,
+              5
+            ],
+            [
+              "a",
+              "r",
+              46,
+              86,
+              20,
+              14,
+              5
+            ],
+            [
+              "a",
+              "r",
+              72,
+              86,
+              20,
+              14,
+              5
+            ],
+            [
+              "a",
+              "r",
+              98,
+              86,
+              20,
+              14,
+              5
+            ],
+            [
+              "k",
+              "p",
+              "M16 84H122"
+            ]
+          ]
+        ],
+        [
+          "v",
+          "p",
+          "M0 124Q12 116 25 124T50 124T75 124T100 124T125 124T150 124T175 124T200 124V150H0Z",
+          {
+            "an": "wv"
+          }
+        ]
+      ]
+    },
+    "chip": {
+      "mood": "glow",
+      "tod": "night",
+      "i": [
+        [
+          "k",
+          "p",
+          "M72 38V18M92 38V18M112 38V18M132 38V18M72 112V132M92 112V132M112 112V132M132 112V132M50 56H30M50 76H30M50 96H30M154 56H174M154 76H174M154 96H174"
+        ],
+        [
+          "b",
+          "r",
+          50,
+          38,
+          104,
+          74,
+          6
+        ],
+        [
+          "a",
+          "r",
+          74,
+          54,
+          56,
+          42,
+          3,
+          {
+            "an": "pg"
+          }
+        ],
+        [
+          "k",
+          "p",
+          "M60 48H74M60 100H74M130 70H146M130 86H146"
+        ]
+      ]
+    },
+    "lab": {
+      "mood": "glow",
+      "i": [
+        [
+          "b",
+          "p",
+          "M85 16H115V52L152 118Q158 132 144 132H56Q42 132 48 118L85 52Z"
+        ],
+        [
+          "a",
+          "p",
+          "M66 98H134L152 118Q158 132 144 132H56Q42 132 48 118Z"
+        ],
+        [
+          "k",
+          "p",
+          "M80 16H120"
+        ],
+        [
+          "w",
+          "c",
+          90,
+          112,
+          5,
+          {
+            "an": "dr"
+          }
+        ],
+        [
+          "w",
+          "c",
+          108,
+          118,
+          4,
+          {
+            "an": "dr",
+            "d": "-1s"
+          }
+        ],
+        [
+          "w",
+          "c",
+          100,
+          108,
+          3,
+          {
+            "an": "dr",
+            "d": "-2s"
+          }
+        ]
+      ]
+    },
+    "reactor": {
+      "mood": "smoke",
+      "i": [
+        [
+          "b",
+          "p",
+          "M24 134C42 104 42 72 30 30H110C98 72 98 104 116 134Z"
+        ],
+        [
+          "k",
+          "p",
+          "M34 60H106M38 90H102"
+        ],
+        [
+          "m",
+          "e",
+          70,
+          20,
+          34,
+          10,
+          {
+            "an": "dr"
+          }
+        ],
+        [
+          "G",
+          {
+            "an": "sp"
+          },
+          [
+            [
+              "k",
+              "e",
+              156,
+              76,
+              28,
+              10,
+              0
+            ],
+            [
+              "k",
+              "e",
+              156,
+              76,
+              28,
+              10,
+              60
+            ],
+            [
+              "k",
+              "e",
+              156,
+              76,
+              28,
+              10,
+              120
+            ]
+          ]
+        ],
+        [
+          "a",
+          "c",
+          156,
+          76,
+          7,
+          {
+            "an": "pg"
+          }
+        ]
+      ]
+    },
+    "satellite": {
+      "mood": "glow",
+      "tod": "night",
+      "i": [
+        [
+          "v",
+          "p",
+          "M0 150Q100 108 200 150Z"
+        ],
+        [
+          "G",
+          {
+            "an": "bo"
+          },
+          [
+            [
+              "a",
+              "r",
+              20,
+              58,
+              54,
+              16
+            ],
+            [
+              "a",
+              "r",
+              126,
+              58,
+              54,
+              16
+            ],
+            [
+              "k",
+              "p",
+              "M38 58V74M56 58V74M144 58V74M162 58V74"
+            ],
+            [
+              "b",
+              "r",
+              80,
+              46,
+              40,
+              40,
+              4
+            ],
+            [
+              "k",
+              "p",
+              "M100 46V32"
+            ],
+            [
+              "b",
+              "p",
+              "M86 32Q100 18 114 32Z"
+            ]
+          ]
+        ],
+        [
+          "l",
+          "p",
+          "M92 96Q100 104 108 96",
+          {
+            "an": "dw"
+          }
+        ],
+        [
+          "l",
+          "p",
+          "M84 104Q100 120 116 104",
+          {
+            "an": "dw",
+            "d": "-1s"
+          }
+        ]
+      ]
+    },
+    "rocket": {
+      "mood": "smoke",
+      "i": [
+        [
+          "G",
+          {
+            "an": "bo"
+          },
+          [
+            [
+              "b",
+              "p",
+              "M100 8Q126 40 120 98H80Q74 40 100 8Z"
+            ],
+            [
+              "a",
+              "c",
+              100,
+              48,
+              9
+            ],
+            [
+              "a",
+              "p",
+              "M80 82L58 112L80 106ZM120 82L142 112L120 106Z"
+            ],
+            [
+              "a",
+              "p",
+              "M88 100Q100 150 112 100Z",
+              {
+                "an": "fl"
+              }
+            ]
+          ]
+        ],
+        [
+          "m",
+          "c",
+          70,
+          124,
+          14,
+          {
+            "an": "dr"
+          }
+        ],
+        [
+          "m",
+          "c",
+          130,
+          128,
+          16,
+          {
+            "an": "dr",
+            "d": "-1.5s"
+          }
+        ]
+      ]
+    },
+    "ai": {
+      "mood": "glow",
+      "tod": "night",
+      "i": [
+        [
+          "l",
+          "p",
+          "M100 76L40 34M100 76L160 34M100 76L30 100M100 76L170 100M100 76L64 128M100 76L136 128",
+          {
+            "an": "dw"
+          }
+        ],
+        [
+          "b",
+          "c",
+          40,
+          34,
+          10
+        ],
+        [
+          "b",
+          "c",
+          160,
+          34,
+          10
+        ],
+        [
+          "b",
+          "c",
+          30,
+          100,
+          10
+        ],
+        [
+          "b",
+          "c",
+          170,
+          100,
+          10
+        ],
+        [
+          "b",
+          "c",
+          64,
+          128,
+          10
+        ],
+        [
+          "b",
+          "c",
+          136,
+          128,
+          10
+        ],
+        [
+          "a",
+          "c",
+          100,
+          76,
+          24,
+          {
+            "an": "pg"
+          }
+        ],
+        [
+          "w",
+          "c",
+          100,
+          76,
+          10
+        ]
+      ]
+    },
+    "port": {
+      "mood": "none",
+      "i": [
+        [
+          "k",
+          "p",
+          "M18 134V40M62 134V40M18 40H150M18 64H62M150 40V58"
+        ],
+        [
+          "G",
+          {
+            "an": "mv"
+          },
+          [
+            [
+              "k",
+              "p",
+              "M120 40V62"
+            ],
+            [
+              "a",
+              "r",
+              108,
+              62,
+              24,
+              12,
+              1
+            ]
+          ]
+        ],
+        [
+          "P",
+          "container",
+          24,
+          134,
+          1
+        ],
+        [
+          "P",
+          "container",
+          24,
+          120,
+          1
+        ],
+        [
+          "P",
+          "container",
+          56,
+          134,
+          1
+        ],
+        [
+          "b",
+          "p",
+          "M92 112H196L184 130H104Z"
+        ],
+        [
+          "P",
+          "container",
+          110,
+          112,
+          0.7
+        ],
+        [
+          "P",
+          "container",
+          132,
+          112,
+          0.7
+        ],
+        [
+          "P",
+          "container",
+          154,
+          112,
+          0.7
+        ],
+        [
+          "v",
+          "p",
+          "M80 130Q90 124 100 130T120 130T140 130T160 130T180 130T200 130V150H80Z",
+          {
+            "an": "wv"
+          }
+        ]
+      ]
+    },
+    "train": {
+      "mood": "smoke",
+      "i": [
+        [
+          "k",
+          "p",
+          "M0 124H200M6 132H194M20 124V132M60 124V132M100 124V132M140 124V132M180 124V132"
+        ],
+        [
+          "b",
+          "p",
+          "M12 114V82H92V70H132V114Z"
+        ],
+        [
+          "b",
+          "r",
+          96,
+          76,
+          20,
+          16,
+          1
+        ],
+        [
+          "b",
+          "r",
+          138,
+          82,
+          54,
+          32,
+          3
+        ],
+        [
+          "k",
+          "p",
+          "M150 92H180"
+        ],
+        [
+          "s",
+          "c",
+          28,
+          118,
+          6
+        ],
+        [
+          "s",
+          "c",
+          56,
+          118,
+          6
+        ],
+        [
+          "s",
+          "c",
+          84,
+          118,
+          6
+        ],
+        [
+          "s",
+          "c",
+          152,
+          118,
+          6
+        ],
+        [
+          "s",
+          "c",
+          178,
+          118,
+          6
+        ],
+        [
+          "a",
+          "c",
+          14,
+          96,
+          4,
+          {
+            "an": "bl"
+          }
+        ],
+        [
+          "m",
+          "c",
+          108,
+          56,
+          10,
+          {
+            "an": "dr"
+          }
+        ]
+      ]
+    },
+    "wind": {
+      "mood": "none",
+      "i": [
+        [
+          "b",
+          "p",
+          "M94 134L99 62L104 134Z"
+        ],
+        [
+          "G",
+          {
+            "an": "sp"
+          },
+          [
+            [
+              "b",
+              "p",
+              "M99 60L94 12L104 12Z"
+            ],
+            [
+              "b",
+              "p",
+              "M99 60L142 84L136 92Z"
+            ],
+            [
+              "b",
+              "p",
+              "M99 60L56 84L62 92Z"
+            ]
+          ]
+        ],
+        [
+          "a",
+          "c",
+          99,
+          60,
+          6
+        ],
+        [
+          "a",
+          "p",
+          "M132 130L152 98H192L172 130Z"
+        ],
+        [
+          "k",
+          "p",
+          "M142 114H182M162 98L152 130M174 98L164 130"
+        ]
+      ]
+    },
+    "bulb": {
+      "mood": "glow",
+      "tod": "night",
+      "i": [
+        [
+          "b",
+          "c",
+          100,
+          62,
+          38
+        ],
+        [
+          "b",
+          "r",
+          82,
+          98,
+          36,
+          22,
+          4
+        ],
+        [
+          "k",
+          "p",
+          "M84 108H116M86 116H114"
+        ],
+        [
+          "b",
+          "p",
+          "M92 120H108L104 130H96Z"
+        ],
+        [
+          "k",
+          "p",
+          "M88 80L92 56L100 70L108 56L112 80"
+        ],
+        [
+          "a",
+          "p",
+          "M100 4V16M148 20L140 28M52 20L60 28M168 62H156M44 62H32",
+          {
+            "an": "bl"
+          }
+        ]
+      ]
+    },
+    "robot": {
+      "mood": "none",
+      "i": [
+        [
+          "b",
+          "r",
+          56,
+          118,
+          80,
+          16,
+          3
+        ],
+        [
+          "b",
+          "r",
+          80,
+          96,
+          32,
+          22,
+          2
+        ],
+        [
+          "G",
+          {
+            "an": "bo"
+          },
+          [
+            [
+              "b",
+              "p",
+              "M92 96L70 52L82 44L104 88Z"
+            ],
+            [
+              "b",
+              "p",
+              "M76 48L120 30L126 42L84 62Z"
+            ],
+            [
+              "a",
+              "c",
+              78,
+              52,
+              8
+            ]
+          ]
+        ],
+        [
+          "k",
+          "p",
+          "M122 34L150 38M122 38L142 56"
+        ],
+        [
+          "a",
+          "c",
+          152,
+          40,
+          4,
+          {
+            "an": "bl"
+          }
+        ],
+        [
+          "a",
+          "c",
+          164,
+          118,
+          12,
+          {
+            "an": "sp"
+          }
+        ],
+        [
+          "k",
+          "p",
+          "M164 106V130M152 118H176"
+        ]
+      ]
+    },
+    "colony": {
+      "mood": "glow",
+      "tod": "night",
+      "i": [
+        [
+          "b",
+          "p",
+          "M0 130Q60 122 100 126T200 130V150H0Z"
+        ],
+        [
+          "w",
+          "p",
+          "M30 130A70 70 0 0 1 170 130Z"
+        ],
+        [
+          "b",
+          "r",
+          60,
+          108,
+          20,
+          22
+        ],
+        [
+          "b",
+          "r",
+          86,
+          96,
+          22,
+          34
+        ],
+        [
+          "b",
+          "r",
+          114,
+          112,
+          22,
+          18
+        ],
+        [
+          "k",
+          "p",
+          "M70 118H72M94 106H98M94 116H98"
+        ],
+        [
+          "a",
+          "c",
+          168,
+          22,
+          12,
+          {
+            "an": "pg"
+          }
+        ],
+        [
+          "a",
+          "c",
+          40,
+          30,
+          3,
+          {
+            "an": "bl"
+          }
+        ],
+        [
+          "a",
+          "c",
+          140,
+          40,
+          2.5,
+          {
+            "an": "bl",
+            "d": "-0.5s"
+          }
+        ],
+        [
+          "a",
+          "c",
+          78,
+          16,
+          2.5,
+          {
+            "an": "bl",
+            "d": "-0.8s"
+          }
+        ]
+      ]
+    },
+    "volcano": {
+      "mood": "ember",
+      "tod": "dusk",
+      "i": [
+        [
+          "b",
+          "p",
+          "M8 136L72 56L86 62L100 54L114 62L128 56L192 136Z"
+        ],
+        [
+          "a",
+          "p",
+          "M86 62L82 92L92 86L96 116L100 82L108 102L114 62Z",
+          {
+            "an": "fl"
+          }
+        ],
+        [
+          "m",
+          "c",
+          100,
+          38,
+          20,
+          {
+            "an": "dr"
+          }
+        ],
+        [
+          "m",
+          "c",
+          120,
+          22,
+          24,
+          {
+            "an": "dr",
+            "d": "-1.2s"
+          }
+        ],
+        [
+          "m",
+          "c",
+          82,
+          24,
+          18,
+          {
+            "an": "dr",
+            "d": "-2.2s"
+          }
+        ],
+        [
+          "a",
+          "c",
+          70,
+          40,
+          4,
+          {
+            "an": "bo"
+          }
+        ],
+        [
+          "a",
+          "c",
+          140,
+          36,
+          4,
+          {
+            "an": "bo",
+            "d": "-1s"
+          }
+        ]
+      ]
+    },
+    "tsunami": {
+      "mood": "none",
+      "i": [
+        [
+          "P",
+          "house",
+          150,
+          124,
+          1.5
+        ],
+        [
+          "P",
+          "house",
+          180,
+          128,
+          1.2
+        ],
+        [
+          "G",
+          {
+            "an": "bo"
+          },
+          [
+            [
+              "v",
+              "p",
+              "M0 136V84C28 84 52 14 104 14C146 14 170 44 160 76C150 66 140 60 126 62C150 92 140 112 188 112V136Z"
+            ],
+            [
+              "w",
+              "p",
+              "M104 14C146 14 170 44 160 76C150 66 140 60 126 62C140 40 124 24 104 14Z"
+            ]
+          ]
+        ],
+        [
+          "v",
+          "p",
+          "M0 130Q12 122 25 130T50 130T75 130T100 130T125 130T150 130T175 130T200 130V150H0Z",
+          {
+            "an": "wv"
+          }
+        ]
+      ]
+    },
+    "storm": {
+      "mood": "rain",
+      "tod": "night",
+      "i": [
+        [
+          "G",
+          {
+            "an": "sp"
+          },
+          [
+            [
+              "k",
+              "p",
+              "M100 75C100 70 108 70 108 76C108 86 92 88 90 74C88 56 114 54 118 76C122 100 88 104 80 80C70 50 110 36 128 60C145 84 110 118 80 108C50 98 52 52 84 40"
+            ],
+            [
+              "k",
+              "c",
+              100,
+              75,
+              62
+            ]
+          ]
+        ],
+        [
+          "a",
+          "p",
+          "M150 92L134 118H146L138 142L164 108H152L160 92Z",
+          {
+            "an": "bl"
+          }
+        ]
+      ]
+    },
+    "drought": {
+      "mood": "dust",
+      "i": [
+        [
+          "b",
+          "p",
+          "M0 92H200V150H0Z"
+        ],
+        [
+          "k",
+          "p",
+          "M20 96L45 120L38 150M45 120L80 128L100 150M80 128L90 100M120 96L130 120L170 126L185 150M130 120L125 150"
+        ],
+        [
+          "k",
+          "p",
+          "M36 92V54M36 70L22 60M36 62L50 48"
+        ],
+        [
+          "G",
+          {
+            "an": "pg"
+          },
+          [
+            [
+              "a",
+              "c",
+              150,
+              38,
+              22
+            ]
+          ]
+        ],
+        [
+          "l",
+          "p",
+          "M150 4V-4M180 18L188 10M186 38H198M112 18L104 10",
+          {
+            "an": "bl"
+          }
+        ]
+      ]
+    },
+    "fire": {
+      "mood": "ember",
+      "tod": "night",
+      "i": [
+        [
+          "P",
+          "tree",
+          20,
+          132,
+          2
+        ],
+        [
+          "P",
+          "tree",
+          176,
+          132,
+          2
+        ],
+        [
+          "P",
+          "tree",
+          60,
+          136,
+          1.8
+        ],
+        [
+          "P",
+          "tree",
+          142,
+          136,
+          1.8
+        ],
+        [
+          "a",
+          "p",
+          "M70 134C50 100 82 92 76 62C100 84 104 100 96 114C112 98 108 84 106 74C126 94 134 118 122 134Z",
+          {
+            "an": "fl"
+          }
+        ],
+        [
+          "a",
+          "p",
+          "M110 134C100 116 114 112 112 98C126 112 128 124 124 134Z",
+          {
+            "an": "fl",
+            "d": "-0.4s"
+          }
+        ],
+        [
+          "m",
+          "c",
+          98,
+          44,
+          18,
+          {
+            "an": "dr"
+          }
+        ]
+      ]
+    },
+    "virus": {
+      "mood": "none",
+      "i": [
+        [
+          "G",
+          {
+            "an": "sp"
+          },
+          [
+            [
+              "k",
+              "p",
+              "M100 43V28M100 107V122M68 75H53M132 75H147M77 52L66 41M123 52L134 41M77 98L66 109M123 98L134 109"
+            ],
+            [
+              "a",
+              "c",
+              100,
+              25,
+              5
+            ],
+            [
+              "a",
+              "c",
+              100,
+              125,
+              5
+            ],
+            [
+              "a",
+              "c",
+              50,
+              75,
+              5
+            ],
+            [
+              "a",
+              "c",
+              150,
+              75,
+              5
+            ],
+            [
+              "a",
+              "c",
+              63,
+              38,
+              5
+            ],
+            [
+              "a",
+              "c",
+              137,
+              38,
+              5
+            ],
+            [
+              "a",
+              "c",
+              63,
+              112,
+              5
+            ],
+            [
+              "a",
+              "c",
+              137,
+              112,
+              5
+            ],
+            [
+              "b",
+              "c",
+              100,
+              75,
+              32
+            ],
+            [
+              "a",
+              "c",
+              90,
+              68,
+              5
+            ],
+            [
+              "a",
+              "c",
+              110,
+              84,
+              6
+            ]
+          ]
+        ]
+      ]
+    },
+    "hospital": {
+      "mood": "none",
+      "i": [
+        [
+          "b",
+          "r",
+          40,
+          50,
+          120,
+          84
+        ],
+        [
+          "a",
+          "p",
+          "M92 62H108V80H126V96H108V114H92V96H74V80H92Z"
+        ],
+        [
+          "k",
+          "p",
+          "M52 66H64M52 84H64M52 102H64M136 66H148M136 84H148M136 102H148M90 134V124H110V134"
+        ],
+        [
+          "l",
+          "p",
+          "M0 28H50L60 10L74 44L86 22H200",
+          {
+            "an": "dw"
+          }
+        ]
+      ]
+    },
+    "wheat": {
+      "mood": "none",
+      "i": [
+        [
+          "g",
+          "p",
+          "M0 126H200V150H0Z"
+        ],
+        [
+          "P",
+          "wheat",
+          40,
+          132,
+          1.3,
+          {
+            "an": "wv"
+          }
+        ],
+        [
+          "P",
+          "wheat",
+          100,
+          134,
+          1.6,
+          {
+            "an": "wv",
+            "d": "-1s"
+          }
+        ],
+        [
+          "P",
+          "wheat",
+          160,
+          132,
+          1.3,
+          {
+            "an": "wv",
+            "d": "-2s"
+          }
+        ],
+        [
+          "a",
+          "c",
+          168,
+          24,
+          14,
+          {
+            "an": "pg"
+          }
+        ]
+      ]
+    },
+    "drop": {
+      "mood": "none",
+      "i": [
+        [
+          "G",
+          {
+            "an": "bo"
+          },
+          [
+            [
+              "v",
+              "p",
+              "M100 12C100 12 54 72 54 100A46 46 0 0 0 146 100C146 72 100 12 100 12Z"
+            ],
+            [
+              "w",
+              "p",
+              "M78 100A24 24 0 0 0 98 124"
+            ]
+          ]
+        ],
+        [
+          "k",
+          "e",
+          100,
+          136,
+          40,
+          8,
+          0,
+          {
+            "an": "pu"
+          }
+        ],
+        [
+          "k",
+          "e",
+          100,
+          136,
+          40,
+          8,
+          0,
+          {
+            "an": "pu",
+            "d": "-1s"
+          }
+        ]
+      ]
+    },
+    "quake": {
+      "mood": "dust",
+      "i": [
+        [
+          "b",
+          "p",
+          "M0 112H92L98 150H0Z"
+        ],
+        [
+          "b",
+          "p",
+          "M200 118H108L102 150H200Z"
+        ],
+        [
+          "G",
+          {
+            "t": "rotate(-7 50 112)"
+          },
+          [
+            [
+              "b",
+              "r",
+              28,
+              50,
+              44,
+              62
+            ],
+            [
+              "k",
+              "p",
+              "M36 62H46M56 62H64M36 80H46M56 80H64M36 98H46"
+            ]
+          ]
+        ],
+        [
+          "G",
+          {
+            "t": "rotate(6 150 118)"
+          },
+          [
+            [
+              "b",
+              "r",
+              130,
+              70,
+              36,
+              48
+            ],
+            [
+              "k",
+              "p",
+              "M138 82H148M138 98H148"
+            ]
+          ]
+        ],
+        [
+          "l",
+          "p",
+          "M92 112L98 150M100 20L88 30L102 40L90 50",
+          {
+            "an": "bl"
+          }
+        ],
+        [
+          "s",
+          "c",
+          94,
+          100,
+          3,
+          {
+            "an": "bo"
+          }
+        ],
+        [
+          "s",
+          "c",
+          106,
+          94,
+          2.5,
+          {
+            "an": "bo",
+            "d": "-1s"
+          }
+        ]
+      ]
+    },
+    "flood": {
+      "mood": "rain",
+      "i": [
+        [
+          "P",
+          "house",
+          36,
+          106,
+          2
+        ],
+        [
+          "P",
+          "house",
+          100,
+          108,
+          1.7
+        ],
+        [
+          "P",
+          "house",
+          160,
+          106,
+          2
+        ],
+        [
+          "v",
+          "p",
+          "M0 100Q12 92 25 100T50 100T75 100T100 100T125 100T150 100T175 100T200 100V150H0Z",
+          {
+            "an": "wv"
+          }
+        ],
+        [
+          "v",
+          "p",
+          "M0 118Q12 110 25 118T50 118T75 118T100 118T125 118T150 118T175 118T200 118V150H0Z",
+          {
+            "an": "wv",
+            "d": "-1.5s"
+          }
+        ]
+      ]
+    },
+    "meteor": {
+      "mood": "glow",
+      "tod": "night",
+      "i": [
+        [
+          "a",
+          "p",
+          "M128 32C96 30 60 22 14 10C54 36 94 50 128 58Z",
+          {
+            "an": "fl"
+          }
+        ],
+        [
+          "b",
+          "c",
+          140,
+          46,
+          18
+        ],
+        [
+          "k",
+          "p",
+          "M132 40L138 44M146 52L150 58"
+        ],
+        [
+          "b",
+          "p",
+          "M30 138Q100 114 170 138Z"
+        ],
+        [
+          "l",
+          "e",
+          100,
+          134,
+          60,
+          8,
+          0,
+          {
+            "an": "pu"
+          }
+        ]
+      ]
+    },
+    "forest": {
+      "mood": "none",
+      "i": [
+        [
+          "P",
+          "tree",
+          20,
+          130,
+          2.2
+        ],
+        [
+          "P",
+          "tree",
+          56,
+          132,
+          2.5
+        ],
+        [
+          "P",
+          "tree",
+          94,
+          130,
+          2.2
+        ],
+        [
+          "b",
+          "r",
+          122,
+          120,
+          10,
+          10
+        ],
+        [
+          "b",
+          "r",
+          144,
+          124,
+          10,
+          8
+        ],
+        [
+          "b",
+          "r",
+          166,
+          120,
+          10,
+          10
+        ],
+        [
+          "a",
+          "p",
+          "M130 80L150 100M150 80L130 100",
+          {
+            "an": "bl"
+          }
+        ]
+      ]
+    },
+    "heat": {
+      "mood": "dust",
+      "i": [
+        [
+          "b",
+          "r",
+          90,
+          18,
+          20,
+          96,
+          10
+        ],
+        [
+          "a",
+          "c",
+          100,
+          120,
+          16
+        ],
+        [
+          "a",
+          "r",
+          96,
+          38,
+          8,
+          78
+        ],
+        [
+          "k",
+          "p",
+          "M116 34H128M116 50H128M116 66H128M116 82H128"
+        ],
+        [
+          "a",
+          "c",
+          40,
+          40,
+          20,
+          {
+            "an": "pg"
+          }
+        ],
+        [
+          "l",
+          "p",
+          "M40 6V0M12 18L6 12M2 40H-6M68 18L74 12",
+          {
+            "an": "bl"
+          }
+        ],
+        [
+          "m",
+          "p",
+          "M140 90Q150 80 140 70T140 50",
+          {
+            "an": "dr"
+          }
+        ]
+      ]
+    },
+    "snow": {
+      "mood": "none",
+      "tod": "night",
+      "i": [
+        [
+          "k",
+          "p",
+          "M100 20V130M44 48L156 102M156 48L44 102M100 36L88 28M100 36L112 28M100 114L88 122M100 114L112 122"
+        ],
+        [
+          "a",
+          "c",
+          100,
+          75,
+          8,
+          {
+            "an": "pg"
+          }
+        ],
+        [
+          "w",
+          "c",
+          30,
+          40,
+          3,
+          {
+            "an": "fa"
+          }
+        ],
+        [
+          "w",
+          "c",
+          170,
+          60,
+          3,
+          {
+            "an": "fa",
+            "d": "-0.5s"
+          }
+        ],
+        [
+          "w",
+          "c",
+          60,
+          110,
+          3,
+          {
+            "an": "fa",
+            "d": "-0.8s"
+          }
+        ],
+        [
+          "w",
+          "c",
+          150,
+          120,
+          3,
+          {
+            "an": "fa",
+            "d": "-0.3s"
+          }
+        ]
+      ]
+    },
+    "sun": {
+      "mood": "glow",
+      "tod": "night",
+      "i": [
+        [
+          "G",
+          {
+            "an": "sp"
+          },
+          [
+            [
+              "l",
+              "p",
+              "M100 14V34M100 116V136M25 75H45M155 75H175M46 21L60 35M140 115L154 129M154 21L140 35M60 115L46 129"
+            ]
+          ]
+        ],
+        [
+          "a",
+          "c",
+          100,
+          75,
+          32,
+          {
+            "an": "pg"
+          }
+        ],
+        [
+          "w",
+          "c",
+          92,
+          66,
+          8
+        ]
+      ]
+    },
+    "crowd": {
+      "mood": "smoke",
+      "i": [
+        [
+          "P",
+          "person",
+          20,
+          112,
+          0.9
+        ],
+        [
+          "P",
+          "person",
+          50,
+          118,
+          1
+        ],
+        [
+          "P",
+          "person",
+          82,
+          112,
+          0.95
+        ],
+        [
+          "P",
+          "person",
+          114,
+          118,
+          1
+        ],
+        [
+          "P",
+          "person",
+          146,
+          112,
+          0.95
+        ],
+        [
+          "P",
+          "person",
+          176,
+          118,
+          1
+        ],
+        [
+          "P",
+          "person",
+          34,
+          134,
+          1.1
+        ],
+        [
+          "P",
+          "person",
+          70,
+          136,
+          1.15
+        ],
+        [
+          "P",
+          "person",
+          104,
+          134,
+          1.1
+        ],
+        [
+          "P",
+          "person",
+          138,
+          136,
+          1.15
+        ],
+        [
+          "P",
+          "person",
+          170,
+          134,
+          1.1
+        ],
+        [
+          "G",
+          {
+            "an": "bo"
+          },
+          [
+            [
+              "k",
+              "p",
+              "M50 74V102M82 66V96M146 70V98"
+            ],
+            [
+              "a",
+              "r",
+              36,
+              60,
+              28,
+              16
+            ],
+            [
+              "w",
+              "r",
+              68,
+              52,
+              28,
+              16
+            ],
+            [
+              "a",
+              "r",
+              132,
+              56,
+              28,
+              16
+            ]
+          ]
+        ]
+      ]
+    },
+    "podium": {
+      "mood": "glow",
+      "i": [
+        [
+          "b",
+          "p",
+          "M68 136L76 76H124L132 136Z"
+        ],
+        [
+          "a",
+          "r",
+          88,
+          90,
+          24,
+          12,
+          2
+        ],
+        [
+          "b",
+          "p",
+          "M78 76Q78 54 100 54Q122 54 122 76Z"
+        ],
+        [
+          "b",
+          "c",
+          100,
+          40,
+          12
+        ],
+        [
+          "k",
+          "p",
+          "M100 80V68"
+        ],
+        [
+          "a",
+          "c",
+          100,
+          66,
+          4
+        ],
+        [
+          "k",
+          "p",
+          "M22 136V24M178 136V24"
+        ],
+        [
+          "a",
+          "p",
+          "M22 26H56V50H22Z",
+          {
+            "an": "fw"
+          }
+        ],
+        [
+          "a",
+          "p",
+          "M178 26H144V50H178Z",
+          {
+            "an": "fw",
+            "d": "-0.7s"
+          }
+        ]
+      ]
+    },
+    "scales": {
+      "mood": "none",
+      "i": [
+        [
+          "b",
+          "r",
+          96,
+          24,
+          8,
+          98
+        ],
+        [
+          "b",
+          "r",
+          64,
+          122,
+          72,
+          12,
+          2
+        ],
+        [
+          "G",
+          {
+            "an": "bo"
+          },
+          [
+            [
+              "k",
+              "p",
+              "M36 38H164"
+            ],
+            [
+              "k",
+              "p",
+              "M44 38L30 88M44 38L72 88M156 38L128 88M156 38L170 88"
+            ],
+            [
+              "b",
+              "p",
+              "M26 88Q50 108 76 88Z"
+            ],
+            [
+              "b",
+              "p",
+              "M124 88Q150 108 174 88Z"
+            ],
+            [
+              "a",
+              "c",
+              100,
+              24,
+              8
+            ]
+          ]
+        ]
+      ]
+    },
+    "skyline": {
+      "mood": "smoke",
+      "tod": "dusk",
+      "i": [
+        [
+          "b",
+          "r",
+          10,
+          80,
+          26,
+          56
+        ],
+        [
+          "b",
+          "r",
+          40,
+          56,
+          24,
+          80
+        ],
+        [
+          "b",
+          "r",
+          68,
+          34,
+          28,
+          102
+        ],
+        [
+          "b",
+          "r",
+          100,
+          64,
+          22,
+          72
+        ],
+        [
+          "b",
+          "r",
+          126,
+          44,
+          26,
+          92
+        ],
+        [
+          "b",
+          "r",
+          156,
+          76,
+          30,
+          60
+        ],
+        [
+          "k",
+          "p",
+          "M48 68H56M48 84H56M48 100H56M76 48H88M76 64H88M76 80H88M76 96H88M134 58H144M134 74H144M134 90H144"
+        ],
+        [
+          "a",
+          "r",
+          78,
+          52,
+          8,
+          6,
+          0,
+          {
+            "an": "bl"
+          }
+        ],
+        [
+          "a",
+          "r",
+          136,
+          78,
+          8,
+          6,
+          0,
+          {
+            "an": "bl",
+            "d": "-0.6s"
+          }
+        ],
+        [
+          "a",
+          "p",
+          "M168 40V16M158 26L168 14L178 26",
+          {
+            "an": "bo"
+          }
+        ]
+      ]
+    },
+    "ruins": {
+      "mood": "smoke",
+      "tod": "dusk",
+      "i": [
+        [
+          "b",
+          "p",
+          "M12 136V70L30 58L40 78L56 66V136Z"
+        ],
+        [
+          "b",
+          "p",
+          "M80 136V92L98 82L112 100L124 88V136Z"
+        ],
+        [
+          "b",
+          "p",
+          "M146 136V100L162 110L174 96L190 112V136Z"
+        ],
+        [
+          "k",
+          "p",
+          "M56 66L64 40M62 74L74 52M112 100L120 76"
+        ],
+        [
+          "s",
+          "p",
+          "M20 136L28 124L38 136ZM128 136L136 126L148 136ZM60 136L68 128L80 136Z"
+        ],
+        [
+          "m",
+          "c",
+          40,
+          50,
+          14,
+          {
+            "an": "dr"
+          }
+        ],
+        [
+          "m",
+          "c",
+          110,
+          70,
+          16,
+          {
+            "an": "dr",
+            "d": "-1.5s"
+          }
+        ]
+      ]
+    },
+    "crane": {
+      "mood": "none",
+      "i": [
+        [
+          "k",
+          "p",
+          "M52 136V10M64 136V10M52 30L64 44M52 50L64 64M52 70L64 84M52 90L64 104M52 110L64 124"
+        ],
+        [
+          "G",
+          {
+            "an": "mv"
+          },
+          [
+            [
+              "k",
+              "p",
+              "M16 12H170M58 12V0"
+            ],
+            [
+              "a",
+              "r",
+              8,
+              12,
+              14,
+              10
+            ],
+            [
+              "k",
+              "p",
+              "M142 12V54"
+            ],
+            [
+              "a",
+              "r",
+              132,
+              54,
+              20,
+              10
+            ]
+          ]
+        ],
+        [
+          "b",
+          "r",
+          100,
+          96,
+          70,
+          40
+        ],
+        [
+          "k",
+          "p",
+          "M100 112H170M100 124H170M114 96V136M136 96V136M156 96V136"
+        ],
+        [
+          "b",
+          "r",
+          112,
+          76,
+          46,
+          20
+        ],
+        [
+          "b",
+          "r",
+          40,
+          132,
+          36,
+          6
+        ]
+      ]
+    },
+    "landmark": {
+      "mood": "glow",
+      "tod": "dusk",
+      "i": [
+        [
+          "b",
+          "p",
+          "M80 136L90 62L100 22L110 62L120 136Z"
+        ],
+        [
+          "b",
+          "e",
+          100,
+          74,
+          26,
+          6
+        ],
+        [
+          "b",
+          "e",
+          100,
+          104,
+          32,
+          7
+        ],
+        [
+          "b",
+          "p",
+          "M30 136L60 92L90 136Z"
+        ],
+        [
+          "b",
+          "p",
+          "M110 136L146 84L184 136Z"
+        ],
+        [
+          "a",
+          "c",
+          100,
+          14,
+          6,
+          {
+            "an": "bl"
+          }
+        ]
+      ]
+    },
+    "book": {
+      "mood": "glow",
+      "i": [
+        [
+          "b",
+          "p",
+          "M100 52C76 42 46 42 18 52V124C46 114 76 114 100 124C124 114 154 114 182 124V52C154 42 124 42 100 52Z"
+        ],
+        [
+          "k",
+          "p",
+          "M100 52V124M32 66C52 62 70 62 86 68M32 82C52 78 70 78 86 84M114 68C130 62 148 62 168 66M114 84C130 78 148 78 168 82"
+        ],
+        [
+          "s",
+          "p",
+          "M100 20L140 34L100 48L60 34Z"
+        ],
+        [
+          "k",
+          "p",
+          "M76 42V56Q100 66 124 56V42"
+        ],
+        [
+          "a",
+          "c",
+          144,
+          40,
+          4,
+          {
+            "an": "bo"
+          }
+        ],
+        [
+          "a",
+          "p",
+          "M158 118V140L164 134L170 140V118Z"
+        ]
+      ]
+    },
+    "megaphone": {
+      "mood": "glow",
+      "i": [
+        [
+          "b",
+          "p",
+          "M40 68L112 38V112L40 84Z"
+        ],
+        [
+          "b",
+          "r",
+          22,
+          66,
+          20,
+          20,
+          4
+        ],
+        [
+          "a",
+          "r",
+          108,
+          36,
+          10,
+          78,
+          3
+        ],
+        [
+          "b",
+          "p",
+          "M50 86L58 112H72L66 82Z"
+        ],
+        [
+          "l",
+          "p",
+          "M130 56Q148 75 130 94",
+          {
+            "an": "dw"
+          }
+        ],
+        [
+          "l",
+          "p",
+          "M144 44Q172 75 144 106",
+          {
+            "an": "dw",
+            "d": "-1s"
+          }
+        ],
+        [
+          "l",
+          "p",
+          "M158 32Q196 75 158 118",
+          {
+            "an": "dw",
+            "d": "-2s"
+          }
+        ]
+      ]
+    },
+    "flag": {
+      "mood": "none",
+      "i": [
+        [
+          "k",
+          "p",
+          "M60 14V136"
+        ],
+        [
+          "a",
+          "c",
+          60,
+          12,
+          4
+        ],
+        [
+          "a",
+          "p",
+          "M60 24C86 12 104 38 132 26V72C104 84 86 58 60 70Z",
+          {
+            "an": "fw"
+          }
+        ],
+        [
+          "b",
+          "p",
+          "M40 136L50 124H70L80 136Z"
+        ],
+        [
+          "P",
+          "person",
+          140,
+          136,
+          1.2
+        ],
+        [
+          "P",
+          "person",
+          164,
+          136,
+          1.1
+        ],
+        [
+          "P",
+          "person",
+          186,
+          136,
+          1
+        ]
+      ]
+    },
+    "family": {
+      "mood": "glow",
+      "i": [
+        [
+          "P",
+          "person",
+          56,
+          134,
+          1.7
+        ],
+        [
+          "P",
+          "person",
+          100,
+          134,
+          1.8
+        ],
+        [
+          "P",
+          "person",
+          138,
+          134,
+          0.95
+        ],
+        [
+          "k",
+          "p",
+          "M70 104L86 98M114 104L126 112"
+        ],
+        [
+          "a",
+          "p",
+          "M168 70C150 56 160 38 172 48C184 38 194 56 176 70Z",
+          {
+            "an": "bo"
+          }
+        ],
+        [
+          "b",
+          "r",
+          12,
+          100,
+          6,
+          34
+        ],
+        [
+          "b",
+          "r",
+          22,
+          86,
+          6,
+          48
+        ],
+        [
+          "b",
+          "r",
+          32,
+          74,
+          6,
+          60
+        ]
+      ]
+    }
+  },
+  "mockups": [
+    {
+      "category": "perang-diplomasi",
+      "motif": "missile",
+      "era": "atlas",
+      "file": "mockup_perang_atlas",
+      "body": "Contoh teks kejadian; angka di tooltip hanya ilustrasi tata letak.",
+      "choices": [
+        {
+          "label": "Balas dengan serangan terbatas",
+          "tip": "Efek: moral naik, hubungan memburuk · Durasi: 6 bulan"
+        },
+        {
+          "label": "Tempuh jalur diplomasi",
+          "tip": "Efek: ketegangan turun, citra naik · Durasi: 3 bulan"
+        },
+        {
+          "label": "Tahan diri dan siaga",
+          "tip": "Efek: biaya militer naik · Durasi: 12 bulan"
+        }
+      ]
+    },
+    {
+      "category": "alam-kesehatan",
+      "motif": "tsunami",
+      "era": "digital",
+      "file": "mockup_bencana_digital",
+      "body": "Contoh teks kejadian; angka di tooltip hanya ilustrasi tata letak.",
+      "choices": [
+        {
+          "label": "Kerahkan evakuasi besar-besaran",
+          "tip": "Efek: korban turun, kas turun · Durasi: 4 bulan"
+        },
+        {
+          "label": "Minta bantuan internasional",
+          "tip": "Efek: pemulihan cepat, utang naik · Durasi: 8 bulan"
+        },
+        {
+          "label": "Fokus pada pembangunan ulang",
+          "tip": "Efek: industri pulih lambat · Durasi: 24 bulan"
+        }
+      ]
+    },
+    {
+      "category": "ekonomi-teknologi",
+      "motif": "crash",
+      "era": "hologram",
+      "file": "mockup_ekonomi_hologram",
+      "body": "Contoh teks kejadian; angka di tooltip hanya ilustrasi tata letak.",
+      "choices": [
+        {
+          "label": "Suntik likuiditas ke pasar",
+          "tip": "Efek: pasar stabil, inflasi naik · Durasi: 9 bulan"
+        },
+        {
+          "label": "Biarkan pasar menyesuaikan diri",
+          "tip": "Efek: resesi dalam, kas aman · Durasi: 18 bulan"
+        },
+        {
+          "label": "Tutup bursa sementara",
+          "tip": "Efek: panik reda, kepercayaan turun · Durasi: 2 bulan"
+        }
+      ]
+    }
+  ]
+}

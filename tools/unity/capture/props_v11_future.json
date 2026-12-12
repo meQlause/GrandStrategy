@@ -1,0 +1,6 @@
+{"shots":[
+{"name":"v11_20_future_2110_paris","uvX":0.5052,"uvY":0.8243,"zoom":0.0155,"focus":""},
+{"name":"v11_21_future_2110_train","uvX":0.5053,"uvY":0.8241,"zoom":0.0155,"focus":"rail_highspeed"},
+{"name":"v11_22_future_2110_maglev","uvX":0.5053,"uvY":0.8241,"zoom":0.0155,"focus":"train_maglev"},
+{"name":"v11_23_future_2110_wide","uvX":0.5052,"uvY":0.8243,"zoom":0.1295,"focus":""}
+]}

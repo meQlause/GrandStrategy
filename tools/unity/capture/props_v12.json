@@ -1,0 +1,12 @@
+{"shots":[
+{"name":"v12_01_port_close","uvX":0.5026,"uvY":0.8291,"zoom":0.0,"focus":"port_container"},
+{"name":"v12_02_airport_close","uvX":0.5008,"uvY":0.8188,"zoom":0.0,"focus":"airport_hub"},
+{"name":"v12_03_city_centre","uvX":0.5052,"uvY":0.8243,"zoom":0.0,"focus":""},
+{"name":"v12_04_coast_channel","uvX":0.5097,"uvY":0.841,"zoom":0.0155,"focus":""},
+{"name":"v12_05_coast_java","uvX":0.7965,"uvY":0.4499,"zoom":0.0155,"focus":""},
+{"name":"v12_06_coast_norway","uvX":0.5135,"uvY":0.8867,"zoom":0.0155,"focus":""},
+{"name":"v12_07_overview","uvX":0.5052,"uvY":0.8243,"zoom":0.114,"focus":""},
+{"name":"v12_08_port_mid","uvX":0.5026,"uvY":0.8291,"zoom":0.0155,"focus":"port_container"},
+{"name":"v12_09_airport_mid","uvX":0.5008,"uvY":0.8188,"zoom":0.0155,"focus":"airport_hub"},
+{"name":"v12_10_dover_strait","uvX":0.5028,"uvY":0.8366,"zoom":0.0155,"focus":""}
+]}

@@ -1,0 +1,10 @@
+{"shots":[
+{"name":"v9_01_port","uvX":0.5026,"uvY":0.8291,"zoom":0.0},
+{"name":"v9_02_airport","uvX":0.5008,"uvY":0.8188,"zoom":0.0},
+{"name":"v9_03_rail","uvX":0.5053,"uvY":0.8241,"zoom":0.0},
+{"name":"v9_04_powerplant","uvX":0.5087,"uvY":0.8253,"zoom":0.0},
+{"name":"v9_05_farmland","uvX":0.5088,"uvY":0.8284,"zoom":0.0},
+{"name":"v9_06_village","uvX":0.5079,"uvY":0.8305,"zoom":0.0},
+{"name":"v9_07_military","uvX":0.5064,"uvY":0.8137,"zoom":0.0},
+{"name":"v9_08_overview","uvX":0.5052,"uvY":0.8243,"zoom":0.1}
+]}

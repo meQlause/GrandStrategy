@@ -1,0 +1,6 @@
+{
+ "dataset": "Populated places 1:10m (pop_max scaled by pop_2000_factor)",
+ "provider": "Natural Earth (naturalearthdata.com), public domain, via github.com/nvkelso/natural-earth-vector geojson",
+ "licence": "Public domain (Natural Earth terms of use: no permission needed)",
+ "downloaded": "2026-12-06"
+}

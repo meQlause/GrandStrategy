@@ -1,0 +1,384 @@
+{
+  "bundledMaxLevel": 1,
+  "maxLevel": 3,
+  "externalRoot": "",
+  "texelPixelRatio": 2.0,
+  "farBlendStart": 40.0,
+  "farBlendEnd": 80.0,
+  "cacheMaxTiles": 48,
+  "maxConcurrentLoads": 2,
+  "evictIdleFrames": 120,
+  "tintStrength": 0.42,
+  "tintLumaStrength": 0.15,
+  "tintLumaReference": 0.12,
+  "tintChromaMin": 0.7,
+  "tintChromaMax": 1.4,
+  "saturation": 1.12,
+  "exposure": 1.12,
+  "aoStrength": 0.7,
+  "detailNormalStrength": 0.8,
+  "heightBlendScale": 1.6,
+  "heightBlendDepth": 0.3,
+  "variantTaps": 3,
+  "variantSharpness": 2.5,
+  "variantNoiseScale": 0.35,
+  "maxBlendedMaterials": 3,
+  "borderPixels": 1.6,
+  "selectedBorderPixels": 3.0,
+  "politicalFillFar": 0.55,
+  "politicalFillNear": 0.07,
+  "politicalFadeNear": 14.0,
+  "politicalFadeFar": 44.0,
+  "politicalLumaMin": 0.55,
+  "politicalLumaMax": 1.35,
+  "politicalBandPixels": 9.0,
+  "politicalBandStrength": 0.85,
+  "politicalLineAlpha": 0.9,
+  "politicalSelectedAlpha": 0.95,
+  "borderSmoothTexels": 0.6,
+  "weightSmoothTexels": 0.6,
+  "weightWarpTexels": 1.2,
+  "sideIdTexels": 2.5,
+  "politicalLineColor": {
+    "r": 0.12,
+    "g": 0.09,
+    "b": 0.07,
+    "a": 1.0
+  },
+  "politicalSelectedColor": {
+    "r": 1.0,
+    "g": 0.86,
+    "b": 0.35,
+    "a": 1.0
+  },
+  "riverPixels": 1.6,
+  "lakeOpacity": 0.92,
+  "selectedTint": 0.05,
+  "coastRangePixels": 8.0,
+  "unitsPerKitRepeat": 0.8,
+  "edgeNoiseScale": 14.0,
+  "edgeNoiseAmp": 0.5,
+  "detailScale": 6.0,
+  "detailAmount": 0.7,
+  "heightLandLiftY": 0.078,
+  "heightLandTopM": 5500.0,
+  "heightLandExponent": 0.58,
+  "heightSeaShallowY": -0.02,
+  "heightSeaDeepY": -0.22,
+  "seaDepthRangeM": 6000.0,
+  "seaShallow": {
+    "r": 0.36,
+    "g": 0.84,
+    "b": 0.78,
+    "a": 1.0
+  },
+  "seaMid": {
+    "r": 0.09,
+    "g": 0.52,
+    "b": 0.68,
+    "a": 1.0
+  },
+  "seaDeep": {
+    "r": 0.03,
+    "g": 0.17,
+    "b": 0.42,
+    "a": 1.0
+  },
+  "seaMidAt": 0.1,
+  "seaDeepAt": 0.5,
+  "foamNoiseScale": 2.2,
+  "seaFrameExtent": 400.0,
+  "seaFrameFade": 1.0,
+  "materials": [
+    {
+      "id": "forest_tropical",
+      "driver": 0,
+      "up0": 0.02,
+      "up1": 0.75,
+      "gain": 1.0,
+      "latDn0": 20,
+      "latDn1": 32,
+      "tiling": 1.0,
+      "colorMul": {
+        "r": 1.15,
+        "g": 1.35,
+        "b": 1.1,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "forest_temperate",
+      "driver": 0,
+      "up0": 0.02,
+      "up1": 0.75,
+      "gain": 1.0,
+      "latUp0": 20,
+      "latUp1": 32,
+      "tiling": 1.0,
+      "colorMul": {
+        "r": 0.95,
+        "g": 1.3,
+        "b": 0.95,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "forest_boreal",
+      "driver": 1,
+      "up0": 0.02,
+      "up1": 0.75,
+      "gain": 1.0,
+      "tiling": 1.0,
+      "colorMul": {
+        "r": 0.9,
+        "g": 1.3,
+        "b": 1.1,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "cropland_small",
+      "driver": 2,
+      "up0": 0.02,
+      "up1": 0.75,
+      "gain": 1.0,
+      "style": 0,
+      "tiling": 1.2,
+      "colorMul": {
+        "r": 0.8,
+        "g": 1.25,
+        "b": 0.8,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "cropland_medium",
+      "driver": 2,
+      "up0": 0.02,
+      "up1": 0.75,
+      "gain": 1.0,
+      "style": 1,
+      "tiling": 0.9,
+      "colorMul": {
+        "r": 0.7,
+        "g": 1.3,
+        "b": 0.72,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "cropland_large",
+      "driver": 2,
+      "up0": 0.02,
+      "up1": 0.75,
+      "gain": 1.0,
+      "style": 2,
+      "tiling": 0.6,
+      "colorMul": {
+        "r": 0.72,
+        "g": 1.2,
+        "b": 0.65,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "grassland",
+      "driver": 3,
+      "up0": 0.02,
+      "up1": 0.75,
+      "gain": 0.85,
+      "tiling": 1.0,
+      "colorMul": {
+        "r": 0.82,
+        "g": 1.25,
+        "b": 0.88,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "savanna",
+      "driver": 3,
+      "up0": 0.02,
+      "up1": 0.75,
+      "gain": 1.0,
+      "latDn0": 16,
+      "latDn1": 30,
+      "tiling": 1.0,
+      "colorMul": {
+        "r": 0.8,
+        "g": 1.15,
+        "b": 0.65,
+        "a": 1.0
+      },
+      "latUp0": 8,
+      "latUp1": 15
+    },
+    {
+      "id": "shrubland",
+      "driver": 4,
+      "up0": 0.02,
+      "up1": 0.75,
+      "gain": 0.8,
+      "noiseScale": 0.4,
+      "noiseAmp": 0.4,
+      "tiling": 1.0,
+      "colorMul": {
+        "r": 0.6,
+        "g": 1.3,
+        "b": 0.55,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "wetland",
+      "driver": 7,
+      "up0": 0.02,
+      "up1": 0.75,
+      "gain": 1.0,
+      "tiling": 1.0,
+      "colorMul": {
+        "r": 0.9,
+        "g": 1.35,
+        "b": 1.2,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "desert_dunes",
+      "driver": 5,
+      "up0": 0.2,
+      "up1": 0.7,
+      "gain": 1.0,
+      "slopeDn0": 0.1,
+      "slopeDn1": 0.35,
+      "noiseScale": 0.25,
+      "noiseAmp": 0.7,
+      "tiling": 0.8,
+      "colorMul": {
+        "r": 1.1,
+        "g": 1.0,
+        "b": 0.85,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "desert_rock",
+      "driver": 5,
+      "up0": 0.2,
+      "up1": 0.7,
+      "gain": 0.8,
+      "noiseScale": 0.3,
+      "noiseAmp": 0.8,
+      "tiling": 1.0,
+      "colorMul": {
+        "r": 1.05,
+        "g": 1.0,
+        "b": 0.9,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "mountain_rock",
+      "driver": 8,
+      "up0": 0.3,
+      "up1": 0.75,
+      "gain": 1.5,
+      "tiling": 1.0,
+      "colorMul": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "snow_ice",
+      "driver": 6,
+      "up0": 0.2,
+      "up1": 0.6,
+      "gain": 1.2,
+      "tiling": 0.8,
+      "colorMul": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "urban_dense",
+      "driver": 9,
+      "up0": 0.45,
+      "up1": 0.7,
+      "gain": 1.2,
+      "tiling": 1.5,
+      "colorMul": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 1.0
+      }
+    },
+    {
+      "id": "urban_suburban",
+      "driver": 9,
+      "up0": 0.2,
+      "up1": 0.45,
+      "gain": 0.6,
+      "dn0": 0.4,
+      "dn1": 0.6,
+      "tiling": 1.5,
+      "colorMul": {
+        "r": 0.92,
+        "g": 1.08,
+        "b": 0.9,
+        "a": 1.0
+      }
+    }
+  ],
+  "coastSdfRangeUnits": 0.8,
+  "beachRampUnits": 0.16,
+  "beachSandUnits": 0.05,
+  "beachSandStrength": 0.7,
+  "beachWetUnits": 0.012,
+  "beachWetStrength": 0.35,
+  "sea": {
+    "highQualityLevel": 3,
+    "shelfUnits": 0.1,
+    "shelfOpacity": 0.45,
+    "sandColor": {
+      "r": 0.86,
+      "g": 0.8,
+      "b": 0.62,
+      "a": 0.2
+    },
+    "sandNoiseScale": 9.0,
+    "waveScale": 0.2,
+    "waveSpeed": 1.0,
+    "waveStrength": 0.45,
+    "swellScale": 0.035,
+    "swellStrength": 0.35,
+    "glintPower": 260.0,
+    "glintStrength": 1.4,
+    "skyColor": {
+      "r": 0.62,
+      "g": 0.8,
+      "b": 0.9,
+      "a": 1.0
+    },
+    "fresnelStrength": 0.16,
+    "foamWidthUnits": 0.014,
+    "foamWobbleUnits": 0.008,
+    "foamSpeed": 0.55,
+    "foamStrength": 0.85,
+    "foamColor": {
+      "r": 0.95,
+      "g": 0.98,
+      "b": 0.97,
+      "a": 1.0
+    }
+  },
+  "seamBlendCells": 4,
+  "beachSlope": 0.12,
+  "coastFlatCells": 1.2
+}

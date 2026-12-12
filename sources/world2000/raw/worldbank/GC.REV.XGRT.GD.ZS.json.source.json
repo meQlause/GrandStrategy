@@ -1,0 +1,8 @@
+{
+  "url": "https://api.worldbank.org/v2/country/all/indicator/GC.REV.XGRT.GD.ZS?date=1995:2005&format=json&per_page=20000",
+  "retrieved": "2026-12-06",
+  "licence": "CC BY 4.0 (World Bank Open Data; underlying provider may differ, see source field)",
+  "citation": "World Bank, World Development Indicators, indicator GC.REV.XGRT.GD.ZS",
+  "name": "Revenue, excluding grants (% of GDP)",
+  "provider": "Government Finance Statistics Yearbook and data files, International Monetary Fund (IMF)"
+}

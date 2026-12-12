@@ -1,0 +1,14 @@
+{
+  "name": "Global Land Cover 2000 (GLC2000)",
+  "provider": "European Commission Joint Research Centre",
+  "url": "https://forobs.jrc.ec.europa.eu/glc2000/data",
+  "status": "NOT DOWNLOADED - licence not compatible",
+  "licence": {
+    "name": "JRC GLC2000 disclaimer (custom)",
+    "url": "https://forobs.jrc.ec.europa.eu/glc2000/disclaimer",
+    "sentence": "Free for scientific use with credit; \"a commercial license must be requested to the JRC for commercial purposes\" and publishing data online requires written permission (summary from web search of the disclaimer; page text could not be fetched in full).",
+    "commercial_ok": false
+  },
+  "download_date": "2026-12-10",
+  "replacement": "../hybmap/hybmap.source.json"
+}

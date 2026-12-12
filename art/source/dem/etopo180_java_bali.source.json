@@ -1,0 +1,1 @@
+{"dataset":"ETOPO 1-arc-minute global relief (etopo180)","provider":"NOAA NGDC/NCEI via ERDDAP (upwell.pfeg.noaa.gov)","request":"altitude[(-11.5):1:(-3.5)][(103.0):1:(118.0)]","bbox":{"lat":[-11.5,-3.5],"lon":[103.0,118.0]},"licence":"US Government work, public domain (NOAA)","downloaded":"2026-12-06"}

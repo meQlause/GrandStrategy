@@ -1,0 +1,3917 @@
+[
+ {
+  "id": "PR-001",
+  "name": "Front menemui kebuntuan",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "peta parit dan hujan lumpur, garis front tak bergerak dengan kilatan jarang; perang_front tertahan."
+ },
+ {
+  "id": "PR-002",
+  "name": "Terobosan front mendadak",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "panah tebal menembus garis, kota-kota berganti warna; perang_front maju."
+ },
+ {
+  "id": "PR-003",
+  "name": "Provinsi diduduki bergolak",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "kota diduduki, bendera dicoret malam hari, patroli; peta provinsi berkedip merah-abu."
+ },
+ {
+  "id": "PR-004",
+  "name": "Kota terkepung kelaparan",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "kota di tengah lingkaran api unggun musuh, cahaya redup; perang_front kantong."
+ },
+ {
+  "id": "PR-005",
+  "name": "Kejahatan perang terbongkar",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "berkas bocor di meja redaksi, foto satelit kampung hangus; kota_hangus kecil."
+ },
+ {
+  "id": "PR-006",
+  "name": "Konflik beku meledak ulang",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "patok perbatasan berasap, pasukan berkumpul; garis kontrol berkedip."
+ },
+ {
+  "id": "PR-007",
+  "name": "Insurgensi merebut provinsi",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "bendera tak dikenal di balai kota; provinsi bergaris abu pemberontak."
+ },
+ {
+  "id": "PR-008",
+  "name": "Pelanggaran zona demiliterisasi",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "foto satelit menunjukkan bunker baru di pita demiliterisasi."
+ },
+ {
+  "id": "PR-009",
+  "name": "Garnisun menyerah massal",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "pasukan berjalan tanpa senjata keluar kota yang pecah."
+ },
+ {
+  "id": "PR-010",
+  "name": "Moral pasukan runtuh",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "prajurit duduk menatap hujan, bendera kusut."
+ },
+ {
+  "id": "PR-011",
+  "name": "Pembangkangan unit",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "unit menurunkan senjata, perwira berdebat di tenda."
+ },
+ {
+  "id": "PR-012",
+  "name": "Desersi massal rekrut wajib",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "stasiun penuh, barisan pergi melawan arus; emigrasi_keluar."
+ },
+ {
+  "id": "PR-013",
+  "name": "Gelombang kerusakan peralatan Massal",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kuburan tank karatan di tepi jalan."
+ },
+ {
+  "id": "PR-014",
+  "name": "Peralatan Unggul tanpa operator",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "hanggar penuh pesawat, kokpit kosong."
+ },
+ {
+  "id": "PR-015",
+  "name": "Persediaan amunisi habis",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "peti amunisi kosong terbalik; bar_stok merah."
+ },
+ {
+  "id": "PR-016",
+  "name": "Peperangan membuat jenis senjata usang",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "tank tertembus swarm drone kecil."
+ },
+ {
+  "id": "PR-017",
+  "name": "Jalur suplai terputus",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "rel putus, truk antre; jaringan suplai menyala merah."
+ },
+ {
+  "id": "PR-018",
+  "name": "Krisis bahan bakar perang",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "antrean SPBU kosong, kilang berasap."
+ },
+ {
+  "id": "PR-019",
+  "name": "Ekonomi perang total menjerat",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "pabrik sirene siang malam, rak toko kosong."
+ },
+ {
+  "id": "PR-020",
+  "name": "Superioritas udara runtuh",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "kontrail pecah di langit berawan."
+ },
+ {
+  "id": "PR-021",
+  "name": "Pengeboman kota sipil",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "siluet kota malam dengan ledakan; kota_hangus."
+ },
+ {
+  "id": "PR-022",
+  "name": "Pemadaman kota akibat serangan pembangkit",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "peta malam, lampu kota padam gelombang demi gelombang."
+ },
+ {
+  "id": "PR-023",
+  "name": "Blokade laut mencekik impor",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "kapal perang menyilang di selat, kapal dagang menunggu; konvoi_blokade."
+ },
+ {
+  "id": "PR-024",
+  "name": "Konvoi dicegat kapal selam",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "garis torpedo di bawah permukaan; konvoi_blokade."
+ },
+ {
+  "id": "PR-025",
+  "name": "Kapal netral tenggelam",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "bangkai kapal kargo, bendera netral mengambang."
+ },
+ {
+  "id": "PR-026",
+  "name": "Pelabuhan diranjau",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "pelabuhan malam dengan bola apung berkedip merah."
+ },
+ {
+  "id": "PR-027",
+  "name": "Rudal salah sasaran menghantam sipil netral",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "puing di desa perbatasan, bekas lintasan rudal; nuklir_serangan tidak aktif."
+ },
+ {
+  "id": "PR-028",
+  "name": "Pertahanan rudal jenuh",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "langit penuh jejak pencegat; nuklir_serangan-skala-kecil."
+ },
+ {
+  "id": "PR-029",
+  "name": "Alarm palsu serangan nuklir",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "layar radar dengan titik-titik merah berubah jadi kawanan burung."
+ },
+ {
+  "id": "PR-030",
+  "name": "Kehilangan atau kecelakaan hulu ledak",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "konvoi militer berhenti di jalan pedesaan, area dipagari."
+ },
+ {
+  "id": "PR-031",
+  "name": "Uji coba nuklir pertama negara baru",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "peta global dengan kilatan di wilayah tak berkepentingan; nuklir_serangan jenis uji."
+ },
+ {
+  "id": "PR-032",
+  "name": "Bahan nuklir hilang atau diselundupkan",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "peti timah di bawah jaring, peta dengan titik hilang."
+ },
+ {
+  "id": "PR-033",
+  "name": "Krisis penangkalan: second strike terancam",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "sonar menembus laut gelap dengan siluet kapal selam."
+ },
+ {
+  "id": "PR-034",
+  "name": "Rezim terpojok mengancam nuklir",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "pidato di bunker, siluet silo membuka."
+ },
+ {
+  "id": "PR-035",
+  "name": "Fallout melintasi batas",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "awan debu bergeser di peta, ikon radiasi pada provinsi; nuklir_serangan fallout."
+ },
+ {
+  "id": "PR-036",
+  "name": "Musim dingin nuklir",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "langit abu, salju di garis lintang rendah; globe memutih."
+ },
+ {
+  "id": "PR-037",
+  "name": "Fasilitas nuklir diserang",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "kubah reaktor dengan asap tipis."
+ },
+ {
+  "id": "PR-038",
+  "name": "Gencatan senjata dilanggar",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "bendera putih di antara dua garis, tembakan di kejauhan."
+ },
+ {
+  "id": "PR-039",
+  "name": "Reparasi macet",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "peti-peti emas tertahan di dermaga; neraca timpang."
+ },
+ {
+  "id": "PR-040",
+  "name": "Pihak kalah bangkit (revanchisme)",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "parade di kota yang direbut kembali dalam pidato."
+ },
+ {
+  "id": "PR-041",
+  "name": "Provinsi aneksasi menolak integrasi",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "papan nama dua bahasa dicoret."
+ },
+ {
+  "id": "PR-042",
+  "name": "Negara boneka goyah",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "patung pemimpin diturunkan; bendera patron ditarik."
+ },
+ {
+  "id": "PR-043",
+  "name": "Kota hangus menuntut rekonstruksi",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "derek di antara reruntuhan, lampu mulai menyala satu per satu; kota_hangus memudar."
+ },
+ {
+  "id": "PR-044",
+  "name": "Ranjau dan ordnans menghambat pemulihan",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "tanda tengkorak di ladang, tim pembersih."
+ },
+ {
+  "id": "PR-045",
+  "name": "Rekonstruksi dibajak korupsi",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "truk bantuan berhenti di pagar gudang pribadi."
+ },
+ {
+  "id": "PR-046",
+  "name": "Gelombang pengungsi perang",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "barisan manusia mendekati garis perbatasan; migrasi_massal."
+ },
+ {
+  "id": "PR-047",
+  "name": "Kamp pengungsi menjadi basis militan atau wabah",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "tenda berhimpit, asap dapur, mata-mata memantau."
+ },
+ {
+  "id": "PR-048",
+  "name": "Pengungsi internal membanjiri provinsi aman",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kota aman dipenuhi atap seng."
+ },
+ {
+  "id": "PR-049",
+  "name": "Rantai aliansi terkunci",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "peta global dengan benang-benang aliansi menegang lalu putus."
+ },
+ {
+  "id": "PR-050",
+  "name": "Sekutu tertangkap menyadap",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "telepon dengan alat sadap terbuka."
+ },
+ {
+  "id": "PR-051",
+  "name": "Sengketa status pangkalan asing",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "gerbang pangkalan, bendera ganda."
+ },
+ {
+  "id": "PR-052",
+  "name": "Jenderal membelot membawa rencana",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "sosok berjubah mantel menyeberang pos perbatasan malam."
+ },
+ {
+  "id": "PR-053",
+  "name": "Sanksi memantul ke industri sendiri",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "gudang menumpuk barang tak terkirim."
+ },
+ {
+  "id": "PR-054",
+  "name": "Penghindaran sanksi lewat netral",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "kapal tanker mengganti bendera di tengah laut."
+ },
+ {
+  "id": "PR-055",
+  "name": "Embargo suku cadang menggerus kekuatan",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "bengkel dengan mesin dibongkar."
+ },
+ {
+  "id": "PR-056",
+  "name": "Skandal mata-mata terbongkar",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "foto kabur pria di taman, kantor kedutaan."
+ },
+ {
+  "id": "PR-057",
+  "name": "Siber melumpuhkan infrastruktur militer",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "layar komando penuh pesan kunci; garis data putus."
+ },
+ {
+  "id": "PR-058",
+  "name": "Bendera palsu terbongkar",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "konferensi pers dengan bukti yang tidak cocok."
+ },
+ {
+  "id": "PR-059",
+  "name": "Tembak-menembak perbatasan",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "menara pengawas, kilatan tembakan di kabut."
+ },
+ {
+  "id": "PR-060",
+  "name": "Pelanggaran wilayah udara atau laut",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "dua kontrail bersilang, radar."
+ },
+ {
+  "id": "PR-061",
+  "name": "Sengketa sumber daya lintas batas",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "bendungan baru di hulu, sungai menyusut di hilir."
+ },
+ {
+  "id": "PR-062",
+  "name": "Penyelundupan teknologi terlarang terbongkar",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "peti diberi label palsu di dermaga."
+ },
+ {
+  "id": "PR-063",
+  "name": "Perlombaan senjata regional lepas kendali",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "dua grafik anggaran saling menanjak, pabrik rudal bersinar."
+ },
+ {
+  "id": "PR-064",
+  "name": "Senjata proksi bocor ke pasar gelap",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "peti senjata di pasar malam."
+ },
+ {
+  "id": "PR-065",
+  "name": "Proksi lepas dari kendali penyokong",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "boneka tali putus, tangan di balik tirai."
+ },
+ {
+  "id": "PR-066",
+  "name": "Faksi Militer terbelah",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "barak terbelah dua bendera, pasukan menunggu perintah."
+ },
+ {
+  "id": "PR-067",
+  "name": "Perang saudara pecah",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "peta negara terbelah dua warna; perang_front dalam negeri."
+ },
+ {
+  "id": "PR-068",
+  "name": "Pascaperang saudara",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kota tua dengan dua bendera berdamai di balai."
+ },
+ {
+  "id": "PR-069",
+  "name": "Serangan teror massal",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "stasiun malam, lilin dan pita hitam."
+ },
+ {
+  "id": "PR-070",
+  "name": "Kelompok teror atau milisi menguasai provinsi",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "bendera hitam di balai kota, pos pemeriksaan."
+ },
+ {
+  "id": "PR-071",
+  "name": "PMC menolak berhenti",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "konvoi kendaraan tanpa lambang menunggu di gerbang."
+ },
+ {
+  "id": "PR-072",
+  "name": "Pemerasan jalur dagang oleh kartel atau perompak",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "kapal berbendera hitam memotong lajur kontainer."
+ },
+ {
+  "id": "PR-073",
+  "name": "Misi penjaga perdamaian diserang",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "kendaraan berlogo netral terbakar di jalan."
+ },
+ {
+  "id": "PR-074",
+  "name": "Skandal di misi penjaga perdamaian",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "berkas bocor di meja sidang."
+ },
+ {
+  "id": "PR-075",
+  "name": "Veto menumpulkan dewan global",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "ruang sidang, satu tangan terangkat sendirian."
+ },
+ {
+  "id": "PR-076",
+  "name": "Aliansi retak karena beban tak seimbang",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "meja bundar dengan kursi kosong."
+ },
+ {
+  "id": "PR-077",
+  "name": "Inspeksi senjata menemukan pelanggaran",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "inspektur memotret pintu baja terkunci."
+ },
+ {
+  "id": "PR-078",
+  "name": "Senjata otonom salah sasaran",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "siluet drone memindai kerumunan, kotak target salah."
+ },
+ {
+  "id": "PR-079",
+  "name": "Kawanan drone menembus pertahanan",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "awan titik hitam di langit senja; perang_front udara."
+ },
+ {
+  "id": "PR-080",
+  "name": "Virus siber global menyerang AI militer",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "peta global dengan merah menjalar lewat jaringan."
+ },
+ {
+  "id": "PR-081",
+  "name": "Pasukan robotik diretas",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "barisan robot berhenti lalu berbalik menghadap bendera sendiri."
+ },
+ {
+  "id": "PR-082",
+  "name": "Senjata energi membutakan satelit",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "sinar garis menyentuh bintang kecil yang padam."
+ },
+ {
+  "id": "PR-083",
+  "name": "Puing orbital berantai",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "cincin puing berkelip mengelilingi planet."
+ },
+ {
+  "id": "PR-084",
+  "name": "Serangan kinetik dari orbit",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "garis cahaya turun dari langit ke kota; kota_hangus."
+ },
+ {
+  "id": "PR-085",
+  "name": "Sengketa tambang asteroid",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "batu asteroid dengan dua kapal tarik."
+ },
+ {
+  "id": "PR-086",
+  "name": "Koloni antariksa menolak patron",
+  "category": "perang-diplomasi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "bendera koloni baru di kubah Mars."
+ },
+ {
+  "id": "PRF-01",
+  "name": "Keluarga Pertempuran penentu",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga pertempuran)",
+  "family": true,
+  "cakupan": "provinsi",
+  "visual": "perang_front dengan kilatan lokal."
+ },
+ {
+  "id": "PRF-02",
+  "name": "Keluarga Insiden perbatasan",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga insiden)",
+  "family": true,
+  "cakupan": "regional",
+  "visual": "patok dan kilatan di kabut."
+ },
+ {
+  "id": "PRF-03",
+  "name": "Keluarga Insiden udara dan laut",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga insiden)",
+  "family": true,
+  "cakupan": "regional",
+  "visual": "dua kapal dekat, buih tabrakan."
+ },
+ {
+  "id": "PRF-04",
+  "name": "Keluarga Krisis suplai front",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga logistik)",
+  "family": true,
+  "cakupan": "provinsi",
+  "visual": "jaringan suplai merah, truk berhenti."
+ },
+ {
+  "id": "PRF-05",
+  "name": "Keluarga Kegagalan peralatan dan kualitas",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga kualitas D-117)",
+  "family": true,
+  "cakupan": "negara",
+  "visual": "bengkel dan bar_stok merah."
+ },
+ {
+  "id": "PRF-06",
+  "name": "Keluarga Moral dan ketidakpatuhan",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga moral)",
+  "family": true,
+  "cakupan": "negara",
+  "visual": "barak dengan bendera diturunkan."
+ },
+ {
+  "id": "PRF-07",
+  "name": "Keluarga Pengungsi dan krisis kemanusiaan",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga pengungsi)",
+  "family": true,
+  "cakupan": "regional",
+  "visual": "migrasi_massal."
+ },
+ {
+  "id": "PRF-08",
+  "name": "Keluarga Pemulihan pasca-kerusakan",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga rekonstruksi)",
+  "family": true,
+  "cakupan": "provinsi",
+  "visual": "kota_hangus memudar."
+ },
+ {
+  "id": "PRF-09",
+  "name": "Keluarga Skandal intelijen",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga spionase)",
+  "family": true,
+  "cakupan": "regional",
+  "visual": "dokumen di meja."
+ },
+ {
+  "id": "PRF-10",
+  "name": "Keluarga Operasi siber",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga siber)",
+  "family": true,
+  "cakupan": "negara",
+  "visual": "garis data putus."
+ },
+ {
+  "id": "PRF-11",
+  "name": "Keluarga Sanksi dan efek samping",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga sanksi)",
+  "family": true,
+  "cakupan": "regional",
+  "visual": "gudang menumpuk."
+ },
+ {
+  "id": "PRF-12",
+  "name": "Keluarga Perang proksi lepas kendali",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga proksi)",
+  "family": true,
+  "cakupan": "regional",
+  "visual": "boneka tali putus."
+ },
+ {
+  "id": "PRF-13",
+  "name": "Keluarga Aksi non-negara",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga non-negara)",
+  "family": true,
+  "cakupan": "regional",
+  "visual": "stasiun malam."
+ },
+ {
+  "id": "PRF-14",
+  "name": "Keluarga Krisis penangkalan",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga nuklir)",
+  "family": true,
+  "cakupan": "global",
+  "visual": "nuklir_serangan jenis bayangan."
+ },
+ {
+  "id": "PRF-15",
+  "name": "Keluarga Proliferasi dan teknologi dwiguna",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga proliferasi)",
+  "family": true,
+  "cakupan": "global",
+  "visual": "peti berlabel palsu."
+ },
+ {
+  "id": "PRF-16",
+  "name": "Keluarga Pelaksanaan syarat damai",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga syarat damai)",
+  "family": true,
+  "cakupan": "regional",
+  "visual": "peti emas tertahan."
+ },
+ {
+  "id": "PRF-17",
+  "name": "Keluarga Krisis organisasi internasional",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga organisasi)",
+  "family": true,
+  "cakupan": "global",
+  "visual": "ruang sidang."
+ },
+ {
+  "id": "PRF-18",
+  "name": "Keluarga Krisis pendudukan",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga pendudukan)",
+  "family": true,
+  "cakupan": "provinsi",
+  "visual": "kota diduduki."
+ },
+ {
+  "id": "PRF-19",
+  "name": "Keluarga Insiden AI militer",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga AI militer)",
+  "family": true,
+  "cakupan": "regional",
+  "visual": "kotak target salah."
+ },
+ {
+  "id": "PRF-20",
+  "name": "Keluarga Insiden orbital",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga orbital)",
+  "family": true,
+  "cakupan": "global",
+  "visual": "cincin puing."
+ },
+ {
+  "id": "PRF-21",
+  "name": "Keluarga Perlombaan senjata",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga perlombaan)",
+  "family": true,
+  "cakupan": "regional",
+  "visual": "grafik anggaran."
+ },
+ {
+  "id": "PRF-22",
+  "name": "Keluarga Beban pascaperang dan veteran",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga pascaperang)",
+  "family": true,
+  "cakupan": "negara",
+  "visual": "barisan veteran."
+ },
+ {
+  "id": "PRF-23",
+  "name": "Keluarga Sengketa sumber daya lintas batas",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga sumber daya)",
+  "family": true,
+  "cakupan": "regional",
+  "visual": "sungai menyusut."
+ },
+ {
+  "id": "PRF-24",
+  "name": "Keluarga Krisis kepungan dan blokade",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga kepungan)",
+  "family": true,
+  "cakupan": "provinsi",
+  "visual": "kota di tengah api unggun."
+ },
+ {
+  "id": "PRF-25",
+  "name": "Keluarga Keretakan wilayah jauh dan koloni",
+  "category": "perang-diplomasi",
+  "jenis": "procedural (keluarga koloni)",
+  "family": true,
+  "cakupan": "global",
+  "visual": "kubah koloni."
+ },
+ {
+  "id": "EK-001",
+  "name": "Mogok pelabuhan utama",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "derek berhenti, kapal menumpuk di dermaga"
+ },
+ {
+  "id": "EK-002",
+  "name": "Mogok tambang",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "kereta tambang kosong, lampu helm berjajar di gerbang"
+ },
+ {
+  "id": "EK-003",
+  "name": "Pemadaman berantai jaringan listrik provinsi",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "kota gelap kecuali satu blok"
+ },
+ {
+  "id": "EK-004",
+  "name": "Penemuan ladang minyak atau gas baru",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "menara bor menyala di cakrawala"
+ },
+ {
+  "id": "EK-005",
+  "name": "Kota tambang kehabisan cadangan",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "menara pengangkat berkarat, jendela rumah menutup"
+ },
+ {
+  "id": "EK-006",
+  "name": "Gelembung properti kota pecah",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "gedung setengah jadi dengan derek diam, papan \"dijual\""
+ },
+ {
+  "id": "EK-007",
+  "name": "Insiden pembangkit nuklir sipil",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "kubah reaktor berasap, sirene"
+ },
+ {
+  "id": "EK-008",
+  "name": "Ledakan kilang atau pabrik kimia",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "bola api di balik tangki, asap hitam"
+ },
+ {
+  "id": "EK-009",
+  "name": "Bendungan atau tanggul besar gagal",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "tembok air menjebol lembah"
+ },
+ {
+  "id": "EK-010",
+  "name": "Pusat data menguras air provinsi kering",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "menara pendingin berembun di samping sawah retak"
+ },
+ {
+  "id": "EK-011",
+  "name": "Kota pabrik tutup karena pabrik lampu mati",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "lini perakitan tanpa orang, hanya lengan robot"
+ },
+ {
+  "id": "EK-012",
+  "name": "Kawasan ekonomi khusus lesu atau melonjak",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "dermaga berkontainer, cerobong rapi"
+ },
+ {
+  "id": "EK-013",
+  "name": "Gagal panen lokal dan lumbung kosong",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "ladang kuning layu, karung kosong"
+ },
+ {
+  "id": "EK-014",
+  "name": "Kebocoran laboratorium biotek",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "pintu laboratorium bertanda bahaya hayati"
+ },
+ {
+  "id": "EK-015",
+  "name": "Pelabuhan lumpuh serangan siber",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "layar kontrol merah, derek membeku"
+ },
+ {
+  "id": "EK-016",
+  "name": "Kerusuhan harga bahan bakar kota",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "antrean di SPBU, ban terbakar"
+ },
+ {
+  "id": "EK-017",
+  "name": "Pencemaran tailing tambang tanah jarang",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "sungai merah pekat di bawah tambang"
+ },
+ {
+  "id": "EK-018",
+  "name": "Klaster teknologi menarik talenta",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "menara kaca dan laboratorium malam"
+ },
+ {
+  "id": "EK-019",
+  "name": "Megaproyek membengkak dan molor",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "kerangka jembatan terputus di tengah sungai"
+ },
+ {
+  "id": "EK-020",
+  "name": "Polusi udara industri dan protes kota",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "kabut cokelat di atas cerobong"
+ },
+ {
+  "id": "EK-021",
+  "name": "Krisis utang negara",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "grafik bunga menukik, gerbang bank tertutup"
+ },
+ {
+  "id": "EK-022",
+  "name": "Kepercayaan mata uang runtuh",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "lembaran uang menyusut, papan kurs merah"
+ },
+ {
+  "id": "EK-023",
+  "name": "Lonjakan inflasi",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "troli dengan label harga berganti cepat"
+ },
+ {
+  "id": "EK-024",
+  "name": "Deflasi dan stagnasi",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "etalase kosong, label harga turun"
+ },
+ {
+  "id": "EK-025",
+  "name": "Krisis perbankan (penarikan dana massal)",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "antrean di bank, pintu tertutup"
+ },
+ {
+  "id": "EK-026",
+  "name": "Pelarian modal",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "koper uang melintasi perbatasan"
+ },
+ {
+  "id": "EK-027",
+  "name": "Skandal penghindaran pajak elite",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "dokumen bocor beterbangan, kapal pesiar"
+ },
+ {
+  "id": "EK-028",
+  "name": "Ledakan harga komoditas",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kilang menyala emas, uang naik"
+ },
+ {
+  "id": "EK-029",
+  "name": "Harga komoditas anjlok",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "grafik menukik di depan menara bor berhenti"
+ },
+ {
+  "id": "EK-030",
+  "name": "Mogok umum sektor energi",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "pipa dan turbin berhenti, spanduk pekerja"
+ },
+ {
+  "id": "EK-031",
+  "name": "Pencabutan subsidi memicu protes nasional",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "harga di pompa berganti, massa berbaris"
+ },
+ {
+  "id": "EK-032",
+  "name": "Gelembung aset nasional pecah",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "grafik naik tajam lalu pecah seperti balon"
+ },
+ {
+  "id": "EK-033",
+  "name": "Kelangkaan cip menjatuhkan produksi",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "lini mobil menunggu satu keping cip"
+ },
+ {
+  "id": "EK-034",
+  "name": "Embargo cip menghentikan program AI",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "rak server separuh kosong, peti cip berhenti di perbatasan"
+ },
+ {
+  "id": "EK-035",
+  "name": "Brain drain peneliti",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "koper ilmuwan di bandara, laboratorium kosong"
+ },
+ {
+  "id": "EK-036",
+  "name": "Brain gain: peneliti asing membanjir",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "antrean imigrasi dengan koper alat laboratorium"
+ },
+ {
+  "id": "EK-037",
+  "name": "Pencurian teknologi terbongkar",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "berkas digital berpindah antar layar, stempel \"terbongkar\""
+ },
+ {
+  "id": "EK-038",
+  "name": "Sengketa lisensi dan paten",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "dokumen paten bercap, mesin berlabel ganda"
+ },
+ {
+  "id": "EK-039",
+  "name": "Guncangan otomatisasi: PHK massal",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "robot mengangkat kotak sementara pekerja melepas topi"
+ },
+ {
+  "id": "EK-040",
+  "name": "Protes pekerja kantor tergantikan AI",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "meja kantor dengan layar hidup tanpa orang"
+ },
+ {
+  "id": "EK-041",
+  "name": "Lonjakan harga listrik akibat pusat data",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "meteran listrik melonjak, server bersinar jauh"
+ },
+ {
+  "id": "EK-042",
+  "name": "Jatuh pasar kilat: AI trading",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "grafik jatuh vertikal dalam detik, lampu merah"
+ },
+ {
+  "id": "EK-043",
+  "name": "Keputusan aneh AI pemerintah",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "layar kebijakan dengan hasil aneh, warga bingung"
+ },
+ {
+  "id": "EK-044",
+  "name": "Insiden AI tak terkendali",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kaca pecah di ruang kontrol, kode mengalir merah"
+ },
+ {
+  "id": "EK-045",
+  "name": "Riset gelap terbongkar",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "dokumen rahasia terbakar, lampu merah laboratorium"
+ },
+ {
+  "id": "EK-046",
+  "name": "Terobosan riset mendadak",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "tabung laboratorium bersinar, grafik naik"
+ },
+ {
+  "id": "EK-047",
+  "name": "Jalan buntu riset",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "papan tulis penuh coretan lalu dihapus"
+ },
+ {
+  "id": "EK-048",
+  "name": "Defisit struktural penuaan",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kursi roda dan bangku sekolah kosong"
+ },
+ {
+  "id": "EK-049",
+  "name": "Penyakit komoditas: ekspor lain mati",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "pabrik tekstil menutup di bawah menara bor"
+ },
+ {
+  "id": "EK-050",
+  "name": "Dana kekayaan negara jadi rebutan",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "brankas penuh dengan banyak tangan"
+ },
+ {
+  "id": "EK-051",
+  "name": "Megaproyek landmark rampung",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "peresmian dengan lampu dan kembang api"
+ },
+ {
+  "id": "EK-052",
+  "name": "Kartel yang kita ikuti mulai pecah",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "gelas minyak terisi bergantian, jabat tangan retak"
+ },
+ {
+  "id": "EK-053",
+  "name": "Perang tarif memukul eksportir",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "peti kontainer bercap tarif bertumpuk"
+ },
+ {
+  "id": "EK-054",
+  "name": "Satu pemasok kritis memutus pasokan",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "pipa dengan katup tertutup, kapal menunggu"
+ },
+ {
+  "id": "EK-055",
+  "name": "Cadangan menipis dan penjatahan",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "rak kosong, antrean kupon"
+ },
+ {
+  "id": "EK-056",
+  "name": "Ketimpangan ekstrem memicu gerakan redistribusi",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "menara kaca vs tenda pinggir kota"
+ },
+ {
+  "id": "EK-057",
+  "name": "Perusahaan strategis di ambang bangkrut",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "gerbang pabrik berantai, pekerja di luar"
+ },
+ {
+  "id": "EK-058",
+  "name": "Hiperinflasi",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "gerobak uang untuk sepotong roti"
+ },
+ {
+  "id": "EK-059",
+  "name": "Biaya hidup mencekik",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "dompet menyusut di depan keranjang"
+ },
+ {
+  "id": "EK-060",
+  "name": "Serangan siber ke sektor keuangan",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "layar bank dikunci merah, kode berjatuhan"
+ },
+ {
+  "id": "EK-061",
+  "name": "Kelangkaan air untuk industri dan kota",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "waduk kering, tanah retak"
+ },
+ {
+  "id": "EK-062",
+  "name": "Gelombang investasi asing deras",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "truk dan derek baru di lahan kosong"
+ },
+ {
+  "id": "EK-063",
+  "name": "Penularan krisis keuangan regional",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "domino negara-negara jatuh berurutan"
+ },
+ {
+  "id": "EK-064",
+  "name": "Blok dagang retak",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "peta kawasan dengan blok berupa puzzle retak, bendera tiap negara tercabut"
+ },
+ {
+  "id": "EK-065",
+  "name": "Jalur pelayaran vital tersumbat",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "kapal raksasa melintang menyumbat terusan"
+ },
+ {
+  "id": "EK-066",
+  "name": "Pipa gas diputus atau disabotase",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "pipa putus menyemburkan api di tengah salju"
+ },
+ {
+  "id": "EK-067",
+  "name": "Sengketa air sungai lintas negara",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "sungai bercabang dengan bendungan di hulu dan sawah kering di hilir"
+ },
+ {
+  "id": "EK-068",
+  "name": "Perlombaan subsidi fab regional",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "kota-kota berlomba membangun menara fab"
+ },
+ {
+  "id": "EK-069",
+  "name": "Kartel regional pecah karena anggota menyimpang",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "kartel digambarkan cincin yang membesar lalu putus"
+ },
+ {
+  "id": "EK-070",
+  "name": "Dumping murah dari raksasa industri",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "gelombang kontainer membanjiri dermaga, pabrik lokal berhenti"
+ },
+ {
+  "id": "EK-071",
+  "name": "Spiral perang tarif regional",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "tembok tarif bersusun naik di perbatasan"
+ },
+ {
+  "id": "EK-072",
+  "name": "Blackout lintas negara",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "kota-kota menggelap seperti domino di peta malam"
+ },
+ {
+  "id": "EK-073",
+  "name": "Krisis finansial global",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "bursa dunia berurutan memerah, peta bola dunia berdenyut"
+ },
+ {
+  "id": "EK-074",
+  "name": "Guncangan harga minyak",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "pompa bensin dengan angka berlari, kapal tanker berputar balik"
+ },
+ {
+  "id": "EK-075",
+  "name": "Kelangkaan cip global",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "rak kosong di toko elektronik, jalur cip dunia putus di satu titik"
+ },
+ {
+  "id": "EK-076",
+  "name": "Fusi komersial: minyak mendadak tak berharga",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "menara bor tak menyala di depan bola plasma biru"
+ },
+ {
+  "id": "EK-077",
+  "name": "Utang dunia menumpuk: krisis berantai",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "tumpukan koin menjulang menutup peta"
+ },
+ {
+  "id": "EK-078",
+  "name": "Badai matahari melumpuhkan jaringan",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "lidah api matahari dan aurora memutih"
+ },
+ {
+  "id": "EK-079",
+  "name": "Virus siber global",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "peta dunia dengan titik merah menyebar seperti jamur"
+ },
+ {
+  "id": "EK-080",
+  "name": "Insiden AI global",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "peta dunia dengan simpul AI yang berdenyut sinkron lalu padam"
+ },
+ {
+  "id": "EK-081",
+  "name": "Gagal panen global",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "ladang kuning di seluruh dunia, lumbung kosong"
+ },
+ {
+  "id": "EK-082",
+  "name": "Runtuhnya perikanan laut",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "jaring kosong, tulang ikan"
+ },
+ {
+  "id": "EK-083",
+  "name": "Kelangkaan mineral strategis",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "kapal tambang dan peta mineral dengan titik-titik terbatas"
+ },
+ {
+  "id": "EK-084",
+  "name": "Demam aset digital global",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "koin emas berputar di atas peta lalu retak"
+ },
+ {
+  "id": "EK-085",
+  "name": "Musim dingin riset",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "laboratorium diselimuti salju, lampu satu per satu padam"
+ },
+ {
+  "id": "EK-086",
+  "name": "Perlombaan AI mengunci",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "dua piramida cip saling meninggi"
+ },
+ {
+  "id": "EK-087",
+  "name": "Demam emas asteroid",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "asteroid ditarik pengepung, harga mineral jatuh"
+ },
+ {
+  "id": "EK-088",
+  "name": "Puing orbital melumpuhkan lalu lintas antariksa",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "awan puing melingkar mengelilingi bumi"
+ },
+ {
+  "id": "EK-089",
+  "name": "Koloni tak swasembada",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kubah koloni dengan lampu redup dan kapal pasokan terlambat"
+ },
+ {
+  "id": "EK-090",
+  "name": "Helium-3 melonjak: energi bulan",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "gelas helium di atas cakrawala Bulan"
+ },
+ {
+  "id": "EK-091",
+  "name": "Sengketa hak tambang antariksa",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "dua kapal tambang berlomba ke satu asteroid"
+ },
+ {
+  "id": "EK-092",
+  "name": "Elevator antariksa gagal",
+  "category": "ekonomi-teknologi",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kabel raksasa terputus melengkung ke langit"
+ },
+ {
+  "id": "EKF-01",
+  "name": "Keluarga Gejolak harga komoditas",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara/global",
+  "visual": "(1) Boom nikel karena baterai: eksportir nikel menikmati, pengimpor industri baterai menanggung biaya · (2) Anjlok gandum setelah panen melimpah: petani rugi, kelas kota diuntungkan · (3) Lonjakan litium saat kendaraan listrik meluas: pemasok mengatur ekspor · (4) Jatuh harga uranium karena reaktor "
+ },
+ {
+  "id": "EKF-02",
+  "name": "Keluarga Mogok sektor kunci",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi/negara",
+  "visual": "(1) Mogok kereta barang saat musim panen: pangan dan dagang tertahan · (2) Mogok teknisi fab cip: kelangkaan cip lokal · (3) Mogok kru tanker saat harga energi tinggi · (4) Mogok operator pusat data karena beban kerja: komputasi terganggu · (5) Mogok pelaut: jalur pelayaran tertahan"
+ },
+ {
+  "id": "EKF-03",
+  "name": "Keluarga Kegagalan infrastruktur",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi",
+  "visual": "(1) Jembatan utama retak: rute logistik terputus · (2) Jaringan listrik provinsi gagal saat gelombang panas · (3) Pipa air kota pecah beruntun · (4) Kabel laut terputus jangkar: dagang digital turun · (5) Terowongan kereta cepat banjir"
+ },
+ {
+  "id": "EKF-04",
+  "name": "Keluarga Penemuan dan deplesi sumber daya",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi",
+  "visual": "(1) Cadangan gas dasar laut ditemukan · (2) Tambang tembaga tua menyusut: kota tambang terancam · (3) Ladang litium dalam garam ditemukan di provinsi kering · (4) Akuifer purba ditemukan · (5) Asteroid kaya logam ditemukan dalam jangkauan (E4)"
+ },
+ {
+  "id": "EKF-05",
+  "name": "Keluarga Krisis keuangan negara",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara",
+  "visual": "(1) Kejutan impor energi memicu defisit dan krisis kurs · (2) Penuaan memukul pensiun, kreditur menaikkan bunga · (3) Bank daerah gagal dan menular ke bank nasional · (4) Inflasi dan tak percaya mata uang · (5) Utang valuta asing sulit dilunasi"
+ },
+ {
+  "id": "EKF-06",
+  "name": "Keluarga Perang dagang dan tekanan ekonomi",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara/regional",
+  "visual": "(1) Tarif baja memukul industri hilir negara kita · (2) Larangan ekspor cip memukul program AI (EK-034 versi lain) · (3) Embargo pangan memicu harga lokal naik · (4) Sanksi energi memutus pasokan regional · (5) Larangan ekspor tanah jarang menekan produsen baterai"
+ },
+ {
+  "id": "EKF-07",
+  "name": "Keluarga Gangguan rantai pasok",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "regional/global",
+  "visual": "(1) Selat vital ditutup konflik: harga energi regional naik · (2) Fab terbesar kena gempa: kelangkaan cip · (3) Satu pelabuhan hub diretas · (4) Kilang pupuk berhenti: panen musim depan turun · (5) Satelit navigasi komersial padam: logistik kacau"
+ },
+ {
+  "id": "EKF-08",
+  "name": "Keluarga Penularan keuangan regional",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "regional",
+  "visual": "(1) Default satu negara menjalar ke kreditur regional · (2) Bank besar gagal, simpul bank antarnegara · (3) Mata uang tetangga jatuh, ekspor kita kalah saing · (4) Gelembung properti di satu negara menarik modal regional"
+ },
+ {
+  "id": "EKF-09",
+  "name": "Keluarga Guncangan otomatisasi",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara",
+  "visual": "(1) Truk otonom menggantikan sopir antarkota · (2) AI layanan hukum menggantikan staf paralegal · (3) Robot panen mengosongkan buruh musiman · (4) AI diagnosa menekan pendapatan teknisi laboratorium · (5) Pabrik lampu mati menutup kota pabrik"
+ },
+ {
+  "id": "EKF-10",
+  "name": "Keluarga Strain pusat data dan energi",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi/negara",
+  "visual": "(1) Pusat data menaikkan harga listrik provinsi · (2) Pusat data menguras air tanah di wilayah kering · (3) Pusat data berbahan fosil menaikkan CO₂ nasional · (4) Pemadaman bergilir saat pelatihan model besar · (5) Pusat data menarik pembangkit nuklir kecil dan protes warga"
+ },
+ {
+  "id": "EKF-11",
+  "name": "Keluarga Kecelakaan teknologi",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi",
+  "visual": "(1) Reaktor modular kecil bocor di wilayah terpencil · (2) Tangki hidrogen meledak di pelabuhan · (3) Geoengineering surya terputus mendadak: lonjakan suhu lokal · (4) Biolab kehilangan sampel · (5) Pabrik sel menumpahkan kultur ke sungai"
+ },
+ {
+  "id": "EKF-12",
+  "name": "Keluarga Insiden AI",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara/global",
+  "visual": "(1) AI logistik mengalihkan pasokan salah dan menimbulkan kelangkaan · (2) AI penetapan harga membuat kartel diam-diam · (3) AI energi mengabaikan batas demi efisiensi · (4) AI pemerintah memangkas layanan sesuai tujuan sempit · (5) Agen otonom menimbun cip"
+ },
+ {
+  "id": "EKF-13",
+  "name": "Keluarga Terobosan dan jalan buntu riset",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara",
+  "visual": "(1) Terobosan baterai padat memangkas biaya penyimpanan · (2) Jalan buntu perovskit: kestabilan gagal · (3) Penemuan sampingan di material: komposit baru · (4) Terobosan penambangan otonom · (5) Jalan buntu fusi kurungan inersia"
+ },
+ {
+  "id": "EKF-14",
+  "name": "Keluarga Perebutan talenta",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara/regional",
+  "visual": "(1) Peneliti AI pindah ke negara berpusat data · (2) Dokter spesialis pergi setelah krisis · (3) Insinyur energi tertarik pembangunan reaktor tetangga · (4) Ilmuwan eksil membanjiri negara stabil · (5) Mahasiswa tak pulang setelah beasiswa"
+ },
+ {
+  "id": "EKF-15",
+  "name": "Keluarga Spionase dan sengketa kekayaan intelektual",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara",
+  "visual": "(1) Cetak biru baterai bocor dari laboratorium · (2) Desain mesin dicuri pemasok · (3) Model AI dicuri lewat peretasan · (4) Peneliti ganda tertangkap · (5) Lisensi dipakai tanpa izin"
+ },
+ {
+  "id": "EKF-16",
+  "name": "Keluarga Transisi energi dan aset terdampar",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara/global",
+  "visual": "(1) Pembangkit batubara pensiun sebelum umur: tambang tutup · (2) Kilang minyak tua kehilangan pelanggan · (3) Gas jadi jembatan, lalu ditinggalkan · (4) Hidrogen hijau murah memukul impor gas · (5) Fusi murah membuat pembangkit fisi baru tak laku"
+ },
+ {
+  "id": "EKF-17",
+  "name": "Keluarga Megaproyek",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi/negara",
+  "visual": "(1) Bendungan raksasa membengkak karena tanah labil · (2) Kereta cepat lintas provinsi dengan tarif tak terjangkau · (3) Kota mandiri berpenghuni sedikit · (4) Terowongan bawah laut menarik dagang · (5) Menara landmark jadi simbol protes"
+ },
+ {
+  "id": "EKF-18",
+  "name": "Keluarga Gelembung aset dan koreksi",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara",
+  "visual": "(1) Gelembung properti di kota pelabuhan · (2) Gelembung saham AI saat model baru mengecewakan · (3) Gelembung aset digital lalu pecah · (4) Gelembung lahan pertanian karena krisis pangan · (5) Gelembung hak tambang antariksa"
+ },
+ {
+  "id": "EKF-19",
+  "name": "Keluarga Skandal fiskal dan korupsi ekonomi",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara",
+  "visual": "(1) Dana bantuan bencana dibocorkan · (2) Kontrak infrastruktur disuap · (3) BUMN energi dipakai kroni · (4) Rekening luar negeri elite terbongkar · (5) Subsidi dipalsukan"
+ },
+ {
+  "id": "EKF-20",
+  "name": "Keluarga Kerusakan lingkungan industri",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi",
+  "visual": "(1) Limbah pabrik menutup perikanan sungai · (2) Debu tambang merusak lahan padi · (3) Pembuangan panas pusat data menaikkan suhu sungai · (4) Plastik laut menutup pantai wisata · (5) Kultur pabrik sel mencemari akuifer"
+ },
+ {
+  "id": "EKF-21",
+  "name": "Keluarga Ekonomi antariksa: ledakan dan keruntuhan",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara/global",
+  "visual": "(1) Boom pabrik orbital menekan manufaktur bumi · (2) Jatuhnya harga platinum karena tambang asteroid · (3) Wisata orbital meledak lalu runtuh setelah kecelakaan · (4) Logistik bulan jenuh · (5) Pasar air es antariksa melonjak"
+ },
+ {
+  "id": "EKF-22",
+  "name": "Keluarga Koloni dan ketergantungan pasokan",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara",
+  "visual": "(1) Pangkalan Bulan kekurangan suku cadang · (2) Koloni Mars dengan panen pertanian gagal · (3) Pabrik orbital tutup karena utang · (4) Koloni menuntut kemerdekaan ekonomi · (5) Koloni menemukan cadangan air dan menaikkan harga"
+ },
+ {
+  "id": "EKF-23",
+  "name": "Keluarga Teknologi eksotis: peluang dan bahaya",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara/global",
+  "visual": "(1) Uji medan terpadu menimbulkan anomali di provinsi pengujian · (2) Pikiran sintetis menuntut hak: kebijakan ekonomi tenaga kerja · (3) Perakit unsur mengguncang harga mineral · (4) Sinyal antarbintang menggeser prioritas riset · (5) Kapal generasi mengunci sumber daya negara"
+ },
+ {
+  "id": "EKF-24",
+  "name": "Keluarga Pecahnya kartel dan blok ekonomi",
+  "category": "ekonomi-teknologi",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "regional",
+  "visual": "(1) Kartel energi pecah karena anggota menjual di bawah kuota · (2) Blok dagang kehilangan anggota akibat tarif · (3) Kartel mineral tersaingi tambang antariksa · (4) Serikat mata uang goyah saat satu anggota default"
+ },
+ {
+  "id": "AL-001",
+  "name": "Gempa darat besar",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "gempa_tsunami: tanah retak, bangunan runtuh, kota provinsi bertanda puing"
+ },
+ {
+  "id": "AL-002",
+  "name": "Tsunami pesisir",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "gempa_tsunami: air surut lalu gelombang menyapu garis pantai, garam menandai lahan"
+ },
+ {
+  "id": "AL-003",
+  "name": "Letusan gunung berapi",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "letusan_merapi: kolom abu naik, awan menutup provinsi, tanah menggelap lalu menghijau"
+ },
+ {
+  "id": "AL-004",
+  "name": "Longsor besar",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Tanah meluncur menutup jalan, rumah miring"
+ },
+ {
+  "id": "AL-005",
+  "name": "Banjir bandang",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "banjir_naik_muka_laut: air cokelat naik di lembah"
+ },
+ {
+  "id": "AL-006",
+  "name": "Banjir sungai musiman meluas",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Sungai meluap melewati garis tanggul"
+ },
+ {
+  "id": "AL-007",
+  "name": "Badai/topan pantai",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Pusaran awan mendekat, atap beterbangan"
+ },
+ {
+  "id": "AL-008",
+  "name": "Kekeringan provinsi",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "kekeringan_gagal_panen: ladang retak, sungai menyempit"
+ },
+ {
+  "id": "AL-009",
+  "name": "Kebakaran hutan provinsi",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "kebakaran_hutan: garis api, asap menutup, hutan menghitam"
+ },
+ {
+  "id": "AL-010",
+  "name": "Gelombang panas kota",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Matahari putih, aspal bergetar, ikon termometer"
+ },
+ {
+  "id": "AL-011",
+  "name": "Tumpahan bahan beracun",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Genangan warna ganjil menyebar di sungai"
+ },
+ {
+  "id": "AL-012",
+  "name": "Bendungan jebol",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Dinding air runtuh melintasi lembah"
+ },
+ {
+  "id": "AL-013",
+  "name": "Kebocoran reaktor lokal",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Awan hijau samar, penanda radiasi menyebar"
+ },
+ {
+  "id": "AL-014",
+  "name": "Wabah air kotor (kolera)",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "pandemi: bintik penyakit menyebar di peta lokal"
+ },
+ {
+  "id": "AL-015",
+  "name": "Epidemi di kamp pengungsi",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Tenda padat, ikon tanda silang"
+ },
+ {
+  "id": "AL-016",
+  "name": "Rumah sakit kewalahan",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Antrean panjang, ikon palang merah"
+ },
+ {
+  "id": "AL-017",
+  "name": "Penurunan tanah kota pesisir",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "banjir_naik_muka_laut: jalan kota perlahan di bawah pasang"
+ },
+ {
+  "id": "AL-018",
+  "name": "Banjir rob kota pesisir",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "banjir_naik_muka_laut: garis air menenggelamkan blok kota"
+ },
+ {
+  "id": "AL-019",
+  "name": "Salinisasi lahan sawah",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Kerak putih di petak sawah"
+ },
+ {
+  "id": "AL-020",
+  "name": "Wabah belalang",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Awan serangga menutup ladang"
+ },
+ {
+  "id": "AL-021",
+  "name": "Badai debu dan penggurunan",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Dinding cokelat menutup horizon"
+ },
+ {
+  "id": "AL-022",
+  "name": "Pencemaran sungai oleh tambang",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Sungai berubah warna di hilir"
+ },
+ {
+  "id": "AL-023",
+  "name": "Semburan gas dan lumpur",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Lumpur menggenangi desa"
+ },
+ {
+  "id": "AL-024",
+  "name": "Gagal panen nasional",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kekeringan_gagal_panen: ladang menguning gagal"
+ },
+ {
+  "id": "AL-025",
+  "name": "Kelaparan",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Antrean panjang, ikon mangkuk kosong"
+ },
+ {
+  "id": "AL-026",
+  "name": "Gagal monsun",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Awan tak turun, sungai surut"
+ },
+ {
+  "id": "AL-027",
+  "name": "Banjir sungai raksasa",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "banjir_naik_muka_laut: sungai melebar menelan dataran"
+ },
+ {
+  "id": "AL-028",
+  "name": "Kabut asap kota besar",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Langit kelabu, kota samar"
+ },
+ {
+  "id": "AL-029",
+  "name": "Keruntuhan sistem kesehatan",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Rumah sakit kosong obat, lampu padam"
+ },
+ {
+  "id": "AL-030",
+  "name": "Gelombang kuman kebal obat",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Kuman hijau di kaca preparat"
+ },
+ {
+  "id": "AL-031",
+  "name": "Penolakan vaksin dan wabah campak",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Ikon jarum dan peta wabah"
+ },
+ {
+  "id": "AL-032",
+  "name": "Perikanan nasional runtuh",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Jaring kosong, ikon ikan merah"
+ },
+ {
+  "id": "AL-033",
+  "name": "Gelombang panas nasional dan listrik padam",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Peta nasional bergantian padam lampu"
+ },
+ {
+  "id": "AL-034",
+  "name": "Asap kebakaran hutan nasional",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kebakaran_hutan: asap menyeberang perbatasan"
+ },
+ {
+  "id": "AL-035",
+  "name": "Waduk surut dan PLTA lumpuh",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Waduk menghitam di tepinya"
+ },
+ {
+  "id": "AL-036",
+  "name": "Provinsi radiasi pasca-nuklir",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "aftermath/kota_hangus: puing dan lingkaran penanda radiasi"
+ },
+ {
+  "id": "AL-037",
+  "name": "Pengungsi iklim dalam negeri",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Garis orang bergerak ke pusat kota"
+ },
+ {
+  "id": "AL-038",
+  "name": "Rekonstruksi pasca bencana",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "aftermath: puing berganti kerangka bangunan baru"
+ },
+ {
+  "id": "AL-039",
+  "name": "Restorasi ekosistem nasional",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Tunas tumbuh di lahan hangus, hijau kembali"
+ },
+ {
+  "id": "AL-040",
+  "name": "Badai matahari melumpuhkan jaringan listrik",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Lampu kota padam bergelombang"
+ },
+ {
+  "id": "AL-041",
+  "name": "Pencemaran tanah dan makanan",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Titik kuning di lahan"
+ },
+ {
+  "id": "AL-042",
+  "name": "Hilangnya penyerbuk",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Bunga tanpa lebah"
+ },
+ {
+  "id": "AL-043",
+  "name": "Wabah penyakit ternak (zoonosis)",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Kandang kosong, ikon virus"
+ },
+ {
+  "id": "AL-044",
+  "name": "Krisis sampah dan mikroplastik",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Pantai penuh sampah"
+ },
+ {
+  "id": "AL-045",
+  "name": "Beban penyakit kronis",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Garis grafik beban naik"
+ },
+ {
+  "id": "AL-046",
+  "name": "Air tanah habis",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Sumur kering, ikon tetes"
+ },
+ {
+  "id": "AL-047",
+  "name": "Negara pulau terancam tenggelam",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Pulau menyusut jadi garis"
+ },
+ {
+  "id": "AL-048",
+  "name": "Gletser menyusut, hulu sungai kering",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Gletser menyempit di puncak"
+ },
+ {
+  "id": "AL-049",
+  "name": "Asap lintas batas",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "kebakaran_hutan: asap melintasi perbatasan"
+ },
+ {
+  "id": "AL-050",
+  "name": "Sengketa air sungai lintas batas",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "Sungai dibelah garis perbatasan"
+ },
+ {
+  "id": "AL-051",
+  "name": "Gelombang pengungsi iklim",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "Panah migrasi melintasi perbatasan"
+ },
+ {
+  "id": "AL-052",
+  "name": "Epidemi regional",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "pandemi: bintik penyakit menyebar di peta regional"
+ },
+ {
+  "id": "AL-053",
+  "name": "Tsunami lintas samudra",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "gempa_tsunami: gelombang melintasi laut"
+ },
+ {
+  "id": "AL-054",
+  "name": "Mega-kekeringan regional",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "Peta menguning di satu wilayah"
+ },
+ {
+  "id": "AL-055",
+  "name": "Kebakaran hutan raksasa lintas negara",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "kebakaran_hutan: garis api melintasi banyak provinsi"
+ },
+ {
+  "id": "AL-056",
+  "name": "Pemutihan karang dan perikanan regional",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "Karang pucat berganti putih"
+ },
+ {
+  "id": "AL-057",
+  "name": "Badai tropis lintas negara",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "Spiral awan melintasi peta"
+ },
+ {
+  "id": "AL-058",
+  "name": "Abu vulkanik menutup lalu lintas udara",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "letusan_merapi: awan abu menyebar sampai peta regional"
+ },
+ {
+  "id": "AL-059",
+  "name": "Pakta restorasi regional",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "Garis hijau menyambung beberapa negara"
+ },
+ {
+  "id": "AL-060",
+  "name": "Vaksin regional tak efektif",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "Jarum patah di peta"
+ },
+ {
+  "id": "AL-061",
+  "name": "Supervolcano",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "letusan_merapi: kaldera raksasa, langit menggelap"
+ },
+ {
+  "id": "AL-062",
+  "name": "Asteroid",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "Titik cahaya tumbuh di langit, kawah di peta"
+ },
+ {
+  "id": "AL-063",
+  "name": "Badai matahari global",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "Aurora merah, satelit berkedip padam"
+ },
+ {
+  "id": "AL-064",
+  "name": "Pandemi global",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "pandemi: titik infeksi menyebar dari hub dagang"
+ },
+ {
+  "id": "AL-065",
+  "name": "Lapisan es runtuh",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "banjir_naik_muka_laut: garis pantai melompat ke dalam"
+ },
+ {
+  "id": "AL-066",
+  "name": "Musim dingin nuklir",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "Langit kelabu, salju di wilayah tropis"
+ },
+ {
+  "id": "AL-067",
+  "name": "Runtuhnya laut dan perikanan global",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "Laut berubah dari biru ke abu"
+ },
+ {
+  "id": "AL-068",
+  "name": "Gagal panen global",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "kekeringan_gagal_panen: peta dunia menguning"
+ },
+ {
+  "id": "AL-069",
+  "name": "Pandemi buatan",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "Tabung lab retak, titik infeksi menyebar"
+ },
+ {
+  "id": "AL-070",
+  "name": "Resistansi antibiotik global",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "Piringan petri dipenuhi koloni kuman"
+ },
+ {
+  "id": "AL-071",
+  "name": "Titik kritis hutan hujan atau arus laut",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "Hutan menguning, pola arus berbelok"
+ },
+ {
+  "id": "AL-072",
+  "name": "Geoengineering berbalik",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "Cerobong penyebar aerosol di langit"
+ },
+ {
+  "id": "AL-073",
+  "name": "Dekompresi habitat luar bumi",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Kubah retak, udara putih keluar"
+ },
+ {
+  "id": "AL-074",
+  "name": "Badai radiasi di koloni",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Aurora oranye melengkung, ikon radiasi"
+ },
+ {
+  "id": "AL-075",
+  "name": "Daur ulang habitat gagal",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Pipa berkarat, tetes air"
+ },
+ {
+  "id": "AL-076",
+  "name": "Epidemi di habitat tertutup",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "Modul terpisah, titik hijau menyebar"
+ },
+ {
+  "id": "AL-077",
+  "name": "Puing orbit berantai",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "Awan titik mengorbit"
+ },
+ {
+  "id": "AL-078",
+  "name": "Beban penyakit megakota",
+  "category": "alam-kesehatan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "Gedung menjulang, kabut hijau"
+ },
+ {
+  "id": "ALF-01",
+  "name": "Keluarga Gempa",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi, regional (guncangan susulan)",
+  "visual": "gempa_tsunami (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-02",
+  "name": "Keluarga Tsunami",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi, regional",
+  "visual": "gempa_tsunami (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-03",
+  "name": "Keluarga Letusan gunung berapi",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi, regional, global (sangat langka)",
+  "visual": "letusan_merapi (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-04",
+  "name": "Keluarga Badai dan topan",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi, regional",
+  "visual": "banjir_naik_muka_laut (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-05",
+  "name": "Keluarga Banjir dan muka laut",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi, negara",
+  "visual": "banjir_naik_muka_laut (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-06",
+  "name": "Keluarga Kekeringan",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi, negara, regional",
+  "visual": "kekeringan_gagal_panen (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-07",
+  "name": "Keluarga Gelombang panas",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi, negara",
+  "visual": "kekeringan_gagal_panen (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-08",
+  "name": "Keluarga Kebakaran hutan dan lahan",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi, negara, regional",
+  "visual": "kebakaran_hutan (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-09",
+  "name": "Keluarga Gagal panen dan kelaparan",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara, regional, global",
+  "visual": "kekeringan_gagal_panen (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-10",
+  "name": "Keluarga Krisis air",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi, negara, regional",
+  "visual": "kekeringan_gagal_panen (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-11",
+  "name": "Keluarga Runtuhnya perikanan dan ekosistem laut",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara, regional, global",
+  "visual": "kekeringan_gagal_panen (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-12",
+  "name": "Keluarga Pencemaran dan tumpahan",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi, negara",
+  "visual": "kebakaran_hutan (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-13",
+  "name": "Keluarga Titik kritis iklim",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "regional, global",
+  "visual": "banjir_naik_muka_laut (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-14",
+  "name": "Keluarga Pandemi procedural",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara, regional, global",
+  "visual": "pandemi (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-15",
+  "name": "Keluarga Resistansi antibiotik",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara, global",
+  "visual": "pandemi (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-16",
+  "name": "Keluarga Pandemi buatan (bioteknologi)",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara, global",
+  "visual": "pandemi (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-17",
+  "name": "Keluarga Epidemi di kamp pengungsi",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi, regional",
+  "visual": "pandemi (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-18",
+  "name": "Keluarga Keruntuhan sistem kesehatan",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi, negara",
+  "visual": "pandemi (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-19",
+  "name": "Keluarga Penyakit radiasi dan dampak nuklir",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi, negara, regional",
+  "visual": "aftermath/kota_hangus (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-20",
+  "name": "Keluarga Pemulihan dan rekonstruksi",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi, negara",
+  "visual": "aftermath (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-21",
+  "name": "Keluarga Restorasi ekosistem",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi, negara, regional",
+  "visual": "kebakaran_hutan (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-22",
+  "name": "Keluarga Bahaya habitat luar bumi",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi (koloni)",
+  "visual": "gempa_tsunami (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-23",
+  "name": "Keluarga Badai surya dan bahaya antariksa",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara, global, koloni",
+  "visual": "aftermath (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-24",
+  "name": "Keluarga Penyakit tanaman dan ternak",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "provinsi, negara, regional",
+  "visual": "kekeringan_gagal_panen (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "ALF-25",
+  "name": "Keluarga Pengungsian akibat lingkungan",
+  "category": "alam-kesehatan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "negara, regional",
+  "visual": "aftermath (animasi pop-up SVG disesuaikan slot)"
+ },
+ {
+  "id": "SO-001",
+  "name": "Dapur Menipis",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "keranjang belanja di SVG berisi makin sedikit"
+ },
+ {
+  "id": "SO-002",
+  "name": "Musim Tanpa Bayi",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "ayunan bayi kosong bergoyang pelan"
+ },
+ {
+  "id": "SO-003",
+  "name": "Gelombang Pensiun",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kursi taman bertambah, bangku kerja berkurang"
+ },
+ {
+  "id": "SO-004",
+  "name": "Ledakan Layanan Lansia",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "lampu rumah perawatan menyala satu per satu"
+ },
+ {
+  "id": "SO-005",
+  "name": "Kota Penuh Anak Muda",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "lautan topi muda menunggu di gerbang pabrik"
+ },
+ {
+  "id": "SO-006",
+  "name": "Panen Kesehatan",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "denyut jantung berubah jadi akar tanaman"
+ },
+ {
+  "id": "SO-007",
+  "name": "Jurang Kekayaan",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "dua timbangan tidak seimbang, gedung tinggi vs gubuk"
+ },
+ {
+  "id": "SO-008",
+  "name": "Pasar Gelap Melebar",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "lorong pasar bayangan, lampu berkedip"
+ },
+ {
+  "id": "SO-009",
+  "name": "Banjir Kabar Palsu",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "gelembung berita pecah, satu per satu menampilkan wajah kosong"
+ },
+ {
+  "id": "SO-010",
+  "name": "Penyakit Gaya Hidup",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "piring dan jam kerja kusut"
+ },
+ {
+  "id": "SO-011",
+  "name": "Kota Tak Aman",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "lampu jalan kota padam sebagian"
+ },
+ {
+  "id": "SO-012",
+  "name": "Kelas Menengah Gelisah",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "koper di ambang pintu rumah"
+ },
+ {
+  "id": "SO-013",
+  "name": "Dompet Politik Kosong",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kantong koin mengempis lalu terisi"
+ },
+ {
+  "id": "SO-014",
+  "name": "Agenda Pemimpin di Persimpangan",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "peta jalan bercabang di meja"
+ },
+ {
+  "id": "SO-015",
+  "name": "Pemimpin Berkarakter Korup",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "tangan menyelip amplop di bawah meja"
+ },
+ {
+  "id": "SO-016",
+  "name": "Elite Meminta Imbalan",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "pintu kaca gedung bisnis tertutup, kunci emas"
+ },
+ {
+  "id": "SO-017",
+  "name": "Militer Menuntut Gengsi",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "lencana berkarat"
+ },
+ {
+  "id": "SO-018",
+  "name": "Birokrasi Menggemuk",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "tumpukan map jadi bukit"
+ },
+ {
+  "id": "SO-019",
+  "name": "Tarik Ulur Arah Negara",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "pendulum bergerak di atas peta"
+ },
+ {
+  "id": "SO-020",
+  "name": "Era Penasihat Digital",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "lampu hologram duduk di kursi penasihat"
+ },
+ {
+  "id": "SO-021",
+  "name": "Utang Menggerogoti Anggaran",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "rantai bergemerincing mengikat koin"
+ },
+ {
+  "id": "SO-022",
+  "name": "Beban Kebijakan Mahal",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "palu kebijakan mengetuk meja berat"
+ },
+ {
+  "id": "SO-023",
+  "name": "Kepercayaan Publik Hancur",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "jendela kaca retak di gedung negara"
+ },
+ {
+  "id": "SO-024",
+  "name": "Reformasi Pajak Menjadi Kebutuhan",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kertas pajak berubah jadi kisi tertata"
+ },
+ {
+  "id": "SO-025",
+  "name": "Bahasa Lama Memudar",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "huruf kuno memudar jadi kabut"
+ },
+ {
+  "id": "SO-026",
+  "name": "Kebangkitan Identitas Regional",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "bendera daerah baru berkibar"
+ },
+ {
+  "id": "SO-027",
+  "name": "Perbedaan Iman, Satu Kota",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "dua atap rumah ibadah dengan bayangan menyilang"
+ },
+ {
+  "id": "SO-028",
+  "name": "Kebijakan Etis Memecah Hati",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "heliks DNA berpendar di antara dua lilin"
+ },
+ {
+  "id": "SO-029",
+  "name": "Tradisi Dipasarkan",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "topeng tradisional bersinar di etalase"
+ },
+ {
+  "id": "SO-030",
+  "name": "Gelombang Kebangkitan Budaya Populer",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "gelombang warna menyebar antar negara"
+ },
+ {
+  "id": "SO-031",
+  "name": "Arus Keluar Tenaga Muda",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "perahu dan pesawat kertas meninggalkan peta"
+ },
+ {
+  "id": "SO-032",
+  "name": "Pintu Perbatasan Menyempit",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "gerbang perbatasan dengan lampu hijau/kuning/merah"
+ },
+ {
+  "id": "SO-033",
+  "name": "Bakat Datang Karena Peluang",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kereta bakat membawa koper laboratorium"
+ },
+ {
+  "id": "SO-034",
+  "name": "Keluarnya Para Pakar",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "burung-burung ilmu terbang keluar sangkar"
+ },
+ {
+  "id": "SO-035",
+  "name": "Pengungsi di Gerbang",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "barisan lampu kecil bergerak di jalan malam"
+ },
+ {
+  "id": "SO-036",
+  "name": "Tahun Pengungsi Menetap",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "tenda berubah jadi rumah bata berlahan"
+ },
+ {
+  "id": "SO-037",
+  "name": "Sekolah Tak Terjangkau",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "bangku kelas diisi cahaya"
+ },
+ {
+  "id": "SO-038",
+  "name": "Kekurangan Peneliti",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "laboratorium dengan satu meja menyala"
+ },
+ {
+  "id": "SO-039",
+  "name": "Ijazah Melimpah, Pekerjaan Sedikit",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "topi toga menumpuk di lorong kantor"
+ },
+ {
+  "id": "SO-040",
+  "name": "Kelas Tanpa Dinding",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "jendela layar terbuka di desa terpencil"
+ },
+ {
+  "id": "SO-041",
+  "name": "Kota Terlalu Sesak",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "menara apartemen bertambah lantai"
+ },
+ {
+  "id": "SO-042",
+  "name": "Pemukiman Tak Berizin",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "atap seng membentuk lautan"
+ },
+ {
+  "id": "SO-043",
+  "name": "Lahirnya Megakota",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "kota menggembung seperti jamur cahaya"
+ },
+ {
+  "id": "SO-044",
+  "name": "Kota Pantai Tenggelam",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "air perlahan naik di jendela lantai bawah"
+ },
+ {
+  "id": "SO-045",
+  "name": "Desa Tinggal Kenangan",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "rumah desa ditumbuhi tanaman"
+ },
+ {
+  "id": "SO-046",
+  "name": "Gelombang Gagasan Baru",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "gelombang warna merambat antar peta"
+ },
+ {
+  "id": "SO-047",
+  "name": "Dua Kubu Tak Bicara",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "dua tangga terpisah jurang"
+ },
+ {
+  "id": "SO-048",
+  "name": "Skandal Proyek Raksasa",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "gedung setengah jadi dengan retak berlapis emas"
+ },
+ {
+  "id": "SO-049",
+  "name": "Dokumen Bocor",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kertas bertebaran menerbangi kota"
+ },
+ {
+  "id": "SO-050",
+  "name": "Kartel Menguasai Pasar Lokal",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "bayangan topi menutupi peta provinsi"
+ },
+ {
+  "id": "SO-051",
+  "name": "Penolakan Teknologi",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "roda gigi dan tangan saling dorong"
+ },
+ {
+  "id": "SO-052",
+  "name": "Pemimpin Jatuh Sakit",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "lampu kerja di kantor redup"
+ },
+ {
+  "id": "SO-053",
+  "name": "Pemimpin Wafat Mendadak",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "bendera setengah tiang pelan"
+ },
+ {
+  "id": "SO-054",
+  "name": "Wajah Baru, Sifat Baru",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kunci berpindah tangan"
+ },
+ {
+  "id": "SO-055",
+  "name": "Agenda Terwujud",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kembang api kecil di atas peta"
+ },
+ {
+  "id": "SO-056",
+  "name": "Agenda Gagal",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kertas rencana robek perlahan"
+ },
+ {
+  "id": "SO-057",
+  "name": "Provinsi dalam Daftar Risiko",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "retakan merambat di atas satu provinsi"
+ },
+ {
+  "id": "SO-058",
+  "name": "Seruan Pemisahan",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "bendera daerah baru dikibarkan di bukit"
+ },
+ {
+  "id": "SO-059",
+  "name": "Negara Baru Lahir",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "bendera baru terbit di peta"
+ },
+ {
+  "id": "SO-060",
+  "name": "Pecahnya Pasukan",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "bendera robek dua"
+ },
+ {
+  "id": "SO-061",
+  "name": "Negara di Ujung Tanduk",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "menara pecah di langit abu"
+ },
+ {
+  "id": "SO-062",
+  "name": "Setelah Badai",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "tunas tumbuh dari retakan beton"
+ },
+ {
+  "id": "SO-063",
+  "name": "Megaproyek Selesai, Pilih Rancangan",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "tiga siluet landmark berpendar, pilih satu"
+ },
+ {
+  "id": "SO-064",
+  "name": "Hari Bangsa",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "lampion naik di langit kota"
+ },
+ {
+  "id": "SO-065",
+  "name": "Warisan Era",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "halaman buku sejarah terbalik"
+ },
+ {
+  "id": "SO-066",
+  "name": "Situs Warisan Terdaftar",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "situs tua dalam kubah cahaya"
+ },
+ {
+  "id": "SO-067",
+  "name": "Pekerjaan yang Menghilang",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kerah pekerja kosong bergantung"
+ },
+ {
+  "id": "SO-068",
+  "name": "Makna Tanpa Kerja",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "kursi kosong di taman cerah"
+ },
+ {
+  "id": "SO-069",
+  "name": "Penasihat AI Menolak Perintah",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "lampu hologram menggeleng"
+ },
+ {
+  "id": "SO-070",
+  "name": "Terapi Penuaan Pertama",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "jam pasir berputar lambat"
+ },
+ {
+  "id": "SO-071",
+  "name": "Generasi Tua Tak Pensiun",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "dua generasi di satu tangga"
+ },
+ {
+  "id": "SO-072",
+  "name": "Tubuh yang Ditingkatkan",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "siluet manusia dengan garis sirkuit bercahaya"
+ },
+ {
+  "id": "SO-073",
+  "name": "Dua Kelas Manusia",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "dua tangga dengan lampu berbeda"
+ },
+ {
+  "id": "SO-074",
+  "name": "Pikiran Digital Pertama",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "kepala siluet dengan jaringan cahaya"
+ },
+ {
+  "id": "SO-075",
+  "name": "Hak Pikiran Digital",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "pintu digital terbuka di perpustakaan"
+ },
+ {
+  "id": "SO-076",
+  "name": "Pekerja Digital Berserikat",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "negara",
+  "visual": "pekerja manusia dan hologram bersebelahan"
+ },
+ {
+  "id": "SO-077",
+  "name": "Koloni Pertama Berdiri",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "kubah kecil di permukaan bulan"
+ },
+ {
+  "id": "SO-078",
+  "name": "Koloni Menuntut Otonomi",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "garis kabel menegang antara bumi dan koloni"
+ },
+ {
+  "id": "SO-079",
+  "name": "Koloni Menjadi Negara",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "bendera baru di bawah langit hitam"
+ },
+ {
+  "id": "SO-080",
+  "name": "Budaya Antariksa",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "regional",
+  "visual": "lukisan kubah koloni bergambar bintang"
+ },
+ {
+  "id": "SO-081",
+  "name": "Negara Menyatu, Bangsa Menyusut",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "peta bergabung seperti kepingan puzzle"
+ },
+ {
+  "id": "SO-082",
+  "name": "Kota Tak Berpenghuni Biologis",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "provinsi",
+  "visual": "lampu kota menyala tanpa siluet manusia"
+ },
+ {
+  "id": "SO-083",
+  "name": "Melewati 2500",
+  "category": "sosial-politik-masadepan",
+  "jenis": "tetap",
+  "family": false,
+  "cakupan": "global",
+  "visual": "matahari terbit atas buku sejarah"
+ },
+ {
+  "id": "SOF-01",
+  "name": "Keluarga Kebutuhan Pokok Terjepit",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Beras Mahal di Provinsi Barat; (2) Tarif Listrik Menggerus Rumah Tangga; (3) Air Bersih Jadi Barang Langka; (4) Sewa Hunian Menelan Gaji."
+ },
+ {
+  "id": "SOF-02",
+  "name": "Keluarga Tekanan Demografi",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Sekolah Ditutup di Provinsi Tua; (2) Kekurangan Perawat Lansia; (3) Generasi Muda Meledak di Pinggiran Kota; (4) Pekerja Tersisa di Sektor Rentan."
+ },
+ {
+  "id": "SOF-03",
+  "name": "Keluarga Skandal Korupsi",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Pengadaan Alat Kesehatan Dimark-up; (2) Izin Tambang Dijual; (3) Dana Bencana Dialihkan; (4) Proyek Jembatan Setengah Jadi."
+ },
+ {
+  "id": "SOF-04",
+  "name": "Keluarga Agenda & Modal Politik",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Swasembada Terhadang Kekeringan; (2) Industrialisasi Menabrak Pekerja; (3) Modernisasi Militer Memakan Pendidikan; (4) Agenda Hijau Menahan Investasi."
+ },
+ {
+  "id": "SOF-05",
+  "name": "Keluarga Kepercayaan Kelompok",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Pekerja Menuntut Upah Layak; (2) Menengah Menolak Pajak Baru; (3) Elite Menahan Modal; (4) Militer Menuntut Perlengkapan."
+ },
+ {
+  "id": "SOF-06",
+  "name": "Keluarga Gelombang Migrasi",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Petani Meninggalkan Delta Kering; (2) Teknisi Pindah ke Negara Tetangga; (3) Arus Pekerja Musiman ke Kota Pelabuhan; (4) Keluarga Pesisir Mengungsi ke Pedalaman."
+ },
+ {
+  "id": "SOF-07",
+  "name": "Keluarga Pengungsi & Penampungan",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Warga Perbatasan Berduyun; (2) Korban Banjir Internal Menumpuk; (3) Pelarian dari Negara yang Runtuh; (4) Tenaga Terdidik di Antara Pengungsi."
+ },
+ {
+  "id": "SOF-08",
+  "name": "Keluarga Kota Tumbuh",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Macet Mengunci Pusat Kota; (2) Air Kota Menipis; (3) Kawasan Kumuh di Tepi Rel; (4) Kota Satelit Kehabisan Layanan."
+ },
+ {
+  "id": "SOF-09",
+  "name": "Keluarga Pendidikan & SDM",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Kampus Penuh, Laboratorium Kosong; (2) Guru Pindah ke Sektor Swasta; (3) Lulusan Teknik Menganggur; (4) Peneliti Muda Pergi Luar Negeri."
+ },
+ {
+  "id": "SOF-10",
+  "name": "Keluarga Ideologi & Opini",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Seruan Pajak Lebih Adil; (2) Gerakan Kembali ke Akar; (3) Gelombang Sikap Anti-otomasi; (4) Gagasan Kebebasan Digital Menyebar."
+ },
+ {
+  "id": "SOF-11",
+  "name": "Keluarga Identitas & Budaya",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Festival Panen Kehilangan Peserta; (2) Dialek Kota Menyatu dengan Pendatang; (3) Kerajinan Lokal Diekspor; (4) Lagu Daerah Menjadi Lagu Nasional."
+ },
+ {
+  "id": "SOF-12",
+  "name": "Keluarga Pemimpin",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Pemimpin Kelelahan di Tengah Krisis; (2) Pemimpin Populer Menahan Reformasi; (3) Pemimpin Hawkish Menghadapi Tetangga; (4) Pemimpin Ekonom Dihadang Utang."
+ },
+ {
+  "id": "SOF-13",
+  "name": "Keluarga Peringatan Separatisme",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Provinsi Pegunungan Menimbang Jarak; (2) Delta Menuntut Bagian Pendapatan; (3) Pulau Terluar Mengabaikan Pusat; (4) Kota Dagang Mencari Aturan Sendiri."
+ },
+ {
+  "id": "SOF-14",
+  "name": "Keluarga Pascakrisis & Pemulihan",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Kota Dipulihkan Setelah Konflik; (2) Utang Dijadwal Ulang; (3) Kepercayaan Pelan-pelan Pulih; (4) Provinsi Kembali Berproduksi."
+ },
+ {
+  "id": "SOF-15",
+  "name": "Keluarga Landmark & Perayaan",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Menara Gerbang Kota Baru; (2) Pusat Riset Terpadu; (3) Taman Raya Bangsa; (4) Jembatan Pemersatu Provinsi."
+ },
+ {
+  "id": "SOF-16",
+  "name": "Keluarga Masyarakat AI",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Logistik Tanpa Sopir; (2) Layanan Hukum Otomatis; (3) Penasihat Kota Mengatur Anggaran; (4) Pabrik Tanpa Lampu."
+ },
+ {
+  "id": "SOF-17",
+  "name": "Keluarga Perpanjangan Usia & Kesehatan Baru",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Terapi Regenerasi Sendi; (2) Skrining Genetik Massal; (3) Obat Penunda Penuaan Pertama; (4) Rumah Sakit Otonom Menyebar."
+ },
+ {
+  "id": "SOF-18",
+  "name": "Keluarga Augmentasi & Rekayasa",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Implan Pendengaran Murah; (2) Perangkat Kognitif Premium; (3) Rangka Luar untuk Pekerja Berat; (4) Penyuntingan Gen Penyakit Bawaan."
+ },
+ {
+  "id": "SOF-19",
+  "name": "Keluarga Pikiran Digital",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Arsip Pikiran Almarhum Menuntut Warisan; (2) Pekerja Salinan di Pusat Data; (3) Pikiran Digital Menolak Dimatikan; (4) Perwakilan Digital dalam Dewan Kota."
+ },
+ {
+  "id": "SOF-20",
+  "name": "Keluarga Koloni Antariksa",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Pasokan Oksigen Terputus; (2) Koloni Menuntut Bagian Hasil Tambang; (3) Latensi Merusak Keputusan; (4) Generasi Pertama Lahir di Kubah."
+ },
+ {
+  "id": "SOF-21",
+  "name": "Keluarga Pergeseran Era",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Persimpangan Era Energi; (2) Pascanasional Menunggu; (3) Era Koloni Dimulai; (4) Tujuan Era Dievaluasi."
+ },
+ {
+  "id": "SOF-22",
+  "name": "Keluarga Warisan & Peringkat",
+  "category": "sosial-politik-masadepan",
+  "jenis": "procedural",
+  "family": true,
+  "cakupan": "",
+  "visual": "(1) Dekade Emas Diakui; (2) Era Adidaya Memudar; (3) Bab Baru Dalam Kronik; (4) Peringkat Naik Satu Tangga."
+ }
+]

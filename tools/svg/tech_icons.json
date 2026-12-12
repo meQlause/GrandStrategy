@@ -1,0 +1,278 @@
+{
+  "layout": {
+    "size": 96,
+    "pips": {
+      "x": 10,
+      "y0": 17,
+      "dy": 8,
+      "r": 2.6
+    },
+    "glyph": {
+      "cx": 50,
+      "cy": 35,
+      "scale": 0.92
+    },
+    "motif": {
+      "cx": 79,
+      "cy": 17,
+      "r": 11
+    },
+    "divider": {
+      "y": 64,
+      "x0": 8,
+      "x1": 88
+    },
+    "axes": {
+      "row0": 71,
+      "dy": 8,
+      "sym_x": 7,
+      "bar_x": 20,
+      "bar_w": 68,
+      "bar_h": 3,
+      "tick_h": 5.4,
+      "max_rows": 3
+    },
+    "sheet": {
+      "cols": 12,
+      "cell_w": 132,
+      "cell_h": 186,
+      "scale": 1.25,
+      "pad": 10,
+      "label_size": 9.5
+    },
+    "card": {
+      "w": 350,
+      "h": 250,
+      "icon_scale": 1.5,
+      "col_x": 176,
+      "col_w": 158,
+      "row0": 82, "var_y": 186,
+      "row_dy": 31
+    }
+  },
+  "eras": {
+    "atlas": {
+      "page": "#e4dcc0",
+      "label": "#1f3d2b",
+      "font": "Georgia, 'Times New Roman', serif",
+      "frame": {
+        "to": "#efe8cf",
+        "mix": 0.8
+      },
+      "ink": {
+        "to": "#1f3d2b",
+        "mix": 1
+      },
+      "glyph_fill": {
+        "to": "#efe8cf",
+        "mix": 0.45
+      },
+      "frame_w": 2.4,
+      "glyph_w": 3.2,
+      "motif_w": 1.8,
+      "axis_w": 1.3,
+      "inner": 0.92,
+      "glow": 0,
+      "glow_width": 1
+    },
+    "digital": {
+      "page": "#e9eef2",
+      "label": "#18232d",
+      "font": "'Segoe UI', Arial, sans-serif",
+      "frame": {
+        "to": "#000000",
+        "mix": 0.3
+      },
+      "ink": {
+        "to": "#ffffff",
+        "mix": 1
+      },
+      "glyph_fill": {
+        "to": "#ffffff",
+        "mix": 1,
+        "alpha": 0.85
+      },
+      "frame_w": 0,
+      "glyph_w": 3.2,
+      "motif_w": 1.8,
+      "axis_w": 1.3,
+      "inner": 0,
+      "glow": 0,
+      "glow_width": 1
+    },
+    "hologram": {
+      "page": "#03090d",
+      "label": "#8fe9ff",
+      "font": "'Segoe UI Light', 'Segoe UI', sans-serif",
+      "frame": {
+        "to": "#04141a",
+        "mix": 0.9
+      },
+      "ink": {
+        "to": "#ffffff",
+        "mix": 0.4
+      },
+      "glyph_fill": {
+        "to": "#ffffff",
+        "mix": 0.4,
+        "alpha": 0.22
+      },
+      "frame_w": 1.8,
+      "glyph_w": 2.6,
+      "motif_w": 1.6,
+      "axis_w": 1.2,
+      "inner": 0,
+      "glow": 0.32,
+      "glow_width": 3
+    }
+  },
+  "frames": {
+    "chamfer": "M12 2H84L94 12V84L84 94H12L2 84V12Z",
+    "notch": "M2 2H78L94 18V94H18L2 78Z",
+    "round": "M16 2H80Q94 2 94 16V80Q94 94 80 94H16Q2 94 2 80V16Q2 2 16 2Z",
+    "bevel": "M18 2H78L94 18V94H2V18Z",
+    "arch": "M2 94V44Q2 2 48 2Q94 2 94 44V94Z"
+  },
+  "branches": {
+    "energi": {"name": "Energi", "colour": "#e0a100", "frame": "chamfer", "glyph": [["p", "M27 3L10 27H22L19 45L38 19H26Z", 1]]},
+    "transportasi": {"name": "Transportasi", "colour": "#3b7fc4", "frame": "chamfer", "glyph": [["c", 24, 24, 18], ["c", 24, 24, 4.5, 1], ["p", "M24 6V19M24 29V42M39.6 33L28 27M20 21L8.4 15M39.6 15L28 21M20 27L8.4 33"]]},
+    "komputasi_ai": {"name": "Komputasi & AI", "colour": "#7c4dcc", "frame": "notch", "glyph": [["r", 12, 12, 24, 24, 2], ["r", 19, 19, 10, 10, 1, 1], ["p", "M18 12V5M24 12V5M30 12V5M18 36V43M24 36V43M30 36V43M12 18H5M12 24H5M12 30H5M36 18H43M36 24H43M36 30H43"]]},
+    "telekom": {"name": "Telekomunikasi & internet", "colour": "#1fa0b8", "frame": "notch", "glyph": [["c", 24, 14, 3, 1], ["p", "M24 18V44M24 22L15 44M24 22L33 44M18 36H30M19 8A8 8 0 0 0 19 20M29 8A8 8 0 0 1 29 20M14 3A15 15 0 0 0 14 25M34 3A15 15 0 0 1 34 25"]]},
+    "kedokteran": {"name": "Kedokteran", "colour": "#d6455a", "frame": "round", "glyph": [["p", "M18 5H30V18H43V30H30V43H18V30H5V18H18Z", 1]]},
+    "genetika": {"name": "Genetika & biotek", "colour": "#c2479b", "frame": "round", "glyph": [["p", "M12 4C12 16 36 16 36 24C36 32 12 32 12 44M36 4C36 16 12 16 12 24C12 32 36 32 36 44M17 10H31M14 19H34M14 29H34M17 38H31"]]},
+    "industri": {"name": "Industri & material", "colour": "#7d8794", "frame": "chamfer", "glyph": [["gear", 24, 24, 20, 14.5, 8, 1], ["c", 24, 24, 6]]},
+    "pertanian": {"name": "Pertanian & pangan", "colour": "#6aa22b", "frame": "round", "glyph": [["p", "M24 12V45M24 3C21 6 21 9 24 12C27 9 27 6 24 3ZM24 20C17 20 15 14 15 10C21 10 24 14 24 20ZM24 30C17 30 15 24 15 20C21 20 24 24 24 30ZM24 40C17 40 15 34 15 30C21 30 24 34 24 40ZM24 20C31 20 33 14 33 10C27 10 24 14 24 20ZM24 30C31 30 33 24 33 20C27 20 24 24 24 30ZM24 40C31 40 33 34 33 30C27 30 24 34 24 40Z", 1]]},
+    "air_lingkungan": {"name": "Air & lingkungan", "colour": "#2a9d8f", "frame": "round", "glyph": [["p", "M24 4C24 4 10 20 10 29A14 14 0 0 0 38 29C38 20 24 4 24 4Z", 1], ["p", "M17 31A7 7 0 0 0 24 38"]]},
+    "konstruksi": {"name": "Konstruksi & kota", "colour": "#b8743a", "frame": "chamfer", "glyph": [["p", "M6 44V22H16V44M16 44V8H30V44M30 44V27H42V44M4 44H44M20 14H26M20 20H26M20 26H26M20 32H26M20 38H26"]]},
+    "militer_darat": {"name": "Militer darat", "colour": "#6b7a3a", "frame": "bevel", "glyph": [["r", 4, 32, 40, 11, 5.5, 1], ["p", "M13 32V23H30V32M30 27H46"], ["c", 11, 37.5, 2], ["c", 24, 37.5, 2], ["c", 37, 37.5, 2]]},
+    "militer_laut": {"name": "Militer laut", "colour": "#1f5f8f", "frame": "bevel", "glyph": [["c", 24, 8, 3.8], ["p", "M24 12V43M16 20H32M9 28C10 38 17 43 24 43C31 43 38 38 39 28M9 28L5.5 33M9 28L13.5 32M39 28L42.5 33M39 28L34.5 32"]]},
+    "militer_udara": {"name": "Militer udara & rudal", "colour": "#5b6fb5", "frame": "bevel", "glyph": [["p", "M24 3L28 16L44 28V33L28 29L27 38L32 42V45L24 43L16 45V42L21 38L20 29L4 33V28L20 16Z", 1]]},
+    "nuklir": {"name": "Nuklir & strategis", "colour": "#d9531e", "frame": "bevel", "glyph": [["e", 24, 24, 20, 8, 0], ["e", 24, 24, 20, 8, 60], ["e", 24, 24, 20, 8, 120], ["c", 24, 24, 4, 1]]},
+    "siber": {"name": "Siber & intelijen", "colour": "#2e8f5a", "frame": "notch", "glyph": [["p", "M3 24C10 12 38 12 45 24C38 36 10 36 3 24Z"], ["c", 24, 24, 7.5], ["c", 24, 24, 2.8, 1], ["p", "M24 6V10M24 38V42"]]},
+    "luar_angkasa": {"name": "Luar angkasa", "colour": "#3a3f9e", "frame": "arch", "glyph": [["p", "M24 3C32 10 33 22 31 33H17C15 22 16 10 24 3Z", 1], ["c", 24, 17, 3.5], ["p", "M17 27L9 38V42L17 38M31 27L39 38V42L31 38M20 37L24 45L28 37"]]},
+    "ekonomi": {"name": "Ekonomi & tata kelola", "colour": "#a8892b", "frame": "arch", "glyph": [["c", 24, 6, 2.5, 1], ["p", "M24 8V40M14 41H34M9 14H39M9 14L4 28M9 14L16 28M39 14L32 28M39 14L44 28M4 28C4 34 16 34 16 28ZM32 28C32 34 44 34 44 28Z"]]},
+    "sosial": {"name": "Sosial & pendidikan", "colour": "#c96f8a", "frame": "arch", "glyph": [["p", "M24 12C18 8 11 8 5 10V37C11 35 18 35 24 39C30 35 37 35 43 37V10C37 8 30 8 24 12ZM24 12V39M11 16C14 15 17 16 20 17M11 23C14 22 17 23 20 24M28 17C31 16 34 15 37 16M28 24C31 23 34 22 37 23"]]}
+  },
+  "motifs": {
+    "rail": [["p", "M2 14L6 2M14 14L10 2M4 10H12M3.5 6H12.5"]],
+    "road": [["p", "M5 2L2 14M11 2L14 14M8 3V5.5M8 7.5V10M8 12V14"]],
+    "sea": [["p", "M2 6C4 4 6 8 8 6C10 4 12 8 14 6M2 11C4 9 6 13 8 11C10 9 12 13 14 11"]],
+    "air": [["p", "M8 1L10 6L15 9V11L10 9.5L9.5 13L11.5 14.5V15.5L8 14.5L4.5 15.5V14.5L6.5 13L6 9.5L1 11V9L6 6Z", 1]],
+    "warhead": [["p", "M8 1C11 4 11.5 8 10.5 11H5.5C4.5 8 5 4 8 1Z", 1], ["p", "M5.5 11H10.5V14H5.5Z"]],
+    "launcher": [["p", "M2 14H14M4 14V11H12V14M8 11V2M5.5 4.5L8 2L10.5 4.5"]],
+    "defence": [["p", "M8 1.5L14 4V8C14 11.5 11 13.5 8 14.5C5 13.5 2 11.5 2 8V4Z"], ["p", "M5.5 8L7.5 10L10.5 6"]],
+    "fission": [["c", 8, 8, 2.2, 1], ["p", "M8 1.5V4.5M8 11.5V14.5M2 11.5L4.6 10M11.4 6L14 4.5M2 4.5L4.6 6M11.4 10L14 11.5"]],
+    "fusion": [["c", 5, 8, 3.2], ["c", 11, 8, 3.2], ["p", "M8 5.5V10.5"]],
+    "solar": [["c", 8, 8, 3, 1], ["p", "M8 1V3M8 13V15M1 8H3M13 8H15M3 3L4.4 4.4M11.6 11.6L13 13M3 13L4.4 11.6M11.6 4.4L13 3"]],
+    "ai": [["r", 3, 3, 10, 10, 2], ["p", "M6 6V10M8 6V10M10 6V10"]],
+    "missile": [["p", "M13 3C9 3 5 6 4 10L6 12C10 11 13 7 13 3Z", 1], ["p", "M4 10L2 13M2 13L5 12M2 13L4 11"]],
+    "flame": [["p", "M8 1.5C9 5 12.5 6 12.5 10A4.5 4.5 0 0 1 3.5 10C3.5 7.5 5 6.5 5.8 4.5C6.5 5.5 7 5.5 8 1.5Z", 1]],
+    "wind": [["p", "M2 6H10C12.5 6 12.5 2.5 10 2.5M2 10H12.5C15 10 15 13.5 12.5 13.5M2 8H7"]],
+    "hydro": [["p", "M2 2H14V4L12 14H4L2 4Z"], ["p", "M4.5 8C6 7 7 9 8.5 8C10 7 11 9 11.5 8"]],
+    "battery": [["r", 1.5, 4.5, 11, 7, 1], ["p", "M13 7V9.5M7.5 6L6 8.5H9L7.5 11"]],
+    "grid": [["p", "M8 1L4 15M8 1L12 15M5 6H11M4.5 10H11.5M5 6L11.5 10M11 6L4.5 10"]],
+    "drone": [["c", 8, 8, 1.8, 1], ["c", 3, 3, 2], ["c", 13, 3, 2], ["c", 3, 13, 2], ["c", 13, 13, 2], ["p", "M6.8 6.8L4.4 4.4M9.2 6.8L11.6 4.4M6.8 9.2L4.4 11.6M9.2 9.2L11.6 11.6"]],
+    "chip": [["r", 4, 4, 8, 8, 1], ["p", "M6.5 4V1.5M9.5 4V1.5M6.5 12V14.5M9.5 12V14.5M4 6.5H1.5M4 9.5H1.5M12 6.5H14.5M12 9.5H14.5"]],
+    "cloud": [["p", "M4.5 12.5A3 3 0 0 1 4.3 6.6A4 4 0 0 1 12 6A3.3 3.3 0 0 1 12 12.5Z"]],
+    "db": [["p", "M3 4C3 2 13 2 13 4V12C13 14 3 14 3 12ZM3 4C3 6 13 6 13 4M3 8C3 10 13 10 13 8"]],
+    "satellite": [["r", 1, 5, 4, 6, 0.5], ["r", 11, 5, 4, 6, 0.5], ["r", 6, 6, 4, 4, 0.5, 1], ["p", "M5 8H6M10 8H11"]],
+    "signal": [["c", 8, 12, 1.6, 1], ["p", "M4.5 8.5A5 5 0 0 1 11.5 8.5M2 6A8.5 8.5 0 0 1 14 6"]],
+    "screen": [["r", 2, 3, 12, 8, 1], ["p", "M6 14H10M8 11V14"]],
+    "pin": [["p", "M8 14C8 14 3 9 3 6A5 5 0 0 1 13 6C13 9 8 14 8 14Z"], ["c", 8, 6, 1.8]],
+    "pill": [["p", "M5 12.5A3 3 0 0 1 2.8 7.8L7.8 2.8A3 3 0 0 1 13.2 8.2L8.2 13.2A3 3 0 0 1 5 12.5ZM5.5 5.5L10.5 10.5"]],
+    "pulse": [["p", "M1 8H4.5L6.5 3L9.5 13L11.5 8H15"]],
+    "cell": [["c", 8, 8, 6], ["c", 6, 6.5, 1.4, 1], ["c", 10, 9.5, 1.1, 1]],
+    "arm": [["p", "M3 14H8M5.5 14V9L8.5 5.5L12 8"], ["c", 12, 8, 1.4, 1]],
+    "cube": [["p", "M8 1.5L14 4.8V11.2L8 14.5L2 11.2V4.8ZM8 8V14.5M2 4.8L8 8L14 4.8"]],
+    "pick": [["p", "M3 4C6 1.5 10 1.5 13 4M8 3V14M3 4L4 6M13 4L12 6"]],
+    "flask": [["p", "M6 1.5H10M7 1.5V6L3 13.5C2.7 14.3 3.3 15 4 15H12C12.7 15 13.3 14.3 13 13.5L9 6V1.5M5 11H11"]],
+    "sprout": [["p", "M8 14V7M8 8C8 4 5 3 2.5 3C2.5 6.5 4.5 8 8 8M8 9C8 6 11 5 13.5 5C13.5 8 11.5 9.5 8 9.5"]],
+    "fish": [["p", "M1.5 8C4 4 9 4 11.5 8C9 12 4 12 1.5 8ZM11.5 8L15 5V11Z"], ["c", 5, 7.2, 0.7, 1]],
+    "drop": [["p", "M8 2C8 2 3.5 7.5 3.5 10A4.5 4.5 0 0 0 12.5 10C12.5 7.5 8 2 8 2Z", 1]],
+    "crane": [["p", "M3 14V2L14 4.5M3 5L9 3.8M10.5 4.2V9M2 14H7"]],
+    "helmet": [["p", "M2.5 11A5.5 5.5 0 0 1 13.5 11ZM1.5 11H14.5M8 5.5V3"]],
+    "shell": [["p", "M5 15V7C5 4 7 2 8 1C9 2 11 4 11 7V15ZM5 11H11"]],
+    "beam": [["star", 8, 8, 7, 3, 4, 1]],
+    "sub": [["p", "M1.5 9C1.5 6.5 4 6 5.5 6H11C14 6 14.5 8 14.5 9C14.5 11 12 11.5 11 11.5H5C3 11.5 1.5 11 1.5 9ZM7 6V3.5H9.5M7 3.5V2"]],
+    "ship": [["p", "M2 9H14L12 13H4ZM8 9V3H11L8 9M5 9V6"]],
+    "radar": [["p", "M2.5 3.5C2.5 9 7 13.5 12.5 13.5ZM8 8.5L13.5 3M5 15H11"]],
+    "mine": [["c", 8, 8, 4, 1], ["p", "M8 1.5V4M8 12V14.5M1.5 8H4M12 8H14.5M3.4 3.4L5.2 5.2M10.8 10.8L12.6 12.6M3.4 12.6L5.2 10.8M10.8 5.2L12.6 3.4"]],
+    "lock": [["r", 3.5, 7, 9, 7, 1], ["p", "M5.5 7V5A2.5 2.5 0 0 1 10.5 5V7"], ["c", 8, 10.5, 1, 1]],
+    "person": [["c", 8, 5, 2.5], ["p", "M3 14C3 9.5 13 9.5 13 14"]],
+    "orbit": [["e", 8, 8, 7, 3, -30], ["c", 8, 8, 2.2, 1]],
+    "planet": [["c", 8, 8, 4.5], ["e", 8, 8, 7.5, 2.2, -20]],
+    "coin": [["c", 8, 8, 6], ["p", "M8 4.5V11.5M10 6C10 4.5 6 4.5 6 6.5C6 8.5 10 7.5 10 9.5C10 11.5 6 11.5 6 10"]],
+    "doc": [["p", "M3.5 1.5H10L12.5 4V14.5H3.5ZM10 1.5V4H12.5M5.5 7H10.5M5.5 9.5H10.5M5.5 12H9"]],
+    "chain": [["r", 1.5, 5.5, 7, 5, 2.5], ["r", 7.5, 5.5, 7, 5, 2.5]],
+    "cap": [["p", "M1 6L8 2.5L15 6L8 9.5ZM4 7.8V11C6 13 10 13 12 11V7.8"]]
+  },
+  "axes": {
+    "daya": [["star", 4, 4, 3.8, 1.6, 6, 1]],
+    "kecepatan": [["p", "M1 1L4 4L1 7M4 1L7 4L4 7"]],
+    "jangkauan": [["p", "M0.5 4H7.5M2.5 2L0.5 4L2.5 6M5.5 2L7.5 4L5.5 6"]],
+    "kapasitas": [["r", 1, 1, 6, 6, 0.5], ["p", "M1 4H7M4 1V7"]],
+    "biaya": [["c", 4, 4, 3.2], ["c", 4, 4, 1, 1]],
+    "keamanan": [["p", "M4 0.8L7 2V4.5C7 6 5.5 7 4 7.5C2.5 7 1 6 1 4.5V2Z"]],
+    "hasil": [["p", "M4 7V1M1.5 3.5L4 1L6.5 3.5"]],
+    "efisiensi": [["p", "M1 1.5H7M1 4H5M1 6.5H3"]],
+    "presisi": [["c", 4, 4, 2.4], ["p", "M4 0V2M4 6V8M0 4H2M6 4H8"]],
+    "ketahanan": [["p", "M4 0.8L7 4L4 7.2L1 4Z", 1]],
+    "cakupan": [["c", 2, 2, 1, 1], ["c", 6, 2, 1, 1], ["c", 2, 6, 1, 1], ["c", 6, 6, 1, 1]],
+    "privasi": [["p", "M0.5 4C2 1.8 6 1.8 7.5 4C6 6.2 2 6.2 0.5 4Z"], ["c", 4, 4, 1, 1]],
+    "risiko": [["p", "M4 1L7.3 7H0.7ZM4 3.2V5"]],
+    "umur": [["p", "M1.5 1H6.5L4 4L6.5 7H1.5L4 4Z"]],
+    "otonomi": [["gear", 4, 4, 3.6, 2.5, 6]],
+    "sosial": [["c", 4, 2.3, 1.5], ["p", "M1 7.5C1 4.5 7 4.5 7 7.5"]],
+    "ukuran": [["r", 0.8, 0.8, 6.4, 6.4, 0], ["r", 2.6, 2.6, 2.8, 2.8, 0, 1]],
+    "umum": [["c", 1.5, 4, 0.8, 1], ["c", 4, 4, 0.8, 1], ["c", 6.5, 4, 0.8, 1]]
+  },
+  "cards": [
+    {"tech": "kereta_cepat", "variant": 0},
+    {"tech": "hulu_ledak_termonuklir", "variant": 1}
+  ],
+  "axis_rules": [
+    ["keamanan|keselamatan|siber|proteksi|kebersihan", "keamanan"],
+    ["tahan|ketahanan|keandalan|stabilitas|lapis baja|resistensi|rapuh|kerentanan|kuat|kekuatan", "ketahanan"],
+    ["privasi|pengawasan|transparansi|kerahasiaan|jejak|kesenyapan|opak|visibilitas|atribusi", "privasi"],
+    ["biaya|harga|modal|investasi|lead time|stok|insentif|logistik|kompleks|kerumit|pemborosan|cadangan", "biaya"],
+    ["jangkauan|jarak|ketinggian|kedalaman|bentang|medan|jelaskan", "jangkauan"],
+    ["kecepat|laju|latensi|respons|reaksi|waktu|dorong|manuver|mobilitas|frekuensi|transisi", "kecepatan"],
+    ["efisiensi|produktivitas|efektivitas|kemanjuran|kinerja|pemulihan|fungsi", "efisiensi"],
+    ["daya|keluaran|energi|tembak|hancur|tembus|kemampuan tembus", "daya"],
+    ["kapasitas|muatan|volume|tonase|jumlah|penyimpanan|throughput|tampungan|amunisi|isi ulang|bandwidth|pasokan", "kapasitas"],
+    ["cakupan|skala|luas|lapisan|sensor|deteksi|resolusi|penyebaran|akses|pengaruh|spektrum|lebar|penduduk|kesadaran", "cakupan"],
+    ["akurasi|ketelitian|ketepatan|presisi|galat|kesalahan|fidelitas|kualitas|mutu|kemurnian|realisme|koreksi|kejelasan|keselarasan", "presisi"],
+    ["hasil|produk|tangkapan|protein|persentase|serap|penyerapan|pulih|kesuburan|panen|pembersihan|tambahan usia", "hasil"],
+    ["umur|durasi|lama|simpan|keberlanjutan|tersedia|ketersediaan", "umur"],
+    ["risiko|emisi|polusi|dampak|bias|efek|interferensi|invasif|stigma|salah|penyakit|degradasi|ketergantungan|sanksi|limbah|kebisingan|kebocoran|etika|manipulasi|kesenjangan|galat|rapuh|kerumitan", "risiko"],
+    ["otonomi|kemandirian|kebebasan|kendali|kontrol|moderasi|koordinasi|integrasi|keterpaduan|adaptasi|kemampuan|fleksibil|kustomisasi|keterbukaan|kepatuhan|tata kelola|politik|penegakan|akreditasi|kecerdasan|usabilitas", "otonomi"],
+    ["penerimaan|keadilan|legitimasi|kepercayaan|budaya|martabat|partisipasi|dukungan|keterlibatan|adopsi|status|peneliti|keterampilan|relevansi|kesehatan|pekerja|penghuni|rasa|kenyamanan|estetika|imersi|keterjangkauan|ekologi|lingkungan|awak|jenis|cakupan jenis", "sosial"],
+    ["berat|ukuran|kompak|bahan|kerapatan|kepadatan|lahan|pendinginan|suhu|medan magnet|tinggi|lapis", "ukuran"]
+  ],
+  "subline_rules": {
+    "energi": [["gas|batubara|biomassa|biogas|hidrogen|panas", "flame"], ["angin", "wind"], ["surya", "solar"], ["fisi|reaktor", "fission"], ["fusi", "fusion"], ["air|pompa", "hydro"], ["baterai|penyimpanan|beban", "battery"], ["jaringan|transmisi", "grid"]],
+    "transportasi": [["kereta|tabung|maglev", "rail"], ["jalan|bus|truk|kendaraan|mobilitas|konvoi", "road"], ["kapal|pelabuhan|terusan|kontainer", "sea"], ["pesawat|bandara|taksi udara|supersonik|hipersonik", "air"], ["gudang|drone", "drone"]],
+    "komputasi_ai": [["AI|AGI|agen|superintel|generatif|pembelajaran|visi|bahasa|rekayasa perangkat", "ai"], ["prosesor|litografi|akselerator|superkomputer|kuantum|tepi", "chip"], ["pusat data|cloud|kembaran", "cloud"], ["basis data|penyimpanan|operasi", "db"]],
+    "telekom": [["satelit|navigasi", "satellite"], ["jaringan|seluler|5G|6G|4G|Wi-Fi|kabel|serat|telepon|spektrum|nirkabel|antarplanet|darurat", "signal"], ["media|video|televisi|platform|realitas|penyaringan", "screen"]],
+    "kedokteran": [["vaksin|antibiotik|obat|imunoterapi|farmasi|terapi|sel punca", "pill"], ["layanan|darurat|kesehatan|wearable|catatan|telemedisin|pencitraan|vektor|bedah|prostetik|organ|otak", "pulse"], ["diagnosa", "ai"]],
+    "genetika": [["sel|kloning|mikrobioma|sintetis|fermentasi|biotek|protein|bioremediasi|pabrik", "cell"], ["biosekuriti|deteksi|diagnostik|drive", "defence"]],
+    "industri": [["robot|otomat|lampu mati|kolaboratif", "arm"], ["semikonduktor|mikrofabrikasi|MEMS|baterai", "chip"], ["cetak|aditif", "cube"], ["tambang|tanah jarang|mineral|logam|baja", "pick"], ["kimia|petrokimia|material|nano|komposit|daur|molekuler|magnet", "flask"]],
+    "pertanian": [["ikan|akuakultur|perikanan|laut|rumput", "fish"], ["irigasi|air", "drop"], ["robot|presisi|mekanisasi", "arm"], ["tanaman|tanah|hama|serangga|lumbung|daging|peternakan|protein|pangan|rantai", "sprout"]],
+    "air_lingkungan": [["air|desalinasi|banjir|akuifer|pipa", "drop"], ["karbon|emisi|polusi|udara|plastik", "cloud"], ["ekosistem|hutan|restorasi|laut|terumbu|bioenergi", "sprout"], ["iklim|cuaca|geoeng|pemantauan", "solar"]],
+    "konstruksi": [["metro", "rail"], ["bendungan|tanggul|banjir|drainase", "hydro"], ["jembatan|terowongan|bandara|pelabuhan", "road"], ["rangka|konstruksi|menara|pencakar|bangunan|kota|arkologi|perumahan|zona|beton", "crane"]],
+    "militer_darat": [["rudal|pertahanan|perlindungan|rompi", "defence"], ["senapan|infanteri|prajurit|eksoskeleton|pasukan", "helmet"], ["artileri|howitzer|roket|tank|kendaraan", "shell"], ["nirawak|robot|kawanan|drone", "drone"], ["energi", "beam"]],
+    "militer_laut": [["kapal selam|propulsi tanpa|nirawak", "sub"], ["rudal anti|rudal hiper", "missile"], ["pertahanan", "defence"], ["drone|otonom", "drone"], ["sonar|sensor", "radar"], ["ranjau", "mine"], ["kapal|fregat|amfibi|penjaga|siluman|armada", "ship"]],
+    "militer_udara": [["scramjet|rudal|balistik", "missile"], ["pertahanan udara", "defence"], ["UAV|drone|kawanan|loyal|tak berawak|nirawak", "drone"], ["peringatan|elektronik", "radar"], ["energi", "beam"], ["jet|helikopter|pesawat|pembom|angkut", "air"]],
+    "nuklir": [["hulu ledak", "warhead"], ["rudal balistik|kapal selam|silo|pembom|rudal jelajah|luncur", "launcher"], ["pertahanan", "defence"], ["peringatan|deteksi|pengawasan|verifikasi", "radar"]],
+    "siber": [["kripto|keamanan|pertahanan|perisai|kontra", "lock"], ["sinyal|penyadapan|spionase|satelit|intelijen sumber", "radar"], ["AI|analitik|otonom", "ai"], ["manusia|agen|wajah|biometrik|pengawasan", "person"]],
+    "luar_angkasa": [["satelit|antisatelit|penginderaan|pembersihan", "satellite"], ["roket|peluncur|propulsi", "flame"], ["stasiun|habitat|orbital|wisata", "orbit"], ["bulan|mars|asteroid|penambangan|pendarat", "planet"]],
+    "ekonomi": [["pajak|audit|kredit|perbankan|pasar|kripto|mata uang|pembayaran|fintech|perdagangan|aset", "coin"], ["identitas|e-government|statistik|sensus", "doc"], ["AI|algoritmik|model|perencanaan", "ai"], ["kontrak|rantai|arbitrase", "chain"]],
+    "sosial": [["sekolah|pendidikan|universitas|guru|kurikulum|perpustakaan|pelatihan|vokasi", "cap"], ["jaring|pensiun|pendapatan|asuransi", "coin"], ["AI|tutor|penerjemah", "ai"], ["lansia|layanan|sosial", "person"], ["daring|imersif", "screen"]]
+  },
+  "extract": {
+    "files": ["09a-katalog-teknologi.md", "09b-katalog-teknologi.md"],
+    "tier_years": 20,
+    "seed_base": 0.08,
+    "seed_step": 0.15
+  }
+}

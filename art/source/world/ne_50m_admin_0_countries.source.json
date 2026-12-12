@@ -1,0 +1,6 @@
+{
+ "dataset": "Country polygons 1:50m",
+ "provider": "Natural Earth (naturalearthdata.com), public domain, via github.com/nvkelso/natural-earth-vector geojson",
+ "licence": "Public domain (Natural Earth terms of use: no permission needed)",
+ "downloaded": "2026-12-06"
+}

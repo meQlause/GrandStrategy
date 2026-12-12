@@ -1,0 +1,221 @@
+[
+  {
+    "id": "pertanian",
+    "tier": "monthly",
+    "inputs": {},
+    "outputs": {
+      "pangan": 0.4
+    },
+    "requires": {
+      "pekerja": 1,
+      "modal": 0.01
+    },
+    "priority": 0
+  },
+  {
+    "id": "tambang",
+    "tier": "monthly",
+    "inputs": {
+      "energi": 0.2
+    },
+    "outputs": {
+      "mineral": 1
+    },
+    "requires": {
+      "pekerja": 1,
+      "modal": 0.05
+    },
+    "priority": 1
+  },
+  {
+    "id": "pembangkit",
+    "tier": "monthly",
+    "inputs": {
+      "mineral": 0.1
+    },
+    "outputs": {
+      "energi": 1.5
+    },
+    "requires": {
+      "pekerja": 1,
+      "modal": 0.05
+    },
+    "priority": 2
+  },
+  {
+    "id": "pabrik",
+    "tier": "monthly",
+    "inputs": {
+      "mineral": 0.5,
+      "energi": 0.3
+    },
+    "outputs": {
+      "barang_industri": 1
+    },
+    "requires": {
+      "pekerja": 1,
+      "modal": 0.1
+    },
+    "priority": 4
+  },
+  {
+    "id": "investasi_modal",
+    "tier": "yearly",
+    "inputs": {
+      "barang_industri": 1,
+      "uang": 10
+    },
+    "outputs": {
+      "modal": 1
+    },
+    "requires": {}
+  },
+  {
+    "id": "amunisi",
+    "tier": "monthly",
+    "inputs": {
+      "mineral": 0.6,
+      "energi": 0.3
+    },
+    "outputs": {
+      "amunisi": 1
+    },
+    "requires": {
+      "pekerja": 1,
+      "modal": 0.02
+    },
+    "priority": 5
+  },
+  {
+    "id": "bahan_bakar",
+    "tier": "monthly",
+    "inputs": {
+      "energi": 1.2
+    },
+    "outputs": {
+      "bahan_bakar": 1
+    },
+    "requires": {
+      "pekerja": 1,
+      "modal": 0.02
+    },
+    "priority": 5
+  },
+  {
+    "id": "armada",
+    "tier": "monthly",
+    "inputs": {
+      "mineral": 0.8,
+      "energi": 0.5,
+      "barang_industri": 0.2
+    },
+    "outputs": {
+      "armada": 1
+    },
+    "requires": {
+      "pekerja": 1,
+      "modal": 0.05
+    },
+    "priority": 6
+  },
+  {
+    "id": "pesawat",
+    "tier": "monthly",
+    "inputs": {
+      "mineral": 0.5,
+      "energi": 0.4,
+      "barang_industri": 0.1
+    },
+    "outputs": {
+      "pesawat": 1
+    },
+    "requires": {
+      "pekerja": 1,
+      "modal": 0.04
+    },
+    "priority": 6
+  },
+  {
+    "id": "pertahanan_udara",
+    "tier": "monthly",
+    "inputs": {
+      "mineral": 0.4,
+      "energi": 0.3,
+      "barang_industri": 0.05
+    },
+    "outputs": {
+      "pertahanan_udara": 1
+    },
+    "requires": {
+      "pekerja": 1,
+      "modal": 0.03
+    },
+    "priority": 6
+  },
+  {
+    "id": "rudal",
+    "tier": "monthly",
+    "inputs": {
+      "mineral": 0.4,
+      "energi": 0.4,
+      "barang_industri": 0.15
+    },
+    "outputs": {
+      "rudal": 1
+    },
+    "requires": {
+      "pekerja": 1,
+      "modal": 0.04
+    },
+    "priority": 6
+  },
+  {
+    "id": "hulu_ledak",
+    "tier": "monthly",
+    "inputs": {
+      "mineral": 1.2,
+      "energi": 1.5,
+      "barang_industri": 0.5
+    },
+    "outputs": {
+      "hulu_ledak": 1
+    },
+    "requires": {
+      "pekerja": 1,
+      "modal": 0.1
+    },
+    "priority": 6
+  },
+  {
+    "id": "pabrik_cip",
+    "tier": "monthly",
+    "inputs": {
+      "mineral": 0.3,
+      "energi": 0.3
+    },
+    "outputs": {
+      "cip": 1
+    },
+    "requires": {
+      "pekerja": 0.5,
+      "modal": 0.12
+    },
+    "priority": 3
+  },
+  {
+    "id": "pusat_data",
+    "tier": "monthly",
+    "inputs": {
+      "cip": 0.4,
+      "energi": 0.6
+    },
+    "outputs": {
+      "komputasi": 1
+    },
+    "requires": {
+      "pekerja": 0.4,
+      "modal": 0.1
+    },
+    "priority": 3
+  }
+]

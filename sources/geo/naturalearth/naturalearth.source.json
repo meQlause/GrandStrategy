@@ -1,0 +1,65 @@
+{
+  "name": "Natural Earth 10m vectors",
+  "provider": "Natural Earth (Nathaniel V. Kelso and contributors)",
+  "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+  "direct_url_pattern": "https://naturalearth.s3.amazonaws.com/10m_{physical|cultural}/<name>.zip",
+  "version": "5.1.1",
+  "scale": "1:10m",
+  "crs": "EPSG:4326",
+  "layers": [
+    "ne_10m_land",
+    "ne_10m_coastline",
+    "ne_10m_rivers_lake_centerlines",
+    "ne_10m_rivers_europe",
+    "ne_10m_rivers_north_america",
+    "ne_10m_lakes",
+    "ne_10m_admin_0_boundary_lines_land (reference only; 2000 borders come from art/worldmap_world/world_z0_borders_2000.json)",
+    "ne_10m_populated_places"
+  ],
+  "licence": {
+    "name": "Public domain",
+    "url": "https://www.naturalearthdata.com/about/terms-of-use/",
+    "sentence": "\"All versions of Natural Earth raster + vector map data found on this website are in the public domain. You may use the maps in any manner, including modifying the content and design\" / \"No permission is needed to use Natural Earth.\" / \"Crediting the authors is unnecessary.\"",
+    "commercial_ok": true,
+    "attribution_required": false
+  },
+  "download_date": "2026-12-10",
+  "files": [
+    {
+      "path": "raw/ne_10m_admin_0_boundary_lines_land.zip",
+      "sha256": "16ead035f539c8b6c23650c5845d86ad3556553e7456bdf9b4730210f26aacbe"
+    },
+    {
+      "path": "raw/ne_10m_coastline.zip",
+      "sha256": "bfa04cdbcbef07ef90dfca1dabb48062eca29900a113df0f389303e255484017"
+    },
+    {
+      "path": "raw/ne_10m_lakes.zip",
+      "sha256": "0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a"
+    },
+    {
+      "path": "raw/ne_10m_land.zip",
+      "sha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc"
+    },
+    {
+      "path": "raw/ne_10m_populated_places.zip",
+      "sha256": "cd149186f03d2603e0410da399b980a4357d0ac32d3a2305a49ed3dffcc41d7b"
+    },
+    {
+      "path": "raw/ne_10m_rivers_europe.zip",
+      "sha256": "c730ccb4cbe21c1f03d006de4032a0dc69ade342de941d10aa1facab59019dbf"
+    },
+    {
+      "path": "raw/ne_10m_rivers_lake_centerlines.zip",
+      "sha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38"
+    },
+    {
+      "path": "raw/ne_10m_rivers_north_america.zip",
+      "sha256": "7fbe85a2acbf1f3ef4361a16bb39677ad1ea86f888be1689f7a4caeafc7529e8"
+    }
+  ],
+  "preview": "preview.png",
+  "notes": [
+    "Extracted shapefiles in ne_10m_*/ (git-ignored); present-day borders/names, not year 2000."
+  ]
+}

@@ -1,0 +1,182 @@
+{
+ "nusantara_T1": {
+  "triangles": 1094,
+  "spec": {
+   "seed": 109,
+   "style": "nusantara",
+   "tech": 1,
+   "base": "stepped",
+   "body": "tower",
+   "crown": "orb",
+   "ornaments": [
+    "gardens"
+   ],
+   "height": 0.9994906283824118,
+   "taper": 0.4797759358310799,
+   "symmetry": 8,
+   "tiers": 2,
+   "twist": 0.5757214436204965
+  }
+ },
+ "nusantara_T2": {
+  "triangles": 2444,
+  "spec": {
+   "seed": 209,
+   "style": "nusantara",
+   "tech": 2,
+   "base": "terraced",
+   "body": "dome",
+   "crown": "beacon",
+   "ornaments": [
+    "balconies",
+    "ribs"
+   ],
+   "height": 1.1770427638051355,
+   "taper": 0.5222856052923911,
+   "symmetry": 4,
+   "tiers": 4,
+   "twist": 0.8549742763017714
+  }
+ },
+ "nusantara_T3": {
+  "triangles": 1702,
+  "spec": {
+   "seed": 309,
+   "style": "nusantara",
+   "tech": 3,
+   "base": "round",
+   "body": "dome",
+   "crown": "needle",
+   "ornaments": [
+    "gardens",
+    "ribs",
+    "balconies"
+   ],
+   "height": 1.6869206417935485,
+   "taper": 0.458371802299145,
+   "symmetry": 4,
+   "tiers": 4,
+   "twist": 0.9960042978836271
+  }
+ },
+ "modern_T1": {
+  "triangles": 126,
+  "spec": {
+   "seed": 106,
+   "style": "modern",
+   "tech": 1,
+   "base": "stepped",
+   "body": "tower",
+   "crown": "needle",
+   "ornaments": [
+    "buttresses"
+   ],
+   "height": 1.185706185250986,
+   "taper": 0.3893326883809247,
+   "symmetry": 4,
+   "tiers": 2,
+   "twist": 1.0604841450409308
+  }
+ },
+ "modern_T2": {
+  "triangles": 352,
+  "spec": {
+   "seed": 206,
+   "style": "modern",
+   "tech": 2,
+   "base": "stepped",
+   "body": "twisted",
+   "crown": "needle",
+   "ornaments": [
+    "buttresses",
+    "balconies"
+   ],
+   "height": 1.6957109023138026,
+   "taper": 0.13207753161027588,
+   "symmetry": 4,
+   "tiers": 3,
+   "twist": 1.4883830823168522
+  }
+ },
+ "modern_T3": {
+  "triangles": 678,
+  "spec": {
+   "seed": 306,
+   "style": "modern",
+   "tech": 3,
+   "base": "round",
+   "body": "twisted",
+   "crown": "needle",
+   "ornaments": [
+    "balconies",
+    "ribs",
+    "buttresses"
+   ],
+   "height": 2.0763400353656163,
+   "taper": 0.39424046946497704,
+   "symmetry": 6,
+   "tiers": 3,
+   "twist": 0.8095493072574591
+  }
+ },
+ "futuristic_T1": {
+  "triangles": 1486,
+  "spec": {
+   "seed": 110,
+   "style": "futuristic",
+   "tech": 1,
+   "base": "terraced",
+   "body": "dome",
+   "crown": "orb",
+   "ornaments": [
+    "balconies"
+   ],
+   "height": 1.3511119150673554,
+   "taper": 0.2959400431293955,
+   "symmetry": 8,
+   "tiers": 2,
+   "twist": 1.6032010581874505
+  }
+ },
+ "futuristic_T2": {
+  "triangles": 1828,
+  "spec": {
+   "seed": 210,
+   "style": "futuristic",
+   "tech": 2,
+   "base": "terraced",
+   "body": "spire",
+   "crown": "beacon",
+   "ornaments": [
+    "ribs",
+    "balconies"
+   ],
+   "height": 1.3847215200382696,
+   "taper": 0.42646995133198073,
+   "symmetry": 8,
+   "tiers": 3,
+   "twist": 2.1920005715873474
+  }
+ },
+ "futuristic_T3": {
+  "triangles": 1726,
+  "spec": {
+   "seed": 310,
+   "style": "futuristic",
+   "tech": 3,
+   "base": "round",
+   "body": "arch",
+   "crown": "orb",
+   "ornaments": [
+    "gardens",
+    "balconies",
+    "buttresses"
+   ],
+   "height": 1.8957140958138503,
+   "taper": 0.37595478039900276,
+   "symmetry": 6,
+   "tiers": 5,
+   "twist": 2.138081075523387
+  }
+ }
+}

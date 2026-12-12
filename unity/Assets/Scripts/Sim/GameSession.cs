@@ -1,0 +1,112 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using GS.Core;
+using GS.Data;
+using GS.Events;
+using GS.Sim;
+using UnityEngine;
+
+namespace GS.Unity.Sim
+{
+    public sealed class GameSession
+    {
+        private readonly Dictionary<string, CountrySnapshot> _latestByCountry =
+            new Dictionary<string, CountrySnapshot>();
+        private ContentSet _content;
+        private EventCatalog _catalog;
+
+        public Simulation Sim { get; private set; }
+        public YearSnapshotEventArgs LatestYear { get; private set; }
+        public string PlayerCountryId { get; private set; } = "idn";
+        public string SelectedCountryId { get; set; } = "idn";
+        public bool IsPaused { get; set; } = true;
+        public int SpeedLevel { get; set; } = 1;
+
+        public event Action StateChanged;
+
+        public void StartNew(string scenarioFolder, long seed, string playerCountryId) =>
+            StartFromDirectory(Path.Combine(Application.streamingAssetsPath, scenarioFolder), seed, playerCountryId);
+
+        public void StartFromDirectory(string dir, long seed, string playerCountryId)
+        {
+            _content = ContentLoader.Load(dir);
+            _catalog = EventLoader.Load(dir, _content);
+            Sim = new Simulation(_content, seed, null, _catalog);
+            PlayerCountryId = string.IsNullOrEmpty(playerCountryId) ? "idn" : playerCountryId;
+            SelectedCountryId = PlayerCountryId;
+            Sim.SetPlayerCountry(PlayerCountryId);
+            Sim.YearCompleted += OnYearCompleted;
+            Sim.RunWeeks(1);
+            StateChanged?.Invoke();
+        }
+
+        public void StepWeek() => AdvanceWeeks(1);
+
+        public void AdvanceWeeks(int weeks)
+        {
+            if (Sim == null || weeks <= 0)
+            {
+                return;
+            }
+
+            Sim.RunWeeks(weeks);
+            StateChanged?.Invoke();
+        }
+
+        public CountrySnapshot ReadCountry(string countryId) =>
+            !string.IsNullOrEmpty(countryId) && _latestByCountry.TryGetValue(countryId, out CountrySnapshot snap)
+                ? snap
+                : null;
+
+        public CauseReport Explain(string countryId, string topic) => Sim?.Explain(countryId, topic);
+
+        public string SavePath() => Path.Combine(Application.persistentDataPath, "quicksave.json");
+
+        public void QuickSave()
+        {
+            if (Sim != null)
+            {
+                SaveService.SaveToFile(Sim, SavePath());
+            }
+        }
+
+        public bool QuickLoad()
+        {
+            string path = SavePath();
+            if (_content == null || !File.Exists(path))
+            {
+                return false;
+            }
+
+            Sim = SaveService.LoadFromFile(_content, path, null, _catalog);
+            Sim.YearCompleted += OnYearCompleted;
+            PlayerCountryId = Sim.PlayerCountryId ?? PlayerCountryId;
+            SelectedCountryId = PlayerCountryId;
+            StateChanged?.Invoke();
+            return true;
+        }
+
+        public string FormattedDate()
+        {
+            if (Sim == null)
+            {
+                return "2000 M1";
+            }
+
+            TickInfo info = TickScheduler.Resolve(Sim.CurrentWeek);
+            long weekInYear = (info.Week % TickScheduler.WeeksPerYear) + 1;
+            return $"{info.Year} M{weekInYear}";
+        }
+
+        private void OnYearCompleted(object sender, YearSnapshotEventArgs args)
+        {
+            LatestYear = args;
+            _latestByCountry.Clear();
+            foreach (CountrySnapshot snap in args.Countries)
+            {
+                _latestByCountry[snap.CountryId] = snap;
+            }
+        }
+    }
+}

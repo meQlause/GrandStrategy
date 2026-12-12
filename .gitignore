@@ -1,0 +1,34 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+TestResults/
+__pycache__/
+
+# sources/geo: rasters and archives are not committed (see *.source.json)
+sources/geo/**/raw/
+sources/geo/ghsl/smod/
+sources/geo/ghsl/built_s/
+sources/geo/naturalearth/ne_10m_*/
+sources/geo/**/.dl_done
+
+# Unity generated
+unity/Library/
+unity/Temp/
+unity/Obj/
+unity/Logs/
+unity/UserSettings/
+unity/.utmp/
+unity/build/
+unity/*.csproj
+unity/*.sln
+
+# Build outputs, captures, logs (regenerable)
+out/
+*.dmp
+*.log
+
+# Large regenerable map intermediates
+art/worldmap_world/work/

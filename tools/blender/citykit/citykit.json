@@ -1,0 +1,802 @@
+{
+ "seed": 2000,
+ "palette": {
+  "wall_white": "#ECE8DE",
+  "wall_cream": "#E6D8B8",
+  "wall_ochre": "#D9B77E",
+  "wall_grey": "#BDBDB6",
+  "wall_brick": "#A9583E",
+  "wall_stone": "#CFC6B0",
+  "wall_sand": "#D8C49A",
+  "wall_pink": "#D9A88E",
+  "wall_red": "#A8352C",
+  "wall_teal": "#9FC2BC",
+  "roof_terracotta": "#B5532F",
+  "roof_orange": "#C8703A",
+  "roof_red": "#9C3A2C",
+  "roof_rust": "#8E5A3C",
+  "roof_tin": "#9DA3A6",
+  "roof_tin_blue": "#5F7D99",
+  "roof_slate": "#4F555C",
+  "roof_grey_tile": "#6E7378",
+  "roof_flat_light": "#CFCBC2",
+  "roof_flat_dark": "#8A8A86",
+  "roof_sand": "#CDB991",
+  "roof_green": "#4E7A5B",
+  "roof_brown": "#6B4A35",
+  "roof_dark": "#3E4247",
+  "glass": "#5E7F93",
+  "glass_light": "#8FB0C0",
+  "steel": "#A7ADB2",
+  "concrete": "#BDB8AE",
+  "pitch": "#4F8A4A",
+  "dome": "#3E8C6F",
+  "gold": "#D9A93A",
+  "road": "#5A5A5E",
+  "trees": {
+   "leaf": [
+    "#3F7A3A",
+    "#4F8C3F",
+    "#2F6A35",
+    "#5E9A45"
+   ],
+   "needle": [
+    "#2D5A3C",
+    "#3A6B45",
+    "#27503A"
+   ],
+   "frond": [
+    "#5C9A3E",
+    "#6BAA48"
+   ],
+   "trunk": "#5A4632",
+   "trunk_pale": "#9A8A6A"
+  },
+  "window_dark": "#3E4C59",
+  "window_blue": "#4F6C82",
+  "window_warm": "#5A554B"
+ },
+ "sizes": {
+  "small": {
+   "radius": 0.35,
+   "spacing": 0.034,
+   "districts": 2,
+   "arterials": 3,
+   "road_width": 0.011,
+   "ring": 0,
+   "falloff": 1.3,
+   "fill_floor": 0.2,
+   "wobble": 0.28,
+   "road_clear": 0.014,
+   "grid_order": 1.0,
+   "block": 4,
+   "patchiness": 0.22
+  },
+  "medium": {
+   "radius": 0.65,
+   "spacing": 0.034,
+   "districts": 4,
+   "arterials": 5,
+   "road_width": 0.013,
+   "ring": 0,
+   "falloff": 1.5,
+   "fill_floor": 0.2,
+   "wobble": 0.24,
+   "road_clear": 0.014,
+   "grid_order": 1.0,
+   "block": 4,
+   "patchiness": 0.22
+  },
+  "large": {
+   "radius": 1.0,
+   "spacing": 0.034,
+   "districts": 7,
+   "arterials": 7,
+   "road_width": 0.015,
+   "ring": 0.58,
+   "falloff": 1.7,
+   "fill_floor": 0.2,
+   "wobble": 0.2,
+   "road_clear": 0.014,
+   "grid_order": 1.0,
+   "block": 4,
+   "patchiness": 0.22
+  }
+ },
+ "base_style": {
+  "core_at": 0.88,
+  "mid_at": 0.45,
+  "core_lift": 0.35,
+  "footprint": [
+   0.78,
+   0.94
+  ],
+  "yaw_jitter": 0.05,
+  "road_bend": 0.18,
+  "shape": {
+   "ground_shade": 0.6,
+   "overhang": 1.12,
+   "roof_pitch": 0.42,
+   "floor_h": 0.0058,
+   "window_share": 0.42
+  },
+  "heights": {
+   "house": [
+    0.01,
+    0.016
+   ],
+   "block": [
+    0.018,
+    0.04
+   ],
+   "court": [
+    0.014,
+    0.022
+   ],
+   "tower": [
+    0.07,
+    0.14
+   ],
+   "slab": [
+    0.045,
+    0.08
+   ],
+   "warehouse": [
+    0.012,
+    0.018
+   ]
+  },
+  "landmark_scale": {
+   "mosque": 2.4,
+   "church": 2.0,
+   "pagoda": 1.8,
+   "stadium": 2.6,
+   "skyscraper": 1.7,
+   "arcology": 1.6
+  },
+  "green_share": 0.16,
+  "green": {
+   "count": 4,
+   "gap": 0.011,
+   "height": 0.024,
+   "kinds": [
+    "broadleaf"
+   ],
+   "weights": [
+    1.0
+   ]
+  },
+  "windows": {
+   "window_dark": 3,
+   "window_blue": 2,
+   "window_warm": 1
+  }
+ },
+ "regions": {
+  "nusantara": {
+   "walls": {
+    "wall_white": 4,
+    "wall_cream": 3,
+    "wall_pink": 1,
+    "wall_ochre": 1,
+    "wall_teal": 1
+   },
+   "roofs": {
+    "roof_terracotta": 4,
+    "roof_orange": 3,
+    "roof_rust": 2,
+    "roof_tin": 1,
+    "roof_red": 1
+   },
+   "roof_kinds": {
+    "hip": 0.7,
+    "gable": 0.3
+   },
+   "types": {
+    "edge": {
+     "house": 1.0
+    },
+    "mid": {
+     "house": 0.65,
+     "block": 0.35
+    },
+    "core": {
+     "block": 0.6,
+     "tower": 0.15,
+     "slab": 0.25
+    }
+   },
+   "green_share": 0.24,
+   "green": {
+    "count": 4,
+    "gap": 0.011,
+    "height": 0.026,
+    "kinds": [
+     "palm",
+     "broadleaf"
+    ],
+    "weights": [
+     0.55,
+     0.45
+    ]
+   },
+   "landmarks": {
+    "small": [
+     "mosque"
+    ],
+    "medium": [
+     "mosque",
+     "skyscraper"
+    ],
+    "large": [
+     "mosque",
+     "skyscraper",
+     "skyscraper",
+     "skyscraper",
+     "stadium"
+    ]
+   }
+  },
+  "europe": {
+   "walls": {
+    "wall_cream": 4,
+    "wall_ochre": 2,
+    "wall_white": 2,
+    "wall_stone": 2,
+    "wall_brick": 1
+   },
+   "roofs": {
+    "roof_terracotta": 3,
+    "roof_red": 3,
+    "roof_slate": 2,
+    "roof_brown": 1
+   },
+   "roof_kinds": {
+    "gable": 0.6,
+    "hip": 0.4
+   },
+   "types": {
+    "edge": {
+     "house": 0.9,
+     "warehouse": 0.1
+    },
+    "mid": {
+     "court": 0.6,
+     "house": 0.3,
+     "block": 0.1
+    },
+    "core": {
+     "court": 0.75,
+     "block": 0.25
+    }
+   },
+   "yaw_jitter": 0.12,
+   "road_bend": 0.35,
+   "core_lift": 0.5,
+   "landmarks": {
+    "small": [
+     "church"
+    ],
+    "medium": [
+     "church",
+     "church"
+    ],
+    "large": [
+     "church",
+     "church",
+     "skyscraper",
+     "stadium"
+    ]
+   },
+   "footprint": [
+    0.86,
+    0.97
+   ]
+  },
+  "mena": {
+   "walls": {
+    "wall_sand": 4,
+    "wall_cream": 3,
+    "wall_white": 2
+   },
+   "roofs": {
+    "roof_sand": 3,
+    "roof_flat_light": 3,
+    "roof_flat_dark": 1
+   },
+   "roof_kinds": {
+    "hip": 1.0
+   },
+   "types": {
+    "edge": {
+     "block": 1.0
+    },
+    "mid": {
+     "block": 1.0
+    },
+    "core": {
+     "block": 0.6,
+     "tower": 0.25,
+     "slab": 0.15
+    }
+   },
+   "heights": {
+    "house": [
+     0.01,
+     0.016
+    ],
+    "block": [
+     0.014,
+     0.03
+    ],
+    "court": [
+     0.014,
+     0.022
+    ],
+    "tower": [
+     0.08,
+     0.15
+    ],
+    "slab": [
+     0.045,
+     0.08
+    ],
+    "warehouse": [
+     0.012,
+     0.018
+    ]
+   },
+   "green_share": 0.07,
+   "green": {
+    "count": 3,
+    "gap": 0.011,
+    "height": 0.026,
+    "kinds": [
+     "palm"
+    ],
+    "weights": [
+     1.0
+    ]
+   },
+   "palette_override": {
+    "dome": "#D2B25A"
+   },
+   "landmarks": {
+    "small": [
+     "mosque"
+    ],
+    "medium": [
+     "mosque",
+     "mosque"
+    ],
+    "large": [
+     "mosque",
+     "skyscraper",
+     "skyscraper",
+     "mosque",
+     "stadium"
+    ]
+   }
+  },
+  "east_asia": {
+   "walls": {
+    "wall_white": 4,
+    "wall_grey": 3,
+    "wall_cream": 2
+   },
+   "roofs": {
+    "roof_grey_tile": 3,
+    "roof_tin_blue": 2,
+    "roof_flat_light": 3,
+    "roof_flat_dark": 2
+   },
+   "roof_kinds": {
+    "hip": 0.6,
+    "gable": 0.4
+   },
+   "types": {
+    "edge": {
+     "house": 0.7,
+     "block": 0.3
+    },
+    "mid": {
+     "slab": 0.35,
+     "block": 0.45,
+     "house": 0.2
+    },
+    "core": {
+     "slab": 0.45,
+     "tower": 0.4,
+     "block": 0.15
+    }
+   },
+   "core_lift": 0.5,
+   "landmarks": {
+    "small": [
+     "pagoda"
+    ],
+    "medium": [
+     "pagoda",
+     "skyscraper"
+    ],
+    "large": [
+     "skyscraper",
+     "skyscraper",
+     "skyscraper",
+     "pagoda",
+     "stadium"
+    ]
+   }
+  },
+  "americas": {
+   "walls": {
+    "wall_white": 3,
+    "wall_cream": 3,
+    "wall_grey": 2,
+    "wall_brick": 1
+   },
+   "roofs": {
+    "roof_flat_light": 2,
+    "roof_flat_dark": 2,
+    "roof_slate": 2,
+    "roof_brown": 2,
+    "roof_grey_tile": 1
+   },
+   "roof_kinds": {
+    "gable": 0.5,
+    "hip": 0.5
+   },
+   "types": {
+    "edge": {
+     "house": 0.9,
+     "warehouse": 0.1
+    },
+    "mid": {
+     "house": 0.5,
+     "block": 0.3,
+     "warehouse": 0.2
+    },
+    "core": {
+     "tower": 0.55,
+     "block": 0.45
+    }
+   },
+   "core_at": 0.8,
+   "core_lift": 0.6,
+   "road_bend": 0.05,
+   "landmarks": {
+    "small": [
+     "stadium"
+    ],
+    "medium": [
+     "skyscraper",
+     "stadium"
+    ],
+    "large": [
+     "skyscraper",
+     "skyscraper",
+     "skyscraper",
+     "skyscraper",
+     "stadium"
+    ]
+   }
+  },
+  "south": {
+   "walls": {
+    "wall_ochre": 3,
+    "wall_pink": 2,
+    "wall_white": 2,
+    "wall_sand": 2,
+    "wall_teal": 1
+   },
+   "roofs": {
+    "roof_tin": 3,
+    "roof_rust": 3,
+    "roof_flat_dark": 2,
+    "roof_terracotta": 2
+   },
+   "roof_kinds": {
+    "hip": 0.4,
+    "gable": 0.6
+   },
+   "types": {
+    "edge": {
+     "house": 1.0
+    },
+    "mid": {
+     "house": 0.75,
+     "block": 0.25
+    },
+    "core": {
+     "block": 0.6,
+     "tower": 0.2,
+     "slab": 0.2
+    }
+   },
+   "footprint": [
+    0.5,
+    0.75
+   ],
+   "green_share": 0.14,
+   "green": {
+    "count": 3,
+    "gap": 0.011,
+    "height": 0.026,
+    "kinds": [
+     "broadleaf",
+     "palm"
+    ],
+    "weights": [
+     0.7,
+     0.3
+    ]
+   },
+   "landmarks": {
+    "small": [
+     "mosque"
+    ],
+    "medium": [
+     "mosque",
+     "stadium"
+    ],
+    "large": [
+     "mosque",
+     "skyscraper",
+     "skyscraper",
+     "stadium"
+    ]
+   }
+  },
+  "future": {
+   "walls": {
+    "wall_white": 4,
+    "wall_grey": 2,
+    "wall_teal": 1
+   },
+   "roofs": {
+    "roof_green": 5,
+    "roof_flat_light": 2
+   },
+   "roof_kinds": {
+    "hip": 0.5,
+    "gable": 0.5
+   },
+   "types": {
+    "edge": {
+     "house": 0.4,
+     "block": 0.6
+    },
+    "mid": {
+     "slab": 0.45,
+     "block": 0.5,
+     "tower": 0.05
+    },
+    "core": {
+     "tower": 0.5,
+     "slab": 0.5
+    }
+   },
+   "core_lift": 0.7,
+   "green_share": 0.2,
+   "green": {
+    "count": 5,
+    "gap": 0.011,
+    "height": 0.026,
+    "kinds": [
+     "broadleaf"
+    ],
+    "weights": [
+     1.0
+    ]
+   },
+   "windows": {
+    "window_blue": 4,
+    "window_dark": 1
+   },
+   "landmarks": {
+    "small": [
+     "arcology"
+    ],
+    "medium": [
+     "arcology",
+     "stadium"
+    ],
+    "large": [
+     "arcology",
+     "arcology",
+     "arcology",
+     "stadium"
+    ]
+   }
+  }
+ },
+ "forests": {
+  "forest_tropical": {
+   "tile": 0.5,
+   "gap": 0.019,
+   "height": 0.04,
+   "height_var": 0.25,
+   "mix_var": 1.2,
+   "variants": 3,
+   "kinds": [
+    "broadleaf",
+    "palm"
+   ],
+   "weights": [
+    0.85,
+    0.15
+   ]
+  },
+  "forest_temperate": {
+   "tile": 0.5,
+   "gap": 0.02,
+   "height": 0.038,
+   "height_var": 0.2,
+   "mix_var": 1.5,
+   "variants": 3,
+   "kinds": [
+    "broadleaf",
+    "conifer"
+   ],
+   "weights": [
+    0.7,
+    0.3
+   ]
+  },
+  "forest_boreal": {
+   "tile": 0.5,
+   "gap": 0.017,
+   "height": 0.042,
+   "height_var": 0.2,
+   "mix_var": 1.0,
+   "variants": 3,
+   "kinds": [
+    "conifer",
+    "broadleaf"
+   ],
+   "weights": [
+    0.9,
+    0.1
+   ]
+  },
+  "plantation_palm": {
+   "tile": 0.5,
+   "gap": 0.024,
+   "height": 0.036,
+   "height_var": 0.1,
+   "mix_var": 0.3,
+   "variants": 2,
+   "kinds": [
+    "palm"
+   ],
+   "weights": [
+    1.0
+   ]
+  }
+ },
+ "props_palette": {
+  "car_paints": [
+   "#C9CCD0",
+   "#2B2F36",
+   "#B23A32",
+   "#F0F0EE",
+   "#2F5C8F",
+   "#8C8F93",
+   "#C8A040"
+  ],
+  "glass_dark": "#2E3A44",
+  "glass_light": "#8FB4C8",
+  "bus": "#E2A534",
+  "container_colors": [
+   "#B8402F",
+   "#2F6EA6",
+   "#D9A131",
+   "#3D8C5C",
+   "#8A3E78",
+   "#D9DCDD"
+  ],
+  "loco": "#C9572E",
+  "tank_wagon": "#3A3D40",
+  "ore_wagon": "#6B4B36",
+  "steel_light": "#C3C8CC",
+  "train_white": "#F2F2EF",
+  "train_blue": "#1F5FA8",
+  "train_red": "#C0302C",
+  "train_silver": "#B9C0C6",
+  "train_green": "#2F7D5B",
+  "hull_red": "#8E2F28",
+  "hull_dark": "#2F3A44",
+  "hull_blue": "#284C78",
+  "ship_white": "#F1F0EA",
+  "funnel": "#C9572E",
+  "deck_pipe": "#9AA0A4",
+  "hatch": "#5E7A52",
+  "boat_blue": "#2F78B8",
+  "navy_grey": "#7D858C",
+  "plane_white": "#F4F5F2",
+  "plane_grey": "#B7BCC1",
+  "plane_tail": "#1F5FA8",
+  "prop_blur": "#8C8F93",
+  "rail_steel": "#A8ADB1",
+  "ballast": "#8A8278",
+  "sleeper": "#5C5248",
+  "concrete_light": "#C9C5BC",
+  "wire": "#3A3D40",
+  "asphalt": "#4E5054",
+  "lane_white": "#ECEBE6",
+  "lane_yellow": "#E2B83C",
+  "bridge_red": "#B6402F",
+  "crane_blue": "#2F6EA6",
+  "quay_edge": "#8C8F91",
+  "warehouse_grey": "#A9ADB0",
+  "tank_white": "#E8E8E4",
+  "hut": "#B07A4E",
+  "taxiway": "#5A5C60",
+  "apron": "#9C9C98",
+  "stripe_red": "#B8402F",
+  "stripe_yellow": "#E2B83C",
+  "industrial_wall": "#B9B6AE",
+  "roof_metal": "#7F8A90",
+  "coal": "#2E2C2A",
+  "fence": "#8C8F91",
+  "water_white": "#E4EEF0",
+  "water_blue": "#3F7FA6",
+  "turbine_white": "#F2F3F1",
+  "dry_ground": "#B7A888",
+  "solar_blue": "#24406B",
+  "fusion_white": "#E9ECEE",
+  "fab_white": "#EEF0EF",
+  "rust": "#8A4A30",
+  "ore": "#7A5A44",
+  "pit_ground": "#A88A68",
+  "pit_water": "#4F8C8A",
+  "paddy": [
+   "#7FB04A",
+   "#8DBB52",
+   "#6FA244",
+   "#A6C25A",
+   "#9AB8A0"
+  ],
+  "dike": "#8C7A58",
+  "crops": [
+   "#B9B05A",
+   "#9DB04E",
+   "#C9A85A",
+   "#7FA046",
+   "#B58F52",
+   "#D2C27A"
+  ],
+  "hedge": "#4F7A3A",
+  "barn_red": "#9A3A2E",
+  "greenhouse": "#DDE6E8",
+  "pond": [
+   "#4F8C8A",
+   "#5A9480",
+   "#3F7F8C"
+  ],
+  "plantation_ground": "#7A6A48",
+  "army_green": "#5B6440",
+  "army_tan": "#A8996E",
+  "army_ground": "#9C9478"
+ },
+ "trains": {
+  "electric": {
+   "body": "train_white",
+   "stripe": "train_green",
+   "car_length": 0.02,
+   "streamlined": false
+  },
+  "highspeed": {
+   "body": "train_white",
+   "stripe": "train_blue",
+   "car_length": 0.022,
+   "streamlined": true
+  },
+  "maglev": {
+   "body": "train_silver",
+   "stripe": "train_red",
+   "car_length": 0.022,
+   "streamlined": true
+  }
+ }
+}

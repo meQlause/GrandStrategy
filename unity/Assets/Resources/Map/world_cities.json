@@ -1,0 +1,3204 @@
+{
+  "cities": [
+    {
+      "name": "Tokyo",
+      "countryId": "jpn",
+      "uvX": 0.8395,
+      "uvY": 0.7456,
+      "tier": 3,
+      "capital": true
+    },
+    {
+      "name": "New York",
+      "countryId": "usa",
+      "uvX": 0.3257,
+      "uvY": 0.7768,
+      "tier": 3,
+      "capital": false
+    },
+    {
+      "name": "Mexico City",
+      "countryId": "mex",
+      "uvX": 0.2415,
+      "uvY": 0.6377,
+      "tier": 3,
+      "capital": true
+    },
+    {
+      "name": "Mumbai",
+      "countryId": "ind",
+      "uvX": 0.6902,
+      "uvY": 0.6351,
+      "tier": 3,
+      "capital": false
+    },
+    {
+      "name": "Sao Paulo",
+      "countryId": "bra",
+      "uvX": 0.379,
+      "uvY": 0.3326,
+      "tier": 3,
+      "capital": false
+    },
+    {
+      "name": "Delhi",
+      "countryId": "ind",
+      "uvX": 0.6944,
+      "uvY": 0.7002,
+      "tier": 3,
+      "capital": false
+    },
+    {
+      "name": "Shanghai",
+      "countryId": "chn",
+      "uvX": 0.8021,
+      "uvY": 0.7169,
+      "tier": 3,
+      "capital": false
+    },
+    {
+      "name": "Kolkata",
+      "countryId": "ind",
+      "uvX": 0.728,
+      "uvY": 0.6591,
+      "tier": 3,
+      "capital": false
+    },
+    {
+      "name": "Dhaka",
+      "countryId": "bgd",
+      "uvX": 0.7323,
+      "uvY": 0.667,
+      "tier": 3,
+      "capital": true
+    },
+    {
+      "name": "Buenos Aires",
+      "countryId": "arg",
+      "uvX": 0.3552,
+      "uvY": 0.258,
+      "tier": 3,
+      "capital": true
+    },
+    {
+      "name": "Los Angeles",
+      "countryId": "usa",
+      "uvX": 0.2102,
+      "uvY": 0.7352,
+      "tier": 3,
+      "capital": false
+    },
+    {
+      "name": "Karachi",
+      "countryId": "pak",
+      "uvX": 0.6714,
+      "uvY": 0.6748,
+      "tier": 3,
+      "capital": false
+    },
+    {
+      "name": "Cairo",
+      "countryId": "egy",
+      "uvX": 0.5782,
+      "uvY": 0.7093,
+      "tier": 3,
+      "capital": true
+    },
+    {
+      "name": "Rio de Janeiro",
+      "countryId": "bra",
+      "uvX": 0.3876,
+      "uvY": 0.3371,
+      "tier": 3,
+      "capital": false
+    },
+    {
+      "name": "Osaka",
+      "countryId": "jpn",
+      "uvX": 0.831,
+      "uvY": 0.7393,
+      "tier": 3,
+      "capital": false
+    },
+    {
+      "name": "Beijing",
+      "countryId": "chn",
+      "uvX": 0.7757,
+      "uvY": 0.7719,
+      "tier": 3,
+      "capital": true
+    },
+    {
+      "name": "Manila",
+      "countryId": "phl",
+      "uvX": 0.8196,
+      "uvY": 0.604,
+      "tier": 3,
+      "capital": true
+    },
+    {
+      "name": "Moscow",
+      "countryId": "rus",
+      "uvX": 0.5786,
+      "uvY": 0.861,
+      "tier": 3,
+      "capital": true
+    },
+    {
+      "name": "Istanbul",
+      "countryId": "tur",
+      "uvX": 0.5681,
+      "uvY": 0.7786,
+      "tier": 3,
+      "capital": false
+    },
+    {
+      "name": "Paris",
+      "countryId": "fra",
+      "uvX": 0.5052,
+      "uvY": 0.8243,
+      "tier": 3,
+      "capital": true
+    },
+    {
+      "name": "Seoul",
+      "countryId": "kor",
+      "uvX": 0.8052,
+      "uvY": 0.7574,
+      "tier": 3,
+      "capital": true
+    },
+    {
+      "name": "Lagos",
+      "countryId": "nga",
+      "uvX": 0.5091,
+      "uvY": 0.5462,
+      "tier": 3,
+      "capital": false
+    },
+    {
+      "name": "Jakarta",
+      "countryId": "idn",
+      "uvX": 0.787,
+      "uvY": 0.4557,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Chicago",
+      "countryId": "usa",
+      "uvX": 0.2951,
+      "uvY": 0.7837,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Guangzhou",
+      "countryId": "chn",
+      "uvX": 0.7917,
+      "uvY": 0.6629,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "London",
+      "countryId": "gbr",
+      "uvX": 0.4997,
+      "uvY": 0.8388,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Lima",
+      "countryId": "per",
+      "uvX": 0.2943,
+      "uvY": 0.4136,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Tehran",
+      "countryId": "irn",
+      "uvX": 0.6249,
+      "uvY": 0.7455,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Kinshasa",
+      "countryId": "cog",
+      "uvX": 0.5412,
+      "uvY": 0.4689,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Bogota",
+      "countryId": "col",
+      "uvX": 0.3011,
+      "uvY": 0.533,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Shenzhen",
+      "countryId": "chn",
+      "uvX": 0.7943,
+      "uvY": 0.659,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Wuhan",
+      "countryId": "chn",
+      "uvX": 0.7851,
+      "uvY": 0.7127,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Hong Kong",
+      "countryId": "chn",
+      "uvX": 0.7949,
+      "uvY": 0.6573,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Tianjin",
+      "countryId": "chn",
+      "uvX": 0.779,
+      "uvY": 0.7668,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Chennai",
+      "countryId": "ind",
+      "uvX": 0.7128,
+      "uvY": 0.5933,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Taipei",
+      "countryId": "twn",
+      "uvX": 0.8108,
+      "uvY": 0.6759,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Bengaluru",
+      "countryId": "ind",
+      "uvX": 0.7056,
+      "uvY": 0.5925,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Bangkok",
+      "countryId": "tha",
+      "uvX": 0.766,
+      "uvY": 0.598,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Lahore",
+      "countryId": "pak",
+      "uvX": 0.6846,
+      "uvY": 0.7191,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Chongqing",
+      "countryId": "chn",
+      "uvX": 0.7673,
+      "uvY": 0.7061,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Hyderabad",
+      "countryId": "ind",
+      "uvX": 0.7058,
+      "uvY": 0.6235,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Amaravati",
+      "countryId": "ind",
+      "uvX": 0.7117,
+      "uvY": 0.6175,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Santiago",
+      "countryId": "chl",
+      "uvX": 0.3239,
+      "uvY": 0.2657,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Miami",
+      "countryId": "usa",
+      "uvX": 0.2955,
+      "uvY": 0.6809,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Belo Horizonte",
+      "countryId": "bra",
+      "uvX": 0.3848,
+      "uvY": 0.358,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Madrid",
+      "countryId": "esp",
+      "uvX": 0.4913,
+      "uvY": 0.7749,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Philadelphia",
+      "countryId": "usa",
+      "uvX": 0.322,
+      "uvY": 0.7721,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Ahmedabad",
+      "countryId": "ind",
+      "uvX": 0.687,
+      "uvY": 0.6623,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Ho Chi Minh City",
+      "countryId": "vnm",
+      "uvX": 0.7841,
+      "uvY": 0.5769,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Toronto",
+      "countryId": "can",
+      "uvX": 0.3167,
+      "uvY": 0.7945,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Singapore",
+      "countryId": "sgp",
+      "uvX": 0.7794,
+      "uvY": 0.5093,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Luanda",
+      "countryId": "ago",
+      "uvX": 0.5355,
+      "uvY": 0.4366,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Baghdad",
+      "countryId": "irq",
+      "uvX": 0.6092,
+      "uvY": 0.7306,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Barcelona",
+      "countryId": "esp",
+      "uvX": 0.5051,
+      "uvY": 0.7809,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Haora",
+      "countryId": "ind",
+      "uvX": 0.7279,
+      "uvY": 0.6592,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Dallas",
+      "countryId": "usa",
+      "uvX": 0.2611,
+      "uvY": 0.727,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Shenyeng",
+      "countryId": "chn",
+      "uvX": 0.7887,
+      "uvY": 0.7834,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Khartoum",
+      "countryId": "sdn",
+      "uvX": 0.5857,
+      "uvY": 0.6109,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Pune",
+      "countryId": "ind",
+      "uvX": 0.6931,
+      "uvY": 0.6312,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Sydney",
+      "countryId": "aus",
+      "uvX": 0.876,
+      "uvY": 0.2628,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "St. Petersburg",
+      "countryId": "rus",
+      "uvX": 0.5608,
+      "uvY": 0.8813,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Chattogram",
+      "countryId": "bgd",
+      "uvX": 0.7371,
+      "uvY": 0.6575,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Dongguan",
+      "countryId": "chn",
+      "uvX": 0.793,
+      "uvY": 0.6622,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Atlanta",
+      "countryId": "usa",
+      "uvX": 0.2928,
+      "uvY": 0.7332,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Boston",
+      "countryId": "usa",
+      "uvX": 0.3344,
+      "uvY": 0.7866,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Riyadh",
+      "countryId": "sau",
+      "uvX": 0.6196,
+      "uvY": 0.6731,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Houston",
+      "countryId": "usa",
+      "uvX": 0.2611,
+      "uvY": 0.7072,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Hanoi",
+      "countryId": "vnm",
+      "uvX": 0.7746,
+      "uvY": 0.6486,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Washington, D.C.",
+      "countryId": "usa",
+      "uvX": 0.3165,
+      "uvY": 0.7657,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Guadalajara",
+      "countryId": "mex",
+      "uvX": 0.2316,
+      "uvY": 0.6461,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Melbourne",
+      "countryId": "aus",
+      "uvX": 0.853,
+      "uvY": 0.2372,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Alexandria",
+      "countryId": "egy",
+      "uvX": 0.5745,
+      "uvY": 0.7168,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Chengdu",
+      "countryId": "chn",
+      "uvX": 0.7596,
+      "uvY": 0.7133,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Detroit",
+      "countryId": "can",
+      "uvX": 0.3065,
+      "uvY": 0.7866,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Rangoon",
+      "countryId": "mmr",
+      "uvX": 0.7526,
+      "uvY": 0.6192,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Xian",
+      "countryId": "chn",
+      "uvX": 0.7666,
+      "uvY": 0.7367,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Porto Alegre",
+      "countryId": "bra",
+      "uvX": 0.3704,
+      "uvY": 0.2883,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "New Taipei",
+      "countryId": "twn",
+      "uvX": 0.8106,
+      "uvY": 0.6757,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Surat",
+      "countryId": "ind",
+      "uvX": 0.6888,
+      "uvY": 0.6498,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Hechi",
+      "countryId": "chn",
+      "uvX": 0.7767,
+      "uvY": 0.6736,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Abidjan",
+      "countryId": "civ",
+      "uvX": 0.4892,
+      "uvY": 0.5382,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Brasilia",
+      "countryId": "bra",
+      "uvX": 0.373,
+      "uvY": 0.3871,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Ankara",
+      "countryId": "tur",
+      "uvX": 0.5778,
+      "uvY": 0.772,
+      "tier": 2,
+      "capital": true
+    },
+    {
+      "name": "Monterrey",
+      "countryId": "mex",
+      "uvX": 0.2441,
+      "uvY": 0.6801,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Yokohama",
+      "countryId": "jpn",
+      "uvX": 0.8396,
+      "uvY": 0.744,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Nanjing",
+      "countryId": "chn",
+      "uvX": 0.7942,
+      "uvY": 0.7223,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Montreal",
+      "countryId": "can",
+      "uvX": 0.3324,
+      "uvY": 0.8052,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Guiyang",
+      "countryId": "chn",
+      "uvX": 0.7711,
+      "uvY": 0.6863,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Recife",
+      "countryId": "bra",
+      "uvX": 0.4064,
+      "uvY": 0.4421,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Harbin",
+      "countryId": "chn",
+      "uvX": 0.788,
+      "uvY": 0.8067,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Fortaleza",
+      "countryId": "bra",
+      "uvX": 0.3962,
+      "uvY": 0.4731,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Urumqi",
+      "countryId": "chn",
+      "uvX": 0.702,
+      "uvY": 0.7953,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Phoenix",
+      "countryId": "usa",
+      "uvX": 0.2244,
+      "uvY": 0.7313,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Zhangzhou",
+      "countryId": "chn",
+      "uvX": 0.8015,
+      "uvY": 0.6724,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Salvador",
+      "countryId": "bra",
+      "uvX": 0.3974,
+      "uvY": 0.4071,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Busan",
+      "countryId": "kor",
+      "uvX": 0.8145,
+      "uvY": 0.7419,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "San Francisco",
+      "countryId": "usa",
+      "uvX": 0.2063,
+      "uvY": 0.7588,
+      "tier": 2,
+      "capital": false
+    },
+    {
+      "name": "Johannesburg",
+      "countryId": "zaf",
+      "uvX": 0.5721,
+      "uvY": 0.3146,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Berlin",
+      "countryId": "deu",
+      "uvX": 0.5288,
+      "uvY": 0.8442,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Algiers",
+      "countryId": "dza",
+      "uvX": 0.5074,
+      "uvY": 0.7524,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Rome",
+      "countryId": "ita",
+      "uvX": 0.5292,
+      "uvY": 0.784,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Pyongyang",
+      "countryId": "prk",
+      "uvX": 0.7995,
+      "uvY": 0.7664,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Medellin",
+      "countryId": "col",
+      "uvX": 0.2975,
+      "uvY": 0.545,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Kabul",
+      "countryId": "afg",
+      "uvX": 0.6692,
+      "uvY": 0.7382,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Athens",
+      "countryId": "grc",
+      "uvX": 0.5569,
+      "uvY": 0.76,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Nagoya",
+      "countryId": "jpn",
+      "uvX": 0.8336,
+      "uvY": 0.7423,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Cape Town",
+      "countryId": "zaf",
+      "uvX": 0.5458,
+      "uvY": 0.2625,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Changchun",
+      "countryId": "chn",
+      "uvX": 0.789,
+      "uvY": 0.7957,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Casablanca",
+      "countryId": "mar",
+      "uvX": 0.4813,
+      "uvY": 0.7323,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Dalian",
+      "countryId": "chn",
+      "uvX": 0.7898,
+      "uvY": 0.7659,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Kanpur",
+      "countryId": "ind",
+      "uvX": 0.7042,
+      "uvY": 0.6854,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Kano",
+      "countryId": "nga",
+      "uvX": 0.5226,
+      "uvY": 0.5856,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Tel Aviv-Yafo",
+      "countryId": "isr",
+      "uvX": 0.5861,
+      "uvY": 0.7225,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Addis Ababa",
+      "countryId": "eth",
+      "uvX": 0.6033,
+      "uvY": 0.5646,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Curitiba",
+      "countryId": "bra",
+      "uvX": 0.3728,
+      "uvY": 0.3198,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Seattle",
+      "countryId": "usa",
+      "uvX": 0.2258,
+      "uvY": 0.8172,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Zibo",
+      "countryId": "chn",
+      "uvX": 0.7848,
+      "uvY": 0.7528,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Jeddah",
+      "countryId": "sau",
+      "uvX": 0.6016,
+      "uvY": 0.6519,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Irvine",
+      "countryId": "usa",
+      "uvX": 0.2106,
+      "uvY": 0.7328,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Nairobi",
+      "countryId": "ken",
+      "uvX": 0.5991,
+      "uvY": 0.4908,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Hangzhou",
+      "countryId": "chn",
+      "uvX": 0.8003,
+      "uvY": 0.7106,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Benoni",
+      "countryId": "zaf",
+      "uvX": 0.5729,
+      "uvY": 0.3148,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Caracas",
+      "countryId": "ven",
+      "uvX": 0.3217,
+      "uvY": 0.575,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Milan",
+      "countryId": "ita",
+      "uvX": 0.521,
+      "uvY": 0.805,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Stuttgart",
+      "countryId": "deu",
+      "uvX": 0.5204,
+      "uvY": 0.8239,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Kunming",
+      "countryId": "chn",
+      "uvX": 0.7626,
+      "uvY": 0.6759,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Dar es Salaam",
+      "countryId": "tza",
+      "uvX": 0.6055,
+      "uvY": 0.4512,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Jaipur",
+      "countryId": "ind",
+      "uvX": 0.6923,
+      "uvY": 0.6885,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "San Diego",
+      "countryId": "usa",
+      "uvX": 0.2108,
+      "uvY": 0.7266,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Taiyuan",
+      "countryId": "chn",
+      "uvX": 0.7699,
+      "uvY": 0.7594,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Frankfurt",
+      "countryId": "deu",
+      "uvX": 0.5191,
+      "uvY": 0.8312,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Qingdao",
+      "countryId": "chn",
+      "uvX": 0.7916,
+      "uvY": 0.7482,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Surabaya",
+      "countryId": "idn",
+      "uvX": 0.8027,
+      "uvY": 0.448,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Lisbon",
+      "countryId": "prt",
+      "uvX": 0.4782,
+      "uvY": 0.7646,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Jinan",
+      "countryId": "chn",
+      "uvX": 0.7826,
+      "uvY": 0.7519,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Fukuoka",
+      "countryId": "jpn",
+      "uvX": 0.8205,
+      "uvY": 0.7323,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Campinas",
+      "countryId": "bra",
+      "uvX": 0.3776,
+      "uvY": 0.3371,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Kaohsiung",
+      "countryId": "twn",
+      "uvX": 0.8103,
+      "uvY": 0.6596,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Quezon City",
+      "countryId": "phl",
+      "uvX": 0.8197,
+      "uvY": 0.6043,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Katowice",
+      "countryId": "pol",
+      "uvX": 0.5417,
+      "uvY": 0.832,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Aleppo",
+      "countryId": "syr",
+      "uvX": 0.59,
+      "uvY": 0.7491,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Durban",
+      "countryId": "zaf",
+      "uvX": 0.5786,
+      "uvY": 0.2895,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Kiev",
+      "countryId": "ukr",
+      "uvX": 0.5669,
+      "uvY": 0.833,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Lucknow",
+      "countryId": "ind",
+      "uvX": 0.7053,
+      "uvY": 0.6881,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "El Giza",
+      "countryId": "egy",
+      "uvX": 0.578,
+      "uvY": 0.709,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Zhengzhou",
+      "countryId": "chn",
+      "uvX": 0.7776,
+      "uvY": 0.7397,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Taichung",
+      "countryId": "twn",
+      "uvX": 0.8096,
+      "uvY": 0.6699,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Ibadan",
+      "countryId": "nga",
+      "uvX": 0.5105,
+      "uvY": 0.5528,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Faisalabad",
+      "countryId": "pak",
+      "uvX": 0.6817,
+      "uvY": 0.7182,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Minneapolis",
+      "countryId": "usa",
+      "uvX": 0.2867,
+      "uvY": 0.8022,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Fuzhou",
+      "countryId": "chn",
+      "uvX": 0.8037,
+      "uvY": 0.6829,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Changsha",
+      "countryId": "chn",
+      "uvX": 0.785,
+      "uvY": 0.697,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Dakar",
+      "countryId": "sen",
+      "uvX": 0.4538,
+      "uvY": 0.6048,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Izmir",
+      "countryId": "tur",
+      "uvX": 0.5649,
+      "uvY": 0.7628,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Xiangtan",
+      "countryId": "chn",
+      "uvX": 0.7853,
+      "uvY": 0.6947,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Lanzhou",
+      "countryId": "chn",
+      "uvX": 0.7516,
+      "uvY": 0.748,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Incheon",
+      "countryId": "kor",
+      "uvX": 0.8045,
+      "uvY": 0.7569,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Sapporo",
+      "countryId": "jpn",
+      "uvX": 0.8277,
+      "uvY": 0.791,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Xiamen",
+      "countryId": "chn",
+      "uvX": 0.8026,
+      "uvY": 0.6719,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Guayaquil",
+      "countryId": "ecu",
+      "uvX": 0.2849,
+      "uvY": 0.4841,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "George Town",
+      "countryId": "mys",
+      "uvX": 0.7691,
+      "uvY": 0.5388,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "San Juan",
+      "countryId": "usa",
+      "uvX": 0.3271,
+      "uvY": 0.6307,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Mashhad",
+      "countryId": "irn",
+      "uvX": 0.6442,
+      "uvY": 0.7493,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Damascus",
+      "countryId": "syr",
+      "uvX": 0.5892,
+      "uvY": 0.7317,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Daegu",
+      "countryId": "kor",
+      "uvX": 0.8121,
+      "uvY": 0.7468,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Nagpur",
+      "countryId": "ind",
+      "uvX": 0.7051,
+      "uvY": 0.6496,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Jinxi",
+      "countryId": "chn",
+      "uvX": 0.7846,
+      "uvY": 0.777,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Shijiazhuang",
+      "countryId": "chn",
+      "uvX": 0.7743,
+      "uvY": 0.7604,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Tunis",
+      "countryId": "tun",
+      "uvX": 0.5246,
+      "uvY": 0.7526,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Vienna",
+      "countryId": "aut",
+      "uvX": 0.5365,
+      "uvY": 0.8206,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Jilin",
+      "countryId": "chn",
+      "uvX": 0.7918,
+      "uvY": 0.7956,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Omdurman",
+      "countryId": "sdn",
+      "uvX": 0.5856,
+      "uvY": 0.6111,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Bandung",
+      "countryId": "idn",
+      "uvX": 0.7889,
+      "uvY": 0.4501,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Bekasi",
+      "countryId": "idn",
+      "uvX": 0.7874,
+      "uvY": 0.4553,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Mannheim",
+      "countryId": "deu",
+      "uvX": 0.5187,
+      "uvY": 0.8279,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Wenzhou",
+      "countryId": "chn",
+      "uvX": 0.8046,
+      "uvY": 0.6959,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Nanchang",
+      "countryId": "chn",
+      "uvX": 0.7917,
+      "uvY": 0.7002,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Tampa",
+      "countryId": "usa",
+      "uvX": 0.2917,
+      "uvY": 0.6954,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Vancouver",
+      "countryId": "can",
+      "uvX": 0.2276,
+      "uvY": 0.8266,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Denver",
+      "countryId": "usa",
+      "uvX": 0.2511,
+      "uvY": 0.7709,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Birmingham",
+      "countryId": "gbr",
+      "uvX": 0.4959,
+      "uvY": 0.844,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Baltimore",
+      "countryId": "usa",
+      "uvX": 0.3178,
+      "uvY": 0.768,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Cali",
+      "countryId": "col",
+      "uvX": 0.2944,
+      "uvY": 0.5244,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Sendai",
+      "countryId": "jpn",
+      "uvX": 0.8371,
+      "uvY": 0.7618,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Naples",
+      "countryId": "ita",
+      "uvX": 0.5335,
+      "uvY": 0.7776,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Manchester",
+      "countryId": "gbr",
+      "uvX": 0.4952,
+      "uvY": 0.8493,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "St. Louis",
+      "countryId": "usa",
+      "uvX": 0.2846,
+      "uvY": 0.7641,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Puebla",
+      "countryId": "mex",
+      "uvX": 0.2436,
+      "uvY": 0.6348,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Tripoli",
+      "countryId": "lby",
+      "uvX": 0.5325,
+      "uvY": 0.7278,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Tashkent",
+      "countryId": "kaz",
+      "uvX": 0.6626,
+      "uvY": 0.7804,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Nanchong",
+      "countryId": "chn",
+      "uvX": 0.7646,
+      "uvY": 0.7141,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Havana",
+      "countryId": "cub",
+      "uvX": 0.2879,
+      "uvY": 0.663,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Nanning",
+      "countryId": "chn",
+      "uvX": 0.7793,
+      "uvY": 0.6608,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Belem",
+      "countryId": "bra",
+      "uvX": 0.3695,
+      "uvY": 0.4896,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Patna",
+      "countryId": "ind",
+      "uvX": 0.7171,
+      "uvY": 0.6798,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Santo Domingo",
+      "countryId": "dom",
+      "uvX": 0.3171,
+      "uvY": 0.6309,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Zaozhuang",
+      "countryId": "chn",
+      "uvX": 0.7869,
+      "uvY": 0.7405,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Baku",
+      "countryId": "aze",
+      "uvX": 0.6177,
+      "uvY": 0.7749,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Accra",
+      "countryId": "gha",
+      "uvX": 0.4994,
+      "uvY": 0.5398,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Yantai",
+      "countryId": "chn",
+      "uvX": 0.7918,
+      "uvY": 0.7572,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Medan",
+      "countryId": "idn",
+      "uvX": 0.765,
+      "uvY": 0.5257,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Santa Cruz",
+      "countryId": "bol",
+      "uvX": 0.3331,
+      "uvY": 0.3732,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Xuzhou",
+      "countryId": "chn",
+      "uvX": 0.7869,
+      "uvY": 0.7367,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Linyi",
+      "countryId": "chn",
+      "uvX": 0.7884,
+      "uvY": 0.7418,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Maracaibo",
+      "countryId": "ven",
+      "uvX": 0.3092,
+      "uvY": 0.5767,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Kuwait City",
+      "countryId": "kwt",
+      "uvX": 0.6204,
+      "uvY": 0.7048,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Ad Damman",
+      "countryId": "sau",
+      "uvX": 0.6274,
+      "uvY": 0.6852,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Haikou",
+      "countryId": "chn",
+      "uvX": 0.7871,
+      "uvY": 0.6418,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Hiroshima",
+      "countryId": "jpn",
+      "uvX": 0.8241,
+      "uvY": 0.7374,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Fort Lauderdale",
+      "countryId": "usa",
+      "uvX": 0.296,
+      "uvY": 0.6833,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Long Beach",
+      "countryId": "usa",
+      "uvX": 0.2098,
+      "uvY": 0.7335,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Baotou",
+      "countryId": "chn",
+      "uvX": 0.7588,
+      "uvY": 0.7764,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Hefei",
+      "countryId": "chn",
+      "uvX": 0.7908,
+      "uvY": 0.721,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Indore",
+      "countryId": "ind",
+      "uvX": 0.6957,
+      "uvY": 0.6601,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Goiania",
+      "countryId": "bra",
+      "uvX": 0.3696,
+      "uvY": 0.3805,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Sanaa",
+      "countryId": "yem",
+      "uvX": 0.6166,
+      "uvY": 0.6092,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Port-au-Prince",
+      "countryId": "hti",
+      "uvX": 0.3109,
+      "uvY": 0.6314,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Haiphong",
+      "countryId": "vnm",
+      "uvX": 0.7769,
+      "uvY": 0.6472,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Suzhou",
+      "countryId": "chn",
+      "uvX": 0.7874,
+      "uvY": 0.7326,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Nanyang",
+      "countryId": "chn",
+      "uvX": 0.7774,
+      "uvY": 0.7285,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Bucharest",
+      "countryId": "rou",
+      "uvX": 0.5599,
+      "uvY": 0.799,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Ningbo",
+      "countryId": "chn",
+      "uvX": 0.8043,
+      "uvY": 0.7081,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Douala",
+      "countryId": "cmr",
+      "uvX": 0.5261,
+      "uvY": 0.5291,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Cleveland",
+      "countryId": "usa",
+      "uvX": 0.3085,
+      "uvY": 0.7814,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Tangshan",
+      "countryId": "chn",
+      "uvX": 0.7804,
+      "uvY": 0.7702,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Tainan",
+      "countryId": "twn",
+      "uvX": 0.8097,
+      "uvY": 0.6621,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Portland",
+      "countryId": "usa",
+      "uvX": 0.2205,
+      "uvY": 0.8053,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Datong",
+      "countryId": "chn",
+      "uvX": 0.768,
+      "uvY": 0.773,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Asuncion",
+      "countryId": "arg",
+      "uvX": 0.3513,
+      "uvY": 0.3206,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Saidu",
+      "countryId": "pak",
+      "uvX": 0.6767,
+      "uvY": 0.7397,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Brisbane",
+      "countryId": "aus",
+      "uvX": 0.8916,
+      "uvY": 0.3058,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Rawalpindi",
+      "countryId": "pak",
+      "uvX": 0.6796,
+      "uvY": 0.7323,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Beirut",
+      "countryId": "lbn",
+      "uvX": 0.5871,
+      "uvY": 0.7341,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Pittsburgh",
+      "countryId": "usa",
+      "uvX": 0.3112,
+      "uvY": 0.7751,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Las Vegas",
+      "countryId": "usa",
+      "uvX": 0.221,
+      "uvY": 0.7486,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Kyoto",
+      "countryId": "jpn",
+      "uvX": 0.831,
+      "uvY": 0.7415,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Minsk",
+      "countryId": "blr",
+      "uvX": 0.5586,
+      "uvY": 0.8515,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Barranquilla",
+      "countryId": "col",
+      "uvX": 0.3009,
+      "uvY": 0.5783,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Shuyang",
+      "countryId": "chn",
+      "uvX": 0.791,
+      "uvY": 0.7357,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Valencia",
+      "countryId": "ven",
+      "uvX": 0.3188,
+      "uvY": 0.5731,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Hamburg",
+      "countryId": "deu",
+      "uvX": 0.5213,
+      "uvY": 0.8497,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Vadodara",
+      "countryId": "ind",
+      "uvX": 0.689,
+      "uvY": 0.6574,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Shangqiu",
+      "countryId": "chn",
+      "uvX": 0.783,
+      "uvY": 0.7375,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Manaus",
+      "countryId": "bra",
+      "uvX": 0.3385,
+      "uvY": 0.4777,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Wuxi",
+      "countryId": "chn",
+      "uvX": 0.7987,
+      "uvY": 0.7193,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Palembang",
+      "countryId": "idn",
+      "uvX": 0.7819,
+      "uvY": 0.4786,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "San Bernardino",
+      "countryId": "usa",
+      "uvX": 0.2125,
+      "uvY": 0.7357,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Brussels",
+      "countryId": "bel",
+      "uvX": 0.5095,
+      "uvY": 0.8352,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Essen",
+      "countryId": "deu",
+      "uvX": 0.5152,
+      "uvY": 0.8385,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Bhopal",
+      "countryId": "ind",
+      "uvX": 0.6993,
+      "uvY": 0.6638,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Hohhot",
+      "countryId": "chn",
+      "uvX": 0.7629,
+      "uvY": 0.7775,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Luoyang",
+      "countryId": "chn",
+      "uvX": 0.7748,
+      "uvY": 0.739,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Santos",
+      "countryId": "",
+      "uvX": 0.3799,
+      "uvY": 0.3298,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Jianmen",
+      "countryId": "chn",
+      "uvX": 0.7823,
+      "uvY": 0.7132,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Warsaw",
+      "countryId": "pol",
+      "uvX": 0.5453,
+      "uvY": 0.8427,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Rabat",
+      "countryId": "mar",
+      "uvX": 0.4832,
+      "uvY": 0.735,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Vitoria",
+      "countryId": "bra",
+      "uvX": 0.3942,
+      "uvY": 0.355,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Quito",
+      "countryId": "ecu",
+      "uvX": 0.2887,
+      "uvY": 0.4985,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Antananarivo",
+      "countryId": "mdg",
+      "uvX": 0.625,
+      "uvY": 0.365,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Coimbatore",
+      "countryId": "ind",
+      "uvX": 0.7048,
+      "uvY": 0.5786,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Daqing",
+      "countryId": "chn",
+      "uvX": 0.7825,
+      "uvY": 0.8114,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Luan",
+      "countryId": "chn",
+      "uvX": 0.789,
+      "uvY": 0.7204,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Wanzhou",
+      "countryId": "chn",
+      "uvX": 0.7702,
+      "uvY": 0.7143,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Budapest",
+      "countryId": "hun",
+      "uvX": 0.5428,
+      "uvY": 0.8167,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "San Jose",
+      "countryId": "usa",
+      "uvX": 0.2067,
+      "uvY": 0.756,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Turin",
+      "countryId": "ita",
+      "uvX": 0.5175,
+      "uvY": 0.8027,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Suzhou",
+      "countryId": "chn",
+      "uvX": 0.7999,
+      "uvY": 0.7174,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Ludhiana",
+      "countryId": "ind",
+      "uvX": 0.689,
+      "uvY": 0.715,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Kumasi",
+      "countryId": "gha",
+      "uvX": 0.4956,
+      "uvY": 0.5479,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Qiqihar",
+      "countryId": "chn",
+      "uvX": 0.7785,
+      "uvY": 0.8158,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Anshan",
+      "countryId": "chn",
+      "uvX": 0.7889,
+      "uvY": 0.7792,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Cincinnati",
+      "countryId": "usa",
+      "uvX": 0.299,
+      "uvY": 0.7673,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Zhongli",
+      "countryId": "twn",
+      "uvX": 0.81,
+      "uvY": 0.6754,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Handan",
+      "countryId": "chn",
+      "uvX": 0.7767,
+      "uvY": 0.7513,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Taian",
+      "countryId": "chn",
+      "uvX": 0.7837,
+      "uvY": 0.7489,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Isfahan",
+      "countryId": "irn",
+      "uvX": 0.6276,
+      "uvY": 0.7265,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Yaounde",
+      "countryId": "cmr",
+      "uvX": 0.5309,
+      "uvY": 0.5277,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Sacramento",
+      "countryId": "usa",
+      "uvX": 0.2099,
+      "uvY": 0.7637,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Shantou",
+      "countryId": "chn",
+      "uvX": 0.8002,
+      "uvY": 0.6646,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Agra",
+      "countryId": "ind",
+      "uvX": 0.6977,
+      "uvY": 0.6902,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Zhanjiang",
+      "countryId": "chn",
+      "uvX": 0.7862,
+      "uvY": 0.6498,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "La Paz",
+      "countryId": "bol",
+      "uvX": 0.3196,
+      "uvY": 0.382,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Kalyan",
+      "countryId": "ind",
+      "uvX": 0.6909,
+      "uvY": 0.6363,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Abuja",
+      "countryId": "nga",
+      "uvX": 0.52,
+      "uvY": 0.5648,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Harare",
+      "countryId": "zwe",
+      "uvX": 0.5819,
+      "uvY": 0.3727,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Xiantao",
+      "countryId": "chn",
+      "uvX": 0.7834,
+      "uvY": 0.7114,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Weifang",
+      "countryId": "chn",
+      "uvX": 0.7878,
+      "uvY": 0.752,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Khulna",
+      "countryId": "bgd",
+      "uvX": 0.7309,
+      "uvY": 0.661,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Tijuana",
+      "countryId": "mex",
+      "uvX": 0.2106,
+      "uvY": 0.7252,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Santiago",
+      "countryId": "dom",
+      "uvX": 0.3158,
+      "uvY": 0.6381,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Xinyang",
+      "countryId": "chn",
+      "uvX": 0.7825,
+      "uvY": 0.7228,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Luzhou",
+      "countryId": "chn",
+      "uvX": 0.7651,
+      "uvY": 0.7016,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Perth",
+      "countryId": "aus",
+      "uvX": 0.7907,
+      "uvY": 0.2755,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Toluca",
+      "countryId": "mex",
+      "uvX": 0.2401,
+      "uvY": 0.6366,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Leeds",
+      "countryId": "gbr",
+      "uvX": 0.4967,
+      "uvY": 0.8509,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Vishakhapatnam",
+      "countryId": "ind",
+      "uvX": 0.7181,
+      "uvY": 0.6255,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Kobe",
+      "countryId": "jpn",
+      "uvX": 0.8302,
+      "uvY": 0.7392,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Multan",
+      "countryId": "pak",
+      "uvX": 0.6786,
+      "uvY": 0.7103,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Kochi",
+      "countryId": "ind",
+      "uvX": 0.7032,
+      "uvY": 0.5716,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Gujranwala",
+      "countryId": "pak",
+      "uvX": 0.6837,
+      "uvY": 0.723,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Montevideo",
+      "countryId": "ury",
+      "uvX": 0.361,
+      "uvY": 0.256,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Oakland",
+      "countryId": "usa",
+      "uvX": 0.2066,
+      "uvY": 0.7589,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Niteroi",
+      "countryId": "bra",
+      "uvX": 0.3879,
+      "uvY": 0.3373,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Ganzhou",
+      "countryId": "chn",
+      "uvX": 0.7929,
+      "uvY": 0.6818,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Florence",
+      "countryId": "ita",
+      "uvX": 0.526,
+      "uvY": 0.7952,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Liuzhou",
+      "countryId": "chn",
+      "uvX": 0.7805,
+      "uvY": 0.671,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Bamako",
+      "countryId": "mli",
+      "uvX": 0.4788,
+      "uvY": 0.5902,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Conakry",
+      "countryId": "gin",
+      "uvX": 0.4635,
+      "uvY": 0.5682,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Bursa",
+      "countryId": "tur",
+      "uvX": 0.5687,
+      "uvY": 0.7737,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Virginia Beach",
+      "countryId": "usa",
+      "uvX": 0.3167,
+      "uvY": 0.753,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Leon",
+      "countryId": "mex",
+      "uvX": 0.2363,
+      "uvY": 0.6494,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Nasik",
+      "countryId": "ind",
+      "uvX": 0.692,
+      "uvY": 0.6415,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "San Antonio",
+      "countryId": "usa",
+      "uvX": 0.2529,
+      "uvY": 0.7051,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Fushun",
+      "countryId": "chn",
+      "uvX": 0.7896,
+      "uvY": 0.7838,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Changde",
+      "countryId": "chn",
+      "uvX": 0.7807,
+      "uvY": 0.7025,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Kansas City",
+      "countryId": "usa",
+      "uvX": 0.2748,
+      "uvY": 0.767,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Daejeon",
+      "countryId": "kor",
+      "uvX": 0.8084,
+      "uvY": 0.7497,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Neijiang",
+      "countryId": "chn",
+      "uvX": 0.7634,
+      "uvY": 0.7062,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Phnom Penh",
+      "countryId": "khm",
+      "uvX": 0.7789,
+      "uvY": 0.5825,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Quanzhou",
+      "countryId": "chn",
+      "uvX": 0.8033,
+      "uvY": 0.675,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Kharkiv",
+      "countryId": "ukr",
+      "uvX": 0.5797,
+      "uvY": 0.8306,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Hyderabad",
+      "countryId": "pak",
+      "uvX": 0.6746,
+      "uvY": 0.6782,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Lome",
+      "countryId": "gha",
+      "uvX": 0.5033,
+      "uvY": 0.5439,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Cordoba",
+      "countryId": "arg",
+      "uvX": 0.3385,
+      "uvY": 0.2792,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Huainan",
+      "countryId": "chn",
+      "uvX": 0.7889,
+      "uvY": 0.7261,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Doha",
+      "countryId": "qat",
+      "uvX": 0.6316,
+      "uvY": 0.6775,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Kuala Lumpur",
+      "countryId": "mys",
+      "uvX": 0.7733,
+      "uvY": 0.5225,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Maputo",
+      "countryId": "moz",
+      "uvX": 0.5839,
+      "uvY": 0.3161,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Kaduna",
+      "countryId": "nga",
+      "uvX": 0.5198,
+      "uvY": 0.5752,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Ft. Worth",
+      "countryId": "usa",
+      "uvX": 0.2597,
+      "uvY": 0.7268,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Gwangju",
+      "countryId": "kor",
+      "uvX": 0.8092,
+      "uvY": 0.7424,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Kawasaki",
+      "countryId": "jpn",
+      "uvX": 0.8397,
+      "uvY": 0.7446,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Indianapolis",
+      "countryId": "usa",
+      "uvX": 0.2957,
+      "uvY": 0.7709,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "San Salvador",
+      "countryId": "slv",
+      "uvX": 0.2638,
+      "uvY": 0.5976,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Suining",
+      "countryId": "chn",
+      "uvX": 0.7634,
+      "uvY": 0.7124,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Karaj",
+      "countryId": "irn",
+      "uvX": 0.6237,
+      "uvY": 0.7463,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Lyon",
+      "countryId": "fra",
+      "uvX": 0.511,
+      "uvY": 0.8068,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Kampala",
+      "countryId": "uga",
+      "uvX": 0.5877,
+      "uvY": 0.5023,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Tabriz",
+      "countryId": "irn",
+      "uvX": 0.6109,
+      "uvY": 0.7607,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "The Hague",
+      "countryId": "",
+      "uvX": 0.5092,
+      "uvY": 0.8419,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Davao",
+      "countryId": "phl",
+      "uvX": 0.8363,
+      "uvY": 0.5509,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Marseille",
+      "countryId": "fra",
+      "uvX": 0.5124,
+      "uvY": 0.7923,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Meerut",
+      "countryId": "ind",
+      "uvX": 0.6953,
+      "uvY": 0.7024,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Mianyang",
+      "countryId": "chn",
+      "uvX": 0.7601,
+      "uvY": 0.7185,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Semarang",
+      "countryId": "idn",
+      "uvX": 0.7965,
+      "uvY": 0.45,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Faridabad",
+      "countryId": "ind",
+      "uvX": 0.6949,
+      "uvY": 0.6986,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Novosibirsk",
+      "countryId": "rus",
+      "uvX": 0.6746,
+      "uvY": 0.8573,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Milwaukee",
+      "countryId": "usa",
+      "uvX": 0.2961,
+      "uvY": 0.7907,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Makkah",
+      "countryId": "sau",
+      "uvX": 0.6032,
+      "uvY": 0.6513,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Dubai",
+      "countryId": "are",
+      "uvX": 0.6413,
+      "uvY": 0.6771,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Auckland",
+      "countryId": "nzl",
+      "uvX": 0.9278,
+      "uvY": 0.2434,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Maanshan",
+      "countryId": "chn",
+      "uvX": 0.7941,
+      "uvY": 0.7199,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Brazzaville",
+      "countryId": "cog",
+      "uvX": 0.5411,
+      "uvY": 0.4694,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Yiyang",
+      "countryId": "chn",
+      "uvX": 0.7829,
+      "uvY": 0.6997,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Lubumbashi",
+      "countryId": "cod",
+      "uvX": 0.5734,
+      "uvY": 0.4163,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Varanasi",
+      "countryId": "ind",
+      "uvX": 0.712,
+      "uvY": 0.6779,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Orlando",
+      "countryId": "usa",
+      "uvX": 0.295,
+      "uvY": 0.6991,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Ciudad Juarez",
+      "countryId": "mex",
+      "uvX": 0.2357,
+      "uvY": 0.72,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Ghaziabad",
+      "countryId": "ind",
+      "uvX": 0.6949,
+      "uvY": 0.7001,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Heze",
+      "countryId": "chn",
+      "uvX": 0.7812,
+      "uvY": 0.7427,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Pretoria",
+      "countryId": "zaf",
+      "uvX": 0.5727,
+      "uvY": 0.3178,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Porto",
+      "countryId": "prt",
+      "uvX": 0.4797,
+      "uvY": 0.7795,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Lusaka",
+      "countryId": "zmb",
+      "uvX": 0.575,
+      "uvY": 0.3897,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Asansol",
+      "countryId": "ind",
+      "uvX": 0.7235,
+      "uvY": 0.6667,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Changzhou",
+      "countryId": "chn",
+      "uvX": 0.7976,
+      "uvY": 0.7206,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Mosul",
+      "countryId": "irq",
+      "uvX": 0.6044,
+      "uvY": 0.7498,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Yekaterinburg",
+      "countryId": "rus",
+      "uvX": 0.6253,
+      "uvY": 0.8665,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Peshawar",
+      "countryId": "pak",
+      "uvX": 0.6754,
+      "uvY": 0.7349,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Mandalay",
+      "countryId": "mmr",
+      "uvX": 0.7485,
+      "uvY": 0.655,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Jamshedpur",
+      "countryId": "ind",
+      "uvX": 0.7222,
+      "uvY": 0.6606,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Mbuji-Mayi",
+      "countryId": "cod",
+      "uvX": 0.5634,
+      "uvY": 0.4558,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Madurai",
+      "countryId": "ind",
+      "uvX": 0.7083,
+      "uvY": 0.5709,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Adana",
+      "countryId": "tur",
+      "uvX": 0.5852,
+      "uvY": 0.7539,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Sheffield",
+      "countryId": "gbr",
+      "uvX": 0.4968,
+      "uvY": 0.8487,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Jabalpur",
+      "countryId": "ind",
+      "uvX": 0.7059,
+      "uvY": 0.6633,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "San Jose",
+      "countryId": "cri",
+      "uvX": 0.2758,
+      "uvY": 0.571,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Panama City",
+      "countryId": "pan",
+      "uvX": 0.2876,
+      "uvY": 0.5642,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Nizhny Novgorod",
+      "countryId": "rus",
+      "uvX": 0.5915,
+      "uvY": 0.8639,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Providence",
+      "countryId": "usa",
+      "uvX": 0.333,
+      "uvY": 0.7835,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Chifeng",
+      "countryId": "chn",
+      "uvX": 0.7773,
+      "uvY": 0.7862,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Duisburg",
+      "countryId": "deu",
+      "uvX": 0.5147,
+      "uvY": 0.8384,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Munich",
+      "countryId": "deu",
+      "uvX": 0.5258,
+      "uvY": 0.8202,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Columbus",
+      "countryId": "usa",
+      "uvX": 0.3036,
+      "uvY": 0.7723,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Huaiyin",
+      "countryId": "chn",
+      "uvX": 0.7926,
+      "uvY": 0.7322,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Stockholm",
+      "countryId": "swe",
+      "uvX": 0.5365,
+      "uvY": 0.8784,
+      "tier": 1,
+      "capital": true
+    },
+    {
+      "name": "Makassar",
+      "countryId": "idn",
+      "uvX": 0.8211,
+      "uvY": 0.4631,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Rajkot",
+      "countryId": "ind",
+      "uvX": 0.6829,
+      "uvY": 0.6574,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "West Palm Beach",
+      "countryId": "usa",
+      "uvX": 0.2966,
+      "uvY": 0.6873,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Dhanbad",
+      "countryId": "ind",
+      "uvX": 0.722,
+      "uvY": 0.6675,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Mudangiang",
+      "countryId": "chn",
+      "uvX": 0.7972,
+      "uvY": 0.7998,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Shiraz",
+      "countryId": "irn",
+      "uvX": 0.6318,
+      "uvY": 0.7065,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Geneva",
+      "countryId": "fra",
+      "uvX": 0.5139,
+      "uvY": 0.8093,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Huzhou",
+      "countryId": "chn",
+      "uvX": 0.7993,
+      "uvY": 0.7146,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Tianshui",
+      "countryId": "chn",
+      "uvX": 0.7589,
+      "uvY": 0.7387,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Liupanshui",
+      "countryId": "chn",
+      "uvX": 0.7663,
+      "uvY": 0.6863,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Dusseldorf",
+      "countryId": "deu",
+      "uvX": 0.5148,
+      "uvY": 0.8373,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Maoming",
+      "countryId": "chn",
+      "uvX": 0.7867,
+      "uvY": 0.6547,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Seville",
+      "countryId": "esp",
+      "uvX": 0.4856,
+      "uvY": 0.7564,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Amritsar",
+      "countryId": "ind",
+      "uvX": 0.6859,
+      "uvY": 0.7197,
+      "tier": 1,
+      "capital": false
+    },
+    {
+      "name": "Vila Velha",
+      "countryId": "bra",
+      "uvX": 0.3624,
+      "uvY": 0.5231,
+      "tier": 1,
+      "capital": false
+    }
+  ]
+}

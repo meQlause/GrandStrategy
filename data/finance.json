@@ -1,0 +1,313 @@
+{
+  "fundsStock": "uang",
+  "prices": {
+    "pangan": 1.0,
+    "energi": 0.5,
+    "mineral": 0.5,
+    "barang_industri": 2.0,
+    "cip": 4.0
+  },
+  "income": {
+    "wageShare": 0.6,
+    "retainShare": 0.1,
+    "idlePayout": 0.5,
+    "household": {
+      "propensity": 0.7,
+      "savingsStock": "tabungan",
+      "servicesShare": 0.5,
+      "comfort": {
+        "barang_industri": 0.6,
+        "pangan": 0.2,
+        "energi": 0.2
+      },
+      "fundingShare": 0.1,
+      "drawShare": 0.25
+    },
+    "collection": {
+      "schoolingStock": "pendidikan",
+      "half": 1.0,
+      "exposure": 0.1,
+      "avoidance": 3.0
+    }
+  },
+  "spending": {
+    "reserveMonths": 6,
+    "notableDeficit": 0.02,
+    "categories": [
+      {
+        "id": "kesejahteraan"
+      },
+      {
+        "id": "kesehatan",
+        "stock": "kesehatan",
+        "perMoney": 1.0,
+        "modifier": {
+          "targets": [
+            "mortalitas"
+          ],
+          "gain": -0.5,
+          "half": 0.5
+        }
+      },
+      {
+        "id": "pendidikan",
+        "stock": "pendidikan",
+        "perMoney": 1.0,
+        "modifier": {
+          "targets": [
+            "pertanian",
+            "tambang",
+            "pembangkit",
+            "pabrik",
+            "pabrik_cip",
+            "pusat_data"
+          ],
+          "gain": 0.2,
+          "half": 1.0
+        }
+      },
+      {
+        "id": "infrastruktur",
+        "stock": "infrastruktur",
+        "perMoney": 1.0,
+        "modifier": {
+          "targets": [
+            "pertanian",
+            "tambang",
+            "pembangkit",
+            "pabrik",
+            "pabrik_cip",
+            "pusat_data"
+          ],
+          "gain": 0.2,
+          "half": 1.0
+        }
+      },
+      {
+        "id": "investasi",
+        "stock": "modal",
+        "perMoney": 0.04
+      },
+      {
+        "id": "militer",
+        "stock": "peralatan",
+        "perMoney": 0.05
+      }
+    ]
+  },
+  "lender": {
+    "trust": {
+      "debtWeight": 1.0,
+      "stabilityWeight": 0.4,
+      "stabilityRef": 0.5,
+      "smoothing": 0.1
+    },
+    "interest": {
+      "baseRate": 0.03,
+      "spread": 0.08
+    },
+    "crisis": {
+      "enterBelow": 0.4,
+      "exitAbove": 0.55
+    },
+    "penaltyDecay": 0.04,
+    "cleanDecay": 0.045,
+    "cleanDebtRatio": 0.3,
+    "maxPenalty": 0.75,
+    "crisisStabilityPenalty": 0.08,
+    "contagion": {
+      "tradeWeight": 0.1,
+      "demandShock": 0.07,
+      "maxPenalty": 0.15,
+      "demandTarget": "pabrik"
+    }
+  },
+  "countries": {
+    "ardenia": {
+      "debt": 10000,
+      "taxes": {
+        "income": "rendah",
+        "consumption": "rendah",
+        "corporate": {
+          "tambang": 0.35,
+          "pabrik": 0.08
+        }
+      },
+      "budget": {
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "normal",
+        "investasi": "normal",
+        "militer": "rendah"
+      },
+      "military": {
+        "mobilization": "rendah",
+        "quality": "unggul"
+      },
+      "trade": {
+        "tariff": {
+          "pangan": "rendah",
+          "barang_industri": "normal",
+          "cip": "rendah"
+        },
+        "reserve": {
+          "pangan": "sedang",
+          "energi": "sedang",
+          "mineral": "sedang",
+          "cip": "sedang"
+        }
+      },
+      "informal": 0.25,
+      "immigration": "selektif",
+      "research": "normal",
+      "bureaucracy": "normal",
+      "civilLiberty": "sedang",
+      "carbonTax": "tidak",
+      "aiProgram": "rendah",
+      "ubi": "tidak",
+      "qualityStandard": "sedang"
+    },
+    "bumira": {
+      "debt": 15000,
+      "taxes": {
+        "income": "sangat_rendah",
+        "consumption": "sangat_rendah",
+        "corporate": {
+          "pabrik": 0.03
+        }
+      },
+      "budget": {
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "sangat_rendah",
+        "investasi": "rendah",
+        "militer": "normal"
+      },
+      "military": {
+        "mobilization": "normal",
+        "quality": "massal"
+      },
+      "trade": {
+        "tariff": {
+          "energi": "rendah",
+          "mineral": "rendah",
+          "barang_industri": "normal",
+          "cip": "rendah"
+        },
+        "reserve": {
+          "pangan": "sedang"
+        }
+      },
+      "informal": 0.6,
+      "immigration": "tertutup",
+      "research": "normal",
+      "bureaucracy": "normal",
+      "civilLiberty": "ketat",
+      "carbonTax": "tidak",
+      "aiProgram": "sangat_rendah",
+      "ubi": "tidak",
+      "qualityStandard": "rendah"
+    },
+    "cyrenex": {
+      "debt": 8000,
+      "taxes": {
+        "income": "tinggi",
+        "consumption": "normal",
+        "corporate": {
+          "tambang": 0.1,
+          "pabrik": 0.12
+        }
+      },
+      "budget": {
+        "kesejahteraan": "tinggi",
+        "kesehatan": "tinggi",
+        "pendidikan": "tinggi",
+        "infrastruktur": "normal",
+        "investasi": "normal",
+        "militer": "rendah"
+      },
+      "military": {
+        "mobilization": "rendah",
+        "quality": "unggul"
+      },
+      "trade": {
+        "tariff": {
+          "pangan": "normal"
+        },
+        "reserve": {
+          "pangan": "tinggi",
+          "energi": "tinggi",
+          "mineral": "sedang",
+          "barang_industri": "sedang",
+          "cip": "sedang"
+        }
+      },
+      "informal": 0.15,
+      "immigration": "terbuka",
+      "research": "normal",
+      "bureaucracy": "normal",
+      "civilLiberty": "bebas",
+      "carbonTax": "tidak",
+      "aiProgram": "normal",
+      "ubi": "tidak",
+      "qualityStandard": "tinggi"
+    }
+  },
+  "inflation": {
+    "passThrough": 1.0,
+    "catchUp": 0.05,
+    "deficitWeight": 0.06,
+    "demandWeight": 0.005,
+    "foodWeight": 0.01,
+    "energyWeight": 0.015,
+    "anchoring": 0.2,
+    "trustWeight": 0.3,
+    "minLevel": 0.5,
+    "maxLevel": 5.0
+  },
+  "capitalDiminishing": {
+    "stock": "modal",
+    "halfRatio": 1.5,
+    "upkeepRate": 0.015,
+    "freeRatio": 0.5
+  },
+  "depletion": {
+    "discoveryRate": 0.0012,
+    "lowThreshold": 0.4,
+    "reserves": [
+      {
+        "recipeId": "tambang",
+        "initialPerCapacity": 8500.0,
+        "minFactor": 0.45,
+        "power": 0.6
+      },
+      {
+        "recipeId": "pembangkit",
+        "initialPerCapacity": 11000.0,
+        "minFactor": 0.5,
+        "power": 0.6
+      }
+    ]
+  },
+  "civilQuality": {
+    "targetRecipe": "pabrik",
+    "schoolingStock": "pendidikan",
+    "capitalStock": "modal",
+    "valueBonus": 0.45,
+    "schoolingHalf": 1.0,
+    "capitalHalf": 0.2,
+    "livingBonus": 0.14,
+    "standardLevels": [
+      0.25,
+      0.55,
+      0.85
+    ],
+    "volumeFactors": [
+      1.1,
+      1.0,
+      0.92
+    ]
+  }
+}

@@ -1,0 +1,465 @@
+[
+  {
+    "id": "ardenia",
+    "stocks": {
+      "pekerja": 3000,
+      "pangan": 2000,
+      "mineral": 20000,
+      "energi": 20000,
+      "modal": 300,
+      "barang_industri": 100,
+      "uang": 1000,
+      "pasukan": 24,
+      "peralatan": 60,
+      "amunisi": 300,
+      "bahan_bakar": 300,
+      "armada": 20,
+      "pesawat": 25,
+      "pertahanan_udara": 35,
+      "rudal": 20,
+      "cip": 6,
+      "komputasi": 4
+    },
+    "capacity": {
+      "pertanian": 900,
+      "tambang": 500,
+      "pembangkit": 350,
+      "pabrik": 1000,
+      "investasi_modal": 80,
+      "amunisi": 8,
+      "bahan_bakar": 8,
+      "armada": 3,
+      "pesawat": 3,
+      "pertahanan_udara": 6,
+      "rudal": 3,
+      "hulu_ledak": 0.4,
+      "pabrik_cip": 8,
+      "pusat_data": 8
+    },
+    "arahNegara": 0.35,
+    "stability": 0.6,
+    "ageStructure": {
+      "young": 0.22,
+      "working": 0.62,
+      "elderly": 0.16
+    },
+    "groups": {
+      "pekerja": 0.6,
+      "kelas_menengah": 0.2,
+      "elite_bisnis": 0.08,
+      "militer": 0.12
+    },
+    "provinces": [
+      {
+        "id": "ardenia_a1_1",
+        "seaZone": "laut_tengah",
+        "latitude": "sedang",
+        "terrain": "gunung",
+        "populationShare": 0.1,
+        "resourceShare": 0.25,
+        "identity": {
+          "ethnicity": { "arden": 0.65, "cyren": 0.3, "bumir": 0.05 },
+          "religion": { "sekuler": 0.45, "cahaya": 0.45, "tradisi": 0.1 }
+        },
+        "neighbours": [
+          "ardenia_a1_2",
+          "ardenia_a2_1",
+          "cyrenex_c2_1"
+        ]
+      },
+      {
+        "id": "ardenia_a1_2",
+        "latitude": "sedang",
+        "terrain": "gunung",
+        "populationShare": 0.1,
+        "resourceShare": 0.25,
+        "identity": {
+          "ethnicity": { "arden": 0.85, "cyren": 0.1, "bumir": 0.05 },
+          "religion": { "sekuler": 0.4, "cahaya": 0.5, "tradisi": 0.1 }
+        },
+        "neighbours": [
+          "ardenia_a1_1"
+        ]
+      },
+      {
+        "id": "ardenia_a2_1",
+        "latitude": "sedang",
+        "terrain": "hutan",
+        "populationShare": 0.15,
+        "resourceShare": 0.15,
+        "identity": {
+          "ethnicity": { "arden": 0.85, "cyren": 0.1, "bumir": 0.05 },
+          "religion": { "sekuler": 0.45, "cahaya": 0.45, "tradisi": 0.1 }
+        },
+        "neighbours": [
+          "ardenia_a2_2",
+          "ardenia_a1_1",
+          "ardenia_a3_1"
+        ]
+      },
+      {
+        "id": "ardenia_a2_2",
+        "latitude": "sedang",
+        "terrain": "hutan",
+        "populationShare": 0.15,
+        "resourceShare": 0.15,
+        "identity": {
+          "ethnicity": { "arden": 0.9, "cyren": 0.05, "bumir": 0.05 },
+          "religion": { "sekuler": 0.4, "cahaya": 0.5, "tradisi": 0.1 }
+        },
+        "neighbours": [
+          "ardenia_a2_1"
+        ]
+      },
+      {
+        "id": "ardenia_a3_1",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.25,
+        "resourceShare": 0.1,
+        "identity": {
+          "ethnicity": { "arden": 0.7, "bumir": 0.25, "cyren": 0.05 },
+          "religion": { "cahaya": 0.45, "sekuler": 0.35, "tradisi": 0.2 }
+        },
+        "neighbours": [
+          "ardenia_a3_2",
+          "ardenia_a2_1",
+          "bumira_b1_1"
+        ]
+      },
+      {
+        "id": "ardenia_a3_2",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.25,
+        "resourceShare": 0.1,
+        "identity": {
+          "ethnicity": { "arden": 0.85, "cyren": 0.1, "bumir": 0.05 },
+          "religion": { "sekuler": 0.45, "cahaya": 0.45, "tradisi": 0.1 }
+        },
+        "neighbours": [
+          "ardenia_a3_1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bumira",
+    "stocks": {
+      "pekerja": 12000,
+      "pangan": 5000,
+      "mineral": 500,
+      "energi": 500,
+      "modal": 150,
+      "barang_industri": 50,
+      "uang": 300,
+      "pasukan": 240,
+      "peralatan": 120,
+      "amunisi": 400,
+      "bahan_bakar": 400,
+      "armada": 15,
+      "pesawat": 35,
+      "pertahanan_udara": 40,
+      "rudal": 30,
+      "cip": 2,
+      "komputasi": 1
+    },
+    "capacity": {
+      "pertanian": 3500,
+      "tambang": 800,
+      "pembangkit": 600,
+      "pabrik": 3000,
+      "investasi_modal": 240,
+      "amunisi": 20,
+      "bahan_bakar": 20,
+      "armada": 4,
+      "pesawat": 5,
+      "pertahanan_udara": 6,
+      "rudal": 4,
+      "hulu_ledak": 0.5,
+      "pabrik_cip": 1,
+      "pusat_data": 1
+    },
+    "arahNegara": 0.6,
+    "stability": 0.5,
+    "ageStructure": {
+      "young": 0.34,
+      "working": 0.58,
+      "elderly": 0.08
+    },
+    "groups": {
+      "pekerja": 0.75,
+      "kelas_menengah": 0.1,
+      "elite_bisnis": 0.05,
+      "militer": 0.1
+    },
+    "provinces": [
+      {
+        "id": "bumira_b1_1",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.1,
+        "resourceShare": 0.1,
+        "identity": {
+          "ethnicity": { "arden": 0.65, "bumir": 0.35 },
+          "religion": { "cahaya": 0.55, "tradisi": 0.45 }
+        },
+        "neighbours": [
+          "bumira_b1_2",
+          "ardenia_a3_1",
+          "bumira_b2_1"
+        ]
+      },
+      {
+        "id": "bumira_b1_2",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.1,
+        "resourceShare": 0.1,
+        "identity": {
+          "ethnicity": { "bumir": 0.85, "arden": 0.15 },
+          "religion": { "tradisi": 0.7, "cahaya": 0.2, "sekuler": 0.1 }
+        },
+        "neighbours": [
+          "bumira_b1_1"
+        ]
+      },
+      {
+        "id": "bumira_b2_1",
+        "latitude": "tropis",
+        "terrain": "hutan",
+        "populationShare": 0.1,
+        "resourceShare": 0.1,
+        "identity": {
+          "ethnicity": { "bumir": 0.75, "rimba": 0.25 },
+          "religion": { "tradisi": 0.85, "sekuler": 0.15 }
+        },
+        "neighbours": [
+          "bumira_b2_2",
+          "bumira_b1_1",
+          "bumira_b3_1"
+        ]
+      },
+      {
+        "id": "bumira_b2_2",
+        "latitude": "tropis",
+        "terrain": "hutan",
+        "populationShare": 0.1,
+        "resourceShare": 0.1,
+        "identity": {
+          "ethnicity": { "bumir": 0.75, "rimba": 0.25 },
+          "religion": { "tradisi": 0.85, "sekuler": 0.15 }
+        },
+        "neighbours": [
+          "bumira_b2_1"
+        ]
+      },
+      {
+        "id": "bumira_b3_1",
+        "latitude": "tropis",
+        "terrain": "dataran",
+        "populationShare": 0.15,
+        "resourceShare": 0.15,
+        "identity": {
+          "ethnicity": { "bumir": 0.9, "arden": 0.05, "cyren": 0.05 },
+          "religion": { "tradisi": 0.8, "cahaya": 0.1, "sekuler": 0.1 }
+        },
+        "neighbours": [
+          "bumira_b3_2",
+          "bumira_b2_1",
+          "bumira_b4_1"
+        ]
+      },
+      {
+        "id": "bumira_b3_2",
+        "latitude": "tropis",
+        "terrain": "dataran",
+        "populationShare": 0.15,
+        "resourceShare": 0.15,
+        "identity": {
+          "ethnicity": { "bumir": 0.9, "arden": 0.05, "cyren": 0.05 },
+          "religion": { "tradisi": 0.8, "cahaya": 0.1, "sekuler": 0.1 }
+        },
+        "neighbours": [
+          "bumira_b3_1"
+        ]
+      },
+      {
+        "id": "bumira_b4_1",
+        "seaZone": "laut_tengah",
+        "latitude": "tropis",
+        "terrain": "kota",
+        "populationShare": 0.15,
+        "resourceShare": 0.15,
+        "identity": {
+          "ethnicity": { "cyren": 0.55, "bumir": 0.45 },
+          "religion": { "sekuler": 0.55, "tradisi": 0.45 }
+        },
+        "neighbours": [
+          "bumira_b4_2",
+          "bumira_b3_1",
+          "cyrenex_c1_1"
+        ]
+      },
+      {
+        "id": "bumira_b4_2",
+        "latitude": "tropis",
+        "terrain": "kota",
+        "populationShare": 0.15,
+        "resourceShare": 0.15,
+        "identity": {
+          "ethnicity": { "bumir": 0.85, "cyren": 0.1, "arden": 0.05 },
+          "religion": { "tradisi": 0.7, "sekuler": 0.2, "cahaya": 0.1 }
+        },
+        "neighbours": [
+          "bumira_b4_1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cyrenex",
+    "stocks": {
+      "pekerja": 2500,
+      "pangan": 1500,
+      "mineral": 1000,
+      "energi": 1500,
+      "modal": 2500,
+      "barang_industri": 2000,
+      "uang": 5000,
+      "pasukan": 20,
+      "peralatan": 80,
+      "amunisi": 300,
+      "bahan_bakar": 300,
+      "armada": 30,
+      "pesawat": 55,
+      "pertahanan_udara": 30,
+      "rudal": 40,
+      "cip": 15,
+      "komputasi": 10
+    },
+    "capacity": {
+      "pertanian": 700,
+      "tambang": 500,
+      "pembangkit": 300,
+      "pabrik": 1500,
+      "investasi_modal": 400,
+      "amunisi": 8,
+      "bahan_bakar": 8,
+      "armada": 6,
+      "pesawat": 6,
+      "pertahanan_udara": 4,
+      "rudal": 5,
+      "hulu_ledak": 0.6,
+      "pabrik_cip": 18,
+      "pusat_data": 14
+    },
+    "arahNegara": 0.2,
+    "stability": 0.7,
+    "ageStructure": {
+      "young": 0.2,
+      "working": 0.61,
+      "elderly": 0.19
+    },
+    "groups": {
+      "pekerja": 0.45,
+      "kelas_menengah": 0.35,
+      "elite_bisnis": 0.12,
+      "militer": 0.08
+    },
+    "provinces": [
+      {
+        "id": "cyrenex_c1_1",
+        "seaZone": "laut_tengah",
+        "latitude": "sedang",
+        "terrain": "kota",
+        "populationShare": 0.19999999999999998,
+        "resourceShare": 0.19999999999999998,
+        "identity": {
+          "ethnicity": { "cyren": 0.65, "bumir": 0.25, "arden": 0.1 },
+          "religion": { "sekuler": 0.6, "cahaya": 0.25, "tradisi": 0.15 }
+        },
+        "neighbours": [
+          "cyrenex_c1_2",
+          "bumira_b4_1",
+          "cyrenex_c2_1"
+        ]
+      },
+      {
+        "id": "cyrenex_c1_2",
+        "latitude": "sedang",
+        "terrain": "kota",
+        "populationShare": 0.19999999999999998,
+        "resourceShare": 0.19999999999999998,
+        "identity": {
+          "ethnicity": { "cyren": 0.8, "arden": 0.15, "bumir": 0.05 },
+          "religion": { "sekuler": 0.65, "cahaya": 0.3, "tradisi": 0.05 }
+        },
+        "neighbours": [
+          "cyrenex_c1_1",
+          "cyrenex_c1_3"
+        ]
+      },
+      {
+        "id": "cyrenex_c1_3",
+        "latitude": "sedang",
+        "terrain": "kota",
+        "populationShare": 0.19999999999999998,
+        "resourceShare": 0.19999999999999998,
+        "identity": {
+          "ethnicity": { "cyren": 0.85, "arden": 0.1, "bumir": 0.05 },
+          "religion": { "sekuler": 0.7, "cahaya": 0.25, "tradisi": 0.05 }
+        },
+        "neighbours": [
+          "cyrenex_c1_2"
+        ]
+      },
+      {
+        "id": "cyrenex_c2_1",
+        "seaZone": "laut_tengah",
+        "latitude": "dingin",
+        "terrain": "dataran",
+        "populationShare": 0.13333333333333333,
+        "resourceShare": 0.13333333333333333,
+        "identity": {
+          "ethnicity": { "cyren": 0.65, "arden": 0.3, "bumir": 0.05 },
+          "religion": { "sekuler": 0.55, "cahaya": 0.4, "tradisi": 0.05 }
+        },
+        "neighbours": [
+          "cyrenex_c2_2",
+          "ardenia_a1_1",
+          "cyrenex_c1_1"
+        ]
+      },
+      {
+        "id": "cyrenex_c2_2",
+        "latitude": "dingin",
+        "terrain": "dataran",
+        "populationShare": 0.13333333333333333,
+        "resourceShare": 0.13333333333333333,
+        "identity": {
+          "ethnicity": { "cyren": 0.8, "arden": 0.15, "bumir": 0.05 },
+          "religion": { "sekuler": 0.65, "cahaya": 0.3, "tradisi": 0.05 }
+        },
+        "neighbours": [
+          "cyrenex_c2_1",
+          "cyrenex_c2_3"
+        ]
+      },
+      {
+        "id": "cyrenex_c2_3",
+        "latitude": "dingin",
+        "terrain": "dataran",
+        "populationShare": 0.13333333333333333,
+        "resourceShare": 0.13333333333333333,
+        "identity": {
+          "ethnicity": { "cyren": 0.8, "arden": 0.15, "bumir": 0.05 },
+          "religion": { "sekuler": 0.65, "cahaya": 0.3, "tradisi": 0.05 }
+        },
+        "neighbours": [
+          "cyrenex_c2_2"
+        ]
+      }
+    ]
+  }
+]

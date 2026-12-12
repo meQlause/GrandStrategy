@@ -1,0 +1,236 @@
+{
+  "harvestWeather": {
+    "recipe": "pertanian",
+    "min": 0.9,
+    "max": 1.1
+  },
+  "population": {
+    "populationStock": "pekerja",
+    "foodStock": "pangan",
+    "birthRate": 0.027,
+    "deathRate": 0.012,
+    "starvationRate": 0.6,
+    "needs": [
+      {
+        "stock": "pangan",
+        "perCapita": 0.1,
+        "primary": true
+      },
+      {
+        "stock": "energi",
+        "perCapita": 0.02,
+        "primary": true
+      },
+      {
+        "stock": "barang_industri",
+        "perCapita": 0.02
+      }
+    ],
+    "transition": {
+      "schoolingStock": "pendidikan",
+      "floor": 0.25,
+      "costOfLiving": {
+        "half": 0.6,
+        "steepness": 4
+      },
+      "schooling": {
+        "half": 1.0,
+        "steepness": 1
+      },
+      "prosperity": {
+        "half": 2.6,
+        "steepness": 4
+      }
+    },
+    "ageStructure": {
+      "youthYears": 15,
+      "workingYears": 50,
+      "elderlyDeathMultiplier": 3.5,
+      "referenceWorking": 0.62,
+      "laborElasticity": 1.0,
+      "minFertilityScale": 0.3,
+      "pensionPerElderlyOutput": 0.12,
+      "healthAgingScale": 0.08,
+      "defaultShares": {
+        "young": 0.16,
+        "working": 0.62,
+        "elderly": 0.22
+      }
+    }
+  },
+  "capitalScaling": {
+    "stock": "modal",
+    "elasticity": 0.5
+  },
+  "society": {
+    "adaptationRate": 0.03,
+    "stabilityRate": 0.3,
+    "absoluteWeight": 0.3,
+    "gain": 3.0,
+    "traceSize": 3,
+    "groups": [
+      {
+        "id": "pekerja",
+        "expectation": 0.7,
+        "needs": {
+          "pangan": 4,
+          "integrasi": 2,
+          "energi": 1,
+          "standar_hidup": 3,
+          "pekerjaan": 8,
+          "barang_industri": 1,
+          "keamanan": 3
+        },
+        "power": {
+          "democratic": 1.0,
+          "authoritarian": 0.15
+        },
+        "standardExpectation": 2.0
+      },
+      {
+        "id": "kelas_menengah",
+        "expectation": 0.7,
+        "needs": {
+          "pangan": 2,
+          "energi": 2,
+          "standar_hidup": 5,
+          "pekerjaan": 4,
+          "barang_industri": 1,
+          "keamanan": 2
+        },
+        "power": {
+          "democratic": 1.0,
+          "authoritarian": 0.35
+        },
+        "standardExpectation": 3.0
+      },
+      {
+        "id": "elite_bisnis",
+        "expectation": 0.7,
+        "needs": {
+          "pangan": 1,
+          "energi": 3,
+          "standar_hidup": 6,
+          "barang_industri": 1,
+          "laba_bersih": 6
+        },
+        "power": {
+          "democratic": 0.5,
+          "authoritarian": 8.0
+        },
+        "standardExpectation": 4.0
+      },
+      {
+        "id": "militer",
+        "expectation": 0.7,
+        "needs": {
+          "pangan": 3,
+          "energi": 3,
+          "standar_hidup": 2,
+          "barang_industri": 1
+        },
+        "power": {
+          "democratic": 0.4,
+          "authoritarian": 10.0
+        },
+        "standardExpectation": 2.5
+      }
+    ],
+    "consequences": {
+      "productivity": [
+        {
+          "metric": "stabilitas",
+          "threshold": 0.55,
+          "floor": 0.2,
+          "minMultiplier": 0.6,
+          "targets": [
+            "pertanian",
+            "tambang",
+            "pembangkit",
+            "pabrik"
+          ]
+        },
+        {
+          "metric": "pekerja",
+          "threshold": 0.45,
+          "floor": 0.1,
+          "minMultiplier": 0.75,
+          "targets": [
+            "pertanian",
+            "tambang",
+            "pembangkit",
+            "pabrik"
+          ]
+        },
+        {
+          "metric": "elite_bisnis",
+          "threshold": 0.45,
+          "floor": 0.1,
+          "minMultiplier": 0.3,
+          "targets": [
+            "investasi_modal"
+          ]
+        }
+      ],
+      "emigration": {
+        "metric": "pekerja",
+        "threshold": 0.35,
+        "floor": 0.1,
+        "maxRate": 0.03
+      },
+      "extreme": {
+        "threshold": 0.2,
+        "years": 10
+      },
+      "flights": [
+        {
+          "stock": "modal",
+          "metric": "elite_bisnis",
+          "threshold": 0.4,
+          "floor": 0.1,
+          "maxRate": 0.05
+        }
+      ]
+    },
+    "bands": [
+      {
+        "name": "runtuh",
+        "min": 0.0
+      },
+      {
+        "name": "genting",
+        "min": 0.25
+      },
+      {
+        "name": "rapuh",
+        "min": 0.4
+      },
+      {
+        "name": "stabil",
+        "min": 0.55
+      },
+      {
+        "name": "kokoh",
+        "min": 0.75
+      }
+    ],
+    "standardHalf": 3.0,
+    "standardAdaptationRate": 0.01,
+    "corruption": {
+      "riseRate": 0.03,
+      "decayRate": 0.035,
+      "bureaucracyWeight": 0.8,
+      "instabilityWeight": 0.6,
+      "reformistDecay": 0.025,
+      "initialScale": 0.25,
+      "maxLeakage": 0.25
+    },
+    "directionDrift": {
+      "libertyRate": 0.03,
+      "automationRate": 0.04,
+      "stabilityThreshold": 0.45,
+      "instabilityRate": 0.025,
+      "militaryGroup": "militer"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "ETOPO 2022 60 arc-second global relief, ice surface",
+  "provider": "NOAA National Centers for Environmental Information (NCEI)",
+  "url": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+  "doi": "10.25921/fd45-gt74",
+  "direct_url": "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif",
+  "version": "ETOPO_2022_v1 (file dated 2022-10-04)",
+  "resolution": "1 arc-minute (~1.85 km), EPSG:4326, 21600x10800 float32, metres, nodata -99999; range -10752..8157; includes bathymetry; ice surface (Greenland/Antarctica)",
+  "licence": {
+    "name": "CC0 1.0 / US public domain (NOAA)",
+    "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ngdc.mgg.dem:etopo_2022",
+    "sentence": "NCEI metadata record: data are outside US copyright and dedicated worldwide under CC0 1.0; only use limitation: not to be used for navigation; NOAA/NCEI disclaim liability for errors (from web-search summary of the record, page not fetched directly). ESSD paper: \"freely available to use for all private, academic, or commercial purposes except navigation\".",
+    "commercial_ok": true,
+    "attribution_required": false,
+    "attribution_requested": "NOAA National Centers for Environmental Information. 2022: ETOPO 2022 15 Arc-Second Global Relief Model. doi:10.25921/fd45-gt74"
+  },
+  "download_date": "2026-12-10",
+  "files": [
+    {
+      "path": "raw/ETOPO_2022_v1_60s_N90W180_surface.tif",
+      "bytes": 465969062,
+      "sha256": "9d27d4b8ea8e76977e2988bca667d7c8fa68b927355feffcddd6b4875a7fd08e"
+    }
+  ],
+  "preview": "preview.png",
+  "notes": [
+    "A first download was corrupted by overlapping resumed curl processes (decode error); re-downloaded clean, verified by full decode."
+  ]
+}

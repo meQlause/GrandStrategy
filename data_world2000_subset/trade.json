@@ -1,0 +1,157 @@
+{
+  "tradable": [
+    "pangan",
+    "energi",
+    "mineral",
+    "barang_industri",
+    "cip"
+  ],
+  "links": {
+    "neighbour": 0.05,
+    "sea": 0.25
+  },
+  "reserve": {
+    "months": [
+      2,
+      6,
+      12
+    ],
+    "fill": 0.5,
+    "cheapBelow": 1.0,
+    "holdMonths": {
+      "pangan": 7,
+      "energi": 5,
+      "mineral": 7,
+      "barang_industri": 9,
+      "cip": 8
+    }
+  },
+  "worldPrice": {
+    "sensitivity": 0.8,
+    "smoothing": 0.1,
+    "floor": 0.4,
+    "ceiling": 3.0
+  },
+  "scarcity": {
+    "reference": 0.3,
+    "exponent": 1.0,
+    "ceiling": 3.0
+  },
+  "spikeThreshold": 0.25,
+  "relations": {
+    "impacts": {
+      "sanction": -0.022,
+      "ban": -0.0004,
+      "tariff": -0.003,
+      "trade": 0.002
+    },
+    "driftRate": 0.01,
+    "costScale": 0.12,
+    "highTariff": 0.3,
+    "grudge": 0.3,
+    "bands": [
+      {
+        "name": "bermusuhan",
+        "min": -1.0
+      },
+      {
+        "name": "tegang",
+        "min": -0.5
+      },
+      {
+        "name": "netral",
+        "min": -0.15
+      },
+      {
+        "name": "bersahabat",
+        "min": 0.35
+      }
+    ],
+    "default": {
+      "initial": 0.0,
+      "baseline": 0.0
+    },
+    "pairs": {
+      "fra>deu": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "deu>fra": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "fra>tur": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "tur>fra": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "fra>gbr": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "gbr>fra": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "fra>usa": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "usa>fra": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "deu>tur": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "tur>deu": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "deu>gbr": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "gbr>deu": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "deu>usa": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "usa>deu": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "tur>gbr": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "gbr>tur": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "tur>usa": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "usa>tur": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "gbr>usa": {
+        "initial": 0.25,
+        "baseline": 0.25
+      },
+      "usa>gbr": {
+        "initial": 0.25,
+        "baseline": 0.25
+      }
+    }
+  }
+}

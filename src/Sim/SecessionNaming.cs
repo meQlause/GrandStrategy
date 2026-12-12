@@ -1,0 +1,94 @@
+using System.Globalization;
+using System.Linq;
+using GS.Core;
+using GS.Data;
+using Ledger = GS.Core.StockLedger;
+using Provinces = System.Collections.Generic.IReadOnlyList<string>;
+
+namespace GS.Sim
+{
+    internal static class SecessionNaming
+    {
+        public static string NextId(ModelSet models, StreamKey key, SecessionRules rules)
+        {
+            SeededRandom random = SeededRandom.Split(key.Seed, key.Year, key.Index);
+            string prefix = rules.Prefixes[(int)(random.NextBits() % (ulong)rules.Prefixes.Count)];
+            string suffix = rules.Suffixes[(int)(random.NextBits() % (ulong)rules.Suffixes.Count)];
+            string baseName = prefix + suffix;
+            if (!models.ById.ContainsKey(baseName))
+            {
+                return baseName;
+            }
+
+            int index = 2;
+            while (models.ById.ContainsKey(baseName + "_" + index.ToString(CultureInfo.InvariantCulture)))
+            {
+                index++;
+            }
+
+            return baseName + "_" + index.ToString(CultureInfo.InvariantCulture);
+        }
+
+        public static string RevivedLine(int year, string childId, string parentId, Provinces provinces)
+        {
+            string stamp = year.ToString(CultureInfo.InvariantCulture);
+            return stamp + " separatisme: " + childId + " merdeka kembali dari " + parentId + Tail(provinces);
+        }
+
+        public static string SpawnedLine(int year, string childId, string parentId, Provinces provinces)
+        {
+            string stamp = year.ToString(CultureInfo.InvariantCulture);
+            return stamp
+                + " separatisme: negara baru "
+                + childId
+                + " memisahkan diri dari "
+                + parentId
+                + Tail(provinces);
+        }
+
+        public static Ledger TransferStocks(Ledger source, double fraction, SecessionRules rules, Ledger? target)
+        {
+            Ledger destination = target ?? new Ledger();
+            foreach (string stockId in rules.TransferStocks)
+            {
+                destination.Add(stockId, source.Remove(stockId, source.Get(stockId) * fraction));
+            }
+
+            return destination;
+        }
+
+        public static void ClearStocks(Ledger ledger, SecessionRules rules)
+        {
+            foreach (string stockId in rules.TransferStocks)
+            {
+                ledger.Clear(stockId);
+            }
+        }
+
+        public static void ResetRevived(ModelSet models, string homeId, string parentId, int truceUntil)
+        {
+            models.Finance.ResetForRevival(homeId);
+            models.Runner.Register(models.ById[homeId]);
+            models.War.Book.MarkTruce(homeId, parentId, truceUntil);
+        }
+
+        public static double PopShare(TerritoryMap map, string parentId, Provinces provinces, ProvinceLife? life = null)
+        {
+            var owned = map.OwnedBy(parentId).ToList();
+            double total = owned.Sum(id => life?.Share(id) ?? map.Province(id).PopulationShare);
+            double part = provinces.Sum(id => life?.Share(id) ?? map.Province(id).PopulationShare);
+            return total > 0.0 ? part / total : (double)provinces.Count / owned.Count;
+        }
+
+        public static void PenalizeRelations(RelationBook relations, string firstId, string secondId, double penalty)
+        {
+            relations.Nudge(firstId, secondId, new RelationCause(RelationKinds.Separatism, secondId, penalty));
+            relations.Nudge(secondId, firstId, new RelationCause(RelationKinds.Separatism, firstId, penalty));
+        }
+
+        private static string Tail(Provinces provinces)
+        {
+            return " (provinsi: " + string.Join(", ", provinces) + ")";
+        }
+    }
+}

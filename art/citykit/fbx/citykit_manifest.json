@@ -1,0 +1,258 @@
+{
+  "city_nusantara_small": {
+    "triangles": [
+      28959,
+      6427
+    ],
+    "radius": 0.35,
+    "height": 0.18662157319790382
+  },
+  "city_nusantara_medium": {
+    "triangles": [
+      83537,
+      17961
+    ],
+    "radius": 0.65,
+    "height": 0.19566652324324058
+  },
+  "city_nusantara_large": {
+    "triangles": [
+      184151,
+      39435
+    ],
+    "radius": 1.0,
+    "height": 0.20634595101663528
+  },
+  "city_europe_small": {
+    "triangles": [
+      39226,
+      7266
+    ],
+    "radius": 0.35,
+    "height": 0.09860000000000001
+  },
+  "city_europe_medium": {
+    "triangles": [
+      126566,
+      23598
+    ],
+    "radius": 0.65,
+    "height": 0.09860000000000001
+  },
+  "city_europe_large": {
+    "triangles": [
+      270963,
+      49703
+    ],
+    "radius": 1.0,
+    "height": 0.19714367338035224
+  },
+  "city_mena_small": {
+    "triangles": [
+      22518,
+      3986
+    ],
+    "radius": 0.35,
+    "height": 0.13877632860563224
+  },
+  "city_mena_medium": {
+    "triangles": [
+      80938,
+      13227
+    ],
+    "radius": 0.65,
+    "height": 0.21689530375615168
+  },
+  "city_mena_large": {
+    "triangles": [
+      160432,
+      26277
+    ],
+    "radius": 1.0,
+    "height": 0.22507966103098703
+  },
+  "city_east_asia_small": {
+    "triangles": [
+      36784,
+      5216
+    ],
+    "radius": 0.35,
+    "height": 0.20588999303368694
+  },
+  "city_east_asia_medium": {
+    "triangles": [
+      127629,
+      17945
+    ],
+    "radius": 0.65,
+    "height": 0.2181862632669584
+  },
+  "city_east_asia_large": {
+    "triangles": [
+      258965,
+      36673
+    ],
+    "radius": 1.0,
+    "height": 0.2279998586057777
+  },
+  "city_americas_small": {
+    "triangles": [
+      30051,
+      5379
+    ],
+    "radius": 0.35,
+    "height": 0.23601560172865726
+  },
+  "city_americas_medium": {
+    "triangles": [
+      101603,
+      17791
+    ],
+    "radius": 0.65,
+    "height": 0.2400976480056794
+  },
+  "city_americas_large": {
+    "triangles": [
+      216905,
+      37881
+    ],
+    "radius": 1.0,
+    "height": 0.2414620369939975
+  },
+  "city_south_small": {
+    "triangles": [
+      23001,
+      4432
+    ],
+    "radius": 0.35,
+    "height": 0.1923378771568426
+  },
+  "city_south_medium": {
+    "triangles": [
+      62709,
+      12265
+    ],
+    "radius": 0.65,
+    "height": 0.2019314146437512
+  },
+  "city_south_large": {
+    "triangles": [
+      143300,
+      27390
+    ],
+    "radius": 1.0,
+    "height": 0.2074894697737283
+  },
+  "city_future_small": {
+    "triangles": [
+      49126,
+      6876
+    ],
+    "radius": 0.35,
+    "height": 0.2684211209859125
+  },
+  "city_future_medium": {
+    "triangles": [
+      169564,
+      23174
+    ],
+    "radius": 0.65,
+    "height": 0.24799123483467256
+  },
+  "city_future_large": {
+    "triangles": [
+      364579,
+      50377
+    ],
+    "radius": 1.0,
+    "height": 0.27522137648470796
+  },
+  "forest_tropical_v0": {
+    "triangles": [
+      81687,
+      15876
+    ],
+    "radius": 0.25,
+    "height": 0.046234757735421204
+  },
+  "forest_tropical_v1": {
+    "triangles": [
+      79485,
+      15660
+    ],
+    "radius": 0.25,
+    "height": 0.04435999626544716
+  },
+  "forest_tropical_v2": {
+    "triangles": [
+      82113,
+      15804
+    ],
+    "radius": 0.25,
+    "height": 0.04957809091738548
+  },
+  "forest_temperate_v0": {
+    "triangles": [
+      69639,
+      15828
+    ],
+    "radius": 0.25,
+    "height": 0.04551192461099532
+  },
+  "forest_temperate_v1": {
+    "triangles": [
+      69672,
+      15888
+    ],
+    "radius": 0.25,
+    "height": 0.042479852124010085
+  },
+  "forest_temperate_v2": {
+    "triangles": [
+      70566,
+      16152
+    ],
+    "radius": 0.25,
+    "height": 0.04233906834942764
+  },
+  "forest_boreal_v0": {
+    "triangles": [
+      72504,
+      25632
+    ],
+    "radius": 0.25,
+    "height": 0.047500821087959555
+  },
+  "forest_boreal_v1": {
+    "triangles": [
+      69912,
+      25344
+    ],
+    "radius": 0.25,
+    "height": 0.048084704572224336
+  },
+  "forest_boreal_v2": {
+    "triangles": [
+      70620,
+      25440
+    ],
+    "radius": 0.25,
+    "height": 0.049493300691980074
+  },
+  "plantation_palm_v0": {
+    "triangles": [
+      23925,
+      9900
+    ],
+    "radius": 0.25,
+    "height": 0.03643589823231481
+  },
+  "plantation_palm_v1": {
+    "triangles": [
+      24186,
+      10008
+    ],
+    "radius": 0.25,
+    "height": 0.035924977518666114
+  }
+}

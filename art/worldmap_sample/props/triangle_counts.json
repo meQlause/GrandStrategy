@@ -1,0 +1,46 @@
+{
+  "tree_broadleaf": {
+    "triangles": 274,
+    "vertices": 155
+  },
+  "tree_conifer": {
+    "triangles": 90,
+    "vertices": 94
+  },
+  "tree_palm": {
+    "triangles": 126,
+    "vertices": 124
+  },
+  "monas": {
+    "triangles": 118,
+    "vertices": 83
+  },
+  "borobudur": {
+    "triangles": 1405,
+    "vertices": 865
+  },
+  "harbour": {
+    "triangles": 280,
+    "vertices": 226
+  },
+  "factory": {
+    "triangles": 122,
+    "vertices": 122
+  },
+  "smoke_plume": {
+    "triangles": 512,
+    "vertices": 272
+  },
+  "city_large": {
+    "triangles": 5748,
+    "vertices": 4760
+  },
+  "city_medium": {
+    "triangles": 3204,
+    "vertices": 2650
+  },
+  "city_small": {
+    "triangles": 1412,
+    "vertices": 1186
+  }
+}

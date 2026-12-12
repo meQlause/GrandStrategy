@@ -1,0 +1,1 @@
+ASTC_6x6|639325315513785809|forest_tropical,forest_temperate,forest_boreal,cropland_small,cropland_medium,cropland_large,grassland,savanna,shrubland,wetland,desert_dunes,desert_rock,mountain_rock,snow_ice,urban_dense,urban_suburban

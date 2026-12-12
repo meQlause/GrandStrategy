@@ -1,0 +1,2993 @@
+{
+ "data": {
+  "dir": "D:/game/GrandStrategy/art/source/world",
+  "dem_world": "etopo180_world_s5.nc",
+  "countries": "ne_50m_admin_0_countries.geojson",
+  "provinces": "ne_10m_admin_1_states_provinces_lines.geojson",
+  "places": "ne_10m_populated_places_simple.geojson",
+  "glaciers": "ne_50m_glaciated_areas.geojson",
+  "shelves": "ne_50m_antarctic_ice_shelves_polys.geojson",
+  "lakes": "ne_50m_lakes.geojson",
+  "regions": "ne_10m_geography_regions_polys.geojson"
+ },
+ "year": 2000,
+ "merges": [
+  {
+   "into": "Sudan",
+   "from": [
+    "S. Sudan"
+   ],
+   "name": "Sudan",
+   "why": "South Sudan became independent in 2011"
+  },
+  {
+   "into": "Serbia",
+   "from": [
+    "Montenegro",
+    "Kosovo"
+   ],
+   "name": "Serbia and Montenegro",
+   "why": "FR Yugoslavia in 2000; Montenegro independent 2006, Kosovo 2008"
+  }
+ ],
+ "renames": {
+  "Czechia": "Czech Republic",
+  "eSwatini": "Swaziland",
+  "North Macedonia": "Macedonia",
+  "Timor-Leste": "East Timor (UNTAET)",
+  "Dem. Rep. Congo": "Dem. Rep. Congo",
+  "Côte d'Ivoire": "Ivory Coast"
+ },
+ "dependent": [
+  "Timor-Leste"
+ ],
+ "untouched_note": "Disputed lines (Kashmir, Western Sahara, N. Cyprus, Somaliland, Golan) kept exactly as Natural Earth draws them; Curacao and Sint Maarten (Netherlands Antilles until 2010) are too small to show and left separate.",
+ "pop_2000_factor": 0.87,
+ "city_classes": {
+  "huge": 8000000,
+  "large": 3000000,
+  "medium": 1000000
+ },
+ "label_names": {
+  "United States of America": "UNITED STATES",
+  "Dem. Rep. Congo": "DR CONGO",
+  "Central African Rep.": "CENTRAL AFRICAN REP.",
+  "Bosnia and Herz.": "BOSNIA",
+  "Dominican Rep.": "DOMINICAN REP.",
+  "Czech Republic": "CZECH REP.",
+  "Serbia and Montenegro": "SERBIA & MONTENEGRO"
+ },
+ "label_overrides": {
+  "United States of America": [
+   -98.5,
+   39.5
+  ],
+  "France": [
+   2.5,
+   46.6
+  ],
+  "Norway": [
+   9.5,
+   61.5
+  ],
+  "Chile": [
+   -71.0,
+   -33.0
+  ],
+  "Canada": [
+   -100.0,
+   59.0
+  ],
+  "Russia": [
+   95.0,
+   61.0
+  ],
+  "Indonesia": [
+   114.0,
+   -1.5
+  ],
+  "India": [
+   79.0,
+   22.5
+  ],
+  "China": [
+   102.0,
+   35.5
+  ],
+  "Brazil": [
+   -53.0,
+   -10.0
+  ]
+ },
+ "desert_exclude": [
+  "PUNJAB",
+  "BARREN GROUNDS",
+  "CAATINGAS",
+  "Makgadikgadi Pan",
+  "Etosha Pan",
+  "White Sands",
+  "Great Salt Lake Desert",
+  "Black Rock Desert"
+ ],
+ "forests": [
+  [
+   [
+    -74,
+    2
+   ],
+   [
+    -68,
+    5
+   ],
+   [
+    -60,
+    5
+   ],
+   [
+    -50,
+    2
+   ],
+   [
+    -48,
+    -3
+   ],
+   [
+    -50,
+    -8
+   ],
+   [
+    -56,
+    -12
+   ],
+   [
+    -62,
+    -11
+   ],
+   [
+    -68,
+    -11
+   ],
+   [
+    -74,
+    -8
+   ],
+   [
+    -76,
+    -2
+   ]
+  ],
+  [
+   [
+    -48,
+    -14
+   ],
+   [
+    -40,
+    -14
+   ],
+   [
+    -39,
+    -20
+   ],
+   [
+    -44,
+    -24
+   ],
+   [
+    -49,
+    -27
+   ],
+   [
+    -52,
+    -25
+   ],
+   [
+    -50,
+    -20
+   ]
+  ],
+  [
+   [
+    -93,
+    18
+   ],
+   [
+    -87,
+    17
+   ],
+   [
+    -83,
+    12
+   ],
+   [
+    -79,
+    9
+   ],
+   [
+    -76,
+    7
+   ],
+   [
+    -78,
+    4
+   ],
+   [
+    -80,
+    8
+   ],
+   [
+    -84,
+    8.5
+   ],
+   [
+    -88,
+    12
+   ],
+   [
+    -92,
+    15
+   ]
+  ],
+  [
+   [
+    -95,
+    48
+   ],
+   [
+    -85,
+    48
+   ],
+   [
+    -78,
+    46
+   ],
+   [
+    -68,
+    47
+   ],
+   [
+    -66,
+    44
+   ],
+   [
+    -75,
+    38
+   ],
+   [
+    -78,
+    34
+   ],
+   [
+    -82,
+    30
+   ],
+   [
+    -88,
+    30
+   ],
+   [
+    -92,
+    33
+   ],
+   [
+    -94,
+    38
+   ],
+   [
+    -96,
+    44
+   ]
+  ],
+  [
+   [
+    -124,
+    41
+   ],
+   [
+    -123,
+    48
+   ],
+   [
+    -127,
+    52
+   ],
+   [
+    -135,
+    59
+   ],
+   [
+    -140,
+    60
+   ],
+   [
+    -134,
+    56
+   ],
+   [
+    -128,
+    50
+   ]
+  ],
+  [
+   [
+    -135,
+    66
+   ],
+   [
+    -120,
+    68
+   ],
+   [
+    -100,
+    60
+   ],
+   [
+    -90,
+    58
+   ],
+   [
+    -80,
+    56
+   ],
+   [
+    -68,
+    57
+   ],
+   [
+    -60,
+    52
+   ],
+   [
+    -68,
+    48
+   ],
+   [
+    -80,
+    48
+   ],
+   [
+    -95,
+    50
+   ],
+   [
+    -110,
+    54
+   ],
+   [
+    -125,
+    60
+   ]
+  ],
+  [
+   [
+    -165,
+    65
+   ],
+   [
+    -150,
+    68
+   ],
+   [
+    -141,
+    69
+   ],
+   [
+    -141,
+    60
+   ],
+   [
+    -150,
+    60
+   ],
+   [
+    -160,
+    59
+   ]
+  ],
+  [
+   [
+    5,
+    59
+   ],
+   [
+    12,
+    58
+   ],
+   [
+    18,
+    56
+   ],
+   [
+    24,
+    57
+   ],
+   [
+    30,
+    60
+   ],
+   [
+    32,
+    66
+   ],
+   [
+    26,
+    69
+   ],
+   [
+    18,
+    68
+   ],
+   [
+    12,
+    64
+   ],
+   [
+    7,
+    62
+   ]
+  ],
+  [
+   [
+    -5,
+    44
+   ],
+   [
+    0,
+    50
+   ],
+   [
+    10,
+    53
+   ],
+   [
+    20,
+    54
+   ],
+   [
+    28,
+    52
+   ],
+   [
+    30,
+    48
+   ],
+   [
+    22,
+    47
+   ],
+   [
+    12,
+    46
+   ],
+   [
+    5,
+    46
+   ],
+   [
+    -2,
+    43
+   ]
+  ],
+  [
+   [
+    14,
+    45
+   ],
+   [
+    22,
+    48
+   ],
+   [
+    26,
+    47
+   ],
+   [
+    24,
+    42
+   ],
+   [
+    20,
+    40
+   ],
+   [
+    15,
+    43
+   ]
+  ],
+  [
+   [
+    30,
+    60
+   ],
+   [
+    40,
+    66
+   ],
+   [
+    60,
+    66
+   ],
+   [
+    80,
+    68
+   ],
+   [
+    100,
+    70
+   ],
+   [
+    130,
+    70
+   ],
+   [
+    150,
+    66
+   ],
+   [
+    160,
+    60
+   ],
+   [
+    140,
+    52
+   ],
+   [
+    130,
+    50
+   ],
+   [
+    110,
+    52
+   ],
+   [
+    90,
+    54
+   ],
+   [
+    70,
+    56
+   ],
+   [
+    55,
+    56
+   ],
+   [
+    40,
+    56
+   ],
+   [
+    32,
+    56
+   ]
+  ],
+  [
+   [
+    128,
+    52
+   ],
+   [
+    140,
+    52
+   ],
+   [
+    142,
+    46
+   ],
+   [
+    135,
+    42
+   ],
+   [
+    128,
+    43
+   ],
+   [
+    127,
+    48
+   ]
+  ],
+  [
+   [
+    128,
+    41
+   ],
+   [
+    131,
+    38
+   ],
+   [
+    130,
+    35
+   ],
+   [
+    127,
+    34
+   ],
+   [
+    126,
+    38
+   ],
+   [
+    124,
+    40
+   ]
+  ],
+  [
+   [
+    130,
+    31
+   ],
+   [
+    135,
+    34
+   ],
+   [
+    141,
+    38
+   ],
+   [
+    142,
+    45
+   ],
+   [
+    140,
+    44
+   ],
+   [
+    135,
+    36
+   ]
+  ],
+  [
+   [
+    98,
+    28
+   ],
+   [
+    104,
+    30
+   ],
+   [
+    112,
+    30
+   ],
+   [
+    120,
+    27
+   ],
+   [
+    121,
+    24
+   ],
+   [
+    116,
+    21
+   ],
+   [
+    108,
+    21
+   ],
+   [
+    104,
+    16
+   ],
+   [
+    100,
+    10
+   ],
+   [
+    98,
+    16
+   ]
+  ],
+  [
+   [
+    92,
+    25
+   ],
+   [
+    98,
+    26
+   ],
+   [
+    106,
+    20
+   ],
+   [
+    108,
+    12
+   ],
+   [
+    104,
+    10
+   ],
+   [
+    100,
+    6
+   ],
+   [
+    98,
+    12
+   ],
+   [
+    94,
+    18
+   ]
+  ],
+  [
+   [
+    95,
+    5
+   ],
+   [
+    98,
+    5
+   ],
+   [
+    106,
+    -3
+   ],
+   [
+    105,
+    -6
+   ],
+   [
+    100,
+    -3
+   ]
+  ],
+  [
+   [
+    109,
+    2
+   ],
+   [
+    114,
+    5
+   ],
+   [
+    119,
+    5
+   ],
+   [
+    118,
+    -2
+   ],
+   [
+    112,
+    -3.5
+   ],
+   [
+    109,
+    -1
+   ]
+  ],
+  [
+   [
+    119,
+    1
+   ],
+   [
+    125,
+    1
+   ],
+   [
+    126,
+    -1
+   ],
+   [
+    122,
+    -5
+   ],
+   [
+    119,
+    -3
+   ]
+  ],
+  [
+   [
+    131,
+    -1
+   ],
+   [
+    141,
+    -3
+   ],
+   [
+    150,
+    -7
+   ],
+   [
+    147,
+    -9
+   ],
+   [
+    138,
+    -8
+   ],
+   [
+    132,
+    -4
+   ]
+  ],
+  [
+   [
+    106,
+    -6
+   ],
+   [
+    114,
+    -7
+   ],
+   [
+    114,
+    -8.5
+   ],
+   [
+    106,
+    -7.5
+   ]
+  ],
+  [
+   [
+    120,
+    18
+   ],
+   [
+    124,
+    14
+   ],
+   [
+    126,
+    8
+   ],
+   [
+    122,
+    7
+   ],
+   [
+    120,
+    12
+   ]
+  ],
+  [
+   [
+    78,
+    31
+   ],
+   [
+    88,
+    28
+   ],
+   [
+    97,
+    28
+   ],
+   [
+    94,
+    24
+   ],
+   [
+    90,
+    22
+   ],
+   [
+    84,
+    26
+   ],
+   [
+    79,
+    29
+   ]
+  ],
+  [
+   [
+    73,
+    20
+   ],
+   [
+    76,
+    15
+   ],
+   [
+    78,
+    10
+   ],
+   [
+    76,
+    8
+   ],
+   [
+    73,
+    14
+   ]
+  ],
+  [
+   [
+    9,
+    3
+   ],
+   [
+    16,
+    4
+   ],
+   [
+    26,
+    5
+   ],
+   [
+    30,
+    2
+   ],
+   [
+    29,
+    -4
+   ],
+   [
+    24,
+    -7
+   ],
+   [
+    16,
+    -6
+   ],
+   [
+    12,
+    -5
+   ],
+   [
+    9,
+    -1
+   ]
+  ],
+  [
+   [
+    -13,
+    9
+   ],
+   [
+    -8,
+    8
+   ],
+   [
+    -2,
+    7
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    9,
+    5
+   ],
+   [
+    9,
+    3
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    -7,
+    4.5
+   ],
+   [
+    -11,
+    6.5
+   ]
+  ],
+  [
+   [
+    34,
+    3
+   ],
+   [
+    38,
+    1
+   ],
+   [
+    38,
+    -5
+   ],
+   [
+    34,
+    -6
+   ],
+   [
+    31,
+    0
+   ]
+  ],
+  [
+   [
+    48,
+    -13
+   ],
+   [
+    50,
+    -16
+   ],
+   [
+    49,
+    -25
+   ],
+   [
+    46,
+    -24
+   ],
+   [
+    44,
+    -18
+   ]
+  ],
+  [
+   [
+    30,
+    -23
+   ],
+   [
+    33,
+    -26
+   ],
+   [
+    30,
+    -31
+   ],
+   [
+    27,
+    -31
+   ],
+   [
+    28,
+    -26
+   ]
+  ],
+  [
+   [
+    143,
+    -11
+   ],
+   [
+    146,
+    -19
+   ],
+   [
+    153,
+    -27
+   ],
+   [
+    150,
+    -37
+   ],
+   [
+    146,
+    -39
+   ],
+   [
+    141,
+    -37
+   ],
+   [
+    148,
+    -30
+   ],
+   [
+    145,
+    -22
+   ]
+  ],
+  [
+   [
+    115,
+    -31
+   ],
+   [
+    117,
+    -35
+   ],
+   [
+    122,
+    -34
+   ],
+   [
+    118,
+    -31
+   ]
+  ],
+  [
+   [
+    167,
+    -46
+   ],
+   [
+    175,
+    -41
+   ],
+   [
+    178,
+    -38
+   ],
+   [
+    173,
+    -35
+   ],
+   [
+    172,
+    -41
+   ],
+   [
+    169,
+    -45
+   ]
+  ],
+  [
+   [
+    -74,
+    -37
+   ],
+   [
+    -72,
+    -37
+   ],
+   [
+    -72,
+    -52
+   ],
+   [
+    -75,
+    -50
+   ]
+  ],
+  [
+   [
+    26,
+    41
+   ],
+   [
+    40,
+    41
+   ],
+   [
+    48,
+    41
+   ],
+   [
+    46,
+    38
+   ],
+   [
+    40,
+    40
+   ]
+  ],
+  [
+   [
+    -122,
+    47
+   ],
+   [
+    -116,
+    48
+   ],
+   [
+    -108,
+    46
+   ],
+   [
+    -106,
+    38
+   ],
+   [
+    -110,
+    36
+   ],
+   [
+    -118,
+    40
+   ]
+  ],
+  [
+   [
+    -9,
+    43
+   ],
+   [
+    -3,
+    43.3
+   ],
+   [
+    -1,
+    42
+   ],
+   [
+    -5,
+    40
+   ],
+   [
+    -8,
+    41
+   ]
+  ],
+  [
+   [
+    7,
+    46
+   ],
+   [
+    13,
+    47
+   ],
+   [
+    13,
+    45
+   ],
+   [
+    10,
+    44
+   ],
+   [
+    8,
+    45
+   ]
+  ],
+  [
+   [
+    10,
+    44.5
+   ],
+   [
+    14,
+    42
+   ],
+   [
+    16,
+    40
+   ],
+   [
+    15,
+    39
+   ],
+   [
+    12,
+    42
+   ]
+  ],
+  [
+   [
+    -5,
+    56
+   ],
+   [
+    -3,
+    57
+   ],
+   [
+    0,
+    54
+   ],
+   [
+    -2,
+    52
+   ],
+   [
+    -4,
+    52
+   ]
+  ]
+ ],
+ "ice_lat": -60.0,
+ "palette_extra": {
+  "desert": "#DDE3B2",
+  "ice": "#EDF4EE"
+ },
+ "look_override": {
+  "world": {
+   "kind": "flat",
+   "color": "#F1EBD2",
+   "strength": 1.0
+  }
+ },
+ "views": {
+  "world_z0": {
+   "lon0": 0.0,
+   "extent": "full",
+   "cell_km": 13.5,
+   "dem": "world",
+   "exaggeration": 22.0,
+   "ink_km": 11.0,
+   "contour_minor": 500,
+   "contour_index": 2000,
+   "coast_lines_km": 150.0,
+   "hatch_km": 130.0,
+   "hatch_hw": 4.0,
+   "stipple_scale": 0.012,
+   "stipple_band_km": 450,
+   "city_radius_km": 42.0,
+   "city_min_pop": 1000000,
+   "border_km": 14.0,
+   "province_km": 4.5,
+   "ribbon_step": 40.0,
+   "lift_km": 1.2,
+   "province_tolerance": 0.08,
+   "label_min_area_km2": 700000,
+   "label_size_km": 380.0,
+   "label_max_km": 360.0,
+   "city_labels": 0,
+   "camera": {
+    "lon": 0,
+    "lat": 0,
+    "width_km": 35600,
+    "tilt": 8,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3600,
+    "height": 1800,
+    "samples": 96
+   },
+   "props": false,
+   "label_lift_km": 60.0,
+   "label_spacing": 1.25,
+   "city_label_km": 0.0,
+   "forest_blur_km": 27.0,
+   "desert_blur_km": 27.0
+  },
+  "region_europe": {
+   "lon0": 12.0,
+   "center": [
+    12.0,
+    52.0
+   ],
+   "span_km": [
+    8200,
+    5200
+   ],
+   "cell_km": 3.4,
+   "dem": [
+    -35,
+    70,
+    25,
+    82
+   ],
+   "exaggeration": 12.0,
+   "ink_km": 3.2,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 28.0,
+   "hatch_km": 16.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 26.0,
+   "city_min_pop": 500000,
+   "border_km": 6.0,
+   "province_km": 2.2,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 150.0,
+   "label_max_km": 190.0,
+   "city_labels": 10,
+   "camera": {
+    "lon": 12.0,
+    "lat": 51.0,
+    "width_km": 7000,
+    "tilt": 18,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 2400,
+    "height": 1080,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 24.0,
+    "tree_height": 20.0,
+    "city_cell": 12.0,
+    "block_height": [
+     10,
+     28
+    ],
+    "tower_height": 40.0,
+    "street_every": 99,
+    "tree_thin": 2.0
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 62.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "region_east_asia": {
+   "lon0": 114.0,
+   "center": [
+    116.0,
+    31.0
+   ],
+   "span_km": [
+    8600,
+    5400
+   ],
+   "cell_km": 3.4,
+   "dem": [
+    55,
+    165,
+    -12,
+    62
+   ],
+   "exaggeration": 12.0,
+   "ink_km": 3.2,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 28.0,
+   "hatch_km": 16.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 26.0,
+   "city_min_pop": 1000000,
+   "border_km": 6.0,
+   "province_km": 2.2,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 150.0,
+   "label_max_km": 190.0,
+   "city_labels": 10,
+   "camera": {
+    "lon": 116.0,
+    "lat": 29.0,
+    "width_km": 7400,
+    "tilt": 18,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 2400,
+    "height": 1080,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 24.0,
+    "tree_height": 20.0,
+    "city_cell": 12.0,
+    "block_height": [
+     10,
+     28
+    ],
+    "tower_height": 40.0,
+    "street_every": 99,
+    "tree_thin": 2.0
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 62.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "region_south_america": {
+   "lon0": -60.0,
+   "center": [
+    -60.0,
+    -15.0
+   ],
+   "span_km": [
+    8800,
+    6000
+   ],
+   "cell_km": 3.4,
+   "dem": [
+    -115,
+    -5,
+    -62,
+    18
+   ],
+   "exaggeration": 12.0,
+   "ink_km": 3.2,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 28.0,
+   "hatch_km": 16.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 26.0,
+   "city_min_pop": 1000000,
+   "border_km": 6.0,
+   "province_km": 2.2,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 150.0,
+   "label_max_km": 190.0,
+   "city_labels": 10,
+   "camera": {
+    "lon": -60.0,
+    "lat": -14.0,
+    "width_km": 8000,
+    "tilt": 18,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 2400,
+    "height": 1080,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 24.0,
+    "tree_height": 20.0,
+    "city_cell": 12.0,
+    "block_height": [
+     10,
+     28
+    ],
+    "tower_height": 40.0,
+    "street_every": 99,
+    "tree_thin": 2.0
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 62.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "region_se_asia": {
+   "lon0": 114.0,
+   "center": [
+    115.0,
+    -1.0
+   ],
+   "span_km": [
+    8600,
+    5400
+   ],
+   "cell_km": 3.4,
+   "dem": "world",
+   "exaggeration": 12.0,
+   "ink_km": 3.2,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 28.0,
+   "hatch_km": 16.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 26.0,
+   "city_min_pop": 1000000,
+   "border_km": 6.0,
+   "province_km": 2.2,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 150.0,
+   "label_max_km": 190.0,
+   "city_labels": 10,
+   "camera": {
+    "lon": 115.0,
+    "lat": -1.0,
+    "width_km": 6800,
+    "tilt": 18,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 2400,
+    "height": 1080,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 24.0,
+    "tree_height": 20.0,
+    "city_cell": 12.0,
+    "block_height": [
+     10,
+     28
+    ],
+    "tower_height": 40.0,
+    "street_every": 99,
+    "tree_thin": 2.0
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 62.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "region_south_asia": {
+   "lon0": 66.0,
+   "center": [
+    66.0,
+    24.0
+   ],
+   "span_km": [
+    8600,
+    5400
+   ],
+   "cell_km": 3.4,
+   "dem": "world",
+   "exaggeration": 12.0,
+   "ink_km": 3.2,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 28.0,
+   "hatch_km": 16.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 26.0,
+   "city_min_pop": 1000000,
+   "border_km": 6.0,
+   "province_km": 2.2,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 150.0,
+   "label_max_km": 190.0,
+   "city_labels": 10,
+   "camera": {
+    "lon": 66.0,
+    "lat": 24.0,
+    "width_km": 7600,
+    "tilt": 18,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 2400,
+    "height": 1080,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 24.0,
+    "tree_height": 20.0,
+    "city_cell": 12.0,
+    "block_height": [
+     10,
+     28
+    ],
+    "tower_height": 40.0,
+    "street_every": 99,
+    "tree_thin": 2.0
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 62.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "region_north_america": {
+   "lon0": -98.0,
+   "center": [
+    -98.0,
+    42.0
+   ],
+   "span_km": [
+    8600,
+    5400
+   ],
+   "cell_km": 3.4,
+   "dem": "world",
+   "exaggeration": 12.0,
+   "ink_km": 3.2,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 28.0,
+   "hatch_km": 16.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 26.0,
+   "city_min_pop": 1000000,
+   "border_km": 6.0,
+   "province_km": 2.2,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 150.0,
+   "label_max_km": 190.0,
+   "city_labels": 10,
+   "camera": {
+    "lon": -98.0,
+    "lat": 42.0,
+    "width_km": 7800,
+    "tilt": 18,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 2400,
+    "height": 1080,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 24.0,
+    "tree_height": 20.0,
+    "city_cell": 12.0,
+    "block_height": [
+     10,
+     28
+    ],
+    "tower_height": 40.0,
+    "street_every": 99,
+    "tree_thin": 2.0
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 62.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "region_africa": {
+   "lon0": 20.0,
+   "center": [
+    20.0,
+    2.0
+   ],
+   "span_km": [
+    8600,
+    5400
+   ],
+   "cell_km": 3.4,
+   "dem": "world",
+   "exaggeration": 12.0,
+   "ink_km": 3.2,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 28.0,
+   "hatch_km": 16.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 26.0,
+   "city_min_pop": 1000000,
+   "border_km": 6.0,
+   "province_km": 2.2,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 150.0,
+   "label_max_km": 190.0,
+   "city_labels": 10,
+   "camera": {
+    "lon": 20.0,
+    "lat": 2.0,
+    "width_km": 8400,
+    "tilt": 18,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 2400,
+    "height": 1080,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 24.0,
+    "tree_height": 20.0,
+    "city_cell": 12.0,
+    "block_height": [
+     10,
+     28
+    ],
+    "tower_height": 40.0,
+    "street_every": 99,
+    "tree_thin": 2.0
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 62.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "region_oceania": {
+   "lon0": 138.0,
+   "center": [
+    138.0,
+    -26.0
+   ],
+   "span_km": [
+    8600,
+    5400
+   ],
+   "cell_km": 3.4,
+   "dem": "world",
+   "exaggeration": 12.0,
+   "ink_km": 3.2,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 28.0,
+   "hatch_km": 16.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 26.0,
+   "city_min_pop": 1000000,
+   "border_km": 6.0,
+   "province_km": 2.2,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 150.0,
+   "label_max_km": 190.0,
+   "city_labels": 10,
+   "camera": {
+    "lon": 138.0,
+    "lat": -26.0,
+    "width_km": 7000,
+    "tilt": 18,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 2400,
+    "height": 1080,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 24.0,
+    "tree_height": 20.0,
+    "city_cell": 12.0,
+    "block_height": [
+     10,
+     28
+    ],
+    "tower_height": 40.0,
+    "street_every": 99,
+    "tree_thin": 2.0
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 62.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "region_russia": {
+   "lon0": 88.0,
+   "center": [
+    88.0,
+    60.0
+   ],
+   "span_km": [
+    8600,
+    5400
+   ],
+   "cell_km": 3.4,
+   "dem": "world",
+   "exaggeration": 12.0,
+   "ink_km": 3.2,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 28.0,
+   "hatch_km": 16.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 26.0,
+   "city_min_pop": 1000000,
+   "border_km": 6.0,
+   "province_km": 2.2,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 150.0,
+   "label_max_km": 190.0,
+   "city_labels": 10,
+   "camera": {
+    "lon": 88.0,
+    "lat": 60.0,
+    "width_km": 8400,
+    "tilt": 18,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 2400,
+    "height": 1080,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 24.0,
+    "tree_height": 20.0,
+    "city_cell": 12.0,
+    "block_height": [
+     10,
+     28
+    ],
+    "tower_height": 40.0,
+    "street_every": 99,
+    "tree_thin": 2.0
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 62.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_idn_west": {
+   "lon0": 107.0,
+   "center": [
+    106.5,
+    -3.8
+   ],
+   "span_km": [
+    3200,
+    2000
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": 106.5,
+    "lat": -3.8,
+    "width_km": 2500,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_idn_east": {
+   "lon0": 124.0,
+   "center": [
+    124.0,
+    -3.0
+   ],
+   "span_km": [
+    3400,
+    2100
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": 124.0,
+    "lat": -3.0,
+    "width_km": 2700,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_west_europe": {
+   "lon0": 7.0,
+   "center": [
+    7.0,
+    48.0
+   ],
+   "span_km": [
+    3200,
+    2000
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": 7.0,
+    "lat": 48.0,
+    "width_km": 2600,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_east_asia_core": {
+   "lon0": 126.0,
+   "center": [
+    126.0,
+    34.0
+   ],
+   "span_km": [
+    3400,
+    2100
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": 126.0,
+    "lat": 34.0,
+    "width_km": 2800,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_indochina": {
+   "lon0": 106.0,
+   "center": [
+    106.0,
+    14.5
+   ],
+   "span_km": [
+    3400,
+    2100
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": 106.0,
+    "lat": 14.5,
+    "width_km": 2800,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_india": {
+   "lon0": 78.5,
+   "center": [
+    78.5,
+    21.0
+   ],
+   "span_km": [
+    3500,
+    2200
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": 78.5,
+    "lat": 21.0,
+    "width_km": 2900,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_china_inland": {
+   "lon0": 109.0,
+   "center": [
+    109.0,
+    30.0
+   ],
+   "span_km": [
+    3500,
+    2200
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": 109.0,
+    "lat": 30.0,
+    "width_km": 2900,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_middle_east": {
+   "lon0": 44.0,
+   "center": [
+    44.0,
+    28.0
+   ],
+   "span_km": [
+    3600,
+    2200
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": 44.0,
+    "lat": 28.0,
+    "width_km": 3000,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_east_europe": {
+   "lon0": 29.0,
+   "center": [
+    29.0,
+    53.0
+   ],
+   "span_km": [
+    3500,
+    2200
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": 29.0,
+    "lat": 53.0,
+    "width_km": 2900,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_north_africa": {
+   "lon0": 6.0,
+   "center": [
+    6.0,
+    30.0
+   ],
+   "span_km": [
+    3600,
+    2200
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": 6.0,
+    "lat": 30.0,
+    "width_km": 3000,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_west_africa": {
+   "lon0": 8.0,
+   "center": [
+    8.0,
+    6.0
+   ],
+   "span_km": [
+    3600,
+    2200
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": 8.0,
+    "lat": 6.0,
+    "width_km": 3000,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_east_south_africa": {
+   "lon0": 30.0,
+   "center": [
+    30.0,
+    -14.0
+   ],
+   "span_km": [
+    3800,
+    2300
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": 30.0,
+    "lat": -14.0,
+    "width_km": 3200,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_us_east": {
+   "lon0": -82.0,
+   "center": [
+    -82.0,
+    36.0
+   ],
+   "span_km": [
+    3600,
+    2200
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": -82.0,
+    "lat": 36.0,
+    "width_km": 3000,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_us_west_mexico": {
+   "lon0": -108.0,
+   "center": [
+    -108.0,
+    30.0
+   ],
+   "span_km": [
+    3600,
+    2200
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": -108.0,
+    "lat": 30.0,
+    "width_km": 3000,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_south_america_north": {
+   "lon0": -62.0,
+   "center": [
+    -62.0,
+    -4.0
+   ],
+   "span_km": [
+    3800,
+    2300
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": -62.0,
+    "lat": -4.0,
+    "width_km": 3200,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_south_america_south": {
+   "lon0": -58.0,
+   "center": [
+    -58.0,
+    -28.0
+   ],
+   "span_km": [
+    3600,
+    2200
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": -58.0,
+    "lat": -28.0,
+    "width_km": 3000,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  },
+  "z2_australia": {
+   "lon0": 146.0,
+   "center": [
+    146.0,
+    -30.0
+   ],
+   "span_km": [
+    3800,
+    2300
+   ],
+   "cell_km": 1.5,
+   "dem": "world",
+   "exaggeration": 10.0,
+   "ink_km": 1.6,
+   "contour_minor": 250,
+   "contour_index": 1000,
+   "coast_lines_km": 14.0,
+   "hatch_km": 9.0,
+   "hatch_hw": 1.5,
+   "stipple_scale": 0.06,
+   "stipple_band_km": 90,
+   "city_radius_km": 15.0,
+   "city_min_pop": 350000,
+   "border_km": 3.2,
+   "province_km": 1.4,
+   "ribbon_step": 9.0,
+   "lift_km": 1.0,
+   "province_tolerance": 0.01,
+   "label_min_area_km2": 60000,
+   "label_size_km": 80.0,
+   "label_max_km": 100.0,
+   "city_labels": 18,
+   "camera": {
+    "lon": 146.0,
+    "lat": -30.0,
+    "width_km": 3200,
+    "tilt": 16,
+    "focal": 90,
+    "fstop": 0
+   },
+   "render": {
+    "width": 3200,
+    "height": 1440,
+    "samples": 96
+   },
+   "props": {
+    "tree_spacing": 11.0,
+    "tree_height": 11.0,
+    "city_cell": 5.5,
+    "block_height": [
+     5,
+     14
+    ],
+    "tower_height": 22.0,
+    "street_every": 99,
+    "tree_thin": 1.4
+   },
+   "label_lift_km": 30.0,
+   "label_spacing": 1.25,
+   "city_label_km": 30.0,
+   "forest_blur_km": 36.0,
+   "desert_blur_km": 40.0
+  }
+ },
+ "sea_flatten": 0.004
+}

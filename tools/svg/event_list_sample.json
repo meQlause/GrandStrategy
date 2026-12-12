@@ -1,0 +1,354 @@
+[
+ {
+  "id": "PD-001",
+  "name": "Rudal Jelajah ke Ibu Kota Tetangga",
+  "category": "perang-diplomasi",
+  "jenis": "Krisis",
+  "cakupan": "Negara",
+  "visual": "Lengkung rudal menembus langit malam menuju kota, cincin sasaran berdenyut"
+ },
+ {
+  "id": "PD-002",
+  "name": "Serangan Nuklir Taktis",
+  "category": "perang-diplomasi",
+  "jenis": "Bencana",
+  "cakupan": "Regional",
+  "visual": "Awan jamur stilisasi di atas garis cakrawala, asap membubung"
+ },
+ {
+  "id": "PD-003",
+  "name": "Blokade Laut Selat Sempit",
+  "category": "perang-diplomasi",
+  "jenis": "Krisis",
+  "cakupan": "Regional",
+  "visual": "Armada kapal perang menutup selat, ombak bergoyang"
+ },
+ {
+  "id": "PD-004",
+  "name": "Konvoi Logistik Disergap",
+  "category": "perang-diplomasi",
+  "jenis": "Perang",
+  "cakupan": "Provinsi",
+  "visual": "Truk konvoi di jalan berdebu, asap dari truk depan"
+ },
+ {
+  "id": "PD-005",
+  "name": "Gelombang Pengungsi Perbatasan",
+  "category": "perang-diplomasi",
+  "jenis": "Krisis",
+  "cakupan": "Provinsi",
+  "visual": "Barisan pengungsi berjalan di jalan berdebu membawa bundel"
+ },
+ {
+  "id": "PD-006",
+  "name": "Gencatan Senjata Ditandatangani",
+  "category": "perang-diplomasi",
+  "jenis": "Peluang",
+  "cakupan": "Negara",
+  "visual": "Perjanjian bersegel di meja dan bendera dua negara"
+ },
+ {
+  "id": "PD-007",
+  "name": "Sanksi Ekonomi Menyeluruh",
+  "category": "perang-diplomasi",
+  "jenis": "Tekanan",
+  "cakupan": "Global",
+  "visual": "Rantai putus di atas bola dunia"
+ },
+ {
+  "id": "PD-008",
+  "name": "Pembentukan Aliansi Pertahanan",
+  "category": "perang-diplomasi",
+  "jenis": "Peluang",
+  "cakupan": "Regional",
+  "visual": "Tiga negara terhubung garis bintang"
+ },
+ {
+  "id": "PD-009",
+  "name": "Serangan Siber pada Jaringan Listrik",
+  "category": "perang-diplomasi",
+  "jenis": "Serangan",
+  "cakupan": "Negara",
+  "visual": "Gembok retak dengan batang glitch, kota gelap"
+ },
+ {
+  "id": "PD-010",
+  "name": "Ofensif Besar di Front Timur",
+  "category": "perang-diplomasi",
+  "jenis": "Perang",
+  "cakupan": "Regional",
+  "visual": "Panah serangan maju menembus garis depan"
+ },
+ {
+  "id": "PD-011",
+  "name": "Drone Pengintai Tertembak",
+  "category": "perang-diplomasi",
+  "jenis": "Ancaman",
+  "cakupan": "Provinsi",
+  "visual": "Drone terbang rendah di atas ladang"
+ },
+ {
+  "id": "PD-012",
+  "name": "Jabat Tangan Dua Pemimpin",
+  "category": "perang-diplomasi",
+  "jenis": "Peluang",
+  "cakupan": "Negara",
+  "visual": "Jabat tangan di bawah dua bendera"
+ },
+ {
+  "id": "ET-001",
+  "name": "Bursa Saham Anjlok",
+  "category": "ekonomi-teknologi",
+  "jenis": "Krisis",
+  "cakupan": "Global",
+  "visual": "Grafik lilin merah jatuh, panah turun"
+ },
+ {
+  "id": "ET-002",
+  "name": "Lonjakan Ekspor Manufaktur",
+  "category": "ekonomi-teknologi",
+  "jenis": "Peluang",
+  "cakupan": "Negara",
+  "visual": "Pabrik berasap dan grafik naik"
+ },
+ {
+  "id": "ET-003",
+  "name": "Krisis Minyak OPEC",
+  "category": "ekonomi-teknologi",
+  "jenis": "Krisis",
+  "cakupan": "Global",
+  "visual": "Barel minyak dan tetesan hitam, harga naik"
+ },
+ {
+  "id": "ET-004",
+  "name": "Terobosan Chip Generasi Baru",
+  "category": "ekonomi-teknologi",
+  "jenis": "Peluang",
+  "cakupan": "Negara",
+  "visual": "Chip semikonduktor bercahaya di laboratorium"
+ },
+ {
+  "id": "ET-005",
+  "name": "Kecelakaan Reaktor Fusi",
+  "category": "ekonomi-teknologi",
+  "jenis": "Bencana",
+  "cakupan": "Provinsi",
+  "visual": "Menara pendingin reaktor dengan asap tebal"
+ },
+ {
+  "id": "ET-006",
+  "name": "Peluncuran Satelit Nasional",
+  "category": "ekonomi-teknologi",
+  "jenis": "Peluang",
+  "cakupan": "Negara",
+  "visual": "Roket lepas landas, satelit di orbit"
+ },
+ {
+  "id": "ET-007",
+  "name": "AI Umum Pertama Menyala",
+  "category": "ekonomi-teknologi",
+  "jenis": "Dilema",
+  "cakupan": "Global",
+  "visual": "Inti AI dengan simpul neural berdenyut"
+ },
+ {
+  "id": "ET-008",
+  "name": "Hiperinflasi",
+  "category": "ekonomi-teknologi",
+  "jenis": "Krisis",
+  "cakupan": "Negara",
+  "visual": "Tumpukan koin, panah harga naik"
+ },
+ {
+  "id": "ET-009",
+  "name": "Pelabuhan Peti Kemas Baru",
+  "category": "ekonomi-teknologi",
+  "jenis": "Peluang",
+  "cakupan": "Provinsi",
+  "visual": "Derek pelabuhan dan kontainer"
+ },
+ {
+  "id": "ET-010",
+  "name": "Kereta Cepat Antarprovinsi",
+  "category": "ekonomi-teknologi",
+  "jenis": "Peluang",
+  "cakupan": "Regional",
+  "visual": "Kereta lokomotif melaju di rel"
+ },
+ {
+  "id": "ET-011",
+  "name": "Blackout Nasional",
+  "category": "ekonomi-teknologi",
+  "jenis": "Krisis",
+  "cakupan": "Negara",
+  "visual": "Bohlam padam, pemadaman listrik"
+ },
+ {
+  "id": "AK-001",
+  "name": "Letusan Supervulkan",
+  "category": "alam-kesehatan",
+  "jenis": "Bencana",
+  "cakupan": "Global",
+  "visual": "Gunung api erupsi dengan lava dan asap"
+ },
+ {
+  "id": "AK-002",
+  "name": "Tsunami Pantai Timur",
+  "category": "alam-kesehatan",
+  "jenis": "Bencana",
+  "cakupan": "Provinsi",
+  "visual": "Gelombang pasang raksasa menghantam rumah pantai"
+ },
+ {
+  "id": "AK-003",
+  "name": "Topan Kategori Lima",
+  "category": "alam-kesehatan",
+  "jenis": "Bencana",
+  "cakupan": "Provinsi",
+  "visual": "Pusaran badai dengan petir dan hujan"
+ },
+ {
+  "id": "AK-004",
+  "name": "Kekeringan Panjang",
+  "category": "alam-kesehatan",
+  "jenis": "Bencana",
+  "cakupan": "Negara",
+  "visual": "Tanah retak dan matahari terik"
+ },
+ {
+  "id": "AK-005",
+  "name": "Kebakaran Hutan Raya",
+  "category": "alam-kesehatan",
+  "jenis": "Bencana",
+  "cakupan": "Regional",
+  "visual": "Kobaran api di hutan, bara beterbangan"
+ },
+ {
+  "id": "AK-006",
+  "name": "Pandemi Virus Baru",
+  "category": "alam-kesehatan",
+  "jenis": "Wabah",
+  "cakupan": "Global",
+  "visual": "Partikel virus berduri di atas bola dunia"
+ },
+ {
+  "id": "AK-007",
+  "name": "Rumah Sakit Kewalahan",
+  "category": "alam-kesehatan",
+  "jenis": "Krisis",
+  "cakupan": "Provinsi",
+  "visual": "Rumah sakit dengan garis detak jantung"
+ },
+ {
+  "id": "AK-008",
+  "name": "Gagal Panen Gandum",
+  "category": "alam-kesehatan",
+  "jenis": "Krisis",
+  "cakupan": "Negara",
+  "visual": "Ladang gandum layu"
+ },
+ {
+  "id": "AK-009",
+  "name": "Gempa Besar",
+  "category": "alam-kesehatan",
+  "jenis": "Bencana",
+  "cakupan": "Provinsi",
+  "visual": "Gedung miring, tanah retak"
+ },
+ {
+  "id": "AK-010",
+  "name": "Asteroid Mendekat",
+  "category": "alam-kesehatan",
+  "jenis": "Bencana",
+  "cakupan": "Global",
+  "visual": "Asteroid berekor api menuju bumi"
+ },
+ {
+  "id": "SP-001",
+  "name": "Gelombang Protes Massa",
+  "category": "sosial-politik",
+  "jenis": "Protes",
+  "cakupan": "Negara",
+  "visual": "Kerumunan dengan spanduk dan asap"
+ },
+ {
+  "id": "SP-002",
+  "name": "Pidato Pemimpin Bangsa",
+  "category": "sosial-politik",
+  "jenis": "Peluang",
+  "cakupan": "Negara",
+  "visual": "Pemimpin di podium dengan dua bendera"
+ },
+ {
+  "id": "SP-003",
+  "name": "Reformasi Hukum",
+  "category": "sosial-politik",
+  "jenis": "Peluang",
+  "cakupan": "Negara",
+  "visual": "Timbangan keadilan"
+ },
+ {
+  "id": "SP-004",
+  "name": "Urbanisasi Besar",
+  "category": "sosial-politik",
+  "jenis": "Peluang",
+  "cakupan": "Provinsi",
+  "visual": "Garis cakrawala kota yang tumbuh"
+ },
+ {
+  "id": "SP-005",
+  "name": "Pembangunan Ulang Pascaperang",
+  "category": "sosial-politik",
+  "jenis": "Peluang",
+  "cakupan": "Provinsi",
+  "visual": "Derek konstruksi di atas puing"
+ },
+ {
+  "id": "SP-006",
+  "name": "Koloni Bulan Berdiri",
+  "category": "sosial-politik",
+  "jenis": "Peluang",
+  "cakupan": "Global",
+  "visual": "Kubah koloni di permukaan bulan"
+ },
+ {
+  "id": "SP-007",
+  "name": "Kampanye Propaganda",
+  "category": "sosial-politik",
+  "jenis": "Tekanan",
+  "cakupan": "Negara",
+  "visual": "Pengeras suara dengan gelombang suara"
+ },
+ {
+  "id": "SP-008",
+  "name": "Penuaan Penduduk",
+  "category": "sosial-politik",
+  "jenis": "Dilema",
+  "cakupan": "Negara",
+  "visual": "Keluarga dengan lansia dan anak"
+ },
+ {
+  "id": "SP-009",
+  "name": "Referendum Kemerdekaan",
+  "category": "sosial-politik",
+  "jenis": "Tekanan",
+  "cakupan": "Provinsi",
+  "visual": "Bendera dikibarkan massa"
+ },
+ {
+  "id": "SP-010",
+  "name": "Peresmian Landmark Megaproyek",
+  "category": "sosial-politik",
+  "jenis": "Peluang",
+  "cakupan": "Negara",
+  "visual": "Menara monumen bercahaya"
+ },
+ {
+  "id": "SP-011",
+  "name": "Kejadian Tanpa Kata Kunci",
+  "category": "sosial-politik",
+  "jenis": "Dilema",
+  "cakupan": "Regional",
+  "visual": "Sesuatu yang aneh terjadi"
+ }
+]

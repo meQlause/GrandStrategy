@@ -1,0 +1,58 @@
+{
+  "render": {"samples": 32},
+  "map": {
+    "image_size": 2048,
+    "ortho_scale": 12.5,
+    "inner_radius": 1.9,
+    "outer_radius": 4.7,
+    "angular_cells": 8,
+    "radial_cells": 5,
+    "relief": 0.55,
+    "border_wobble": 0.22,
+    "seed": 7,
+    "sea_level": -0.06,
+    "sea_size": 40,
+    "sea_color": "#CFE3EA",
+    "shade_steps": [1.0, 0.8, 1.2],
+    "country_colors": {"ardenia": "#E69F00", "bumira": "#0072B2", "cyrenex": "#CC79A7"},
+    "sun": {"strength": 1.6, "tilt": 48, "turn": -35},
+    "ambient": 0.55
+  },
+  "units": {
+    "icon_size": 512,
+    "small_size": 128,
+    "ortho_scale": 2.7,
+    "camera": {"tilt": 58, "turn": 28, "distance": 12, "target_z": 0.4},
+    "dark": "#2E2E33",
+    "types": {
+      "infantry": {"body": "#5B7F3A", "accent": "#D5E0A8", "base": "#D9D6CC"},
+      "armour": {"body": "#8A7440", "accent": "#E0C45E", "base": "#D9D6CC"},
+      "artillery": {"body": "#9A4E3C", "accent": "#F0AE45", "base": "#D9D6CC"},
+      "air": {"body": "#5F85B3", "accent": "#EEF3F8", "base": "#BFD6E6"},
+      "naval": {"body": "#4F6479", "accent": "#DCE5EC", "base": "#9CC3D5"}
+    }
+  },
+  "ui": {
+    "icon_size": 256,
+    "small_size": 64,
+    "ortho_scale": 2.3,
+    "sun": {"strength": 1.1, "tilt": 38, "turn": 30},
+    "ambient": 0.6,
+    "glyph_height": 0.1,
+    "icons": {
+      "negara": {"badge": "#3F5F8F", "glyph": "#FFFFFF"},
+      "ekonomi": {"badge": "#2E8B57", "glyph": "#FFFFFF"},
+      "militer": {"badge": "#8B3A3A", "glyph": "#FFFFFF"},
+      "riset": {"badge": "#6A4C93", "glyph": "#FFFFFF"},
+      "dunia": {"badge": "#1F7A8C", "glyph": "#FFFFFF"},
+      "pangan": {"badge": "#5E9E3D", "glyph": "#FFFFFF"},
+      "energi": {"badge": "#F2B134", "glyph": "#3A2A00"},
+      "mineral": {"badge": "#6B7A8F", "glyph": "#FFFFFF"},
+      "barang_industri": {"badge": "#B5651D", "glyph": "#FFFFFF"},
+      "modal": {"badge": "#2B6CB0", "glyph": "#FFFFFF"},
+      "uang": {"badge": "#3E8E41", "glyph": "#FFFFFF"},
+      "stabilitas": {"badge": "#0E8F7E", "glyph": "#FFFFFF"},
+      "utang": {"badge": "#B83232", "glyph": "#FFFFFF"}
+    }
+  }
+}

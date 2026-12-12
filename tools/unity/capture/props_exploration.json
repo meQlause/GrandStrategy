@@ -1,0 +1,14 @@
+{
+  "shots": [
+    {"name": "p01_shanghai_z000", "uvX": 0.8021, "uvY": 0.7169, "zoom": 0.0},
+    {"name": "p02_paris_z000", "uvX": 0.5052, "uvY": 0.8243, "zoom": 0.0},
+    {"name": "p03_paris_z015", "uvX": 0.5052, "uvY": 0.8243, "zoom": 0.015},
+    {"name": "p04_parislyon_z015", "uvX": 0.508, "uvY": 0.8155, "zoom": 0.015},
+    {"name": "p05_essen_z000", "uvX": 0.5152, "uvY": 0.8385, "zoom": 0.0},
+    {"name": "p06_london_z000", "uvX": 0.4997, "uvY": 0.8388, "zoom": 0.0},
+    {"name": "p07_tokyo_z000", "uvX": 0.8395, "uvY": 0.7456, "zoom": 0.0},
+    {"name": "p08_tokyo_z015", "uvX": 0.8395, "uvY": 0.7456, "zoom": 0.015},
+    {"name": "p09_lyon_z000", "uvX": 0.511, "uvY": 0.8068, "zoom": 0.0},
+    {"name": "p10_europe_z100", "uvX": 0.5152, "uvY": 0.8243, "zoom": 0.1}
+  ]
+}

@@ -1,0 +1,908 @@
+{
+  "forecast": {
+    "intervalYears": 2,
+    "horizonYears": 4,
+    "researchHalf": 0.5,
+    "militaryHalf": 0.015,
+    "sanctionHalf": 1.0,
+    "debtRatioHalf": 0.5,
+    "debtOutputReference": 40000.0,
+    "scale": {
+      "activeTrade": 3,
+      "activeCoastal": 4,
+      "maxCandidates": 64,
+      "turnBudget": 18,
+      "coarseShare": 0.25,
+      "coarseHorizonYears": 2,
+      "coarseIntervalYears": 4,
+      "history": {
+        "recentWeeks": 104,
+        "bucketWeeks": 4,
+        "bucketYears": 10,
+        "kronikDecades": 5
+      }
+    },
+    "assets": [
+      {
+        "stock": "kesehatan",
+        "weight": 0.6,
+        "half": 0.5
+      },
+      {
+        "stock": "pendidikan",
+        "weight": 0.6,
+        "half": 1.0
+      },
+      {
+        "stock": "infrastruktur",
+        "weight": 0.6,
+        "half": 1.0
+      },
+      {
+        "stock": "modal",
+        "weight": 0.3,
+        "half": 0.1
+      },
+      {
+        "stock": "tabungan",
+        "weight": 0.4,
+        "half": 3.0
+      },
+      {
+        "stock": "pangan",
+        "weight": 0.15,
+        "half": 2.0
+      },
+      {
+        "stock": "energi",
+        "weight": 0.15,
+        "half": 2.0
+      },
+      {
+        "stock": "barang_industri",
+        "weight": 0.35,
+        "half": 0.08
+      },
+      {
+        "stock": "mineral",
+        "weight": 0.3,
+        "half": 0.15
+      },
+      {
+        "stock": "cip",
+        "weight": 0.06,
+        "half": 0.2
+      },
+      {
+        "stock": "komputasi",
+        "weight": 0.08,
+        "half": 0.2
+      }
+    ]
+  },
+  "capital": {
+    "initial": 2.0,
+    "cap": 4.0,
+    "rate": 0.4,
+    "floor": 0.3
+  },
+  "policy": {
+    "delayMonths": {
+      "democratic": 18,
+      "authoritarian": 4
+    },
+    "costScale": {
+      "democratic": 1.5,
+      "authoritarian": 0.6
+    },
+    "levers": [
+      {
+        "id": "pajak_penghasilan",
+        "target": "tax:income",
+        "cost": 1.0,
+        "delayed": true,
+        "levels": [
+          0.05,
+          0.1,
+          0.16,
+          0.24,
+          0.34
+        ],
+        "role": "revenue"
+      },
+      {
+        "id": "pajak_konsumsi",
+        "target": "tax:consumption",
+        "cost": 1.0,
+        "delayed": true,
+        "levels": [
+          0.03,
+          0.06,
+          0.1,
+          0.15,
+          0.22
+        ],
+        "role": "revenue"
+      },
+      {
+        "id": "anggaran_kesejahteraan",
+        "target": "budget:kesejahteraan",
+        "cost": 0.5,
+        "levels": [
+          0.01,
+          0.03,
+          0.06,
+          0.09,
+          0.13
+        ],
+        "role": "spending"
+      },
+      {
+        "id": "anggaran_kesehatan",
+        "target": "budget:kesehatan",
+        "cost": 0.5,
+        "levels": [
+          0.01,
+          0.02,
+          0.035,
+          0.05,
+          0.07
+        ],
+        "role": "spending"
+      },
+      {
+        "id": "anggaran_pendidikan",
+        "target": "budget:pendidikan",
+        "cost": 0.5,
+        "levels": [
+          0.01,
+          0.02,
+          0.04,
+          0.07,
+          0.1
+        ],
+        "role": "spending"
+      },
+      {
+        "id": "anggaran_infrastruktur",
+        "target": "budget:infrastruktur",
+        "cost": 0.5,
+        "levels": [
+          0.01,
+          0.02,
+          0.04,
+          0.07,
+          0.1
+        ],
+        "role": "spending"
+      },
+      {
+        "id": "anggaran_investasi",
+        "target": "budget:investasi",
+        "cost": 0.5,
+        "levels": [
+          0.01,
+          0.025,
+          0.045,
+          0.07,
+          0.1
+        ],
+        "role": "spending"
+      },
+      {
+        "id": "anggaran_militer",
+        "target": "budget:militer",
+        "cost": 0.5,
+        "levels": [
+          0.005,
+          0.01,
+          0.02,
+          0.035,
+          0.06
+        ],
+        "role": "spending"
+      },
+      {
+        "id": "anggaran_riset",
+        "target": "research:budget",
+        "cost": 0.5,
+        "levels": [
+          0.002,
+          0.005,
+          0.01,
+          0.02,
+          0.04
+        ],
+        "role": "spending"
+      },
+      {
+        "id": "mobilisasi",
+        "target": "military:mobilization",
+        "cost": 1.0,
+        "levels": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      },
+      {
+        "id": "kualitas_militer",
+        "target": "military:quality",
+        "cost": 0.8,
+        "delayed": true,
+        "names": [
+          "massal",
+          "unggul"
+        ],
+        "levels": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "tarif_pangan",
+        "target": "tariff:pangan",
+        "cost": 0.5,
+        "delayed": true,
+        "levels": [
+          0.0,
+          0.05,
+          0.15,
+          0.3,
+          0.5
+        ],
+        "role": "revenue"
+      },
+      {
+        "id": "tarif_energi",
+        "target": "tariff:energi",
+        "cost": 0.5,
+        "delayed": true,
+        "levels": [
+          0.0,
+          0.05,
+          0.15,
+          0.3,
+          0.5
+        ],
+        "role": "revenue"
+      },
+      {
+        "id": "tarif_mineral",
+        "target": "tariff:mineral",
+        "cost": 0.5,
+        "delayed": true,
+        "levels": [
+          0.0,
+          0.05,
+          0.15,
+          0.3,
+          0.5
+        ],
+        "role": "revenue"
+      },
+      {
+        "id": "tarif_barang_industri",
+        "target": "tariff:barang_industri",
+        "cost": 0.5,
+        "delayed": true,
+        "levels": [
+          0.0,
+          0.05,
+          0.15,
+          0.3,
+          0.5
+        ],
+        "role": "revenue"
+      },
+      {
+        "id": "cadangan_pangan",
+        "target": "reserve:pangan",
+        "cost": 0.5,
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "cadangan_energi",
+        "target": "reserve:energi",
+        "cost": 0.5,
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "imigrasi",
+        "target": "migration:immigration",
+        "cost": 1.0,
+        "names": [
+          "tertutup",
+          "selektif",
+          "terbuka"
+        ],
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "larangan_ekspor_mineral",
+        "target": "ban:mineral",
+        "cost": 0.5,
+        "levels": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "larangan_ekspor_barang_industri",
+        "target": "ban:barang_industri",
+        "cost": 0.5,
+        "levels": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "cadangan_mineral",
+        "target": "reserve:mineral",
+        "cost": 0.5,
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "cadangan_barang_industri",
+        "target": "reserve:barang_industri",
+        "cost": 0.5,
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "birokrasi",
+        "target": "governance:bureaucracy",
+        "cost": 1.0,
+        "delayed": true,
+        "role": "spending",
+        "levels": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      },
+      {
+        "id": "pajak_karbon",
+        "target": "climate:carbon_tax",
+        "cost": 0.6,
+        "delayed": true,
+        "role": "revenue",
+        "names": [
+          "tidak",
+          "sedang",
+          "tinggi"
+        ],
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "tarif_cip",
+        "target": "tariff:cip",
+        "cost": 0.5,
+        "delayed": true,
+        "levels": [
+          0.0,
+          0.05,
+          0.15,
+          0.3,
+          0.5
+        ],
+        "role": "revenue"
+      },
+      {
+        "id": "cadangan_cip",
+        "target": "reserve:cip",
+        "cost": 0.5,
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "larangan_ekspor_cip",
+        "target": "ban:cip",
+        "cost": 0.5,
+        "levels": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "program_ai",
+        "target": "ai:program",
+        "cost": 0.6,
+        "role": "spending",
+        "levels": [
+          0.0,
+          0.25,
+          0.5,
+          0.75,
+          1.0
+        ]
+      },
+      {
+        "id": "jaminan_pendapatan",
+        "target": "social:ubi",
+        "cost": 0.8,
+        "delayed": true,
+        "role": "spending",
+        "names": [
+          "tidak",
+          "parsial",
+          "penuh"
+        ],
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "kebebasan_sipil",
+        "target": "governance:civil_liberty",
+        "cost": 0.9,
+        "delayed": true,
+        "names": [
+          "ketat",
+          "sedang",
+          "bebas"
+        ],
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "standar_mutu",
+        "target": "economy:quality_standard",
+        "cost": 0.4,
+        "delayed": false,
+        "names": [
+          "rendah",
+          "sedang",
+          "tinggi"
+        ],
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "sanksi_aus",
+        "target": "sanction:aus",
+        "cost": 0.8,
+        "delayed": false,
+        "levels": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sanksi_bra",
+        "target": "sanction:bra",
+        "cost": 0.8,
+        "delayed": false,
+        "levels": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sanksi_chn",
+        "target": "sanction:chn",
+        "cost": 0.8,
+        "delayed": false,
+        "levels": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sanksi_fra",
+        "target": "sanction:fra",
+        "cost": 0.8,
+        "delayed": false,
+        "levels": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sanksi_deu",
+        "target": "sanction:deu",
+        "cost": 0.8,
+        "delayed": false,
+        "levels": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sanksi_ind",
+        "target": "sanction:ind",
+        "cost": 0.8,
+        "delayed": false,
+        "levels": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sanksi_idn",
+        "target": "sanction:idn",
+        "cost": 0.8,
+        "delayed": false,
+        "levels": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sanksi_jpn",
+        "target": "sanction:jpn",
+        "cost": 0.8,
+        "delayed": false,
+        "levels": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sanksi_kor",
+        "target": "sanction:kor",
+        "cost": 0.8,
+        "delayed": false,
+        "levels": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sanksi_nga",
+        "target": "sanction:nga",
+        "cost": 0.8,
+        "delayed": false,
+        "levels": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sanksi_rus",
+        "target": "sanction:rus",
+        "cost": 0.8,
+        "delayed": false,
+        "levels": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sanksi_sau",
+        "target": "sanction:sau",
+        "cost": 0.8,
+        "delayed": false,
+        "levels": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sanksi_zaf",
+        "target": "sanction:zaf",
+        "cost": 0.8,
+        "delayed": false,
+        "levels": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sanksi_tur",
+        "target": "sanction:tur",
+        "cost": 0.8,
+        "delayed": false,
+        "levels": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sanksi_gbr",
+        "target": "sanction:gbr",
+        "cost": 0.8,
+        "delayed": false,
+        "levels": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "sanksi_usa",
+        "target": "sanction:usa",
+        "cost": 0.8,
+        "delayed": false,
+        "levels": [
+          0,
+          1
+        ]
+      }
+    ],
+    "crisisOptions": [
+      {
+        "id": "penghematan",
+        "budgetFactor": 0.8,
+        "cost": 0.5
+      },
+      {
+        "id": "pinjaman_bersyarat",
+        "budgetFactor": 0.9,
+        "loanShare": 0.14,
+        "trustBonus": 0.45,
+        "stabilityPenalty": 0.02,
+        "cost": 0.4
+      },
+      {
+        "id": "restrukturisasi",
+        "debtCut": 0.3,
+        "trustPenalty": 0.15,
+        "cost": 2.0
+      },
+      {
+        "id": "gagal_bayar",
+        "debtCut": 0.9,
+        "trustPenalty": 0.7,
+        "cost": 3.5
+      },
+      {
+        "id": "cetak_uang",
+        "mint": 0.2,
+        "trustPenalty": 0.1,
+        "cost": 1.5
+      }
+    ],
+    "levelNames": {
+      "2": [
+        "tidak",
+        "ya"
+      ],
+      "3": [
+        "rendah",
+        "sedang",
+        "tinggi"
+      ],
+      "5": [
+        "sangat_rendah",
+        "rendah",
+        "normal",
+        "tinggi",
+        "sangat_tinggi"
+      ]
+    },
+    "packages": {
+      "discount": 0.9,
+      "width": 2
+    }
+  },
+  "scoring": {
+    "satisfactionWeight": 1.0,
+    "agendaWeight": 0.5,
+    "capitalWeight": 0.001,
+    "margin": 0.0005,
+    "objectives": {
+      "stabilitas": 0.5,
+      "standar_hidup": 0.4,
+      "hubungan": 1.5,
+      "wilayah": 1.5,
+      "permusuhan": -3.5,
+      "bantuan_pertahanan": 0.5,
+      "riset": 2.0,
+      "kekuatan_militer": 0.075,
+      "tekanan_sanksi": 2.6,
+      "kapasitas_negara": 0.18,
+      "emisi_bersih": 0.25,
+      "keamanan_aliansi": 0.8
+    },
+    "risks": {
+      "utang_terhadap_output": -2.0,
+      "kepercayaan": 2.0
+    },
+    "capitalScarcity": 20.0
+  },
+  "bureaucracy": {
+    "researchCrowdOut": 1.8,
+    "economyCrowdOut": 0.9,
+    "minResearchFactor": 0.1,
+    "economyTargets": [
+      "pertanian",
+      "tambang",
+      "pembangkit",
+      "pabrik"
+    ],
+    "levels": [
+      {
+        "maintenanceShare": 0.004,
+        "staffShare": 0.01,
+        "capitalRateBonus": 0.0,
+        "capitalCapBonus": 0.0,
+        "taxEfficiency": 0.0
+      },
+      {
+        "maintenanceShare": 0.012,
+        "staffShare": 0.03,
+        "capitalRateBonus": 0.18,
+        "capitalCapBonus": 0.4,
+        "taxEfficiency": 0.08
+      },
+      {
+        "maintenanceShare": 0.028,
+        "staffShare": 0.06,
+        "capitalRateBonus": 0.32,
+        "capitalCapBonus": 0.75,
+        "taxEfficiency": 0.14
+      },
+      {
+        "maintenanceShare": 0.058,
+        "staffShare": 0.1,
+        "capitalRateBonus": 0.42,
+        "capitalCapBonus": 1.0,
+        "taxEfficiency": 0.18
+      },
+      {
+        "maintenanceShare": 0.105,
+        "staffShare": 0.16,
+        "capitalRateBonus": 0.48,
+        "capitalCapBonus": 1.15,
+        "taxEfficiency": 0.21
+      }
+    ]
+  },
+  "leaders": {
+    "termYears": {
+      "min": 4,
+      "max": 8
+    },
+    "agendaBonus": 1.5,
+    "traits": [
+      {
+        "id": "ekonom",
+        "modifiers": [
+          {
+            "target": "pertanian",
+            "multiplier": 1.04
+          },
+          {
+            "target": "tambang",
+            "multiplier": 1.04
+          },
+          {
+            "target": "pembangkit",
+            "multiplier": 1.04
+          },
+          {
+            "target": "pabrik",
+            "multiplier": 1.04
+          }
+        ]
+      },
+      {
+        "id": "reformis",
+        "delayScale": 0.5
+      },
+      {
+        "id": "korup",
+        "modifiers": [
+          {
+            "target": "kebocoran",
+            "addend": 0.08
+          }
+        ]
+      },
+      {
+        "id": "teknokrat",
+        "bias": {
+          "kesehatan": 1.8,
+          "pendidikan": 1.8,
+          "infrastruktur": 1.8,
+          "riset": 1.8
+        }
+      },
+      {
+        "id": "populis",
+        "bias": {
+          "kepuasan": 1.6,
+          "standar_hidup": 2.5,
+          "utang_terhadap_output": 0.5
+        }
+      },
+      {
+        "id": "hemat",
+        "bias": {
+          "utang_terhadap_output": 2.5,
+          "kepercayaan": 1.5,
+          "kepuasan": 0.7
+        }
+      },
+      {
+        "id": "pembangun",
+        "bias": {
+          "infrastruktur": 2.0,
+          "modal": 3.0
+        }
+      }
+    ],
+    "agendas": [
+      {
+        "id": "turunkan_utang",
+        "metric": "utang_terhadap_output",
+        "direction": -1,
+        "gain": 0.1
+      },
+      {
+        "id": "naikkan_standar_hidup",
+        "metric": "standar_hidup",
+        "direction": 1,
+        "gain": 0.02
+      },
+      {
+        "id": "naikkan_stabilitas",
+        "metric": "stabilitas",
+        "direction": 1,
+        "gain": 0.05
+      },
+      {
+        "id": "perkuat_kesehatan",
+        "metric": "kesehatan",
+        "direction": 1,
+        "gain": 0.03
+      },
+      {
+        "id": "perkuat_pendidikan",
+        "metric": "pendidikan",
+        "direction": 1,
+        "gain": 0.03
+      },
+      {
+        "id": "bangun_infrastruktur",
+        "metric": "infrastruktur",
+        "direction": 1,
+        "gain": 0.03
+      },
+      {
+        "id": "kumpulkan_modal",
+        "metric": "modal",
+        "direction": 1,
+        "gain": 0.03
+      }
+    ]
+  }
+}

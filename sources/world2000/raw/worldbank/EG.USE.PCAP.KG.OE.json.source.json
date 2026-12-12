@@ -1,0 +1,8 @@
+{
+  "url": "https://api.worldbank.org/v2/country/all/indicator/EG.USE.PCAP.KG.OE?date=1995:2005&format=json&per_page=20000",
+  "retrieved": "2026-12-06",
+  "licence": "CC BY 4.0 (World Bank Open Data; underlying provider may differ, see source field)",
+  "citation": "World Bank, World Development Indicators, indicator EG.USE.PCAP.KG.OE",
+  "name": "Energy use (kg of oil equivalent per capita)",
+  "provider": "IEA Energy Statistics Data Browser, International Energy Agency (IEA), uri: https://www.iea.org/data-and-statistics/data-tools/energy-statistics-data-browser, publisher: International Energy Agency (IEA), date accessed: 2025-03-25"
+}

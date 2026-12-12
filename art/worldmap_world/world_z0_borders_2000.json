@@ -1,0 +1,43 @@
+{
+ "year": 2000,
+ "base": "Natural Earth 1:50m admin-0 (public domain), Natural Earth 1:10m admin-1 lines",
+ "merged": [
+  {
+   "result": "Sudan",
+   "from": [
+    "Sudan",
+    "S. Sudan"
+   ],
+   "reason": "South Sudan became independent in 2011",
+   "former_border": "kept as a thin province-style line"
+  },
+  {
+   "result": "Serbia and Montenegro",
+   "from": [
+    "Serbia",
+    "Montenegro",
+    "Kosovo"
+   ],
+   "reason": "FR Yugoslavia in 2000; Montenegro independent 2006, Kosovo 2008",
+   "former_border": "kept as a thin province-style line"
+  }
+ ],
+ "dependent_territory": [
+  {
+   "name": "Timor-Leste",
+   "label": "East Timor (UNTAET)",
+   "status": "UN Transitional Administration, not independent until 2002",
+   "drawing": "separate polygon, its land border drawn dashed"
+  }
+ ],
+ "renamed": {
+  "Czechia": "Czech Republic",
+  "eSwatini": "Swaziland",
+  "North Macedonia": "Macedonia",
+  "Timor-Leste": "East Timor (UNTAET)",
+  "Côte d'Ivoire": "Ivory Coast"
+ },
+ "not_changed": "Disputed lines (Kashmir, Western Sahara, N. Cyprus, Somaliland, Golan) kept exactly as Natural Earth draws them; Curacao and Sint Maarten (Netherlands Antilles until 2010) are too small to show and left separate.",
+ "province_layer": "Natural Earth admin-1 boundary lines as thin lines, simplified; they are present-day units, NOT the merged D-96..D-104 granularity (comes later). Sudan keeps South Sudan's present state lines; Serbia and Montenegro keep present Kosovo/Montenegro municipality lines.",
+ "cities": "Natural Earth populated places pop_max x 0.87 as a rough year-2000 size, class thresholds {'huge': 8000000, 'large': 3000000, 'medium': 1000000}"
+}

@@ -1,0 +1,9633 @@
+{
+ "seed": 7,
+ "origin": {
+  "lon": 110.4,
+  "lat": -7.25
+ },
+ "sea_flatten": 0.03,
+ "volcanoes": [
+  {
+   "name": "merapi",
+   "lon": 110.446,
+   "lat": -7.541,
+   "height_m": 1800,
+   "radius_km": 8,
+   "crater_m": 260,
+   "crater_km": 0.8,
+   "profile": 1.3
+  }
+ ],
+ "cities": [
+  {
+   "name": "Jakarta",
+   "lon": 106.845,
+   "lat": -6.21,
+   "size": "large",
+   "base_pop": 10000000
+  },
+  {
+   "name": "Surabaya",
+   "lon": 112.75,
+   "lat": -7.26,
+   "size": "large",
+   "base_pop": 3000000
+  },
+  {
+   "name": "Bandung",
+   "lon": 107.61,
+   "lat": -6.92,
+   "size": "medium",
+   "base_pop": 2500000
+  },
+  {
+   "name": "Semarang",
+   "lon": 110.42,
+   "lat": -6.97,
+   "size": "medium",
+   "base_pop": 1700000
+  },
+  {
+   "name": "Yogyakarta",
+   "lon": 110.365,
+   "lat": -7.797,
+   "size": "medium",
+   "base_pop": 700000
+  },
+  {
+   "name": "Denpasar",
+   "lon": 115.216,
+   "lat": -8.65,
+   "size": "small",
+   "base_pop": 600000
+  },
+  {
+   "name": "Malang",
+   "lon": 112.63,
+   "lat": -7.98,
+   "size": "small",
+   "base_pop": 850000
+  },
+  {
+   "name": "Surakarta",
+   "lon": 110.82,
+   "lat": -7.57,
+   "size": "medium",
+   "base_pop": 520000
+  },
+  {
+   "name": "Magelang",
+   "lon": 110.22,
+   "lat": -7.47,
+   "size": "small",
+   "base_pop": 120000
+  }
+ ],
+ "landmarks": [
+  {
+   "name": "monas",
+   "lon": 106.827,
+   "lat": -6.176,
+   "needs_tech": null
+  },
+  {
+   "name": "borobudur",
+   "lon": 110.204,
+   "lat": -7.608,
+   "needs_tech": null
+  },
+  {
+   "name": "factory",
+   "lon": 112.7,
+   "lat": -7.19,
+   "needs_tech": null
+  }
+ ],
+ "smoke": [
+  {
+   "kind": "volcano",
+   "lon": 110.446,
+   "lat": -7.541,
+   "lift": 0.15,
+   "puffs": 14,
+   "radius": 0.65,
+   "growth": 0.22,
+   "rise": 0.45,
+   "drift": [
+    1.2,
+    0.4
+   ],
+   "seed": 5
+  }
+ ],
+ "factory_smoke": {
+  "chimneys": [
+   [
+    -0.3,
+    -0.38
+   ],
+   [
+    0.0,
+    -0.38
+   ]
+  ],
+  "top": 0.57,
+  "puffs": 5,
+  "radius": 0.09,
+  "growth": 0.55,
+  "rise": 0.17,
+  "drift": [
+   0.5,
+   0.25
+  ],
+  "seed": 9
+ },
+ "prop_colors": {
+  "leaf_dark": "#3F7D50",
+  "leaf_mid": "#5E9C66",
+  "leaf_light": "#8BBF72",
+  "trunk": "#6B5B3E",
+  "trunk_pale": "#A89A74",
+  "pine_dark": "#2F6A4A",
+  "pine_light": "#438262",
+  "frond": "#6EB06C",
+  "wall_warm": "#F4ECD4",
+  "wall_cool": "#F1ECDD",
+  "roof_tile": "#DCCBA2",
+  "roof_flat": "#E6DFC8",
+  "glass": "#DDE8DA",
+  "smoke": "#A9A7A1",
+  "smoke_light": "#D9D7D1",
+  "stone": "#CDBFA0",
+  "stone_dark": "#B2A584",
+  "stone_light": "#E2D8BC",
+  "marble": "#F4F0E2",
+  "gold": "#EDB93A",
+  "crane": "#D84A30",
+  "quay": "#8C8F91",
+  "container": "#C23B2B",
+  "container_b": "#2F6EA6",
+  "container_c": "#E3A728",
+  "container_d": "#3D8C5C",
+  "brick": "#C9B48E",
+  "dyke": "#DCD6B0",
+  "paddy_green": "#B5CE86",
+  "paddy_light": "#CFE0A0",
+  "paddy_gold": "#E3D690",
+  "paddy_brown": "#C2AB78",
+  "paddy_water": "#C4DDD8",
+  "road": "#1F4A33",
+  "rail": "#1F4A33",
+  "river": "#2F7F77",
+  "rail_tie": "#2A3B2E"
+ },
+ "shots": {
+  "wide": {
+   "terrain_bbox": {
+    "lat": [
+     -11.4,
+     -3.6
+    ],
+    "lon": [
+     103.1,
+     117.9
+    ]
+   },
+   "upsample": 2,
+   "exaggeration": 10.0,
+   "detail_cells": 90,
+   "detail_amp": 1.0,
+   "field_cells": 40,
+   "coast_iterations": 30,
+   "props_margin": 4,
+   "trees": {
+    "spacing": 3.3,
+    "height": 4.0,
+    "palm_coast_km": 9,
+    "palm_chance": 0.5,
+    "pine_elev": 1500,
+    "thin": 0.8
+   },
+   "farms": {
+    "pitch": 5.5,
+    "terrace": 0.05,
+    "thickness": 0.06,
+    "grid_yaw": 0.3
+   },
+   "landmark_scale": {
+    "monas": 14.0,
+    "borobudur": 10.0,
+    "factory": 7.0,
+    "harbour": 11.0
+   },
+   "smoke_scale": {
+    "volcano": 2.5,
+    "factory": 1.0
+   },
+   "foam_km": 2.2,
+   "shelf_km": 25,
+   "ink_km": 0.55,
+   "ripple_scale": 0.45,
+   "ripple_bump": 0.08,
+   "mottle_scale": 0.35,
+   "field_scale": 0.22,
+   "contour_minor": 200,
+   "contour_index": 1000,
+   "coast_lines_km": 5.0,
+   "hatch_km": 3.2,
+   "grid_km": 40,
+   "camera": {
+    "lon": 110.4,
+    "lat": -7.5,
+    "width_km": 1190,
+    "tilt": 38,
+    "focal": 90,
+    "fstop": 0,
+    "focus_km": 0
+   },
+   "render": {
+    "width": 2400,
+    "height": 1080,
+    "samples": 96
+   },
+   "city_radius": {
+    "large": 24,
+    "medium": 16,
+    "small": 10
+   },
+   "city_cell": 2.0,
+   "street_every": 5,
+   "block_height": [
+    1.2,
+    3.0
+   ],
+   "tower_height": 5.0,
+   "corridor_width": 7.0,
+   "ribbon": {
+    "road": 1.3,
+    "rail": 1.1,
+    "river": 1.3,
+    "step": 1.5,
+    "snap": 14
+   },
+   "dyke": {
+    "width": 2.0,
+    "height": 0.9,
+    "step": 3.0
+   },
+   "hatch_hw": 0.45,
+   "stipple_scale": 0.5,
+   "stipple_band_km": 35,
+   "valley_km": 8,
+   "draw": {
+    "trees": true,
+    "farms": true,
+    "buildings": true,
+    "landmarks": "full",
+    "harbours": true,
+    "smoke": true,
+    "networks": true,
+    "dyke": true
+   }
+  },
+  "close": {
+   "terrain_bbox": {
+    "lat": [
+     -8.3,
+     -7.2
+    ],
+    "lon": [
+     109.8,
+     110.9
+    ]
+   },
+   "upsample": 14,
+   "exaggeration": 3.6,
+   "detail_cells": 70,
+   "detail_amp": 1.6,
+   "field_cells": 16,
+   "coast_iterations": 14,
+   "props_margin": 1,
+   "trees": {
+    "spacing": 1.3,
+    "height": 0.9,
+    "palm_coast_km": 3,
+    "palm_chance": 0.5,
+    "pine_elev": 1500,
+    "thin": 1.5
+   },
+   "farms": {
+    "pitch": 0.42,
+    "terrace": 0.012,
+    "thickness": 0.012,
+    "grid_yaw": 0.3
+   },
+   "landmark_scale": {
+    "monas": 3.0,
+    "borobudur": 7.0,
+    "factory": 1.0,
+    "harbour": 1.0
+   },
+   "smoke_scale": {
+    "volcano": 0.8,
+    "factory": 0.15
+   },
+   "foam_km": 0.35,
+   "shelf_km": 4,
+   "ink_km": 0.05,
+   "ripple_scale": 4.0,
+   "ripple_bump": 0.1,
+   "mottle_scale": 2.5,
+   "field_scale": 1.4,
+   "contour_minor": 100,
+   "contour_index": 500,
+   "coast_lines_km": 0.6,
+   "hatch_km": 0.5,
+   "grid_km": 5,
+   "camera": {
+    "lon": 110.33,
+    "lat": -7.625,
+    "width_km": 100,
+    "tilt": 36,
+    "focal": 90,
+    "fstop": 0.012,
+    "focus_km": 0
+   },
+   "render": {
+    "width": 2400,
+    "height": 1080,
+    "samples": 96
+   },
+   "city_radius": {
+    "large": 8,
+    "medium": 5.6,
+    "small": 3.4
+   },
+   "city_cell": 0.4,
+   "street_every": 4,
+   "block_height": [
+    0.2,
+    0.45
+   ],
+   "tower_height": 0.6,
+   "corridor_width": 1.8,
+   "ribbon": {
+    "road": 0.14,
+    "rail": 0.12,
+    "river": 0.12,
+    "step": 0.2,
+    "snap": 2.2
+   },
+   "dyke": {
+    "width": 0.3,
+    "height": 0.15,
+    "step": 0.5
+   },
+   "hatch_hw": 0.05,
+   "stipple_scale": 4.0,
+   "stipple_band_km": 5,
+   "valley_km": 1.2,
+   "draw": {
+    "trees": true,
+    "farms": true,
+    "buildings": true,
+    "landmarks": "full",
+    "harbours": true,
+    "smoke": true,
+    "networks": true,
+    "dyke": true
+   }
+  }
+ },
+ "look": {
+  "sun": {
+   "az": 315,
+   "alt": 36,
+   "energy": 2.0,
+   "color": "#FFF3D8"
+  },
+  "world": {
+   "kind": "flat",
+   "color": "#F2E8CC",
+   "strength": 1.2
+  },
+  "view": "Standard",
+  "exposure": -0.3
+ },
+ "palette": {
+  "land": [
+   [
+    0,
+    "#DCE8C8"
+   ],
+   [
+    300,
+    "#BDD6A4"
+   ],
+   [
+    1200,
+    "#93BB8C"
+   ],
+   [
+    3200,
+    "#6F9C7A"
+   ]
+  ],
+  "forest": "#4E8B5C",
+  "field": "#E4ECBA",
+  "ink": "#1F4A33",
+  "ink_blue": "#2F7F77",
+  "paper": "#F1EBD2",
+  "urban": "#B7B58C",
+  "sea": [
+   [
+    0,
+    "#C2E6DE"
+   ],
+   [
+    200,
+    "#9FD2CC"
+   ],
+   [
+    2000,
+    "#80BAB9"
+   ],
+   [
+    6500,
+    "#5F9BA9"
+   ]
+  ],
+  "tint": "#EFE6CC",
+  "outline": "#1F4A33"
+ },
+ "networks": [
+  {
+   "name": "Ciliwung",
+   "kind": "river",
+   "points": [
+    [
+     106.85,
+     -6.65
+    ],
+    [
+     106.83,
+     -6.4
+    ],
+    [
+     106.83,
+     -6.12
+    ]
+   ]
+  },
+  {
+   "name": "Citarum",
+   "kind": "river",
+   "points": [
+    [
+     107.65,
+     -7.2
+    ],
+    [
+     107.55,
+     -7.0
+    ],
+    [
+     107.35,
+     -6.8
+    ],
+    [
+     107.2,
+     -6.6
+    ],
+    [
+     107.3,
+     -6.35
+    ],
+    [
+     107.4,
+     -6.0
+    ],
+    [
+     107.45,
+     -5.93
+    ]
+   ]
+  },
+  {
+   "name": "Bengawan Solo",
+   "kind": "river",
+   "points": [
+    [
+     110.85,
+     -7.9
+    ],
+    [
+     110.82,
+     -7.57
+    ],
+    [
+     111.25,
+     -7.45
+    ],
+    [
+     111.6,
+     -7.15
+    ],
+    [
+     112.0,
+     -7.15
+    ],
+    [
+     112.3,
+     -6.95
+    ],
+    [
+     112.55,
+     -6.85
+    ]
+   ]
+  },
+  {
+   "name": "Brantas",
+   "kind": "river",
+   "points": [
+    [
+     112.5,
+     -8.0
+    ],
+    [
+     112.3,
+     -7.9
+    ],
+    [
+     112.1,
+     -7.85
+    ],
+    [
+     112.2,
+     -7.5
+    ],
+    [
+     112.45,
+     -7.45
+    ],
+    [
+     112.65,
+     -7.35
+    ],
+    [
+     112.75,
+     -7.2
+    ]
+   ]
+  },
+  {
+   "name": "Progo",
+   "kind": "river",
+   "points": [
+    [
+     110.25,
+     -7.45
+    ],
+    [
+     110.22,
+     -7.7
+    ],
+    [
+     110.2,
+     -7.95
+    ],
+    [
+     110.18,
+     -8.0
+    ]
+   ]
+  },
+  {
+   "name": "Code",
+   "kind": "river",
+   "points": [
+    [
+     110.43,
+     -7.6
+    ],
+    [
+     110.39,
+     -7.78
+    ],
+    [
+     110.38,
+     -7.85
+    ]
+   ]
+  },
+  {
+   "name": "Pantura",
+   "kind": "road",
+   "points": [
+    [
+     106.85,
+     -6.2
+    ],
+    [
+     107.4,
+     -6.3
+    ],
+    [
+     108.0,
+     -6.55
+    ],
+    [
+     108.55,
+     -6.72
+    ],
+    [
+     109.1,
+     -6.88
+    ],
+    [
+     109.7,
+     -6.9
+    ],
+    [
+     110.42,
+     -6.97
+    ],
+    [
+     111.0,
+     -6.9
+    ],
+    [
+     111.7,
+     -6.88
+    ],
+    [
+     112.3,
+     -7.1
+    ],
+    [
+     112.75,
+     -7.26
+    ]
+   ],
+   "infra": "jalan",
+   "min_level": 1,
+   "needs_tech": null
+  },
+  {
+   "name": "Cipularang",
+   "kind": "road",
+   "points": [
+    [
+     106.85,
+     -6.2
+    ],
+    [
+     107.15,
+     -6.3
+    ],
+    [
+     107.45,
+     -6.4
+    ],
+    [
+     107.55,
+     -6.7
+    ],
+    [
+     107.61,
+     -6.92
+    ]
+   ],
+   "infra": "jalan",
+   "min_level": 1,
+   "needs_tech": null
+  },
+  {
+   "name": "Semarang-Yogya",
+   "kind": "road",
+   "points": [
+    [
+     110.42,
+     -6.97
+    ],
+    [
+     110.45,
+     -7.3
+    ],
+    [
+     110.365,
+     -7.797
+    ]
+   ],
+   "infra": "jalan",
+   "min_level": 1,
+   "needs_tech": null
+  },
+  {
+   "name": "Yogya-Solo",
+   "kind": "road",
+   "points": [
+    [
+     110.365,
+     -7.797
+    ],
+    [
+     110.6,
+     -7.75
+    ],
+    [
+     110.82,
+     -7.57
+    ]
+   ],
+   "infra": "jalan",
+   "min_level": 1,
+   "needs_tech": null
+  },
+  {
+   "name": "Yogya-Magelang",
+   "kind": "road",
+   "points": [
+    [
+     110.365,
+     -7.797
+    ],
+    [
+     110.3,
+     -7.6
+    ],
+    [
+     110.22,
+     -7.47
+    ]
+   ],
+   "infra": "jalan",
+   "min_level": 1,
+   "needs_tech": null
+  },
+  {
+   "name": "Yogya-Bandung",
+   "kind": "road",
+   "points": [
+    [
+     110.365,
+     -7.797
+    ],
+    [
+     109.5,
+     -7.6
+    ],
+    [
+     108.6,
+     -7.35
+    ],
+    [
+     107.61,
+     -6.92
+    ]
+   ],
+   "infra": "jalan",
+   "min_level": 2,
+   "needs_tech": null
+  },
+  {
+   "name": "Surabaya-Malang",
+   "kind": "road",
+   "points": [
+    [
+     112.75,
+     -7.26
+    ],
+    [
+     112.7,
+     -7.6
+    ],
+    [
+     112.63,
+     -7.98
+    ]
+   ],
+   "infra": "jalan",
+   "min_level": 1,
+   "needs_tech": null
+  },
+  {
+   "name": "North coast rail",
+   "kind": "rail",
+   "points": [
+    [
+     106.85,
+     -6.14
+    ],
+    [
+     107.4,
+     -6.22
+    ],
+    [
+     108.0,
+     -6.48
+    ],
+    [
+     108.55,
+     -6.65
+    ],
+    [
+     109.1,
+     -6.8
+    ],
+    [
+     109.7,
+     -6.83
+    ],
+    [
+     110.42,
+     -6.92
+    ],
+    [
+     111.0,
+     -6.84
+    ],
+    [
+     111.7,
+     -6.82
+    ],
+    [
+     112.3,
+     -7.04
+    ],
+    [
+     112.75,
+     -7.2
+    ]
+   ],
+   "infra": "rel",
+   "min_level": 1,
+   "needs_tech": "rel_kereta"
+  },
+  {
+   "name": "Jakarta-Bandung rail",
+   "kind": "rail",
+   "points": [
+    [
+     106.85,
+     -6.2
+    ],
+    [
+     107.2,
+     -6.35
+    ],
+    [
+     107.5,
+     -6.6
+    ],
+    [
+     107.61,
+     -6.92
+    ]
+   ],
+   "infra": "rel",
+   "min_level": 1,
+   "needs_tech": "rel_kereta"
+  },
+  {
+   "name": "Yogya-Solo rail",
+   "kind": "rail",
+   "points": [
+    [
+     110.365,
+     -7.797
+    ],
+    [
+     110.6,
+     -7.72
+    ],
+    [
+     110.82,
+     -7.57
+    ]
+   ],
+   "infra": "rel",
+   "min_level": 2,
+   "needs_tech": "rel_kereta"
+  },
+  {
+   "name": "South rail",
+   "kind": "rail",
+   "points": [
+    [
+     107.61,
+     -6.92
+    ],
+    [
+     108.6,
+     -7.3
+    ],
+    [
+     109.5,
+     -7.55
+    ],
+    [
+     110.365,
+     -7.797
+    ]
+   ],
+   "infra": "rel",
+   "min_level": 3,
+   "needs_tech": "rel_kereta"
+  },
+  {
+   "name": "East rail",
+   "kind": "rail",
+   "points": [
+    [
+     112.75,
+     -7.26
+    ],
+    [
+     112.68,
+     -7.6
+    ],
+    [
+     112.63,
+     -7.98
+    ]
+   ],
+   "infra": "rel",
+   "min_level": 3,
+   "needs_tech": "rel_kereta"
+  },
+  {
+   "name": "Jakarta-Bandung tol",
+   "kind": "road",
+   "infra": "jalan",
+   "min_level": 2,
+   "needs_tech": null,
+   "points": [
+    [
+     106.85,
+     -6.22
+    ],
+    [
+     107.2,
+     -6.36
+    ],
+    [
+     107.5,
+     -6.62
+    ],
+    [
+     107.62,
+     -6.9
+    ]
+   ]
+  },
+  {
+   "name": "South highway",
+   "kind": "road",
+   "infra": "jalan",
+   "min_level": 3,
+   "needs_tech": null,
+   "points": [
+    [
+     107.61,
+     -6.95
+    ],
+    [
+     108.6,
+     -7.4
+    ],
+    [
+     109.5,
+     -7.65
+    ],
+    [
+     110.365,
+     -7.82
+    ]
+   ]
+  }
+ ],
+ "rules": {
+  "radius_scale": [
+   0.6,
+   3.4
+  ],
+  "corridor": {
+   "min_population": 2500000,
+   "full_population": 9000000,
+   "min_road_level": 2,
+   "width": 1.0,
+   "pairs": [
+    [
+     "Jakarta",
+     "Bandung"
+    ],
+    [
+     "Yogyakarta",
+     "Surakarta"
+    ],
+    [
+     "Yogyakarta",
+     "Magelang"
+    ],
+    [
+     "Surabaya",
+     "Malang"
+    ],
+    [
+     "Jakarta",
+     "Semarang"
+    ],
+    [
+     "Semarang",
+     "Yogyakarta"
+    ],
+    [
+     "Semarang",
+     "Surabaya"
+    ]
+   ]
+  },
+  "tech_effects": {
+   "gedung_tinggi": {
+    "core_height": 1.9,
+    "kinds": [
+     2
+    ]
+   },
+   "menara_futuristik": {
+    "core_height": 3.2,
+    "kinds": [
+     3
+    ]
+   }
+  },
+  "harbour_piers": {
+   "0": 0,
+   "1": 3,
+   "2": 5,
+   "3": 9
+  },
+  "harbours": [
+   {
+    "lon": 106.87,
+    "lat": -6.095,
+    "min_level": 1
+   },
+   {
+    "lon": 112.74,
+    "lat": -7.18,
+    "min_level": 2
+   }
+  ],
+  "dyke": {
+   "needs_tech": "tanggul_laut",
+   "points": [
+    [
+     106.58,
+     -6.06
+    ],
+    [
+     106.7,
+     -5.93
+    ],
+    [
+     106.9,
+     -5.9
+    ],
+    [
+     107.05,
+     -5.95
+    ],
+    [
+     107.12,
+     -6.0
+    ]
+   ]
+  }
+ },
+ "states": {
+  "awal": {
+   "tech": [],
+   "infrastructure": {
+    "jalan": 1,
+    "rel": 0,
+    "pelabuhan": 1
+   },
+   "cities": {
+    "Jakarta": 10000000,
+    "Surabaya": 3000000,
+    "Bandung": 2500000,
+    "Semarang": 1700000,
+    "Yogyakarta": 700000,
+    "Denpasar": 600000,
+    "Malang": 850000,
+    "Surakarta": 520000,
+    "Magelang": 120000
+   },
+   "forest_cover": {
+    "upland": 0.85,
+    "lowland_loss": 0.0
+   },
+   "landmarks": [
+    "monas",
+    "borobudur",
+    "factory"
+   ]
+  },
+  "maju": {
+   "tech": [
+    "rel_kereta",
+    "gedung_tinggi"
+   ],
+   "infrastructure": {
+    "jalan": 2,
+    "rel": 2,
+    "pelabuhan": 2
+   },
+   "cities": {
+    "Jakarta": 26000000,
+    "Surabaya": 7800000,
+    "Bandung": 6500000,
+    "Semarang": 4420000,
+    "Yogyakarta": 1820000,
+    "Denpasar": 1560000,
+    "Malang": 2210000,
+    "Surakarta": 1352000,
+    "Magelang": 312000
+   },
+   "forest_cover": {
+    "upland": 0.55,
+    "lowland_loss": 0.55
+   },
+   "landmarks": [
+    "monas",
+    "borobudur",
+    "factory"
+   ]
+  },
+  "sangat_maju": {
+   "tech": [
+    "rel_kereta",
+    "gedung_tinggi",
+    "menara_futuristik",
+    "tanggul_laut"
+   ],
+   "infrastructure": {
+    "jalan": 3,
+    "rel": 3,
+    "pelabuhan": 3
+   },
+   "cities": {
+    "Jakarta": 50000000,
+    "Surabaya": 15000000,
+    "Bandung": 12500000,
+    "Semarang": 8500000,
+    "Yogyakarta": 3500000,
+    "Denpasar": 3000000,
+    "Malang": 4250000,
+    "Surakarta": 2600000,
+    "Magelang": 600000
+   },
+   "forest_cover": {
+    "upland": 1.4,
+    "lowland_loss": 0.85
+   },
+   "landmarks": [
+    "monas",
+    "borobudur",
+    "factory"
+   ]
+  },
+  "2500_tanpa_rel": {
+   "tech": [
+    "gedung_tinggi",
+    "menara_futuristik",
+    "tanggul_laut"
+   ],
+   "infrastructure": {
+    "jalan": 3,
+    "rel": 0,
+    "pelabuhan": 3
+   },
+   "cities": {
+    "Jakarta": 50000000,
+    "Surabaya": 15000000,
+    "Bandung": 12500000,
+    "Semarang": 8500000,
+    "Yogyakarta": 3500000,
+    "Denpasar": 3000000,
+    "Malang": 4250000,
+    "Surakarta": 2600000,
+    "Magelang": 600000
+   },
+   "forest_cover": {
+    "upland": 1.4,
+    "lowland_loss": 0.85
+   },
+   "landmarks": [
+    "monas",
+    "borobudur",
+    "factory"
+   ]
+  }
+ },
+ "landmark": {
+  "styles": {
+   "nusantara": {
+    "bases": [
+     "stepped",
+     "terraced",
+     "round"
+    ],
+    "bodies": [
+     "meru",
+     "pyramid",
+     "dome",
+     "tower"
+    ],
+    "crowns": [
+     "needle",
+     "orb",
+     "beacon"
+    ],
+    "ornaments": [
+     "ribs",
+     "gardens",
+     "balconies"
+    ],
+    "height": [
+     0.9,
+     1.2
+    ],
+    "taper": [
+     0.3,
+     0.6
+    ],
+    "symmetry": [
+     4,
+     8
+    ],
+    "twist": [
+     0.5,
+     1.0
+    ]
+   },
+   "modern": {
+    "bases": [
+     "stepped",
+     "round"
+    ],
+    "bodies": [
+     "tower",
+     "spire",
+     "arch",
+     "twisted"
+    ],
+    "crowns": [
+     "needle",
+     "beacon",
+     "bowl"
+    ],
+    "ornaments": [
+     "ribs",
+     "buttresses",
+     "balconies"
+    ],
+    "height": [
+     1.0,
+     1.4
+    ],
+    "taper": [
+     0.1,
+     0.4
+    ],
+    "symmetry": [
+     4,
+     6
+    ],
+    "twist": [
+     0.8,
+     1.6
+    ]
+   },
+   "futuristic": {
+    "bases": [
+     "round",
+     "terraced"
+    ],
+    "bodies": [
+     "twisted",
+     "ring",
+     "spire",
+     "dome",
+     "arch",
+     "dam"
+    ],
+    "crowns": [
+     "orb",
+     "wings",
+     "bowl",
+     "beacon"
+    ],
+    "ornaments": [
+     "gardens",
+     "ribs",
+     "balconies",
+     "buttresses"
+    ],
+    "height": [
+     1.1,
+     1.6
+    ],
+    "taper": [
+     0.2,
+     0.6
+    ],
+    "symmetry": [
+     6,
+     8
+    ],
+    "twist": [
+     1.5,
+     3.0
+    ]
+   }
+  },
+  "tech": {
+   "1": {
+    "scale": 1.0,
+    "tiers": [
+     2,
+     3
+    ],
+    "ornaments": 1
+   },
+   "2": {
+    "scale": 1.25,
+    "tiers": [
+     3,
+     4
+    ],
+    "ornaments": 2
+   },
+   "3": {
+    "scale": 1.55,
+    "tiers": [
+     3,
+     5
+    ],
+    "ornaments": 3
+   }
+  },
+  "colors": {
+   "nusantara": {
+    "1": {
+     "body": "#D9C9A0",
+     "trim": "#B8A67C",
+     "roof": "#C98B5A",
+     "accent": "#E8C25A",
+     "green": "#6FA866",
+     "stone": "#CDBFA0"
+    },
+    "2": {
+     "body": "#F1ECDD",
+     "trim": "#CDBFA0",
+     "roof": "#7FB58A",
+     "accent": "#E8C25A",
+     "green": "#6FA866",
+     "stone": "#DDD2B4"
+    },
+    "3": {
+     "body": "#F4F6EE",
+     "trim": "#BFD8C8",
+     "roof": "#6FBF9A",
+     "accent": "#5FE0C0",
+     "green": "#5FB874",
+     "stone": "#E3EDE3"
+    }
+   },
+   "modern": {
+    "1": {
+     "body": "#D8D8D0",
+     "trim": "#9FA39C",
+     "roof": "#B0B3AE",
+     "accent": "#C9B26A",
+     "green": "#7FA878",
+     "stone": "#C6C8C0"
+    },
+    "2": {
+     "body": "#EEF2EE",
+     "trim": "#B7C2BA",
+     "roof": "#9CC8B0",
+     "accent": "#9FD6D8",
+     "green": "#6FAE78",
+     "stone": "#D6DDD6"
+    },
+    "3": {
+     "body": "#F6FAF6",
+     "trim": "#B8D8CC",
+     "roof": "#7FD0B8",
+     "accent": "#6FE0E8",
+     "green": "#5FB878",
+     "stone": "#E4EEE8"
+    }
+   },
+   "futuristic": {
+    "1": {
+     "body": "#E4E8DA",
+     "trim": "#AFC0A8",
+     "roof": "#8FBF9A",
+     "accent": "#9FE0B8",
+     "green": "#6FB070",
+     "stone": "#D4DCCB"
+    },
+    "2": {
+     "body": "#F2F8F2",
+     "trim": "#BDD8C8",
+     "roof": "#7FD0A8",
+     "accent": "#7FE8D0",
+     "green": "#5FB878",
+     "stone": "#E0ECE2"
+    },
+    "3": {
+     "body": "#FAFFFA",
+     "trim": "#C4F0D8",
+     "roof": "#5FE0A8",
+     "accent": "#4FF0D0",
+     "green": "#4FC080",
+     "stone": "#EAF6EE"
+    }
+   }
+  },
+  "sheet": {
+   "spacing": 2.6,
+   "tilt": 48,
+   "focal": 60,
+   "margin": 1.5,
+   "width": 2400,
+   "height": 1500,
+   "samples": 96,
+   "label_size": 0.2,
+   "ground": "#E3EACF",
+   "label": "#1F4A33"
+  },
+  "choice": {
+   "label": "monumen nasional - gaya nusantara - teknologi tinggi",
+   "style": "nusantara",
+   "tech": 3,
+   "seeds": [
+    11,
+    23,
+    42
+   ],
+   "width": 2400,
+   "height": 900
+  }
+ },
+ "zoom": {
+  "tilt": {
+   "far": 12,
+   "near": 42,
+   "width_far": 1550,
+   "width_near": 45,
+   "power": 1.15
+  },
+  "state": "maju",
+  "label_color": "#1F4A33",
+  "focal": 90,
+  "borders": [
+   [
+    [
+     106.55,
+     -6.0
+    ],
+    [
+     106.5,
+     -6.5
+    ],
+    [
+     106.4,
+     -7.0
+    ],
+    [
+     106.45,
+     -7.3
+    ]
+   ],
+   [
+    [
+     108.78,
+     -6.75
+    ],
+    [
+     108.75,
+     -7.1
+    ],
+    [
+     108.8,
+     -7.6
+    ]
+   ],
+   [
+    [
+     110.05,
+     -7.8
+    ],
+    [
+     110.15,
+     -7.62
+    ],
+    [
+     110.45,
+     -7.65
+    ],
+    [
+     110.6,
+     -7.75
+    ],
+    [
+     110.75,
+     -7.9
+    ]
+   ],
+   [
+    [
+     111.55,
+     -7.05
+    ],
+    [
+     111.5,
+     -7.6
+    ],
+    [
+     111.6,
+     -8.0
+    ],
+    [
+     111.5,
+     -8.3
+    ]
+   ]
+  ],
+  "island_labels": [
+   {
+    "text": "JAWA",
+    "lon": 110.2,
+    "lat": -5.7
+   },
+   {
+    "text": "BALI",
+    "lon": 115.2,
+    "lat": -7.55
+   }
+  ],
+  "levels": {
+   "Z1": {
+    "title": "benua / region",
+    "base": "wide",
+    "camera": {
+     "lon": 110.5,
+     "lat": -7.4,
+     "width_km": 1550,
+     "fstop": 0
+    },
+    "border_km": 1.6,
+    "label_km": 24,
+    "override": {
+     "terrain_bbox": {
+      "lat": [
+       -11.4,
+       -3.6
+      ],
+      "lon": [
+       103.1,
+       117.9
+      ]
+     },
+     "upsample": 1,
+     "exaggeration": 14.0,
+     "detail_cells": 60,
+     "detail_amp": 0.8,
+     "field_cells": 30,
+     "coast_iterations": 10,
+     "ink_km": 1.4,
+     "contour_minor": 250,
+     "contour_index": 1000,
+     "hatch_km": 7.0,
+     "hatch_hw": 1.0,
+     "stipple_scale": 0.25,
+     "stipple_band_km": 60,
+     "coast_lines_km": 9.0,
+     "valley_km": 8,
+     "props_margin": 2
+    },
+    "draw": {
+     "trees": false,
+     "farms": false,
+     "buildings": false,
+     "landmarks": false,
+     "harbours": false,
+     "smoke": false,
+     "networks": false,
+     "dyke": false
+    }
+   },
+   "Z2": {
+    "title": "pulau / provinsi",
+    "base": "wide",
+    "camera": {
+     "lon": 110.9,
+     "lat": -7.55,
+     "width_km": 520,
+     "fstop": 0
+    },
+    "border_km": 0.7,
+    "label_km": 8,
+    "override": {
+     "terrain_bbox": {
+      "lat": [
+       -9.4,
+       -5.4
+      ],
+      "lon": [
+       107.4,
+       114.0
+      ]
+     },
+     "upsample": 3,
+     "exaggeration": 9.0,
+     "ink_km": 0.5,
+     "contour_minor": 200,
+     "contour_index": 1000,
+     "hatch_km": 2.6,
+     "hatch_hw": 0.35,
+     "stipple_scale": 0.6,
+     "stipple_band_km": 25,
+     "coast_lines_km": 4.0,
+     "valley_km": 6,
+     "trees": {
+      "spacing": 4.2,
+      "height": 6.5,
+      "palm_coast_km": 6,
+      "palm_chance": 0.3,
+      "pine_elev": 1500,
+      "thin": 1.6
+     },
+     "city_cell": 3.2,
+     "street_every": 99,
+     "block_height": [
+      2.0,
+      5.0
+     ],
+     "tower_height": 8.0,
+     "ribbon": {
+      "road": 1.4,
+      "rail": 1.0,
+      "river": 1.2,
+      "step": 2.5,
+      "snap": 10
+     },
+     "landmark_scale": {
+      "monas": 20.0,
+      "borobudur": 14.0,
+      "factory": 9.0,
+      "harbour": 16.0
+     },
+     "smoke_scale": {
+      "volcano": 3.0,
+      "factory": 1.5
+     }
+    },
+    "draw": {
+     "trees": true,
+     "farms": false,
+     "buildings": true,
+     "landmarks": "icon",
+     "harbours": true,
+     "smoke": true,
+     "networks": true,
+     "dyke": true
+    }
+   },
+   "Z3": {
+    "title": "kawasan Yogya-Solo",
+    "base": "close",
+    "camera": {
+     "lon": 110.55,
+     "lat": -7.62,
+     "width_km": 200,
+     "fstop": 0
+    },
+    "border_km": 0,
+    "label_km": 0,
+    "override": {
+     "terrain_bbox": {
+      "lat": [
+       -9.0,
+       -6.4
+      ],
+      "lon": [
+       108.9,
+       112.2
+      ]
+     },
+     "upsample": 5,
+     "exaggeration": 5.0,
+     "detail_cells": 90,
+     "field_cells": 24,
+     "ink_km": 0.2,
+     "contour_minor": 100,
+     "contour_index": 500,
+     "hatch_km": 1.2,
+     "hatch_hw": 0.12,
+     "stipple_scale": 1.6,
+     "stipple_band_km": 10,
+     "coast_lines_km": 1.5,
+     "valley_km": 2.5,
+     "trees": {
+      "spacing": 1.7,
+      "height": 1.9,
+      "palm_coast_km": 3,
+      "palm_chance": 0.5,
+      "pine_elev": 1500,
+      "thin": 1.4
+     },
+     "farms": {
+      "pitch": 1.1,
+      "terrace": 0.025,
+      "thickness": 0.03,
+      "grid_yaw": 0.3
+     },
+     "city_cell": 0.75,
+     "street_every": 4,
+     "block_height": [
+      0.35,
+      0.9
+     ],
+     "tower_height": 1.3,
+     "city_radius": {
+      "large": 14,
+      "medium": 9,
+      "small": 6
+     },
+     "corridor_width": 3.5,
+     "ribbon": {
+      "road": 0.35,
+      "rail": 0.25,
+      "river": 0.3,
+      "step": 0.5,
+      "snap": 4
+     },
+     "landmark_scale": {
+      "monas": 5.0,
+      "borobudur": 10.0,
+      "factory": 3.0,
+      "harbour": 4.0
+     },
+     "smoke_scale": {
+      "volcano": 1.6,
+      "factory": 0.5
+     }
+    },
+    "draw": {
+     "trees": true,
+     "farms": true,
+     "buildings": true,
+     "landmarks": "full",
+     "harbours": true,
+     "smoke": true,
+     "networks": true,
+     "dyke": true
+    }
+   },
+   "Z4": {
+    "title": "kota Yogyakarta",
+    "base": "close",
+    "camera": {
+     "lon": 110.33,
+     "lat": -7.625,
+     "width_km": 100,
+     "fstop": 0.012
+    },
+    "border_km": 0,
+    "label_km": 0,
+    "override": {
+     "terrain_bbox": {
+      "lat": [
+       -8.5,
+       -7.0
+      ],
+      "lon": [
+       109.5,
+       111.2
+      ]
+     },
+     "upsample": 12
+    },
+    "draw": {
+     "trees": true,
+     "farms": true,
+     "buildings": true,
+     "landmarks": "full",
+     "harbours": true,
+     "smoke": true,
+     "networks": true,
+     "dyke": true
+    }
+   }
+  },
+  "animation": {
+   "frames": 240,
+   "fps": 30,
+   "resolution": [
+    1600,
+    720
+   ],
+   "samples": 16,
+   "width_final": 55,
+   "scenes": [
+    [
+     "Z1",
+     1550,
+     700
+    ],
+    [
+     "Z2",
+     800,
+     300
+    ],
+    [
+     "Z3",
+     340,
+     115
+    ],
+    [
+     "Z4",
+     160,
+     55
+    ]
+   ]
+  }
+ },
+ "events": {
+  "palette": {
+   "side_a": "#D9593A",
+   "side_b": "#2F78A8",
+   "ink": "#1F4A33",
+   "paper": "#F6F0D8",
+   "warn": "#C23B2B",
+   "smoke": "#D9D7D1",
+   "fire": "#EDA83A",
+   "dark": "#2B3A38",
+   "fallout": "#C9A227",
+   "ash": "#6E6A62",
+   "ruin": "#8A5F3C",
+   "lamp": "#F2C14E",
+   "trade": "#2F7F77",
+   "veil": "#F6F0D8",
+   "lamp_core": "#FFF1C0",
+   "scorch": "#6B5035",
+   "char": "#2E2C2A",
+   "dead": "#7A7766",
+   "burnt": "#3A2E26",
+   "mud": "#9C7A4E",
+   "regrow": "#5E9C66",
+   "dusk": "#E58A4A",
+   "sun_day": "#FFF3D8",
+   "sun_night": "#9DB8E4",
+   "world_day": "#F2E8CC",
+   "world_night": "#16305A"
+  },
+  "px_km": 0.55,
+  "emission_gain": 1.23,
+  "skin_lift": 0.35,
+  "defaults": {
+   "level": "Z2",
+   "duration": 6.5,
+   "veil": 0.2,
+   "render": {
+    "width": 1280,
+    "height": 576,
+    "fps": 30,
+    "samples": 12
+   },
+   "keys": [
+    0.04,
+    0.22,
+    0.4,
+    0.58,
+    0.78,
+    0.97
+   ],
+   "terrain": {
+    "upsample": 2
+   },
+   "draw": {
+    "smoke": false
+   }
+  },
+  "items": {
+   "perang_front": {
+    "module": "ev_perang_front",
+    "veil": 0.2,
+    "camera": {
+     "from": {
+      "lon": 110.55,
+      "lat": -7.3,
+      "width_km": 300
+     },
+     "to": {
+      "lon": 110.5,
+      "lat": -7.3,
+      "width_km": 270
+     }
+    },
+    "territory": {
+     "sides": {
+      "A": "side_a",
+      "B": "side_b"
+     },
+     "attacker": "A",
+     "fill_alpha": 0.5,
+     "stripe_pitch": 6.0,
+     "stripe_width": 3.0,
+     "border_alpha": 0.5,
+     "hatch_band": 16,
+     "hatch_pitch": 5.0,
+     "hatch_width": 2.0,
+     "front_width": 2.4,
+     "provinces": [
+      {
+       "name": "P0",
+       "at": [
+        108.1,
+        -6.8
+       ],
+       "owner": "A"
+      },
+      {
+       "name": "P1",
+       "at": [
+        108.2,
+        -7.6
+       ],
+       "owner": "A"
+      },
+      {
+       "name": "P2",
+       "at": [
+        109.1,
+        -6.9
+       ],
+       "owner": "A"
+      },
+      {
+       "name": "P3",
+       "at": [
+        109.1,
+        -7.6
+       ],
+       "owner": "A"
+      },
+      {
+       "name": "P4",
+       "at": [
+        110.0,
+        -6.9
+       ],
+       "owner": "A"
+      },
+      {
+       "name": "P5",
+       "at": [
+        110.0,
+        -7.6
+       ],
+       "owner": "A"
+      },
+      {
+       "name": "P6",
+       "at": [
+        111.1,
+        -6.9
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P7",
+       "at": [
+        111.1,
+        -7.7
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P8",
+       "at": [
+        112.1,
+        -7.0
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P9",
+       "at": [
+        112.2,
+        -7.8
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P10",
+       "at": [
+        113.1,
+        -7.3
+       ],
+       "owner": "B"
+      }
+     ],
+     "flips": [
+      {
+       "p": 6,
+       "to": "A",
+       "start": 1.3,
+       "end": 2.6,
+       "dir": 1
+      },
+      {
+       "p": 7,
+       "to": "A",
+       "start": 2.3,
+       "end": 3.6,
+       "dir": 1
+      },
+      {
+       "p": 6,
+       "to": "B",
+       "start": 5.0,
+       "end": 6.0,
+       "dir": -1
+      },
+      {
+       "p": 7,
+       "to": "B",
+       "start": 4.8,
+       "end": 5.9,
+       "dir": -1
+      }
+     ]
+    },
+    "arrows": [
+     {
+      "from": [
+       109.7,
+       -6.95
+      ],
+      "to": [
+       111.0,
+       -7.0
+      ],
+      "bend": 10,
+      "start": 0.3,
+      "end": 2.3,
+      "retreat": [
+       4.8,
+       6.0
+      ],
+      "width": 5.5
+     },
+     {
+      "from": [
+       109.7,
+       -7.6
+      ],
+      "to": [
+       111.0,
+       -7.6
+      ],
+      "bend": -8,
+      "start": 1.2,
+      "end": 3.4,
+      "retreat": [
+       4.8,
+       6.0
+      ],
+      "width": 5.5
+     }
+    ],
+    "contacts": [
+     [
+      110.55,
+      -6.95
+     ],
+     [
+      110.6,
+      -7.7
+     ]
+    ],
+    "puff_period": 1.6,
+    "puff_life": 1.5,
+    "puff_size": 12.0,
+    "supply": {
+     "path": [
+      [
+       108.3,
+       -7.15
+      ],
+      [
+       109.0,
+       -7.3
+      ],
+      [
+       109.8,
+       -7.25
+      ],
+      [
+       110.6,
+       -7.3
+      ],
+      [
+       111.3,
+       -7.3
+      ]
+     ],
+     "cut_at": 0.82,
+     "cut_time": 3.4,
+     "fade": [
+      3.5,
+      4.7
+     ],
+     "speed": 10,
+     "width": 2.6,
+     "dash": [
+      5,
+      3
+     ],
+     "cross": 6.0
+    },
+    "draw": {
+     "smoke": false
+    }
+   },
+   "rudal_konvensional": {
+    "module": "ev_rudal_konvensional",
+    "level": "Z3",
+    "duration": 6.0,
+    "veil": 0.2,
+    "label_km": 5.0,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 111.05,
+      "lat": -7.7,
+      "width_km": 270,
+      "tilt": 50
+     },
+     "to": {
+      "lon": 110.85,
+      "lat": -7.75,
+      "width_km": 230,
+      "tilt": 48
+     }
+    },
+    "launcher": [
+     111.62,
+     -7.28
+    ],
+    "defence": [
+     110.62,
+     -7.66
+    ],
+    "target": [
+     110.365,
+     -7.797
+    ],
+    "icon": 4.2,
+    "defence_range": 28.0,
+    "peak": 30.0,
+    "width": 1.5,
+    "blast_radius": 9.0,
+    "ruin_start": 3.7,
+    "ruin_end": 5.4,
+    "ruin_radius": 10.0,
+    "missiles": [
+     {
+      "launch": 0.5,
+      "flight": 2.3,
+      "stop": 0.8
+     },
+     {
+      "launch": 1.3,
+      "flight": 2.3,
+      "stop": 1.0
+     }
+    ],
+    "interceptors": [
+     {
+      "target": 0,
+      "launch": 1.5
+     }
+    ],
+    "keys": [
+     0.04,
+     0.3,
+     0.4,
+     0.62,
+     0.76,
+     0.97
+    ]
+   },
+   "nuklir_serangan": {
+    "module": "ev_nuklir_serangan",
+    "level": "Z2",
+    "duration": 7.0,
+    "veil": 0.22,
+    "camera": {
+     "from": {
+      "lon": 111.4,
+      "lat": -7.8,
+      "width_km": 420,
+      "tilt": 44
+     },
+     "to": {
+      "lon": 111.6,
+      "lat": -7.7,
+      "width_km": 540,
+      "tilt": 42
+     }
+    },
+    "silo": [
+     113.4,
+     -7.7
+    ],
+    "target": [
+     110.365,
+     -7.797
+    ],
+    "icon": 8.0,
+    "launch": 0.4,
+    "impact": 2.9,
+    "peak": 110.0,
+    "width": 3.0,
+    "flash_time": 0.7,
+    "ruin_radius": 24.0,
+    "shock_radius": 95.0,
+    "shock_time": 1.8,
+    "wind": [
+     0.92,
+     0.3
+    ],
+    "plume_length": 260.0,
+    "plume_width": 36.0,
+    "plume_start": 1.2,
+    "plume_end": 4.0,
+    "rise_time": 2.2,
+    "stem_height": 55.0,
+    "cap_radius": 30.0,
+    "cloud_fade": [
+     5.4,
+     6.6
+    ],
+    "keys": [
+     0.04,
+     0.3,
+     0.43,
+     0.5,
+     0.68,
+     0.98
+    ],
+    "terrain": {
+     "terrain_bbox": {
+      "lat": [
+       -9.8,
+       -5.0
+      ],
+      "lon": [
+       107.4,
+       116.0
+      ]
+     }
+    }
+   },
+   "serangan_udara": {
+    "module": "ev_serangan_udara",
+    "level": "Z3",
+    "duration": 7.0,
+    "veil": 0.2,
+    "label_km": 5.0,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 110.85,
+      "lat": -7.6,
+      "width_km": 200,
+      "tilt": 44
+     },
+     "to": {
+      "lon": 110.8,
+      "lat": -7.62,
+      "width_km": 170,
+      "tilt": 46
+     }
+    },
+    "territory": {
+     "sides": {
+      "A": "side_a",
+      "B": "side_b"
+     },
+     "attacker": "A",
+     "fill_alpha": 0.3,
+     "stripe_pitch": 6.0,
+     "stripe_width": 3.0,
+     "border_alpha": 0.4,
+     "hatch_band": 10,
+     "hatch_pitch": 4.0,
+     "hatch_width": 1.6,
+     "front_width": 1.3,
+     "provinces": [
+      {
+       "name": "P0",
+       "at": [
+        109.6,
+        -7.5
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P1",
+       "at": [
+        110.3,
+        -7.3
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P2",
+       "at": [
+        110.3,
+        -8.1
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P3",
+       "at": [
+        111.5,
+        -7.3
+       ],
+       "owner": "A"
+      },
+      {
+       "name": "P4",
+       "at": [
+        111.4,
+        -8.1
+       ],
+       "owner": "A"
+      },
+      {
+       "name": "P5",
+       "at": [
+        110.9,
+        -6.9
+       ],
+       "owner": "A"
+      }
+     ],
+     "flips": []
+    },
+    "air_centre": [
+     110.92,
+     -7.55
+    ],
+    "air_radius": 24.0,
+    "fighter_alt": 9.0,
+    "bomber_alt": 13.0,
+    "bomber_spacing": 3.5,
+    "bomber_path": [
+     [
+      112.0,
+      -7.35
+     ],
+     [
+      110.1,
+      -7.85
+     ]
+    ],
+    "bomber_time": [
+     0.6,
+     4.6
+    ],
+    "icon": 3.4,
+    "city_radius": 8.0,
+    "lines": [
+     {
+      "path": [
+       [
+        110.55,
+        -7.45
+       ],
+       [
+        110.45,
+        -7.62
+       ],
+       [
+        110.365,
+        -7.797
+       ]
+      ],
+      "width": 1.0,
+      "s0": 0.0,
+      "hit": 3.8,
+      "speed": 22.0,
+      "dots": 4
+     },
+     {
+      "path": [
+       [
+        110.55,
+        -7.45
+       ],
+       [
+        110.4,
+        -7.45
+       ],
+       [
+        110.22,
+        -7.47
+       ]
+      ],
+      "width": 1.0,
+      "s0": 0.0,
+      "hit": 3.8,
+      "speed": 22.0,
+      "dots": 3
+     },
+     {
+      "path": [
+       [
+        110.365,
+        -7.797
+       ],
+       [
+        110.5,
+        -7.76
+       ],
+       [
+        110.6,
+        -7.72
+       ],
+       [
+        110.82,
+        -7.57
+       ]
+      ],
+      "width": 1.2,
+      "s0": 14.0,
+      "hit": 4.1,
+      "speed": 22.0,
+      "dots": 4
+     }
+    ],
+    "cities": [
+     {
+      "name": "Yogyakarta",
+      "line": 0,
+      "s": 40.0
+     },
+     {
+      "name": "Magelang",
+      "line": 1,
+      "s": 36.0
+     },
+     {
+      "name": "Surakarta",
+      "line": 2,
+      "s": 48.0
+     }
+    ],
+    "strikes": [
+     {
+      "at": [
+       110.55,
+       -7.45
+      ],
+      "time": 3.2,
+      "fall": 0.6,
+      "bombs": 3,
+      "radius": 6.0
+     },
+     {
+      "at": [
+       110.5,
+       -7.76
+      ],
+      "time": 3.5,
+      "fall": 0.6,
+      "bombs": 3,
+      "radius": 5.0
+     }
+    ],
+    "keys": [
+     0.05,
+     0.25,
+     0.45,
+     0.57,
+     0.7,
+     0.97
+    ],
+    "plane_scale": 1.8
+   },
+   "blokade_laut": {
+    "module": "ev_blokade_laut",
+    "level": "Z3",
+    "duration": 7.0,
+    "veil": 0.18,
+    "label_km": 6.0,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -10.2,
+       -6.8
+      ],
+      "lon": [
+       113.3,
+       117.6
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 115.7,
+      "lat": -8.3,
+      "width_km": 260,
+      "tilt": 42
+     },
+     "to": {
+      "lon": 115.75,
+      "lat": -8.45,
+      "width_km": 230,
+      "tilt": 44
+     }
+    },
+    "route": [
+     [
+      114.4,
+      -7.0
+     ],
+     [
+      115.3,
+      -7.5
+     ],
+     [
+      115.76,
+      -8.0
+     ],
+     [
+      115.78,
+      -8.6
+     ],
+     [
+      115.86,
+      -9.4
+     ],
+     [
+      116.0,
+      -10.1
+     ]
+    ],
+    "block_index": 2,
+    "route_width": 2.4,
+    "gap": 5.0,
+    "red": [
+     3.6,
+     4.4
+    ],
+    "speed": 12.0,
+    "cargo": 20,
+    "cargo_size": 2.4,
+    "queue_gap": 8.0,
+    "line": [
+     [
+      115.62,
+      -8.35
+     ],
+     [
+      115.94,
+      -8.35
+     ]
+    ],
+    "zone_radius": 20.0,
+    "squadron_from": [
+     114.4,
+     -7.3
+    ],
+    "ships": 3,
+    "ship_size": 2.2,
+    "bend": 18.0,
+    "arrive": [
+     1.2,
+     3.4
+    ],
+    "keys": [
+     0.04,
+     0.2,
+     0.4,
+     0.58,
+     0.78,
+     0.97
+    ]
+   },
+   "serangan_udara_malam": {
+    "extends": "serangan_udara",
+    "night": true,
+    "veil": 0.28,
+    "lights": {
+     "seed": 3,
+     "district_km": 2.4,
+     "threshold": 0.1,
+     "density": 0.8,
+     "glow_km": 2.0,
+     "glow_gain": 2.4,
+     "glow_alpha": 0.32,
+     "road_width": 0.45,
+     "piece_km": 4.0
+    },
+    "energy": {
+     "Yogyakarta": 1.0,
+     "Surakarta": 0.6,
+     "Magelang": 1.0,
+     "Semarang": 0.3,
+     "Surabaya": 0.8,
+     "Jakarta": 0.9,
+     "Bandung": 1.0,
+     "Malang": 0.9,
+     "Denpasar": 1.0
+    },
+    "blackout": {
+     "origin": [
+      110.55,
+      -7.45
+     ],
+     "start": 3.8,
+     "speed": 9.0,
+     "jitter": 1.4
+    },
+    "territory": {
+     "fill_alpha": 0.22
+    }
+   },
+   "nuklir_serangan_malam": {
+    "extends": "nuklir_serangan",
+    "night": true,
+    "veil": 0.3,
+    "lights": {
+     "seed": 3,
+     "district_km": 4.0,
+     "threshold": 0.08,
+     "density": 0.8,
+     "glow_km": 4.0,
+     "glow_gain": 2.4,
+     "glow_alpha": 0.32,
+     "road_width": 1.0,
+     "piece_km": 8.0
+    },
+    "energy": {
+     "Yogyakarta": 1.0,
+     "Surakarta": 1.0,
+     "Magelang": 1.0,
+     "Semarang": 0.35,
+     "Surabaya": 0.7,
+     "Jakarta": 0.9,
+     "Bandung": 1.0,
+     "Malang": 0.9,
+     "Denpasar": 1.0
+    },
+    "blackout_radius": 45.0,
+    "blackout_time": 1.2
+   },
+   "night_close": {
+    "module": "ev_night_still",
+    "level": "Z3",
+    "night": true,
+    "veil": 0.25,
+    "label_km": 5.0,
+    "still_time": 0.0,
+    "duration": 1.0,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 110.6,
+      "lat": -7.6,
+      "width_km": 200,
+      "tilt": 40
+     }
+    },
+    "lights": {
+     "seed": 3,
+     "district_km": 2.4,
+     "threshold": 0.1,
+     "density": 0.8,
+     "glow_km": 2.0,
+     "glow_gain": 2.4,
+     "glow_alpha": 0.32,
+     "road_width": 0.45,
+     "piece_km": 4.0
+    },
+    "energy": {
+     "Yogyakarta": 1.0,
+     "Surakarta": 0.55,
+     "Magelang": 1.0,
+     "Semarang": 0.3,
+     "Surabaya": 1.0
+    }
+   },
+   "night_wide": {
+    "module": "ev_night_still",
+    "level": "Z1",
+    "night": true,
+    "veil": 0.2,
+    "label_km": 24.0,
+    "still_time": 0.0,
+    "duration": 1.0,
+    "terrain": {
+     "upsample": 1
+    },
+    "camera": {
+     "from": {
+      "lon": 110.5,
+      "lat": -7.3,
+      "width_km": 1300,
+      "tilt": 26
+     }
+    },
+    "lights": {
+     "seed": 3,
+     "district_km": 8.0,
+     "threshold": 0.06,
+     "density": 1.6,
+     "glow_km": 5.0,
+     "glow_gain": 2.2,
+     "glow_alpha": 0.3,
+     "road_width": 2.2,
+     "piece_km": 14.0
+    },
+    "energy": {
+     "Jakarta": 0.85,
+     "Surabaya": 0.6,
+     "Bandung": 1.0,
+     "Semarang": 0.3,
+     "Yogyakarta": 1.0,
+     "Denpasar": 1.0,
+     "Malang": 1.0,
+     "Surakarta": 0.5,
+     "Magelang": 1.0
+    }
+   },
+   "aftermath_nuklir": {
+    "module": "ev_aftermath",
+    "level": "Z3",
+    "veil": 0.16,
+    "label_km": 4.0,
+    "still_time": 0.0,
+    "duration": 1.0,
+    "years": 0.5,
+    "noise_cells": 14,
+    "noise_seed": 5,
+    "dark_scale": 1.3,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "kind": "nuke",
+    "centre": [
+     110.365,
+     -7.797
+    ],
+    "params": {
+     "city": 11,
+     "scorch": 20,
+     "forest": 34,
+     "exclusion": 30,
+     "tau_char": 18,
+     "tau_dead": 25,
+     "tau_excl": 22,
+     "regrow": [
+      8,
+      55
+     ],
+     "rebuild": [
+      20,
+      60
+     ],
+     "cell": 1.6,
+     "block_height": 1.1,
+     "pitch": 1.1
+    },
+    "camera": {
+     "from": {
+      "lon": 110.38499999999999,
+      "lat": -7.917,
+      "width_km": 95,
+      "tilt": 42
+     }
+    },
+    "draw": {
+     "buildings": false
+    }
+   },
+   "aftermath_nuklir_malam": {
+    "module": "ev_aftermath",
+    "level": "Z3",
+    "veil": 0.25,
+    "label_km": 4.0,
+    "still_time": 0.0,
+    "duration": 1.0,
+    "years": 0.5,
+    "noise_cells": 14,
+    "noise_seed": 5,
+    "dark_scale": 1.3,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "kind": "nuke",
+    "centre": [
+     110.365,
+     -7.797
+    ],
+    "params": {
+     "city": 11,
+     "scorch": 20,
+     "forest": 34,
+     "exclusion": 30,
+     "tau_char": 18,
+     "tau_dead": 25,
+     "tau_excl": 22,
+     "regrow": [
+      8,
+      55
+     ],
+     "rebuild": [
+      20,
+      60
+     ],
+     "cell": 1.6,
+     "block_height": 1.1,
+     "pitch": 1.1
+    },
+    "camera": {
+     "from": {
+      "lon": 110.38499999999999,
+      "lat": -7.917,
+      "width_km": 95,
+      "tilt": 42
+     }
+    },
+    "night": true,
+    "lights": {
+     "seed": 3,
+     "district_km": 2.4,
+     "threshold": 0.1,
+     "density": 0.8,
+     "glow_km": 2.0,
+     "glow_gain": 2.4,
+     "glow_alpha": 0.32,
+     "road_width": 0.45,
+     "piece_km": 4.0
+    },
+    "energy": {
+     "Surakarta": 1.0,
+     "Magelang": 1.0,
+     "Semarang": 1.0,
+     "Yogyakarta": 1.0
+    },
+    "draw": {
+     "buildings": false
+    }
+   },
+   "aftermath_kebakaran": {
+    "module": "ev_aftermath",
+    "level": "Z3",
+    "veil": 0.16,
+    "label_km": 4.0,
+    "still_time": 0.0,
+    "duration": 1.0,
+    "years": 0.5,
+    "noise_cells": 14,
+    "noise_seed": 5,
+    "dark_scale": 1.3,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "kind": "fire",
+    "centre": [
+     110.15,
+     -7.3
+    ],
+    "params": {
+     "radius": 34
+    },
+    "camera": {
+     "from": {
+      "lon": 110.17,
+      "lat": -7.42,
+      "width_km": 95,
+      "tilt": 42
+     }
+    }
+   },
+   "aftermath_gunung": {
+    "module": "ev_aftermath",
+    "level": "Z3",
+    "veil": 0.16,
+    "label_km": 4.0,
+    "still_time": 0.0,
+    "duration": 1.0,
+    "years": 0.5,
+    "noise_cells": 14,
+    "noise_seed": 5,
+    "dark_scale": 1.3,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "kind": "ash",
+    "centre": [
+     110.446,
+     -7.541
+    ],
+    "params": {
+     "wind": [
+      0.95,
+      -0.25
+     ],
+     "length": 85,
+     "width": 30
+    },
+    "camera": {
+     "from": {
+      "lon": 110.7,
+      "lat": -7.62,
+      "width_km": 130,
+      "tilt": 42
+     }
+    }
+   },
+   "aftermath_banjir": {
+    "module": "ev_aftermath",
+    "level": "Z3",
+    "veil": 0.16,
+    "label_km": 4.0,
+    "still_time": 0.0,
+    "duration": 1.0,
+    "years": 0.5,
+    "noise_cells": 14,
+    "noise_seed": 5,
+    "dark_scale": 1.3,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "kind": "flood",
+    "centre": [
+     110.42,
+     -6.97
+    ],
+    "params": {
+     "reach": 9,
+     "radius": 45
+    },
+    "camera": {
+     "from": {
+      "lon": 110.44,
+      "lat": -7.09,
+      "width_km": 95,
+      "tilt": 42
+     }
+    }
+   },
+   "aftermath_perang": {
+    "module": "ev_aftermath",
+    "level": "Z3",
+    "veil": 0.16,
+    "label_km": 4.0,
+    "still_time": 0.0,
+    "duration": 1.0,
+    "years": 0.5,
+    "noise_cells": 14,
+    "noise_seed": 5,
+    "dark_scale": 1.3,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "kind": "war",
+    "centre": [
+     110.82,
+     -7.57
+    ],
+    "params": {
+     "radius": 12
+    },
+    "camera": {
+     "from": {
+      "lon": 110.83999999999999,
+      "lat": -7.69,
+      "width_km": 70,
+      "tilt": 42
+     }
+    }
+   },
+   "kota_hangus_pulih": {
+    "module": "ev_kota_hangus_pulih",
+    "level": "Z3",
+    "veil": 0.16,
+    "label_km": 4.0,
+    "still_time": 0.0,
+    "duration": 7.0,
+    "years": [
+     0.5,
+     60.0
+    ],
+    "noise_cells": 14,
+    "noise_seed": 5,
+    "dark_scale": 1.3,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "kind": "nuke",
+    "centre": [
+     110.365,
+     -7.797
+    ],
+    "params": {
+     "city": 11,
+     "scorch": 20,
+     "forest": 34,
+     "exclusion": 30,
+     "tau_char": 18,
+     "tau_dead": 25,
+     "tau_excl": 22,
+     "regrow": [
+      8,
+      55
+     ],
+     "rebuild": [
+      20,
+      60
+     ],
+     "cell": 1.6,
+     "block_height": 1.1,
+     "pitch": 1.4
+    },
+    "camera": {
+     "from": {
+      "lon": 110.38499999999999,
+      "lat": -7.917,
+      "width_km": 70,
+      "tilt": 42
+     }
+    },
+    "keys": [
+     0.0,
+     0.2,
+     0.4,
+     0.6,
+     0.8,
+     1.0
+    ],
+    "draw": {
+     "buildings": false
+    }
+   },
+   "kota_hancur_perang": {
+    "module": "ev_kota_hancur_perang",
+    "level": "Z3",
+    "duration": 7.5,
+    "veil": 0.14,
+    "label_km": 2.5,
+    "noise_cells": 16,
+    "noise_seed": 9,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 110.37,
+      "lat": -7.86,
+      "width_km": 46,
+      "tilt": 40
+     },
+     "to": {
+      "lon": 110.37,
+      "lat": -7.84,
+      "width_km": 40,
+      "tilt": 42
+     }
+    },
+    "centre": [
+     110.365,
+     -7.797
+    ],
+    "hits": [
+     {
+      "at": [
+       110.3386,
+       -7.8287
+      ],
+      "time": 0.5,
+      "power": 0.9,
+      "radius": 1.66
+     },
+     {
+      "at": [
+       110.3305,
+       -7.8317
+      ],
+      "time": 0.9,
+      "power": 0.9,
+      "radius": 1.66
+     },
+     {
+      "at": [
+       110.4068,
+       -7.773
+      ],
+      "time": 1.4,
+      "power": 0.9,
+      "radius": 1.99
+     },
+     {
+      "at": [
+       110.3372,
+       -7.7941
+      ],
+      "time": 1.8,
+      "power": 0.9,
+      "radius": 1.55
+     },
+     {
+      "at": [
+       110.3323,
+       -7.8285
+      ],
+      "time": 2.2,
+      "power": 0.9,
+      "radius": 1.49
+     },
+     {
+      "at": [
+       110.4077,
+       -7.7707
+      ],
+      "time": 2.6,
+      "power": 0.9,
+      "radius": 2.03
+     },
+     {
+      "at": [
+       110.395,
+       -7.8215
+      ],
+      "time": 3.0,
+      "power": 0.9,
+      "radius": 1.58
+     },
+     {
+      "at": [
+       110.3777,
+       -7.7784
+      ],
+      "time": 3.3,
+      "power": 0.9,
+      "radius": 2.07
+     },
+     {
+      "at": [
+       110.403,
+       -7.8301
+      ],
+      "time": 3.6,
+      "power": 0.9,
+      "radius": 1.85
+     },
+     {
+      "at": [
+       110.3822,
+       -7.7965
+      ],
+      "time": 3.9,
+      "power": 0.9,
+      "radius": 1.46
+     }
+    ],
+    "hatch": 0.7,
+    "smoke_life": 2.4,
+    "cell": 0.9,
+    "radius": 9.0,
+    "block_height": 0.5,
+    "rebuild": [
+     4.8,
+     7.0
+    ],
+    "arrows": [
+     {
+      "from": [
+       110.55,
+       -7.75
+      ],
+      "to": [
+       110.41,
+       -7.79
+      ],
+      "bend": 2,
+      "time": [
+       0.2,
+       2.5
+      ],
+      "leave": [
+       3.6,
+       4.6
+      ],
+      "width": 1.2
+     },
+     {
+      "from": [
+       110.4,
+       -7.65
+      ],
+      "to": [
+       110.37,
+       -7.77
+      ],
+      "bend": -2,
+      "time": [
+       0.6,
+       3.0
+      ],
+      "leave": [
+       3.7,
+       4.6
+      ],
+      "width": 1.2
+     }
+    ],
+    "draw": {
+     "buildings": true
+    },
+    "energy": {
+     "Yogyakarta": 1.0,
+     "Surakarta": 1.0,
+     "Magelang": 1.0,
+     "Semarang": 1.0
+    },
+    "keys": [
+     0.04,
+     0.2,
+     0.38,
+     0.55,
+     0.75,
+     0.97
+    ]
+   },
+   "kota_hancur_perang_malam": {
+    "extends": "kota_hancur_perang",
+    "night": true,
+    "veil": 0.25,
+    "lights": {
+     "seed": 3,
+     "district_km": 0.9,
+     "threshold": 0.1,
+     "density": 0.9,
+     "glow_km": 0.8,
+     "glow_gain": 2.4,
+     "glow_alpha": 0.32,
+     "road_width": 0.22,
+     "piece_km": 1.5
+    }
+   },
+   "siang_ke_malam": {
+    "module": "ev_siang_ke_malam",
+    "level": "Z3",
+    "duration": 5.0,
+    "veil": 0.0,
+    "label_km": 5.0,
+    "lights": {
+     "seed": 3,
+     "district_km": 2.4,
+     "threshold": 0.1,
+     "density": 0.9,
+     "glow_km": 2.0,
+     "glow_gain": 2.4,
+     "glow_alpha": 0.32,
+     "road_width": 0.45,
+     "piece_km": 4.0
+    },
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 110.6,
+      "lat": -7.6,
+      "width_km": 200,
+      "tilt": 40
+     }
+    },
+    "dusk": [
+     0.4,
+     3.4
+    ],
+    "veil_max": 0.72,
+    "warm_alpha": 0.22,
+    "lights_on": [
+     2.0,
+     0.35
+    ],
+    "jitter": 0.5,
+    "order": [
+     "Yogyakarta",
+     "Magelang",
+     "Surakarta",
+     "Semarang",
+     "Surabaya",
+     "Jakarta"
+    ],
+    "sun_day": 2.0,
+    "sun_night": 1.1,
+    "world_day": 1.2,
+    "world_night": 0.7,
+    "energy": {
+     "Yogyakarta": 1.0,
+     "Surakarta": 1.0,
+     "Magelang": 1.0,
+     "Semarang": 1.0
+    },
+    "keys": [
+     0.0,
+     0.25,
+     0.45,
+     0.62,
+     0.8,
+     1.0
+    ],
+    "colors": {
+     "veil": "#0A1A2C"
+    }
+   },
+   "superioritas_udara": {
+    "module": "ev_superioritas_udara",
+    "level": "Z3",
+    "duration": 7.0,
+    "veil": 0.2,
+    "label_km": 5.0,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 110.55,
+      "lat": -7.45,
+      "width_km": 215,
+      "tilt": 44
+     },
+     "to": {
+      "lon": 110.52,
+      "lat": -7.48,
+      "width_km": 185,
+      "tilt": 45
+     }
+    },
+    "territory": {
+     "sides": {
+      "A": "side_a",
+      "B": "side_b"
+     },
+     "attacker": "A",
+     "fill_alpha": 0.24,
+     "stripe_pitch": 6.0,
+     "stripe_width": 3.0,
+     "border_alpha": 0.4,
+     "hatch_band": 10,
+     "hatch_pitch": 4.0,
+     "hatch_width": 1.6,
+     "front_width": 1.3,
+     "provinces": [
+      {
+       "name": "P0",
+       "at": [
+        109.6,
+        -7.5
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P1",
+       "at": [
+        110.2,
+        -7.25
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P2",
+       "at": [
+        110.2,
+        -8.0
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P3",
+       "at": [
+        111.3,
+        -7.3
+       ],
+       "owner": "A"
+      },
+      {
+       "name": "P4",
+       "at": [
+        111.2,
+        -8.0
+       ],
+       "owner": "A"
+      },
+      {
+       "name": "P5",
+       "at": [
+        110.9,
+        -6.9
+       ],
+       "owner": "A"
+      }
+     ],
+     "flips": []
+    },
+    "base_a": [
+     111.15,
+     -7.45
+    ],
+    "base_b": [
+     109.9,
+     -7.45
+    ],
+    "air_centre": [
+     110.52,
+     -7.45
+    ],
+    "air_radius": 34.0,
+    "radar_a": [
+     24.0,
+     56.0
+    ],
+    "radar_b": 30.0,
+    "sweep_speed": 2.3,
+    "shift": [
+     2.8,
+     4.4
+    ],
+    "icon": 3.6,
+    "fighter_alt": 10.0,
+    "plane_scale": 1.9,
+    "burst_radius": 8.5,
+    "dogfight_speed": 1.9,
+    "dogfight_a": [
+     {
+      "rx": 20.0,
+      "ry": 14.0,
+      "phase": 0.2
+     },
+     {
+      "rx": 24.0,
+      "ry": 17.0,
+      "phase": 2.2
+     },
+     {
+      "rx": 17.0,
+      "ry": 12.0,
+      "phase": 4.3
+     }
+    ],
+    "dogfight_b": [
+     {
+      "rx": 22.0,
+      "ry": 15.0,
+      "phase": 1.2,
+      "down": 1.9
+     },
+     {
+      "rx": 18.0,
+      "ry": 13.0,
+      "phase": 3.5,
+      "down": 2.6
+     },
+     {
+      "rx": 25.0,
+      "ry": 16.0,
+      "phase": 5.1,
+      "down": 3.3
+     }
+    ],
+    "cap_count": 3,
+    "cap_speed": 1.4,
+    "keys": [
+     0.04,
+     0.24,
+     0.42,
+     0.58,
+     0.78,
+     0.97
+    ]
+   },
+   "konvoi_blokade": {
+    "module": "ev_konvoi_blokade",
+    "level": "Z3",
+    "duration": 6.5,
+    "veil": 0.18,
+    "label_km": 5.0,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -7.2,
+       -4.4
+      ],
+      "lon": [
+       104.8,
+       108.8
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 106.82,
+      "lat": -5.85,
+      "width_km": 190,
+      "tilt": 42
+     },
+     "to": {
+      "lon": 106.84,
+      "lat": -5.92,
+      "width_km": 170,
+      "tilt": 44
+     }
+    },
+    "port": [
+     106.87,
+     -6.095
+    ],
+    "icon": 3.8,
+    "route": [
+     [
+      106.15,
+      -5.28
+     ],
+     [
+      106.48,
+      -5.5
+     ],
+     [
+      106.76,
+      -5.74
+     ],
+     [
+      106.86,
+      -5.94
+     ],
+     [
+      106.87,
+      -6.08
+     ]
+    ],
+    "block_frac": 0.67,
+    "route_width": 2.2,
+    "gap": 5.0,
+    "flow_speed": 18.0,
+    "flow_spacing": 12.0,
+    "cut_time": 2.8,
+    "lead_start": 46.0,
+    "convoy_speed": 12.0,
+    "convoy_gap": 12.0,
+    "stop_margin": 6.0,
+    "stop_gap": 8.5,
+    "lane_offset": 2.2,
+    "cargo_count": 5,
+    "cargo_size": 2.0,
+    "escort_size": 2.1,
+    "line": [
+     [
+      106.44,
+      -5.74
+     ],
+     [
+      107.08,
+      -5.74
+     ]
+    ],
+    "zone_radius": 20.0,
+    "squadron_from": [
+     107.55,
+     -5.62
+    ],
+    "ships": 4,
+    "ship_size": 2.1,
+    "bend": -12.0,
+    "arrive": [
+     0.4,
+     2.3
+    ],
+    "shot_peak": 8.0,
+    "shots": [
+     {
+      "slot": 0.38,
+      "time": 2.3,
+      "flight": 0.45
+     },
+     {
+      "slot": 0.62,
+      "time": 2.6,
+      "flight": 0.45
+     }
+    ],
+    "keys": [
+     0.04,
+     0.22,
+     0.4,
+     0.58,
+     0.78,
+     0.97
+    ]
+   },
+   "invasi_amfibi": {
+    "module": "ev_invasi_amfibi",
+    "level": "Z3",
+    "duration": 7.0,
+    "veil": 0.18,
+    "label_km": 4.5,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 110.05,
+      "lat": -8.08,
+      "width_km": 215,
+      "tilt": 42
+     },
+     "to": {
+      "lon": 110.12,
+      "lat": -7.85,
+      "width_km": 175,
+      "tilt": 44
+     }
+    },
+    "territory": {
+     "sides": {
+      "A": "side_a",
+      "B": "side_b"
+     },
+     "attacker": "A",
+     "fill_alpha": 0.3,
+     "stripe_pitch": 6.0,
+     "stripe_width": 3.0,
+     "border_alpha": 0.4,
+     "hatch_band": 10,
+     "hatch_pitch": 4.0,
+     "hatch_width": 1.6,
+     "front_width": 1.6,
+     "provinces": [
+      {
+       "name": "P0",
+       "at": [
+        109.45,
+        -7.75
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P1",
+       "at": [
+        109.98,
+        -7.82
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P2",
+       "at": [
+        110.42,
+        -7.8
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P3",
+       "at": [
+        110.05,
+        -7.42
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P4",
+       "at": [
+        110.65,
+        -7.42
+       ],
+       "owner": "B"
+      }
+     ],
+     "flips": [
+      {
+       "p": 1,
+       "to": "A",
+       "start": 2.4,
+       "end": 4.2,
+       "dir": 1
+      },
+      {
+       "p": 2,
+       "to": "A",
+       "start": 4.0,
+       "end": 5.8,
+       "dir": 1
+      },
+      {
+       "p": 3,
+       "to": "A",
+       "start": 4.5,
+       "end": 6.4,
+       "dir": 1
+      }
+     ]
+    },
+    "escorts": [
+     {
+      "at": [
+       109.76,
+       -8.2
+      ],
+      "yaw": 1.45
+     },
+     {
+      "at": [
+       110.22,
+       -8.25
+      ],
+      "yaw": 1.65
+     }
+    ],
+    "escort_size": 2.1,
+    "craft_size": 1.8,
+    "craft": [
+     {
+      "from": [
+       109.72,
+       -8.55
+      ],
+      "to": [
+       109.84,
+       -7.88
+      ],
+      "start": 0.2,
+      "land": 2.4,
+      "bend": 4.0
+     },
+     {
+      "from": [
+       109.92,
+       -8.56
+      ],
+      "to": [
+       109.98,
+       -7.91
+      ],
+      "start": 0.2,
+      "land": 2.4,
+      "bend": 0.0
+     },
+     {
+      "from": [
+       110.12,
+       -8.58
+      ],
+      "to": [
+       110.14,
+       -7.95
+      ],
+      "start": 0.2,
+      "land": 2.4,
+      "bend": -4.0
+     },
+     {
+      "from": [
+       109.78,
+       -8.58
+      ],
+      "to": [
+       109.89,
+       -7.9
+      ],
+      "start": 1.0,
+      "land": 3.3,
+      "bend": 3.0
+     },
+     {
+      "from": [
+       109.98,
+       -8.6
+      ],
+      "to": [
+       110.04,
+       -7.93
+      ],
+      "start": 1.0,
+      "land": 3.3,
+      "bend": 0.0
+     },
+     {
+      "from": [
+       110.18,
+       -8.62
+      ],
+      "to": [
+       110.19,
+       -7.96
+      ],
+      "start": 1.0,
+      "land": 3.3,
+      "bend": -3.0
+     }
+    ],
+    "shell_peak": 14.0,
+    "shells": [
+     {
+      "from": [
+       109.76,
+       -8.2
+      ],
+      "to": [
+       109.86,
+       -7.85
+      ],
+      "time": 0.4,
+      "flight": 0.9,
+      "radius": 6.5
+     },
+     {
+      "from": [
+       110.22,
+       -8.25
+      ],
+      "to": [
+       110.14,
+       -7.92
+      ],
+      "time": 0.9,
+      "flight": 0.9,
+      "radius": 6.5
+     },
+     {
+      "from": [
+       109.76,
+       -8.2
+      ],
+      "to": [
+       109.98,
+       -7.87
+      ],
+      "time": 1.4,
+      "flight": 0.9,
+      "radius": 6.5
+     }
+    ],
+    "icon": 3.2,
+    "beachheads": [
+     {
+      "at": [
+       109.88,
+       -7.86
+      ],
+      "time": 2.3,
+      "radius": 13.0
+     },
+     {
+      "at": [
+       110.14,
+       -7.92
+      ],
+      "time": 2.5,
+      "radius": 13.0
+     }
+    ],
+    "arrows": [
+     {
+      "from": [
+       109.88,
+       -7.84
+      ],
+      "to": [
+       110.06,
+       -7.45
+      ],
+      "bend": -6.0,
+      "start": 3.3,
+      "end": 5.6,
+      "width": 4.2
+     },
+     {
+      "from": [
+       110.14,
+       -7.9
+      ],
+      "to": [
+       110.38,
+       -7.65
+      ],
+      "bend": 5.0,
+      "start": 3.6,
+      "end": 5.9,
+      "width": 4.2
+     }
+    ],
+    "contacts": [
+     {
+      "at": [
+       110.02,
+       -7.56
+      ],
+      "start": 4.3
+     },
+     {
+      "at": [
+       110.3,
+       -7.72
+      ],
+      "start": 4.6
+     }
+    ],
+    "puff_period": 1.5,
+    "puff_life": 1.4,
+    "puff_size": 9.0,
+    "keys": [
+     0.04,
+     0.22,
+     0.4,
+     0.58,
+     0.78,
+     0.97
+    ]
+   },
+   "pengungsi": {
+    "module": "ev_pengungsi",
+    "level": "Z3",
+    "duration": 6.5,
+    "veil": 0.18,
+    "label_km": 4.5,
+    "noise_cells": 14,
+    "noise_seed": 7,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 110.56,
+      "lat": -7.42,
+      "width_km": 195,
+      "tilt": 41
+     },
+     "to": {
+      "lon": 110.52,
+      "lat": -7.42,
+      "width_km": 182,
+      "tilt": 43
+     }
+    },
+    "origin": [
+     110.82,
+     -7.57
+    ],
+    "icon": 3.4,
+    "ruin_radius": 10.5,
+    "conflict_radius": 16.5,
+    "puff_period": 1.5,
+    "puff_life": 1.4,
+    "puff_size": 7.5,
+    "flow_speed": 18.0,
+    "flow_spacing": 9.5,
+    "column_speed": 14.0,
+    "column_size": 1.65,
+    "tent_size": 1.55,
+    "tent_gap": 4.2,
+    "routes": [
+     {
+      "path": [
+       [
+        110.82,
+        -7.57
+       ],
+       [
+        110.6,
+        -7.75
+       ],
+       [
+        110.365,
+        -7.797
+       ]
+      ],
+      "width": 2.4,
+      "start": 0.4,
+      "end": 2.2,
+      "stream_start": 0.9,
+      "columns": 4
+     },
+     {
+      "path": [
+       [
+        110.82,
+        -7.57
+       ],
+       [
+        110.62,
+        -7.3
+       ],
+       [
+        110.42,
+        -6.97
+       ]
+      ],
+      "width": 2.2,
+      "start": 0.6,
+      "end": 2.6,
+      "stream_start": 1.1,
+      "columns": 4
+     },
+     {
+      "path": [
+       [
+        110.82,
+        -7.57
+       ],
+       [
+        110.56,
+        -7.38
+       ],
+       [
+        110.22,
+        -7.47
+       ]
+      ],
+      "width": 2.0,
+      "start": 0.8,
+      "end": 2.7,
+      "stream_start": 1.2,
+      "columns": 3
+     }
+    ],
+    "camps": [
+     {
+      "city": [
+       110.365,
+       -7.797
+      ],
+      "at": [
+       110.27,
+       -7.78
+      ],
+      "radius": 10.5,
+      "grid": [
+       3,
+       2
+      ],
+      "arrive": 1.9
+     },
+     {
+      "city": [
+       110.42,
+       -6.97
+      ],
+      "at": [
+       110.32,
+       -7.06
+      ],
+      "radius": 10.0,
+      "grid": [
+       3,
+       2
+      ],
+      "arrive": 2.3
+     },
+     {
+      "city": [
+       110.22,
+       -7.47
+      ],
+      "at": [
+       110.15,
+       -7.44
+      ],
+      "radius": 9.0,
+      "grid": [
+       2,
+       2
+      ],
+      "arrive": 2.2
+     }
+    ],
+    "colors": {
+     "flow": "#F2C14E",
+     "safe": "#2F78A8"
+    },
+    "keys": [
+     0.04,
+     0.22,
+     0.4,
+     0.58,
+     0.78,
+     0.97
+    ]
+   },
+   "letusan_merapi": {
+    "module": "ev_letusan_merapi",
+    "level": "Z3",
+    "duration": 6.5,
+    "veil": 0.16,
+    "label_km": 4.5,
+    "noise_cells": 16,
+    "noise_seed": 11,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "draw": {
+     "smoke": false
+    },
+    "camera": {
+     "from": {
+      "lon": 110.48,
+      "lat": -7.5,
+      "width_km": 128,
+      "tilt": 41
+     },
+     "to": {
+      "lon": 110.62,
+      "lat": -7.52,
+      "width_km": 156,
+      "tilt": 39
+     }
+    },
+    "summit": [
+     110.446,
+     -7.541
+    ],
+    "erupt": 0.7,
+    "hazard_radius": 15.5,
+    "shock_radius": 34.0,
+    "rise_time": 2.1,
+    "column_height": 20.0,
+    "column_puffs": 14,
+    "stem_radius": 2.4,
+    "cap_radius": 8.6,
+    "plume_drift": 13.0,
+    "wind": [
+     0.92,
+     -0.28
+    ],
+    "ash_start": 1.6,
+    "ash_end": 5.8,
+    "ash_length": 78.0,
+    "ash_width": 28.0,
+    "sun_day": 2.0,
+    "sun_ash": 1.35,
+    "world_day": 1.2,
+    "world_ash": 0.85,
+    "flows": [
+     {
+      "path": [
+       [
+        110.446,
+        -7.541
+       ],
+       [
+        110.43,
+        -7.61
+       ],
+       [
+        110.395,
+        -7.69
+       ],
+       [
+        110.375,
+        -7.76
+       ]
+      ],
+      "width": 2.1,
+      "hot_len": 8.0,
+      "start": 1.0,
+      "end": 4.2
+     },
+     {
+      "path": [
+       [
+        110.446,
+        -7.541
+       ],
+       [
+        110.37,
+        -7.565
+       ],
+       [
+        110.3,
+        -7.615
+       ],
+       [
+        110.24,
+        -7.68
+       ]
+      ],
+      "width": 1.9,
+      "hot_len": 7.0,
+      "start": 1.2,
+      "end": 4.5
+     },
+     {
+      "path": [
+       [
+        110.446,
+        -7.541
+       ],
+       [
+        110.51,
+        -7.58
+       ],
+       [
+        110.57,
+        -7.65
+       ],
+       [
+        110.63,
+        -7.7
+       ]
+      ],
+      "width": 1.8,
+      "hot_len": 6.5,
+      "start": 1.3,
+      "end": 4.4
+     }
+    ],
+    "keys": [
+     0.04,
+     0.22,
+     0.4,
+     0.58,
+     0.78,
+     0.97
+    ]
+   },
+   "banjir_naik_muka_laut": {
+    "module": "ev_banjir_naik_muka_laut",
+    "level": "Z2",
+    "duration": 6.5,
+    "veil": 0.16,
+    "label_km": 12.0,
+    "px_km": 0.65,
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -8.6,
+       -4.8
+      ],
+      "lon": [
+       105.6,
+       111.8
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 108.65,
+      "lat": -6.5,
+      "width_km": 540,
+      "tilt": 36
+     },
+     "to": {
+      "lon": 108.68,
+      "lat": -6.55,
+      "width_km": 495,
+      "tilt": 40
+     }
+    },
+    "max_rise_m": 58.0,
+    "rise_time": [
+     0.5,
+     5.6
+    ],
+    "icon": 7.5,
+    "zones": [
+     {
+      "name": "Jakarta",
+      "at": [
+       106.845,
+       -6.21
+      ],
+      "radius": 25.0,
+      "trigger": 0.14,
+      "retreat": [
+       0.0,
+       -24.0
+      ]
+     },
+     {
+      "name": "Cirebon",
+      "at": [
+       108.55,
+       -6.72
+      ],
+      "radius": 21.0,
+      "trigger": 0.26,
+      "retreat": [
+       -6.0,
+       -20.0
+      ]
+     },
+     {
+      "name": "Semarang",
+      "at": [
+       110.42,
+       -6.97
+      ],
+      "radius": 24.0,
+      "trigger": 0.2,
+      "retreat": [
+       0.0,
+       -22.0
+      ]
+     }
+    ],
+    "colors": {
+     "sea_flood": "#6BBDB6",
+     "ink_blue": "#2F7F77"
+    },
+    "keys": [
+     0.04,
+     0.22,
+     0.4,
+     0.58,
+     0.78,
+     0.97
+    ]
+   },
+   "pandemi": {
+    "module": "ev_pandemi",
+    "level": "Z2",
+    "duration": 6.5,
+    "veil": 0.18,
+    "label_km": 13.0,
+    "px_km": 0.75,
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -5.2
+      ],
+      "lon": [
+       105.9,
+       114.0
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 109.8,
+      "lat": -7.05,
+      "width_km": 760,
+      "tilt": 32
+     },
+     "to": {
+      "lon": 109.85,
+      "lat": -7.08,
+      "width_km": 710,
+      "tilt": 36
+     }
+    },
+    "icon": 9.2,
+    "route_width": 4.8,
+    "pulse_speed": 48.0,
+    "pulse_spacing": 26.0,
+    "cities": [
+     {
+      "name": "Jakarta",
+      "at": [
+       106.845,
+       -6.21
+      ],
+      "infect": 0.2,
+      "radius": 32.0,
+      "weight": 1.0
+     },
+     {
+      "name": "Bandung",
+      "at": [
+       107.61,
+       -6.92
+      ],
+      "infect": 1.5,
+      "radius": 24.0,
+      "weight": 0.75
+     },
+     {
+      "name": "Semarang",
+      "at": [
+       110.42,
+       -6.97
+      ],
+      "infect": 2.3,
+      "radius": 26.0,
+      "weight": 0.85
+     },
+     {
+      "name": "Yogyakarta",
+      "at": [
+       110.365,
+       -7.797
+      ],
+      "infect": 3.2,
+      "radius": 22.0,
+      "weight": 0.65
+     },
+     {
+      "name": "Magelang",
+      "at": [
+       110.22,
+       -7.47
+      ],
+      "infect": 3.8,
+      "radius": 16.0,
+      "weight": 0.45
+     },
+     {
+      "name": "Surakarta",
+      "at": [
+       110.82,
+       -7.57
+      ],
+      "infect": 3.9,
+      "radius": 19.0,
+      "weight": 0.55
+     },
+     {
+      "name": "Surabaya",
+      "at": [
+       112.75,
+       -7.26
+      ],
+      "infect": 4.1,
+      "radius": 28.0,
+      "weight": 0.9
+     },
+     {
+      "name": "Malang",
+      "at": [
+       112.63,
+       -7.98
+      ],
+      "infect": 4.9,
+      "radius": 18.0,
+      "weight": 0.5
+     }
+    ],
+    "links": [
+     {
+      "from": "Jakarta",
+      "to": "Bandung",
+      "start": 0.5,
+      "arrive": 1.5,
+      "path": [
+       [
+        106.85,
+        -6.2
+       ],
+       [
+        107.2,
+        -6.36
+       ],
+       [
+        107.5,
+        -6.62
+       ],
+       [
+        107.61,
+        -6.92
+       ]
+      ]
+     },
+     {
+      "from": "Jakarta",
+      "to": "Semarang",
+      "start": 0.6,
+      "arrive": 2.3,
+      "path": [
+       [
+        106.85,
+        -6.2
+       ],
+       [
+        107.4,
+        -6.3
+       ],
+       [
+        108.0,
+        -6.55
+       ],
+       [
+        108.55,
+        -6.72
+       ],
+       [
+        109.1,
+        -6.88
+       ],
+       [
+        109.7,
+        -6.9
+       ],
+       [
+        110.42,
+        -6.97
+       ]
+      ]
+     },
+     {
+      "from": "Semarang",
+      "to": "Yogyakarta",
+      "start": 2.4,
+      "arrive": 3.2,
+      "path": [
+       [
+        110.42,
+        -6.97
+       ],
+       [
+        110.45,
+        -7.3
+       ],
+       [
+        110.365,
+        -7.797
+       ]
+      ]
+     },
+     {
+      "from": "Yogyakarta",
+      "to": "Magelang",
+      "start": 3.3,
+      "arrive": 3.8,
+      "path": [
+       [
+        110.365,
+        -7.797
+       ],
+       [
+        110.3,
+        -7.6
+       ],
+       [
+        110.22,
+        -7.47
+       ]
+      ]
+     },
+     {
+      "from": "Yogyakarta",
+      "to": "Surakarta",
+      "start": 3.3,
+      "arrive": 3.9,
+      "path": [
+       [
+        110.365,
+        -7.797
+       ],
+       [
+        110.6,
+        -7.75
+       ],
+       [
+        110.82,
+        -7.57
+       ]
+      ]
+     },
+     {
+      "from": "Semarang",
+      "to": "Surabaya",
+      "start": 2.6,
+      "arrive": 4.1,
+      "path": [
+       [
+        110.42,
+        -6.97
+       ],
+       [
+        111.0,
+        -6.9
+       ],
+       [
+        111.7,
+        -6.88
+       ],
+       [
+        112.3,
+        -7.1
+       ],
+       [
+        112.75,
+        -7.26
+       ]
+      ]
+     },
+     {
+      "from": "Surabaya",
+      "to": "Malang",
+      "start": 4.2,
+      "arrive": 4.9,
+      "path": [
+       [
+        112.75,
+        -7.26
+       ],
+       [
+        112.7,
+        -7.6
+       ],
+       [
+        112.63,
+        -7.98
+       ]
+      ]
+     }
+    ],
+    "quarantines": [
+     {
+      "city": "Jakarta",
+      "start": 2.2,
+      "radius": 38.0
+     },
+     {
+      "city": "Bandung",
+      "start": 3.3,
+      "radius": 29.0
+     },
+     {
+      "city": "Semarang",
+      "start": 3.8,
+      "radius": 31.0
+     },
+     {
+      "city": "Yogyakarta",
+      "start": 4.7,
+      "radius": 27.0
+     }
+    ],
+    "colors": {
+     "quarantine": "#2F78A8"
+    },
+    "keys": [
+     0.04,
+     0.22,
+     0.4,
+     0.58,
+     0.78,
+     0.97
+    ]
+   },
+   "musim_dingin_nuklir": {
+    "module": "ev_musim_dingin_nuklir",
+    "level": "Z3",
+    "duration": 6.5,
+    "veil": 0.12,
+    "veil_cold": 0.35,
+    "label_km": 5.0,
+    "noise_cells": 14,
+    "noise_seed": 19,
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 110.65,
+      "lat": -7.5,
+      "width_km": 230,
+      "tilt": 41
+     },
+     "to": {
+      "lon": 110.6,
+      "lat": -7.54,
+      "width_km": 255,
+      "tilt": 39
+     }
+    },
+    "freeze_time": [
+     0.5,
+     4.3
+    ],
+    "sweep_time": [
+     0.2,
+     4.0
+    ],
+    "sweep_dir": [
+     0.75,
+     -0.65
+    ],
+    "cloud_speed": 18.0,
+    "icon": 4.0,
+    "sun_day": 2.0,
+    "sun_cold": 0.98,
+    "world_day": 1.2,
+    "world_cold": 0.92,
+    "chill_arrows": [
+     {
+      "from": [
+       109.85,
+       -6.95
+      ],
+      "to": [
+       110.25,
+       -7.35
+      ],
+      "start": 0.8,
+      "end": 2.4
+     },
+     {
+      "from": [
+       110.55,
+       -6.85
+      ],
+      "to": [
+       110.95,
+       -7.25
+      ],
+      "start": 1.4,
+      "end": 3.0
+     },
+     {
+      "from": [
+       110.15,
+       -7.3
+      ],
+      "to": [
+       110.55,
+       -7.7
+      ],
+      "start": 1.8,
+      "end": 3.5
+     }
+    ],
+    "fail_sites": [
+     {
+      "at": [
+       110.58,
+       -7.72
+      ],
+      "radius": 11.5,
+      "time": 2.4
+     },
+     {
+      "at": [
+       111.02,
+       -7.55
+      ],
+      "radius": 11.0,
+      "time": 2.9
+     },
+     {
+      "at": [
+       110.02,
+       -7.68
+      ],
+      "radius": 10.5,
+      "time": 2.0
+     },
+     {
+      "at": [
+       110.68,
+       -7.08
+      ],
+      "radius": 10.5,
+      "time": 2.5
+     }
+    ],
+    "colors": {
+     "wither": "#968E7A",
+     "soot": "#3E464E",
+     "frost": "#C2D5E4",
+     "winter_veil": "#6E869E",
+     "cold_accent": "#5A9AC4",
+     "sun_cold": "#BDD0E2",
+     "world_cold": "#7E93A8"
+    },
+    "keys": [
+     0.04,
+     0.22,
+     0.4,
+     0.58,
+     0.78,
+     0.97
+    ]
+   },
+   "nuklir_antar_benua": {
+    "module": "ev_nuklir_antar_benua",
+    "world_view": "world_z0",
+    "world_stride": 2,
+    "world_border_km": 14.0,
+    "world_exaggeration": 22.0,
+    "level": "Z1",
+    "duration": 7.0,
+    "veil": 0.12,
+    "px_km": 20.0,
+    "skin_lift": 14.0,
+    "render": {
+     "width": 1280,
+     "height": 576,
+     "fps": 30,
+     "samples": 12
+    },
+    "camera": {
+     "from": {
+      "lon": 5.0,
+      "lat": 26.5,
+      "width_km": 22200,
+      "tilt": 14
+     },
+     "to": {
+      "lon": 3.0,
+      "lat": 28.0,
+      "width_km": 21400,
+      "tilt": 15
+     }
+    },
+    "icon": 180.0,
+    "bus_width": 85.0,
+    "mirv_width": 55.0,
+    "flash_time": 0.65,
+    "flash_veil": 0.08,
+    "ruin_radius": 380.0,
+    "shock_radius": 1150.0,
+    "shock_time": 1.5,
+    "wind": [
+     0.92,
+     0.28
+    ],
+    "plume_length": 1450.0,
+    "plume_width": 300.0,
+    "plume_start": 0.6,
+    "plume_end": 2.2,
+    "rise_time": 1.4,
+    "stem_height": 540.0,
+    "cap_radius": 310.0,
+    "cloud_fade": [
+     6.4,
+     7.2
+    ],
+    "strikes": [
+     {
+      "color": "side_a",
+      "kind": "silo",
+      "silo": [
+       -102.0,
+       47.0
+      ],
+      "launch": 0.3,
+      "split": 1.45,
+      "split_u": 0.5,
+      "peak": 2400.0,
+      "targets": [
+       {
+        "at": [
+         -1.5,
+         52.5
+        ],
+        "impact": 2.55
+       },
+       {
+        "at": [
+         -3.7,
+         40.4
+        ],
+        "impact": 2.7
+       },
+       {
+        "at": [
+         13.4,
+         52.52
+        ],
+        "impact": 2.85
+       }
+      ]
+     },
+     {
+      "color": "side_a",
+      "kind": "silo",
+      "silo": [
+       -95.0,
+       38.5
+      ],
+      "launch": 0.5,
+      "split": 1.65,
+      "split_u": 0.5,
+      "peak": 2600.0,
+      "targets": [
+       {
+        "at": [
+         37.6,
+         55.75
+        ],
+        "impact": 2.75
+       },
+       {
+        "at": [
+         28.97,
+         41.0
+        ],
+        "impact": 2.92
+       },
+       {
+        "at": [
+         61.4,
+         55.16
+        ],
+        "impact": 3.1
+       }
+      ]
+     },
+     {
+      "color": "side_b",
+      "kind": "sub",
+      "silo": [
+       -32.0,
+       56.0
+      ],
+      "launch": 3.15,
+      "split": 4.05,
+      "split_u": 0.52,
+      "peak": 2100.0,
+      "targets": [
+       {
+        "at": [
+         -71.5,
+         42.3
+        ],
+        "impact": 4.95
+       },
+       {
+        "at": [
+         -84.4,
+         33.75
+        ],
+        "impact": 5.1
+       },
+       {
+        "at": [
+         -87.63,
+         41.88
+        ],
+        "impact": 5.28
+       }
+      ]
+     },
+     {
+      "color": "side_b",
+      "kind": "silo",
+      "silo": [
+       88.0,
+       56.0
+      ],
+      "launch": 3.25,
+      "split": 4.35,
+      "split_u": 0.5,
+      "peak": 2700.0,
+      "targets": [
+       {
+        "at": [
+         -122.3,
+         47.6
+        ],
+        "impact": 5.35
+       },
+       {
+        "at": [
+         -118.24,
+         34.05
+        ],
+        "impact": 5.5
+       },
+       {
+        "at": [
+         -104.99,
+         39.74
+        ],
+        "impact": 5.65
+       }
+      ]
+     }
+    ],
+    "keys": [
+     0.06,
+     0.24,
+     0.42,
+     0.62,
+     0.8,
+     0.97
+    ]
+   },
+   "nuklir_antar_benua_malam": {
+    "extends": "nuklir_antar_benua",
+    "night": true,
+    "veil": 0.24,
+    "flash_veil": 0.05,
+    "colors": {
+     "side_b": "#4DB2EC"
+    },
+    "lights": {
+     "seed": 3,
+     "district_km": 40.0,
+     "threshold": 0.05,
+     "density": 1.3,
+     "glow_km": 36.0,
+     "glow_gain": 2.6,
+     "glow_alpha": 0.38,
+     "road_width": 16.0,
+     "piece_km": 80.0
+    },
+    "blackout_radius": 850.0,
+    "blackout_time": 0.9
+   },
+   "pengepungan": {
+    "module": "ev_pengepungan",
+    "level": "Z3",
+    "duration": 5.5,
+    "veil": 0.14,
+    "label_km": 2.5,
+    "px_km": 0.25,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -6.0
+      ],
+      "lon": [
+       108.9,
+       113.2
+      ]
+     }
+    },
+    "draw": {
+     "buildings": true
+    },
+    "camera": {
+     "from": {
+      "lon": 110.37,
+      "lat": -7.83,
+      "width_km": 68,
+      "tilt": 42
+     },
+     "to": {
+      "lon": 110.37,
+      "lat": -7.81,
+      "width_km": 56,
+      "tilt": 44
+     }
+    },
+    "city": [
+     110.365,
+     -7.797
+    ],
+    "icon": 1.5,
+    "ring_start": 16.5,
+    "ring_end": 11.5,
+    "ring_band": 4.5,
+    "ring_form": [
+     1.1,
+     2.0
+    ],
+    "tighten": [
+     2.2,
+     5.2
+    ],
+    "bombard_start": 2.2,
+    "city_ruin": 7.5,
+    "batteries": 8,
+    "angle_offset": 0.25,
+    "token_size": 1.45,
+    "token_height": 0.9,
+    "shell_peak": 7.5,
+    "shell_width": 0.55,
+    "supply": {
+     "path": [
+      [
+       110.65,
+       -7.66
+      ],
+      [
+       110.52,
+       -7.72
+      ],
+      [
+       110.43,
+       -7.76
+      ],
+      [
+       110.365,
+       -7.797
+      ]
+     ],
+     "cut_at": 0.62,
+     "cut_time": 1.85,
+     "gap": 2.4,
+     "cross": 2.2,
+     "width": 1.0,
+     "speed": 9.0,
+     "spacing": 5.0
+    },
+    "arrows": [
+     {
+      "from": [
+       110.62,
+       -7.68
+      ],
+      "to": [
+       110.34,
+       -7.68
+      ],
+      "bend": 6.0,
+      "start": 0.2,
+      "end": 1.7,
+      "width": 1.8
+     },
+     {
+      "from": [
+       110.58,
+       -7.88
+      ],
+      "to": [
+       110.28,
+       -7.86
+      ],
+      "bend": -6.0,
+      "start": 0.35,
+      "end": 1.85,
+      "width": 1.8
+     },
+     {
+      "from": [
+       110.24,
+       -7.7
+      ],
+      "to": [
+       110.24,
+       -7.85
+      ],
+      "bend": 4.0,
+      "start": 0.7,
+      "end": 2.0,
+      "width": 1.6
+     }
+    ],
+    "shells": [
+     {
+      "battery": 0,
+      "time": 2.1,
+      "flight": 0.75,
+      "dx": 2.2,
+      "dy": 1.2,
+      "radius": 2.4
+     },
+     {
+      "battery": 3,
+      "time": 2.35,
+      "flight": 0.75,
+      "dx": -2.0,
+      "dy": 1.4,
+      "radius": 2.5
+     },
+     {
+      "battery": 5,
+      "time": 2.6,
+      "flight": 0.75,
+      "dx": -2.4,
+      "dy": -1.6,
+      "radius": 2.6
+     },
+     {
+      "battery": 7,
+      "time": 2.85,
+      "flight": 0.75,
+      "dx": 1.8,
+      "dy": -1.8,
+      "radius": 2.5
+     },
+     {
+      "battery": 2,
+      "time": 3.1,
+      "flight": 0.7,
+      "dx": 0.4,
+      "dy": 2.2,
+      "radius": 2.7
+     },
+     {
+      "battery": 6,
+      "time": 3.35,
+      "flight": 0.7,
+      "dx": 0.6,
+      "dy": -2.1,
+      "radius": 2.6
+     },
+     {
+      "battery": 1,
+      "time": 3.6,
+      "flight": 0.7,
+      "dx": 1.5,
+      "dy": 0.9,
+      "radius": 2.5
+     },
+     {
+      "battery": 4,
+      "time": 3.85,
+      "flight": 0.7,
+      "dx": -1.6,
+      "dy": -0.5,
+      "radius": 2.8
+     },
+     {
+      "battery": 0,
+      "time": 4.1,
+      "flight": 0.65,
+      "dx": 0.2,
+      "dy": 0.4,
+      "radius": 2.7
+     },
+     {
+      "battery": 5,
+      "time": 4.35,
+      "flight": 0.65,
+      "dx": -0.8,
+      "dy": -0.9,
+      "radius": 2.6
+     }
+    ],
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "perang_saudara": {
+    "module": "ev_perang_saudara",
+    "level": "Z2",
+    "duration": 5.5,
+    "veil": 0.18,
+    "label_km": 12.0,
+    "px_km": 0.75,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -9.4,
+       -4.6
+      ],
+      "lon": [
+       105.7,
+       114.4
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 110.0,
+      "lat": -7.28,
+      "width_km": 690,
+      "tilt": 34
+     },
+     "to": {
+      "lon": 110.05,
+      "lat": -7.32,
+      "width_km": 640,
+      "tilt": 36
+     }
+    },
+    "territory": {
+     "sides": {
+      "A": "side_a",
+      "B": "side_b"
+     },
+     "attacker": "A",
+     "fill_alpha": 0.56,
+     "stripe_pitch": 9.0,
+     "stripe_width": 4.0,
+     "border_alpha": 0.55,
+     "hatch_band": 20,
+     "hatch_pitch": 7.0,
+     "hatch_width": 2.8,
+     "front_width": 4.5,
+     "provinces": [
+      {
+       "name": "P0",
+       "at": [
+        106.8,
+        -6.4
+       ],
+       "owner": "A"
+      },
+      {
+       "name": "P1",
+       "at": [
+        107.6,
+        -7.1
+       ],
+       "owner": "A"
+      },
+      {
+       "name": "P2",
+       "at": [
+        108.6,
+        -6.8
+       ],
+       "owner": "A"
+      },
+      {
+       "name": "P3",
+       "at": [
+        109.4,
+        -7.3
+       ],
+       "owner": "A"
+      },
+      {
+       "name": "P4",
+       "at": [
+        110.2,
+        -7.0
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P5",
+       "at": [
+        110.3,
+        -7.8
+       ],
+       "owner": "A"
+      },
+      {
+       "name": "P6",
+       "at": [
+        111.3,
+        -7.1
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P7",
+       "at": [
+        111.5,
+        -7.8
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P8",
+       "at": [
+        112.6,
+        -7.2
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P9",
+       "at": [
+        113.3,
+        -7.9
+       ],
+       "owner": "B"
+      }
+     ],
+     "flips": [
+      {
+       "p": 4,
+       "to": "A",
+       "start": 1.3,
+       "end": 2.7,
+       "dir": 1
+      },
+      {
+       "p": 5,
+       "to": "B",
+       "start": 2.6,
+       "end": 4.2,
+       "dir": -1
+      }
+     ]
+    },
+    "broken_links": [
+     {
+      "path": [
+       [
+        108.55,
+        -6.72
+       ],
+       [
+        109.5,
+        -6.9
+       ],
+       [
+        110.42,
+        -6.97
+       ]
+      ],
+      "width": 3.5,
+      "cut": 1.0,
+      "cross": 12.0
+     },
+     {
+      "path": [
+       [
+        110.365,
+        -7.797
+       ],
+       [
+        111.0,
+        -7.6
+       ],
+       [
+        111.6,
+        -7.6
+       ]
+      ],
+      "width": 3.5,
+      "cut": 1.5,
+      "cross": 12.0
+     }
+    ],
+    "arrows": [
+     {
+      "from": [
+       109.4,
+       -7.0
+      ],
+      "to": [
+       110.6,
+       -6.95
+      ],
+      "bend": 14.0,
+      "start": 0.8,
+      "end": 2.6,
+      "width": 10.5,
+      "color": "side_a"
+     },
+     {
+      "from": [
+       111.4,
+       -7.65
+      ],
+      "to": [
+       110.25,
+       -7.78
+      ],
+      "bend": -12.0,
+      "start": 2.0,
+      "end": 4.2,
+      "width": 10.5,
+      "color": "side_b"
+     }
+    ],
+    "clashes": [
+     {
+      "at": [
+       107.61,
+       -6.92
+      ],
+      "start": 0.4,
+      "radius": 24.0,
+      "color": "side_a",
+      "bursts": [
+       0.8,
+       2.3,
+       3.9
+      ]
+     },
+     {
+      "at": [
+       110.42,
+       -6.97
+      ],
+      "start": 1.0,
+      "radius": 28.0,
+      "color": "side_b",
+      "bursts": [
+       1.5,
+       2.8,
+       4.2
+      ]
+     },
+     {
+      "at": [
+       110.365,
+       -7.797
+      ],
+      "start": 1.6,
+      "radius": 26.0,
+      "color": "side_a",
+      "bursts": [
+       2.2,
+       3.5,
+       4.7
+      ]
+     },
+     {
+      "at": [
+       112.75,
+       -7.26
+      ],
+      "start": 0.7,
+      "radius": 24.0,
+      "color": "side_b",
+      "bursts": [
+       1.2,
+       2.9,
+       4.4
+      ]
+     }
+    ],
+    "icon": 8.5,
+    "puff_period": 1.5,
+    "puff_life": 1.4,
+    "puff_size": 14.0,
+    "smoke_size": 6.5,
+    "smoke_height": 24.0,
+    "token_size": 9.0,
+    "token_height": 5.5,
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "pemberontakan_pendudukan": {
+    "module": "ev_pemberontakan_pendudukan",
+    "level": "Z2",
+    "duration": 5.5,
+    "veil": 0.18,
+    "label_km": 9.0,
+    "px_km": 0.55,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -5.8
+      ],
+      "lon": [
+       107.4,
+       113.6
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 110.8,
+      "lat": -7.45,
+      "width_km": 340,
+      "tilt": 41
+     },
+     "to": {
+      "lon": 110.75,
+      "lat": -7.45,
+      "width_km": 310,
+      "tilt": 43
+     }
+    },
+    "territory": {
+     "sides": {
+      "A": "side_a",
+      "B": "side_b"
+     },
+     "attacker": "A",
+     "fill_alpha": 0.34,
+     "stripe_pitch": 10.5,
+     "stripe_width": 3.2,
+     "border_alpha": 0.45,
+     "hatch_band": 14,
+     "hatch_pitch": 5.5,
+     "hatch_width": 2.2,
+     "front_width": 2.8,
+     "occupied": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "provinces": [
+      {
+       "name": "P0",
+       "at": [
+        109.1,
+        -6.9
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P1",
+       "at": [
+        109.2,
+        -7.6
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P2",
+       "at": [
+        110.1,
+        -6.9
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P3",
+       "at": [
+        110.1,
+        -7.7
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P4",
+       "at": [
+        111.0,
+        -7.0
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P5",
+       "at": [
+        111.0,
+        -7.7
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P6",
+       "at": [
+        112.1,
+        -7.0
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P7",
+       "at": [
+        112.2,
+        -7.8
+       ],
+       "owner": "B"
+      }
+     ],
+     "flips": []
+    },
+    "logistics": {
+     "path": [
+      [
+       109.0,
+       -7.25
+      ],
+      [
+       109.75,
+       -7.32
+      ],
+      [
+       110.55,
+       -7.42
+      ],
+      [
+       111.55,
+       -7.38
+      ]
+     ],
+     "width": 4.8,
+     "speed": 22.0,
+     "spacing": 14.0,
+     "convoys": 4,
+     "convoy_speed": 26.0,
+     "token_size": 5.8,
+     "token_height": 3.5,
+     "gap": 11.0,
+     "cross": 12.5,
+     "cuts": [
+      {
+       "at": 0.42,
+       "time": 2.05
+      },
+      {
+       "at": 0.74,
+       "time": 3.05
+      }
+     ]
+    },
+    "cells": [
+     {
+      "at": [
+       109.85,
+       -7.55
+      ],
+      "start": 0.5,
+      "radius": 20.0
+     },
+     {
+      "at": [
+       110.45,
+       -7.75
+      ],
+      "start": 1.0,
+      "radius": 21.0
+     },
+     {
+      "at": [
+       110.05,
+       -7.02
+      ],
+      "start": 1.35,
+      "radius": 18.0
+     },
+     {
+      "at": [
+       110.88,
+       -7.1
+      ],
+      "start": 2.05,
+      "radius": 19.0
+     },
+     {
+      "at": [
+       109.45,
+       -7.55
+      ],
+      "start": 2.55,
+      "radius": 18.0
+     }
+    ],
+    "ambushes": [
+     {
+      "from": [
+       110.05,
+       -7.02
+      ],
+      "at": 0.42,
+      "start": 1.4,
+      "hit": 2.05,
+      "bend": 6.0,
+      "width": 4.2
+     },
+     {
+      "from": [
+       110.88,
+       -7.1
+      ],
+      "at": 0.74,
+      "start": 2.35,
+      "hit": 3.05,
+      "bend": -6.0,
+      "width": 4.2
+     }
+    ],
+    "icon": 5.4,
+    "beacon_height": 11.0,
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "gempa_tsunami": {
+    "module": "ev_gempa_tsunami",
+    "level": "Z2",
+    "duration": 5.8,
+    "veil": 0.16,
+    "label_km": 10.0,
+    "px_km": 0.6,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -10.4,
+       -6.4
+      ],
+      "lon": [
+       107.4,
+       113.6
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 110.35,
+      "lat": -8.25,
+      "width_km": 430,
+      "tilt": 39
+     },
+     "to": {
+      "lon": 110.35,
+      "lat": -8.05,
+      "width_km": 395,
+      "tilt": 42
+     }
+    },
+    "epicenter": [
+     110.25,
+     -9.05
+    ],
+    "fault": [
+     [
+      109.1,
+      -9.18
+     ],
+     [
+      110.25,
+      -9.05
+     ],
+     [
+      111.5,
+      -8.92
+     ]
+    ],
+    "icon": 7.0,
+    "quake_start": 0.25,
+    "quake_end": 2.2,
+    "seismic_waves": 5,
+    "seismic_step": 0.32,
+    "seismic_life": 1.5,
+    "seismic_max_r": 290.0,
+    "quake_cities": [
+     {
+      "at": [
+       110.365,
+       -7.797
+      ]
+     },
+     {
+      "at": [
+       110.82,
+       -7.57
+      ]
+     },
+     {
+      "at": [
+       109.66,
+       -7.77
+      ]
+     }
+    ],
+    "wave_start": 1.45,
+    "wave_end": 3.95,
+    "wave_r0": 18.0,
+    "wave_r1": 185.0,
+    "wave_width": 34.0,
+    "wave_height": 8.5,
+    "impact_start": 2.85,
+    "impact_peak": 4.9,
+    "inundation_km": 22.0,
+    "max_elev_m": 160.0,
+    "south_lat": -7.55,
+    "coastal_hits": [
+     {
+      "at": [
+       109.02,
+       -7.73
+      ],
+      "time": 3.2,
+      "radius": 20.0,
+      "retreat": [
+       -4.0,
+       24.0
+      ]
+     },
+     {
+      "at": [
+       109.66,
+       -7.77
+      ],
+      "time": 3.0,
+      "radius": 19.0,
+      "retreat": [
+       0.0,
+       24.0
+      ]
+     },
+     {
+      "at": [
+       110.33,
+       -8.01
+      ],
+      "time": 2.9,
+      "radius": 22.0,
+      "retreat": [
+       2.0,
+       25.0
+      ]
+     },
+     {
+      "at": [
+       111.1,
+       -8.21
+      ],
+      "time": 3.15,
+      "radius": 18.0,
+      "retreat": [
+       6.0,
+       22.0
+      ]
+     }
+    ],
+    "colors": {
+     "sea_wave": "#5BC4C0",
+     "ink_blue": "#2F7F77"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "badai_topan": {
+    "module": "ev_badai_topan",
+    "level": "Z2",
+    "duration": 5.8,
+    "veil": 0.14,
+    "label_km": 12.0,
+    "px_km": 0.75,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -9.4,
+       -4.4
+      ],
+      "lon": [
+       107.6,
+       115.6
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 111.9,
+      "lat": -6.55,
+      "width_km": 650,
+      "tilt": 34
+     },
+     "to": {
+      "lon": 110.9,
+      "lat": -6.85,
+      "width_km": 585,
+      "tilt": 36
+     }
+    },
+    "track": [
+     [
+      113.75,
+      -5.75
+     ],
+     [
+      112.75,
+      -6.6
+     ],
+     [
+      111.2,
+      -6.95
+     ],
+     [
+      109.3,
+      -7.22
+     ]
+    ],
+    "move": [
+     0.2,
+     5.4
+    ],
+    "outer_radius": 120.0,
+    "eye_radius": 15.0,
+    "arms": 3,
+    "arm_puffs": 22,
+    "spin_speed": 3.6,
+    "spiral_twist": 1.9,
+    "cloud_alt": 18.0,
+    "impact_radius": 110.0,
+    "track_width": 3.2,
+    "icon": 8.5,
+    "cities": [
+     {
+      "at": [
+       112.75,
+       -7.26
+      ],
+      "radius": 28.0,
+      "hit_t": 1.5
+     },
+     {
+      "at": [
+       110.42,
+       -6.97
+      ],
+      "radius": 26.0,
+      "hit_t": 3.2
+     },
+     {
+      "at": [
+       108.55,
+       -6.72
+      ],
+      "radius": 22.0,
+      "hit_t": 4.4
+     },
+     {
+      "at": [
+       110.365,
+       -7.797
+      ],
+      "radius": 24.0,
+      "hit_t": 3.4
+     }
+    ],
+    "colors": {
+     "storm_blue": "#3D7EA6",
+     "ink_blue": "#2F7F77"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "kekeringan_gagal_panen": {
+    "module": "ev_kekeringan_gagal_panen",
+    "level": "Z2",
+    "duration": 5.8,
+    "veil": 0.14,
+    "label_km": 10.0,
+    "px_km": 0.55,
+    "noise_cells": 14,
+    "noise_seed": 21,
+    "crack_cells": 22,
+    "crack_seed": 31,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -9.1,
+       -5.8
+      ],
+      "lon": [
+       109.2,
+       113.8
+      ]
+     }
+    },
+    "draw": {
+     "trees": true,
+     "farms": true,
+     "networks": true
+    },
+    "camera": {
+     "from": {
+      "lon": 111.45,
+      "lat": -7.45,
+      "width_km": 365,
+      "tilt": 37
+     },
+     "to": {
+      "lon": 111.48,
+      "lat": -7.48,
+      "width_km": 335,
+      "tilt": 39
+     }
+    },
+    "drought_time": [
+     0.3,
+     4.7
+    ],
+    "river_dry": [
+     0.6,
+     4.8
+    ],
+    "river_width": 3.4,
+    "epicenters": [
+     {
+      "at": [
+       111.45,
+       -7.4
+      ],
+      "radius": 185.0,
+      "start": 0.25
+     },
+     {
+      "at": [
+       112.1,
+       -7.75
+      ],
+      "radius": 150.0,
+      "start": 0.7
+     }
+    ],
+    "icon": 7.2,
+    "silo_size": 4.2,
+    "granaries": [
+     {
+      "at": [
+       110.6,
+       -7.7
+      ],
+      "radius": 20.0,
+      "time": 1.85
+     },
+     {
+      "at": [
+       111.45,
+       -7.4
+      ],
+      "radius": 22.0,
+      "time": 2.3
+     },
+     {
+      "at": [
+       111.88,
+       -7.15
+      ],
+      "radius": 21.0,
+      "time": 2.75
+     },
+     {
+      "at": [
+       112.01,
+       -7.82
+      ],
+      "radius": 20.0,
+      "time": 3.2
+     }
+    ],
+    "sun_day": 2.0,
+    "sun_dry": 2.35,
+    "world_day": 1.2,
+    "world_dry": 1.32,
+    "colors": {
+     "parch_prop": "#C9A45C",
+     "parch_yellow": "#E5BC4C",
+     "parch_brown": "#B5843D",
+     "crack_dark": "#4E3722",
+     "dry_bed": "#D6C08A",
+     "river_blue": "#2F7F77",
+     "gold": "#EDB93A",
+     "sun_dry": "#FFE8B8"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "kebakaran_hutan": {
+    "module": "ev_kebakaran_hutan",
+    "level": "Z2",
+    "duration": 5.8,
+    "veil": 0.14,
+    "label_km": 8.0,
+    "px_km": 0.44,
+    "noise_cells": 16,
+    "noise_seed": 27,
+    "spread_cells": 14,
+    "spread_seed": 53,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -8.5,
+       -5.8
+      ],
+      "lon": [
+       106.4,
+       110.2
+      ]
+     }
+    },
+    "draw": {
+     "trees": true,
+     "networks": true
+    },
+    "camera": {
+     "from": {
+      "lon": 107.85,
+      "lat": -7.15,
+      "width_km": 235,
+      "tilt": 38
+     },
+     "to": {
+      "lon": 108.0,
+      "lat": -7.12,
+      "width_km": 265,
+      "tilt": 40
+     }
+    },
+    "wind": [
+     0.92,
+     0.32
+    ],
+    "icon": 5.6,
+    "flame_points": 12,
+    "flame_size": 2.4,
+    "plume_len": 115.0,
+    "smoke_puffs": 12,
+    "smoke_height": 34.0,
+    "smoke_drift": 46.0,
+    "smoke_radius": 5.2,
+    "sun_day": 2.0,
+    "sun_smoke": 1.55,
+    "world_day": 1.2,
+    "world_smoke": 0.98,
+    "fires": [
+     {
+      "at": [
+       107.55,
+       -7.18
+      ],
+      "radius": 26.0,
+      "time": 0.25,
+      "spread_time": 3.4
+     },
+     {
+      "at": [
+       107.9,
+       -7.22
+      ],
+      "radius": 28.0,
+      "time": 0.75,
+      "spread_time": 3.3
+     },
+     {
+      "at": [
+       107.72,
+       -6.96
+      ],
+      "radius": 22.0,
+      "time": 1.35,
+      "spread_time": 3.0
+     },
+     {
+      "at": [
+       108.15,
+       -7.08
+      ],
+      "radius": 24.0,
+      "time": 1.85,
+      "spread_time": 2.8
+     }
+    ],
+    "colors": {
+     "smoke_dark": "#7B7770"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "supervolcano": {
+    "module": "ev_supervolcano",
+    "level": "Z2",
+    "duration": 6.0,
+    "veil": 0.14,
+    "label_km": 14.0,
+    "px_km": 0.85,
+    "noise_cells": 14,
+    "noise_seed": 17,
+    "ash_cells": 10,
+    "ash_seed": 37,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -9.8,
+       -4.6
+      ],
+      "lon": [
+       105.0,
+       115.6
+      ]
+     }
+    },
+    "draw": {
+     "smoke": false
+    },
+    "camera": {
+     "from": {
+      "lon": 110.1,
+      "lat": -7.25,
+      "width_km": 720,
+      "tilt": 35
+     },
+     "to": {
+      "lon": 110.25,
+      "lat": -7.2,
+      "width_km": 810,
+      "tilt": 37
+     }
+    },
+    "caldera": [
+     109.95,
+     -7.24
+    ],
+    "erupt": 0.75,
+    "icon": 10.0,
+    "caldera_radius": 24.0,
+    "blast_radius": 68.0,
+    "surge_rays": 7,
+    "surge_offset": 0.3,
+    "surge_radius": 82.0,
+    "surge_time": 1.6,
+    "shock_count": 3,
+    "shock_step": 0.48,
+    "shock_life": 2.2,
+    "shock_radius": 470.0,
+    "wind": [
+     0.94,
+     0.12
+    ],
+    "rise_time": 2.1,
+    "column_height": 95.0,
+    "column_puffs": 14,
+    "stem_radius": 14.0,
+    "cap_radius": 78.0,
+    "plume_drift": 55.0,
+    "ash_spread_time": 4.2,
+    "ash_fwd_r": 460.0,
+    "ash_back_r": 270.0,
+    "ash_side_r": 210.0,
+    "flash_time": 0.55,
+    "flash_veil": 0.52,
+    "sun_day": 2.0,
+    "sun_ash": 0.78,
+    "world_day": 1.2,
+    "world_ash": 0.65,
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "asteroid": {
+    "module": "ev_asteroid",
+    "level": "Z2",
+    "duration": 5.8,
+    "veil": 0.14,
+    "label_km": 12.0,
+    "px_km": 0.72,
+    "noise_cells": 14,
+    "noise_seed": 23,
+    "dust_cells": 12,
+    "dust_seed": 47,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -9.8,
+       -4.6
+      ],
+      "lon": [
+       105.0,
+       115.6
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 110.2,
+      "lat": -7.25,
+      "width_km": 630,
+      "tilt": 36
+     },
+     "to": {
+      "lon": 110.35,
+      "lat": -7.22,
+      "width_km": 695,
+      "tilt": 38
+     }
+    },
+    "entry_from": [
+     106.5,
+     -4.6
+    ],
+    "entry_alt": 235.0,
+    "entry_start": 0.25,
+    "impact": 1.55,
+    "target": [
+     110.95,
+     -7.45
+    ],
+    "icon": 9.5,
+    "meteor_radius": 7.5,
+    "crater_radius": 24.0,
+    "ejecta_radius": 62.0,
+    "shock_count": 4,
+    "shock_step": 0.34,
+    "shock_life": 2.0,
+    "shock_radius": 370.0,
+    "dust_spread_time": 3.4,
+    "dust_radius": 245.0,
+    "plume_rise": 1.7,
+    "plume_height": 68.0,
+    "plume_radius": 44.0,
+    "plume_fade": [
+     4.8,
+     5.9
+    ],
+    "flash_time": 0.55,
+    "flash_veil": 0.6,
+    "sun_day": 2.0,
+    "sun_dust": 1.32,
+    "world_day": 1.2,
+    "world_dust": 0.9,
+    "keys": [
+     0.05,
+     0.22,
+     0.38,
+     0.58,
+     0.78,
+     0.96
+    ]
+   },
+   "badai_matahari": {
+    "module": "ev_badai_matahari",
+    "night": true,
+    "level": "Z2",
+    "duration": 5.8,
+    "veil": 0.22,
+    "label_km": 12.0,
+    "px_km": 0.72,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -9.4,
+       -4.6
+      ],
+      "lon": [
+       105.6,
+       114.4
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 109.85,
+      "lat": -7.12,
+      "width_km": 680,
+      "tilt": 34
+     },
+     "to": {
+      "lon": 110.05,
+      "lat": -7.16,
+      "width_km": 635,
+      "tilt": 36
+     }
+    },
+    "lights": {
+     "seed": 3,
+     "district_km": 3.6,
+     "threshold": 0.08,
+     "density": 1.0,
+     "glow_km": 3.2,
+     "glow_gain": 2.6,
+     "glow_alpha": 0.36,
+     "road_width": 0.85,
+     "piece_km": 6.5
+    },
+    "sweep_time": [
+     0.35,
+     4.95
+    ],
+    "aurora_width": 105.0,
+    "flicker_dur": 0.75,
+    "grid_width": 2.4,
+    "icon": 7.5,
+    "grid_nodes": [
+     {
+      "name": "Jakarta",
+      "at": [
+       106.845,
+       -6.21
+      ],
+      "trip": 1.55
+     },
+     {
+      "name": "Bandung",
+      "at": [
+       107.61,
+       -6.92
+      ],
+      "trip": 2.05
+     },
+     {
+      "name": "Cirebon",
+      "at": [
+       108.55,
+       -6.72
+      ],
+      "trip": 2.35
+     },
+     {
+      "name": "Semarang",
+      "at": [
+       110.42,
+       -6.97
+      ],
+      "trip": 3.05
+     },
+     {
+      "name": "Yogyakarta",
+      "at": [
+       110.365,
+       -7.797
+      ],
+      "trip": 3.25
+     },
+     {
+      "name": "Surakarta",
+      "at": [
+       110.82,
+       -7.57
+      ],
+      "trip": 3.6
+     },
+     {
+      "name": "Surabaya",
+      "at": [
+       112.75,
+       -7.26
+      ],
+      "trip": 4.25
+     },
+     {
+      "name": "Malang",
+      "at": [
+       112.63,
+       -7.98
+      ],
+      "trip": 4.65
+     }
+    ],
+    "grid_edges": [
+     {
+      "from": "Jakarta",
+      "to": "Bandung",
+      "bend": -8.0
+     },
+     {
+      "from": "Jakarta",
+      "to": "Cirebon",
+      "bend": 10.0
+     },
+     {
+      "from": "Bandung",
+      "to": "Cirebon",
+      "bend": -5.0
+     },
+     {
+      "from": "Cirebon",
+      "to": "Semarang",
+      "bend": 8.0
+     },
+     {
+      "from": "Bandung",
+      "to": "Yogyakarta",
+      "bend": -14.0
+     },
+     {
+      "from": "Semarang",
+      "to": "Surakarta",
+      "bend": 5.0
+     },
+     {
+      "from": "Yogyakarta",
+      "to": "Surakarta",
+      "bend": -4.0
+     },
+     {
+      "from": "Semarang",
+      "to": "Surabaya",
+      "bend": 12.0
+     },
+     {
+      "from": "Surakarta",
+      "to": "Surabaya",
+      "bend": -6.0
+     },
+     {
+      "from": "Surabaya",
+      "to": "Malang",
+      "bend": 5.0
+     }
+    ],
+    "colors": {
+     "aurora_green": "#46E8A6",
+     "aurora_cyan": "#5CE6FF",
+     "aurora_violet": "#B66CFF"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "runtuh_lapisan_es": {
+    "module": "ev_runtuh_lapisan_es",
+    "world_view": "world_z0",
+    "world_stride": 2,
+    "world_border_km": 14.0,
+    "world_exaggeration": 22.0,
+    "level": "Z1",
+    "duration": 5.8,
+    "veil": 0.12,
+    "px_km": 22.0,
+    "skin_lift": 14.0,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "camera": {
+     "from": {
+      "lon": 0.0,
+      "lat": -14.0,
+      "width_km": 31800,
+      "tilt": 10
+     },
+     "to": {
+      "lon": 0.0,
+      "lat": -3.0,
+      "width_km": 34800,
+      "tilt": 12
+     }
+    },
+    "icon": 230.0,
+    "surge_width": 95.0,
+    "coast_ring_r": 760.0,
+    "coast_ring_w": 80.0,
+    "rifts": [
+     {
+      "path": [
+       [
+        -132.0,
+        -75.0
+       ],
+       [
+        -112.0,
+        -73.5
+       ],
+       [
+        -96.0,
+        -74.5
+       ],
+       [
+        -78.0,
+        -73.0
+       ]
+      ],
+      "width": 150.0,
+      "start": 0.2,
+      "end": 1.6
+     },
+     {
+      "path": [
+       [
+        162.0,
+        -77.0
+       ],
+       [
+        170.0,
+        -78.0
+       ],
+       [
+        178.5,
+        -77.5
+       ]
+      ],
+      "width": 140.0,
+      "start": 0.45,
+      "end": 1.85
+     },
+     {
+      "path": [
+       [
+        60.0,
+        -69.5
+       ],
+       [
+        72.0,
+        -70.5
+       ],
+       [
+        86.0,
+        -69.0
+       ]
+      ],
+      "width": 135.0,
+      "start": 0.75,
+      "end": 2.05
+     },
+     {
+      "path": [
+       [
+        -52.0,
+        70.5
+       ],
+       [
+        -42.0,
+        72.0
+       ],
+       [
+        -32.0,
+        71.0
+       ]
+      ],
+      "width": 130.0,
+      "start": 0.9,
+      "end": 2.2
+     }
+    ],
+    "bergs": [
+     {
+      "from": [
+       -106.0,
+       -73.5
+      ],
+      "drift": [
+       280.0,
+       1250.0
+      ],
+      "size": 340.0,
+      "yaw": 0.4,
+      "detach": 1.15,
+      "drift_time": 4.2
+     },
+     {
+      "from": [
+       -86.0,
+       -73.0
+      ],
+      "drift": [
+       420.0,
+       1100.0
+      ],
+      "size": 280.0,
+      "yaw": 1.1,
+      "detach": 1.45,
+      "drift_time": 4.0
+     },
+     {
+      "from": [
+       172.0,
+       -77.0
+      ],
+      "drift": [
+       -240.0,
+       1200.0
+      ],
+      "size": 320.0,
+      "yaw": 2.2,
+      "detach": 1.4,
+      "drift_time": 4.0
+     },
+     {
+      "from": [
+       72.0,
+       -69.0
+      ],
+      "drift": [
+       -120.0,
+       1150.0
+      ],
+      "size": 290.0,
+      "yaw": 0.8,
+      "detach": 1.65,
+      "drift_time": 3.8
+     },
+     {
+      "from": [
+       -45.0,
+       69.5
+      ],
+      "drift": [
+       360.0,
+       -1100.0
+      ],
+      "size": 260.0,
+      "yaw": 1.7,
+      "detach": 1.8,
+      "drift_time": 3.7
+     }
+    ],
+    "surge_sources": [
+     {
+      "at": [
+       -102.0,
+       -72.0
+      ],
+      "start": 1.4,
+      "step": 0.65,
+      "life": 3.4,
+      "waves": 4,
+      "max_r": 9500.0
+     },
+     {
+      "at": [
+       72.0,
+       -68.0
+      ],
+      "start": 1.7,
+      "step": 0.65,
+      "life": 3.4,
+      "waves": 4,
+      "max_r": 9500.0
+     },
+     {
+      "at": [
+       -42.0,
+       68.0
+      ],
+      "start": 1.9,
+      "step": 0.7,
+      "life": 3.2,
+      "waves": 3,
+      "max_r": 7200.0
+     }
+    ],
+    "coastal_cities": [
+     {
+      "at": [
+       -58.38,
+       -34.6
+      ],
+      "time": 2.35
+     },
+     {
+      "at": [
+       -43.2,
+       -22.9
+      ],
+      "time": 2.55
+     },
+     {
+      "at": [
+       18.42,
+       -33.92
+      ],
+      "time": 2.5
+     },
+     {
+      "at": [
+       151.2,
+       -33.86
+      ],
+      "time": 2.75
+     },
+     {
+      "at": [
+       106.84,
+       -6.21
+      ],
+      "time": 3.05
+     },
+     {
+      "at": [
+       72.87,
+       19.07
+      ],
+      "time": 3.25
+     },
+     {
+      "at": [
+       90.41,
+       23.81
+      ],
+      "time": 3.4
+     },
+     {
+      "at": [
+       121.47,
+       31.23
+      ],
+      "time": 3.55
+     },
+     {
+      "at": [
+       139.69,
+       35.68
+      ],
+      "time": 3.65
+     },
+     {
+      "at": [
+       -74.0,
+       40.71
+      ],
+      "time": 3.2
+     },
+     {
+      "at": [
+       -80.19,
+       25.76
+      ],
+      "time": 3.35
+     },
+     {
+      "at": [
+       0.12,
+       51.5
+      ],
+      "time": 3.45
+     }
+    ],
+    "colors": {
+     "sea_deep": "#1F5E78",
+     "sea_wave": "#5BC4C0",
+     "ink_blue": "#2F7F77",
+     "ice_slab": "#F4F9F5"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "kelaparan": {
+    "module": "ev_kelaparan",
+    "level": "Z2",
+    "duration": 5.8,
+    "veil": 0.14,
+    "label_km": 10.0,
+    "px_km": 0.58,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -9.2,
+       -5.8
+      ],
+      "lon": [
+       109.0,
+       113.8
+      ]
+     }
+    },
+    "draw": {
+     "trees": true,
+     "farms": true,
+     "networks": true
+    },
+    "camera": {
+     "from": {
+      "lon": 111.2,
+      "lat": -7.45,
+      "width_km": 410,
+      "tilt": 38
+     },
+     "to": {
+      "lon": 111.1,
+      "lat": -7.48,
+      "width_km": 370,
+      "tilt": 40
+     }
+    },
+    "famine_time": [
+     0.3,
+     4.6
+    ],
+    "icon": 7.4,
+    "gauge_offset": [
+     8.5,
+     4.5
+    ],
+    "gauge_size": 3.6,
+    "gauge_height": 18.0,
+    "convoy_size": 5.2,
+    "convoy_height": 3.2,
+    "cities": [
+     {
+      "at": [
+       110.42,
+       -6.97
+      ],
+      "start": 0.4,
+      "peak": 3.4,
+      "radius": 24.0,
+      "field_radius": 72.0
+     },
+     {
+      "at": [
+       110.365,
+       -7.797
+      ],
+      "start": 0.8,
+      "peak": 3.8,
+      "radius": 25.0,
+      "field_radius": 78.0,
+      "relief": 3.7
+     },
+     {
+      "at": [
+       110.82,
+       -7.57
+      ],
+      "start": 1.1,
+      "peak": 4.0,
+      "radius": 24.0,
+      "field_radius": 74.0
+     },
+     {
+      "at": [
+       111.52,
+       -7.63
+      ],
+      "start": 1.5,
+      "peak": 4.3,
+      "radius": 23.0,
+      "field_radius": 70.0,
+      "relief": 4.0
+     },
+     {
+      "at": [
+       112.75,
+       -7.26
+      ],
+      "start": 1.9,
+      "peak": 4.6,
+      "radius": 26.0,
+      "field_radius": 76.0
+     }
+    ],
+    "routes": [
+     {
+      "kind": "cut",
+      "path": [
+       [
+        112.75,
+        -7.26
+       ],
+       [
+        111.95,
+        -7.45
+       ],
+       [
+        111.52,
+        -7.63
+       ],
+       [
+        110.82,
+        -7.57
+       ]
+      ],
+      "width": 3.4,
+      "speed": 18.0,
+      "spacing": 14.0,
+      "cut_time": 1.55,
+      "cut_at": 0.52,
+      "cross": 8.5
+     },
+     {
+      "kind": "cut",
+      "path": [
+       [
+        110.42,
+        -6.97
+       ],
+       [
+        110.55,
+        -7.32
+       ],
+       [
+        110.82,
+        -7.57
+       ],
+       [
+        110.365,
+        -7.797
+       ]
+      ],
+      "width": 3.2,
+      "speed": 17.0,
+      "spacing": 14.0,
+      "cut_time": 2.05,
+      "cut_at": 0.48,
+      "cross": 8.2
+     },
+     {
+      "kind": "aid",
+      "path": [
+       [
+        109.66,
+        -7.77
+       ],
+       [
+        110.365,
+        -7.797
+       ],
+       [
+        111.0,
+        -7.75
+       ],
+       [
+        111.52,
+        -7.63
+       ]
+      ],
+      "width": 3.4,
+      "start": 2.65,
+      "arrive": 4.1,
+      "speed": 20.0,
+      "spacing": 13.0,
+      "convoys": 3,
+      "convoy_speed": 22.0
+     }
+    ],
+    "sun_day": 2.0,
+    "sun_famine": 1.65,
+    "world_day": 1.2,
+    "world_famine": 1.0,
+    "colors": {
+     "famine_soil": "#B5A375",
+     "safe": "#3D8C5C",
+     "gold": "#EDB93A",
+     "sun_famine": "#F4E2C2",
+     "world_famine": "#DDD4B8"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "separatisme_negara_baru": {
+    "module": "ev_separatisme_negara_baru",
+    "level": "Z2",
+    "duration": 5.8,
+    "veil": 0.16,
+    "label_km": 10.0,
+    "px_km": 0.6,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -9.3,
+       -5.6
+      ],
+      "lon": [
+       108.6,
+       114.6
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 111.4,
+      "lat": -7.45,
+      "width_km": 460,
+      "tilt": 37
+     },
+     "to": {
+      "lon": 111.75,
+      "lat": -7.48,
+      "width_km": 420,
+      "tilt": 39
+     }
+    },
+    "territory": {
+     "sides": {
+      "A": "side_a",
+      "B": "side_b"
+     },
+     "attacker": "A",
+     "fill_alpha": 0.44,
+     "stripe_pitch": 9.0,
+     "stripe_width": 3.0,
+     "border_alpha": 0.48,
+     "hatch_band": 16,
+     "hatch_pitch": 5.5,
+     "hatch_width": 2.1,
+     "front_width": 3.0,
+     "breakaway_ids": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "agitate_time": [
+      0.2,
+      1.4
+     ],
+     "settle_time": [
+      3.5,
+      4.4
+     ],
+     "provinces": [
+      {
+       "name": "P0",
+       "at": [
+        109.2,
+        -7.0
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P1",
+       "at": [
+        109.3,
+        -7.65
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P2",
+       "at": [
+        110.25,
+        -7.0
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P3",
+       "at": [
+        110.35,
+        -7.75
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P4",
+       "at": [
+        111.1,
+        -7.2
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P5",
+       "at": [
+        111.95,
+        -7.1
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P6",
+       "at": [
+        111.95,
+        -7.85
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P7",
+       "at": [
+        112.85,
+        -7.25
+       ],
+       "owner": "B"
+      },
+      {
+       "name": "P8",
+       "at": [
+        112.85,
+        -8.0
+       ],
+       "owner": "B"
+      }
+     ],
+     "flips": [
+      {
+       "p": 5,
+       "to": "A",
+       "start": 1.65,
+       "end": 2.75,
+       "dir": -1
+      },
+      {
+       "p": 6,
+       "to": "A",
+       "start": 1.8,
+       "end": 2.9,
+       "dir": -1
+      },
+      {
+       "p": 7,
+       "to": "A",
+       "start": 1.35,
+       "end": 2.45,
+       "dir": -1
+      },
+      {
+       "p": 8,
+       "to": "A",
+       "start": 1.5,
+       "end": 2.6,
+       "dir": -1
+      }
+     ]
+    },
+    "old_capital": [
+     110.42,
+     -6.97
+    ],
+    "new_capital": [
+     112.75,
+     -7.26
+    ],
+    "icon": 7.6,
+    "cap_height": 18.0,
+    "proclaim_time": 2.6,
+    "proclaim_radius": 68.0,
+    "rallies": [
+     {
+      "at": [
+       112.75,
+       -7.26
+      ],
+      "start": 0.35,
+      "flip": 2.2,
+      "radius": 26.0
+     },
+     {
+      "at": [
+       112.63,
+       -7.98
+      ],
+      "start": 0.65,
+      "flip": 2.4,
+      "radius": 22.0
+     },
+     {
+      "at": [
+       112.01,
+       -7.82
+      ],
+      "start": 0.95,
+      "flip": 2.65,
+      "radius": 20.0
+     }
+    ],
+    "severed_links": [
+     {
+      "path": [
+       [
+        110.42,
+        -6.97
+       ],
+       [
+        111.1,
+        -7.05
+       ],
+       [
+        111.95,
+        -7.15
+       ],
+       [
+        112.75,
+        -7.26
+       ]
+      ],
+      "width": 3.4,
+      "cut": 1.95,
+      "cut_at": 0.5,
+      "cross": 9.0
+     },
+     {
+      "path": [
+       [
+        110.82,
+        -7.57
+       ],
+       [
+        111.52,
+        -7.63
+       ],
+       [
+        112.01,
+        -7.82
+       ],
+       [
+        112.63,
+        -7.98
+       ]
+      ],
+      "width": 3.2,
+      "cut": 2.25,
+      "cut_at": 0.48,
+      "cross": 8.5
+     }
+    ],
+    "new_links": [
+     {
+      "path": [
+       [
+        112.75,
+        -7.26
+       ],
+       [
+        112.63,
+        -7.98
+       ]
+      ],
+      "width": 3.4,
+      "start": 3.1,
+      "end": 4.1
+     },
+     {
+      "path": [
+       [
+        112.75,
+        -7.26
+       ],
+       [
+        112.01,
+        -7.82
+       ]
+      ],
+      "width": 3.2,
+      "start": 3.3,
+      "end": 4.35
+     }
+    ],
+    "colors": {
+     "gold": "#EDB93A"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "negara_runtuh": {
+    "module": "ev_negara_runtuh",
+    "level": "Z2",
+    "duration": 6.0,
+    "veil": 0.16,
+    "label_km": 11.0,
+    "px_km": 0.68,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -9.5,
+       -5.4
+      ],
+      "lon": [
+       106.2,
+       113.8
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 109.9,
+      "lat": -7.2,
+      "width_km": 560,
+      "tilt": 36
+     },
+     "to": {
+      "lon": 110.0,
+      "lat": -7.25,
+      "width_km": 620,
+      "tilt": 38
+     }
+    },
+    "territory": {
+     "sides": {
+      "A": "side_a",
+      "B": "side_b"
+     },
+     "attacker": "A",
+     "fill_alpha": 0.42,
+     "collapse_alpha": 0.56,
+     "stripe_pitch": 9.5,
+     "stripe_width": 2.8,
+     "border_alpha": 0.48,
+     "fracture_width": 2.4,
+     "flips": [],
+     "provinces": [
+      {
+       "name": "P0",
+       "at": [
+        106.9,
+        -6.4
+       ],
+       "owner": "B",
+       "collapse": 2.0,
+       "faction": "ash"
+      },
+      {
+       "name": "P1",
+       "at": [
+        107.6,
+        -7.0
+       ],
+       "owner": "B",
+       "collapse": 2.35,
+       "faction": "dark"
+      },
+      {
+       "name": "P2",
+       "at": [
+        108.6,
+        -6.8
+       ],
+       "owner": "B",
+       "collapse": 1.65,
+       "faction": "ruin"
+      },
+      {
+       "name": "P3",
+       "at": [
+        109.5,
+        -7.3
+       ],
+       "owner": "B",
+       "collapse": 1.15,
+       "faction": "ash"
+      },
+      {
+       "name": "P4",
+       "at": [
+        110.4,
+        -7.0
+       ],
+       "owner": "B",
+       "collapse": 0.75,
+       "faction": "char"
+      },
+      {
+       "name": "P5",
+       "at": [
+        110.5,
+        -7.75
+       ],
+       "owner": "B",
+       "collapse": 1.0,
+       "faction": "ruin"
+      },
+      {
+       "name": "P6",
+       "at": [
+        111.5,
+        -7.3
+       ],
+       "owner": "B",
+       "collapse": 1.85,
+       "faction": "dark"
+      },
+      {
+       "name": "P7",
+       "at": [
+        112.7,
+        -7.3
+       ],
+       "owner": "B",
+       "collapse": 2.6,
+       "faction": "ash"
+      }
+     ]
+    },
+    "capital": [
+     110.42,
+     -6.97
+    ],
+    "icon": 8.0,
+    "cap_height": 20.0,
+    "fall_time": [
+     0.75,
+     2.5
+    ],
+    "ruin_radius": 28.0,
+    "puff_size": 12.0,
+    "smoke_size": 5.5,
+    "smoke_height": 24.0,
+    "corridors": [
+     {
+      "path": [
+       [
+        106.845,
+        -6.21
+       ],
+       [
+        107.61,
+        -6.92
+       ],
+       [
+        109.13,
+        -7.42
+       ],
+       [
+        110.42,
+        -6.97
+       ]
+      ],
+      "width": 3.6,
+      "cut": 1.65,
+      "cross": 9.5
+     },
+     {
+      "path": [
+       [
+        110.42,
+        -6.97
+       ],
+       [
+        110.82,
+        -7.57
+       ],
+       [
+        111.52,
+        -7.63
+       ],
+       [
+        112.75,
+        -7.26
+       ]
+      ],
+      "width": 3.6,
+      "cut": 2.1,
+      "cross": 9.5
+     },
+     {
+      "path": [
+       [
+        110.42,
+        -6.97
+       ],
+       [
+        110.22,
+        -7.47
+       ],
+       [
+        110.365,
+        -7.797
+       ]
+      ],
+      "width": 3.4,
+      "cut": 1.25,
+      "cross": 9.0
+     }
+    ],
+    "hotspots": [
+     {
+      "at": [
+       106.845,
+       -6.21
+      ],
+      "start": 2.2,
+      "radius": 24.0
+     },
+     {
+      "at": [
+       107.61,
+       -6.92
+      ],
+      "start": 2.55,
+      "radius": 22.0
+     },
+     {
+      "at": [
+       110.365,
+       -7.797
+      ],
+      "start": 1.45,
+      "radius": 22.0
+     },
+     {
+      "at": [
+       112.75,
+       -7.26
+      ],
+      "start": 2.85,
+      "radius": 25.0
+     }
+    ],
+    "collapse_look": [
+     0.9,
+     4.2
+    ],
+    "sun_day": 2.0,
+    "sun_collapse": 1.25,
+    "world_day": 1.2,
+    "world_collapse": 0.82,
+    "colors": {
+     "sun_collapse": "#D8D6CF",
+     "world_collapse": "#9AA49E"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "kota_tumbuh_megapolitan": {
+    "module": "ev_kota_tumbuh_megapolitan",
+    "level": "Z3",
+    "duration": 5.8,
+    "veil": 0.12,
+    "label_km": 4.5,
+    "px_km": 0.34,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -7.4,
+       -5.5
+      ],
+      "lon": [
+       105.8,
+       108.1
+      ]
+     }
+    },
+    "draw": {
+     "trees": true,
+     "farms": true,
+     "buildings": false,
+     "landmarks": "full",
+     "harbours": true,
+     "smoke": false,
+     "networks": true
+    },
+    "camera": {
+     "from": {
+      "lon": 106.85,
+      "lat": -6.28,
+      "width_km": 155,
+      "tilt": 47
+     },
+     "to": {
+      "lon": 106.88,
+      "lat": -6.32,
+      "width_km": 195,
+      "tilt": 44
+     }
+    },
+    "core": [
+     106.845,
+     -6.21
+    ],
+    "city_seed": 42,
+    "block_step": 4.0,
+    "block_size": 1.35,
+    "edge_height": 3.4,
+    "core_height": 14.5,
+    "max_elev_m": 600.0,
+    "sprawl_radius": [
+     18.0,
+     62.0
+    ],
+    "grow_time": [
+     0.3,
+     5.1
+    ],
+    "icon": 4.5,
+    "satellites": [
+     {
+      "at": [
+       106.63,
+       -6.18
+      ],
+      "radius": 15.0,
+      "connect": 1.2
+     },
+     {
+      "at": [
+       107.0,
+       -6.24
+      ],
+      "radius": 16.0,
+      "connect": 1.6
+     },
+     {
+      "at": [
+       106.82,
+       -6.48
+      ],
+      "radius": 14.0,
+      "connect": 2.2
+     },
+     {
+      "at": [
+       107.3,
+       -6.32
+      ],
+      "radius": 13.0,
+      "connect": 3.0
+     }
+    ],
+    "radials": [
+     {
+      "path": [
+       [
+        106.845,
+        -6.21
+       ],
+       [
+        106.63,
+        -6.18
+       ],
+       [
+        106.35,
+        -6.14
+       ]
+      ],
+      "width": 2.4,
+      "color": "trade",
+      "start": 0.4,
+      "end": 3.4,
+      "speed": 15.0,
+      "spacing": 10.0
+     },
+     {
+      "path": [
+       [
+        106.845,
+        -6.21
+       ],
+       [
+        107.0,
+        -6.24
+       ],
+       [
+        107.3,
+        -6.32
+       ]
+      ],
+      "width": 2.6,
+      "color": "gold",
+      "start": 0.6,
+      "end": 3.8,
+      "speed": 16.0,
+      "spacing": 10.0
+     },
+     {
+      "path": [
+       [
+        106.845,
+        -6.21
+       ],
+       [
+        106.82,
+        -6.48
+       ],
+       [
+        106.8,
+        -6.6
+       ]
+      ],
+      "width": 2.4,
+      "color": "trade",
+      "start": 0.8,
+      "end": 4.1,
+      "speed": 14.0,
+      "spacing": 10.0
+     },
+     {
+      "path": [
+       [
+        106.63,
+        -6.18
+       ],
+       [
+        106.82,
+        -6.48
+       ],
+       [
+        107.0,
+        -6.24
+       ]
+      ],
+      "width": 2.0,
+      "color": "gold",
+      "start": 1.8,
+      "end": 4.6,
+      "speed": 14.0,
+      "spacing": 11.0
+     }
+    ],
+    "sun_day": 2.0,
+    "sun_metro": 2.2,
+    "colors": {
+     "metro_fill": "#E7D7B2",
+     "metro_core": "#D9A441",
+     "gold": "#EDB93A",
+     "wall_cool": "#F1ECDD",
+     "sun_metro": "#FFF4DC"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "krisis_keuangan": {
+    "module": "ev_krisis_keuangan",
+    "level": "Z2",
+    "duration": 5.8,
+    "veil": 0.14,
+    "label_km": 11.0,
+    "px_km": 0.68,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -9.5,
+       -5.3
+      ],
+      "lon": [
+       106.0,
+       113.8
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 109.8,
+      "lat": -7.15,
+      "width_km": 580,
+      "tilt": 37
+     },
+     "to": {
+      "lon": 109.95,
+      "lat": -7.2,
+      "width_km": 540,
+      "tilt": 39
+     }
+    },
+    "icon": 7.8,
+    "bar_size": 3.0,
+    "bar_offset": [
+     12.0,
+     6.0
+    ],
+    "hubs": [
+     {
+      "at": [
+       106.845,
+       -6.21
+      ],
+      "hit": 0.65,
+      "radius": 32.0,
+      "bar_height": 26.0
+     },
+     {
+      "at": [
+       107.61,
+       -6.92
+      ],
+      "hit": 1.35,
+      "radius": 26.0,
+      "bar_height": 21.0
+     },
+     {
+      "at": [
+       110.42,
+       -6.97
+      ],
+      "hit": 2.15,
+      "radius": 26.0,
+      "bar_height": 20.0
+     },
+     {
+      "at": [
+       110.365,
+       -7.797
+      ],
+      "hit": 2.6,
+      "radius": 24.0,
+      "bar_height": 18.0
+     },
+     {
+      "at": [
+       112.75,
+       -7.26
+      ],
+      "hit": 3.1,
+      "radius": 30.0,
+      "bar_height": 24.0
+     }
+    ],
+    "corridors": [
+     {
+      "path": [
+       [
+        106.845,
+        -6.21
+       ],
+       [
+        107.61,
+        -6.92
+       ]
+      ],
+      "width": 3.8,
+      "speed": 22.0,
+      "spacing": 14.0,
+      "freeze": 1.15,
+      "cross": 9.0
+     },
+     {
+      "path": [
+       [
+        106.845,
+        -6.21
+       ],
+       [
+        108.55,
+        -6.72
+       ],
+       [
+        110.42,
+        -6.97
+       ]
+      ],
+      "width": 3.8,
+      "speed": 24.0,
+      "spacing": 15.0,
+      "freeze": 1.75,
+      "cross": 9.5
+     },
+     {
+      "path": [
+       [
+        110.42,
+        -6.97
+       ],
+       [
+        110.365,
+        -7.797
+       ]
+      ],
+      "width": 3.4,
+      "speed": 20.0,
+      "spacing": 14.0,
+      "freeze": 2.45,
+      "cross": 8.5
+     },
+     {
+      "path": [
+       [
+        110.42,
+        -6.97
+       ],
+       [
+        111.55,
+        -7.08
+       ],
+       [
+        112.75,
+        -7.26
+       ]
+      ],
+      "width": 3.8,
+      "speed": 24.0,
+      "spacing": 15.0,
+      "freeze": 2.85,
+      "cross": 9.5
+     }
+    ],
+    "crisis_look": [
+     0.8,
+     4.2
+    ],
+    "sun_day": 2.0,
+    "sun_crisis": 1.45,
+    "world_day": 1.2,
+    "world_crisis": 0.92,
+    "colors": {
+     "gold": "#EDB93A",
+     "sun_crisis": "#DDE3E6",
+     "world_crisis": "#B4C2C4"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "guncangan_minyak": {
+    "module": "ev_guncangan_minyak",
+    "level": "Z2",
+    "duration": 5.8,
+    "veil": 0.14,
+    "label_km": 11.0,
+    "px_km": 0.68,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -9.5,
+       -5.0
+      ],
+      "lon": [
+       105.5,
+       114.2
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 109.75,
+      "lat": -6.85,
+      "width_km": 620,
+      "tilt": 37
+     },
+     "to": {
+      "lon": 109.9,
+      "lat": -6.92,
+      "width_km": 580,
+      "tilt": 39
+     }
+    },
+    "icon": 7.4,
+    "tank_size": 3.4,
+    "tanker_size": 3.8,
+    "spike_size": 3.0,
+    "spike_offset": [
+     11.5,
+     5.5
+    ],
+    "refineries": [
+     {
+      "at": [
+       106.0,
+       -5.98
+      ],
+      "hit": 0.7,
+      "radius": 26.0,
+      "spike_height": 22.0
+     },
+     {
+      "at": [
+       108.38,
+       -6.36
+      ],
+      "hit": 1.3,
+      "radius": 32.0,
+      "spike_height": 27.0
+     },
+     {
+      "at": [
+       109.02,
+       -7.72
+      ],
+      "hit": 2.05,
+      "radius": 28.0,
+      "spike_height": 24.0
+     },
+     {
+      "at": [
+       112.6,
+       -7.15
+      ],
+      "hit": 2.8,
+      "radius": 30.0,
+      "spike_height": 25.0
+     }
+    ],
+    "pipelines": [
+     {
+      "path": [
+       [
+        106.0,
+        -5.98
+       ],
+       [
+        106.845,
+        -6.21
+       ]
+      ],
+      "width": 3.8,
+      "speed": 22.0,
+      "spacing": 14.0,
+      "cut": 1.05,
+      "cut_at": 0.5,
+      "cross": 8.5
+     },
+     {
+      "path": [
+       [
+        108.38,
+        -6.36
+       ],
+       [
+        107.61,
+        -6.5
+       ],
+       [
+        106.845,
+        -6.21
+       ]
+      ],
+      "width": 3.8,
+      "speed": 24.0,
+      "spacing": 14.0,
+      "cut": 1.65,
+      "cut_at": 0.48,
+      "cross": 9.0
+     },
+     {
+      "path": [
+       [
+        108.38,
+        -6.36
+       ],
+       [
+        109.1,
+        -6.88
+       ],
+       [
+        110.42,
+        -6.97
+       ]
+      ],
+      "width": 3.6,
+      "speed": 22.0,
+      "spacing": 15.0,
+      "cut": 2.35,
+      "cut_at": 0.52,
+      "cross": 9.0
+     },
+     {
+      "path": [
+       [
+        109.02,
+        -7.72
+       ],
+       [
+        110.365,
+        -7.797
+       ],
+       [
+        110.42,
+        -6.97
+       ]
+      ],
+      "width": 3.4,
+      "speed": 20.0,
+      "spacing": 14.0,
+      "cut": 2.6,
+      "cut_at": 0.5,
+      "cross": 8.5
+     },
+     {
+      "path": [
+       [
+        110.42,
+        -6.97
+       ],
+       [
+        111.7,
+        -6.95
+       ],
+       [
+        112.6,
+        -7.15
+       ]
+      ],
+      "width": 3.6,
+      "speed": 22.0,
+      "spacing": 15.0,
+      "cut": 3.1,
+      "cut_at": 0.52,
+      "cross": 9.0
+     }
+    ],
+    "sea_lanes": [
+     {
+      "path": [
+       [
+        105.7,
+        -5.75
+       ],
+       [
+        107.0,
+        -5.72
+       ],
+       [
+        108.55,
+        -5.92
+       ],
+       [
+        110.45,
+        -6.18
+       ],
+       [
+        112.74,
+        -6.95
+       ]
+      ],
+      "width": 3.6,
+      "speed": 28.0,
+      "tankers": 6,
+      "halt": 1.85,
+      "stop_at": 0.52,
+      "queue_gap": 32.0,
+      "cross": 9.5
+     }
+    ],
+    "crisis_look": [
+     0.85,
+     4.2
+    ],
+    "sun_day": 2.0,
+    "sun_crisis": 1.55,
+    "world_day": 1.2,
+    "world_crisis": 0.96,
+    "colors": {
+     "gold": "#EDB93A",
+     "sun_crisis": "#EFE0C2",
+     "world_crisis": "#C9BFA5"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "kecelakaan_reaktor": {
+    "module": "ev_kecelakaan_reaktor",
+    "level": "Z3",
+    "duration": 5.8,
+    "veil": 0.13,
+    "label_km": 4.2,
+    "px_km": 0.32,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -8.3,
+       -5.7
+      ],
+      "lon": [
+       109.4,
+       112.4
+      ]
+     }
+    },
+    "draw": {
+     "trees": true,
+     "farms": true,
+     "buildings": true,
+     "landmarks": "full",
+     "harbours": false,
+     "smoke": false,
+     "networks": true
+    },
+    "camera": {
+     "from": {
+      "lon": 110.78,
+      "lat": -6.68,
+      "width_km": 125,
+      "tilt": 42
+     },
+     "to": {
+      "lon": 110.78,
+      "lat": -6.78,
+      "width_km": 165,
+      "tilt": 40
+     }
+    },
+    "plant": [
+     110.8,
+     -6.6
+    ],
+    "plant_size": 2.4,
+    "icon": 4.2,
+    "accident": 1.0,
+    "flash_time": 0.45,
+    "inner_radius": 20.0,
+    "outer_radius": 48.0,
+    "plume_length": 75.0,
+    "plume_width": 24.0,
+    "plume_height": 22.0,
+    "plume_drift": 16.0,
+    "plume_puffs": 12,
+    "wind": [
+     0.88,
+     -0.46
+    ],
+    "towns": [
+     {
+      "at": [
+       110.67,
+       -6.58
+      ]
+     },
+     {
+      "at": [
+       110.84,
+       -6.81
+      ]
+     },
+     {
+      "at": [
+       111.04,
+       -6.75
+      ]
+     },
+     {
+      "at": [
+       110.42,
+       -6.97
+      ]
+     }
+    ],
+    "evac_routes": [
+     {
+      "path": [
+       [
+        110.76,
+        -6.64
+       ],
+       [
+        110.62,
+        -6.8
+       ],
+       [
+        110.42,
+        -6.97
+       ]
+      ],
+      "width": 1.7,
+      "start": 1.5,
+      "end": 3.6,
+      "speed": 15.0,
+      "spacing": 9.0
+     },
+     {
+      "path": [
+       [
+        110.82,
+        -6.66
+       ],
+       [
+        110.84,
+        -6.95
+       ],
+       [
+        110.82,
+        -7.25
+       ]
+      ],
+      "width": 1.7,
+      "start": 1.75,
+      "end": 3.9,
+      "speed": 15.0,
+      "spacing": 9.0
+     },
+     {
+      "path": [
+       [
+        110.86,
+        -6.62
+       ],
+       [
+        111.06,
+        -6.76
+       ],
+       [
+        111.3,
+        -6.9
+       ]
+      ],
+      "width": 1.6,
+      "start": 1.95,
+      "end": 4.2,
+      "speed": 14.0,
+      "spacing": 9.0
+     }
+    ],
+    "sun_day": 2.0,
+    "sun_haze": 1.5,
+    "world_day": 1.2,
+    "world_haze": 0.94,
+    "colors": {
+     "gold": "#EDB93A",
+     "wall_cool": "#F1ECDD",
+     "sun_haze": "#E4DFCE",
+     "world_haze": "#C5C2B4"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "insiden_ai": {
+    "module": "ev_insiden_ai",
+    "night": true,
+    "level": "Z2",
+    "duration": 5.8,
+    "veil": 0.22,
+    "label_km": 12.0,
+    "px_km": 0.72,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -9.4,
+       -4.8
+      ],
+      "lon": [
+       105.8,
+       114.2
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 109.85,
+      "lat": -7.12,
+      "width_km": 660,
+      "tilt": 35
+     },
+     "to": {
+      "lon": 110.0,
+      "lat": -7.15,
+      "width_km": 620,
+      "tilt": 37
+     }
+    },
+    "lights": {
+     "seed": 3,
+     "district_km": 3.6,
+     "threshold": 0.08,
+     "density": 1.0,
+     "glow_km": 3.2,
+     "glow_gain": 2.6,
+     "glow_alpha": 0.36,
+     "road_width": 0.85,
+     "piece_km": 6.5
+    },
+    "icon": 7.6,
+    "dc_size": 3.5,
+    "cable_width": 2.6,
+    "hubs": [
+     {
+      "name": "Jakarta",
+      "at": [
+       106.845,
+       -6.21
+      ],
+      "hit": 0.85,
+      "radius": 34.0,
+      "height": 22.0
+     },
+     {
+      "name": "Bandung",
+      "at": [
+       107.61,
+       -6.92
+      ],
+      "hit": 1.55,
+      "radius": 28.0,
+      "height": 18.0
+     },
+     {
+      "name": "Semarang",
+      "at": [
+       110.42,
+       -6.97
+      ],
+      "hit": 2.35,
+      "radius": 28.0,
+      "height": 18.0
+     },
+     {
+      "name": "Yogyakarta",
+      "at": [
+       110.365,
+       -7.797
+      ],
+      "hit": 2.85,
+      "radius": 26.0,
+      "height": 16.0
+     },
+     {
+      "name": "Surabaya",
+      "at": [
+       112.75,
+       -7.26
+      ],
+      "hit": 3.45,
+      "radius": 32.0,
+      "height": 20.0
+     }
+    ],
+    "cables": [
+     {
+      "from": "Jakarta",
+      "to": "Bandung",
+      "bend": -7.0
+     },
+     {
+      "from": "Jakarta",
+      "to": "Semarang",
+      "bend": 14.0
+     },
+     {
+      "from": "Bandung",
+      "to": "Yogyakarta",
+      "bend": -10.0
+     },
+     {
+      "from": "Semarang",
+      "to": "Yogyakarta",
+      "bend": 6.0
+     },
+     {
+      "from": "Semarang",
+      "to": "Surabaya",
+      "bend": 10.0
+     },
+     {
+      "from": "Yogyakarta",
+      "to": "Surabaya",
+      "bend": -12.0
+     }
+    ],
+    "colors": {
+     "ai_cyan": "#4FE3E8",
+     "dc_body": "#243B44"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "megaproyek_selesai": {
+    "module": "ev_megaproyek_selesai",
+    "level": "Z3",
+    "duration": 5.8,
+    "veil": 0.11,
+    "label_km": 3.8,
+    "px_km": 0.28,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 3,
+     "terrain_bbox": {
+      "lat": [
+       -8.3,
+       -6.5
+      ],
+      "lon": [
+       111.7,
+       113.8
+      ]
+     }
+    },
+    "draw": {
+     "trees": true,
+     "farms": true,
+     "buildings": true,
+     "landmarks": "full",
+     "harbours": true,
+     "smoke": false,
+     "networks": true
+    },
+    "camera": {
+     "from": {
+      "lon": 112.75,
+      "lat": -7.19,
+      "width_km": 85,
+      "tilt": 45
+     },
+     "to": {
+      "lon": 112.74,
+      "lat": -7.24,
+      "width_km": 125,
+      "tilt": 42
+     }
+    },
+    "site": [
+     112.76,
+     -7.17
+    ],
+    "span_a": [
+     112.73,
+     -7.22
+    ],
+    "span_b": [
+     112.79,
+     -7.12
+    ],
+    "tower_size": 1.6,
+    "deck_height": 3.2,
+    "pylon_height": 9.5,
+    "halo_radius": 24.0,
+    "icon": 3.8,
+    "build_time": [
+     0.1,
+     3.2
+    ],
+    "open_time": [
+     3.15,
+     4.2
+    ],
+    "cities": [
+     {
+      "at": [
+       112.75,
+       -7.26
+      ],
+      "lit": 3.35,
+      "radius": 14.0
+     },
+     {
+      "at": [
+       112.6,
+       -7.16
+      ],
+      "lit": 3.65,
+      "radius": 10.0
+     },
+     {
+      "at": [
+       112.75,
+       -7.03
+      ],
+      "lit": 3.85,
+      "radius": 10.0
+     }
+    ],
+    "corridors": [
+     {
+      "path": [
+       [
+        112.76,
+        -7.17
+       ],
+       [
+        112.75,
+        -7.26
+       ],
+       [
+        112.71,
+        -7.45
+       ]
+      ],
+      "width": 1.8,
+      "start": 2.4,
+      "end": 3.8,
+      "speed": 15.0,
+      "spacing": 9.0
+     },
+     {
+      "path": [
+       [
+        112.76,
+        -7.17
+       ],
+       [
+        112.6,
+        -7.16
+       ],
+       [
+        112.4,
+        -7.14
+       ]
+      ],
+      "width": 1.6,
+      "start": 2.6,
+      "end": 4.0,
+      "speed": 14.0,
+      "spacing": 9.0
+     },
+     {
+      "path": [
+       [
+        112.76,
+        -7.17
+       ],
+       [
+        112.75,
+        -7.03
+       ],
+       [
+        112.95,
+        -7.03
+       ]
+      ],
+      "width": 1.6,
+      "start": 2.75,
+      "end": 4.15,
+      "speed": 14.0,
+      "spacing": 9.0
+     }
+    ],
+    "sun_day": 2.0,
+    "sun_warm": 2.25,
+    "world_day": 1.2,
+    "world_warm": 1.32,
+    "colors": {
+     "gold": "#EDB93A",
+     "stone": "#B7B3A4",
+     "wall_warm": "#F4ECD4",
+     "sun_warm": "#FFE6AE",
+     "world_warm": "#F5E4BA"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "peluncuran_roket": {
+    "module": "ev_peluncuran_roket",
+    "level": "Z2",
+    "duration": 5.8,
+    "veil": 0.12,
+    "label_km": 9.5,
+    "px_km": 0.58,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -9.8,
+       -5.8
+      ],
+      "lon": [
+       106.2,
+       112.5
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 107.95,
+      "lat": -7.65,
+      "width_km": 230,
+      "tilt": 41
+     },
+     "to": {
+      "lon": 108.9,
+      "lat": -7.85,
+      "width_km": 420,
+      "tilt": 33
+     }
+    },
+    "pad": [
+     107.68,
+     -7.64
+    ],
+    "downrange": [
+     110.4,
+     -9.2
+    ],
+    "apogee": 135.0,
+    "pad_size": 3.4,
+    "rocket_size": 4.2,
+    "trail_width": 2.3,
+    "icon": 6.8,
+    "ignite": 0.4,
+    "liftoff": 1.1,
+    "stage_sep": 3.55,
+    "smoke_end": 3.2,
+    "smoke_radius": 24.0,
+    "wind": [
+     0.7,
+     0.45
+    ],
+    "tracking": [
+     {
+      "at": [
+       107.61,
+       -6.92
+      ],
+      "on": 0.5,
+      "radius": 22.0
+     },
+     {
+      "at": [
+       109.02,
+       -7.72
+      ],
+      "on": 2.1,
+      "radius": 24.0
+     },
+     {
+      "at": [
+       110.365,
+       -7.797
+      ],
+      "on": 3.1,
+      "radius": 26.0
+     }
+    ],
+    "sun_day": 2.0,
+    "sun_high": 2.15,
+    "world_day": 1.2,
+    "world_high": 1.15,
+    "colors": {
+     "gold": "#EDB93A",
+     "sun_high": "#FFF6E2",
+     "world_high": "#DCE8DF"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   },
+   "terobosan_teknologi": {
+    "module": "ev_terobosan_teknologi",
+    "level": "Z2",
+    "duration": 5.8,
+    "veil": 0.11,
+    "label_km": 11.0,
+    "px_km": 0.68,
+    "render": {
+     "width": 960,
+     "height": 432,
+     "fps": 30,
+     "samples": 12
+    },
+    "terrain": {
+     "upsample": 2,
+     "terrain_bbox": {
+      "lat": [
+       -9.4,
+       -5.3
+      ],
+      "lon": [
+       106.0,
+       113.8
+      ]
+     }
+    },
+    "camera": {
+     "from": {
+      "lon": 108.55,
+      "lat": -7.05,
+      "width_km": 360,
+      "tilt": 38
+     },
+     "to": {
+      "lon": 109.75,
+      "lat": -7.15,
+      "width_km": 540,
+      "tilt": 36
+     }
+    },
+    "origin": [
+     107.61,
+     -6.92
+    ],
+    "city_seed": 17,
+    "campus_size": 4.2,
+    "campus_radius": 24.0,
+    "block_size": 2.1,
+    "icon": 7.4,
+    "wave_time": [
+     0.45,
+     4.9
+    ],
+    "wave_radius": 610.0,
+    "band_width": 32.0,
+    "cities": [
+     {
+      "at": [
+       106.845,
+       -6.21
+      ],
+      "hit": 1.15,
+      "radius": 28.0,
+      "blocks": 8,
+      "spread": 14.0,
+      "height": 14.0
+     },
+     {
+      "at": [
+       108.55,
+       -6.72
+      ],
+      "hit": 1.35,
+      "radius": 22.0,
+      "blocks": 6,
+      "spread": 10.0,
+      "height": 10.0
+     },
+     {
+      "at": [
+       110.42,
+       -6.97
+      ],
+      "hit": 2.35,
+      "radius": 26.0,
+      "blocks": 7,
+      "spread": 12.0,
+      "height": 12.0
+     },
+     {
+      "at": [
+       110.365,
+       -7.797
+      ],
+      "hit": 2.55,
+      "radius": 24.0,
+      "blocks": 6,
+      "spread": 11.0,
+      "height": 11.0
+     },
+     {
+      "at": [
+       110.82,
+       -7.57
+      ],
+      "hit": 2.95,
+      "radius": 22.0,
+      "blocks": 6,
+      "spread": 10.0,
+      "height": 10.0
+     },
+     {
+      "at": [
+       112.75,
+       -7.26
+      ],
+      "hit": 3.75,
+      "radius": 30.0,
+      "blocks": 8,
+      "spread": 14.0,
+      "height": 14.0
+     }
+    ],
+    "links": [
+     {
+      "from": [
+       107.61,
+       -6.92
+      ],
+      "to": [
+       106.845,
+       -6.21
+      ],
+      "bend": -7.0,
+      "width": 3.2,
+      "start": 0.5,
+      "end": 1.35,
+      "speed": 26.0,
+      "spacing": 14.0
+     },
+     {
+      "from": [
+       107.61,
+       -6.92
+      ],
+      "to": [
+       108.55,
+       -6.72
+      ],
+      "bend": 5.0,
+      "width": 3.0,
+      "start": 0.65,
+      "end": 1.55,
+      "speed": 26.0,
+      "spacing": 14.0
+     },
+     {
+      "from": [
+       108.55,
+       -6.72
+      ],
+      "to": [
+       110.42,
+       -6.97
+      ],
+      "bend": 8.0,
+      "width": 3.0,
+      "start": 1.35,
+      "end": 2.5,
+      "speed": 28.0,
+      "spacing": 14.0
+     },
+     {
+      "from": [
+       107.61,
+       -6.92
+      ],
+      "to": [
+       110.365,
+       -7.797
+      ],
+      "bend": -12.0,
+      "width": 3.0,
+      "start": 1.0,
+      "end": 2.7,
+      "speed": 28.0,
+      "spacing": 14.0
+     },
+     {
+      "from": [
+       110.42,
+       -6.97
+      ],
+      "to": [
+       110.82,
+       -7.57
+      ],
+      "bend": 4.0,
+      "width": 2.8,
+      "start": 2.35,
+      "end": 3.15,
+      "speed": 24.0,
+      "spacing": 13.0
+     },
+     {
+      "from": [
+       110.42,
+       -6.97
+      ],
+      "to": [
+       112.75,
+       -7.26
+      ],
+      "bend": 10.0,
+      "width": 3.2,
+      "start": 2.45,
+      "end": 3.9,
+      "speed": 30.0,
+      "spacing": 15.0
+     },
+     {
+      "from": [
+       110.82,
+       -7.57
+      ],
+      "to": [
+       112.75,
+       -7.26
+      ],
+      "bend": -7.0,
+      "width": 2.8,
+      "start": 2.95,
+      "end": 4.05,
+      "speed": 28.0,
+      "spacing": 14.0
+     }
+    ],
+    "sun_day": 2.0,
+    "sun_bright": 2.22,
+    "world_day": 1.2,
+    "world_bright": 1.32,
+    "colors": {
+     "tech_cyan": "#3ED6D0",
+     "gold": "#EDB93A",
+     "wall_cool": "#F1ECDD",
+     "sun_bright": "#FFF9E8",
+     "world_bright": "#F5EFD8"
+    },
+    "keys": [
+     0.05,
+     0.24,
+     0.42,
+     0.6,
+     0.78,
+     0.96
+    ]
+   }
+  },
+  "night": {
+   "palette": {
+    "land": [
+     [
+      0,
+      "#2F5148"
+     ],
+     [
+      300,
+      "#365B4C"
+     ],
+     [
+      1200,
+      "#40695A"
+     ],
+     [
+      3200,
+      "#567F72"
+     ]
+    ],
+    "forest": "#1F4034",
+    "field": "#2C4A3C",
+    "ink": "#5E9486",
+    "ink_blue": "#2F7F8E",
+    "paper": "#7FA298",
+    "urban": "#38463F",
+    "sea": [
+     [
+      0,
+      "#143645"
+     ],
+     [
+      200,
+      "#10303F"
+     ],
+     [
+      2000,
+      "#0C2535"
+     ],
+     [
+      6500,
+      "#0A1D2C"
+     ]
+    ],
+    "tint": "#4F675C",
+    "outline": "#0F2220"
+   },
+   "look": {
+    "sun": {
+     "az": 120,
+     "alt": 30,
+     "energy": 1.7,
+     "color": "#9DB8E4"
+    },
+    "world": {
+     "color": "#16305A",
+     "strength": 0.95
+    },
+    "exposure": -0.1
+   },
+   "colors": {
+    "veil": "#0A1A2C",
+    "ink": "#0E201E"
+   },
+   "label": "#C8E0D2",
+   "dim": 0.5
+  }
+ }
+}

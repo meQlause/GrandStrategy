@@ -1,0 +1,1479 @@
+{
+  "linkCities": 10,
+  "linkMinLength": 1.0,
+  "anim": {
+    "rotorSpin": 140,
+    "propSnapKit": 0.06,
+    "coastReach": 6,
+    "coastInset": 0.1,
+    "waterLift": 0.004,
+    "bridgeLift": 0.02,
+    "sampleStep": 0.15,
+    "bridgeMax": 3.0,
+    "endGrace": 0.8,
+    "refreshMove": 0.35,
+    "placeTries": 10
+  },
+  "profiles": [
+    {
+      "name": "desktop",
+      "maxSegments": 2600,
+      "maxMovers": 260,
+      "maxSites": 140,
+      "maxPlumes": 60,
+      "maxTriangles": 1200000,
+      "radiusScale": 1.0
+    },
+    {
+      "name": "mobile",
+      "maxSegments": 900,
+      "maxMovers": 90,
+      "maxSites": 60,
+      "maxPlumes": 20,
+      "maxTriangles": 300000,
+      "radiusScale": 0.7
+    }
+  ],
+  "levels": [
+    {
+      "maxZoom": 0.07,
+      "scale": 0.45,
+      "radius": 3.6,
+      "moverScale": 5.0,
+      "plumeScale": 1.0
+    },
+    {
+      "maxZoom": 0.2,
+      "scale": 1.0,
+      "radius": 12.0,
+      "moverScale": 3.0,
+      "plumeScale": 1.0
+    },
+    {
+      "maxZoom": 0.5,
+      "scale": 2.2,
+      "radius": 34.0,
+      "moverScale": 2.0,
+      "plumeScale": 1.0
+    }
+  ],
+  "plumes": [
+    {
+      "id": "smoke",
+      "r": 0.62,
+      "g": 0.62,
+      "b": 0.6,
+      "rise": 0.35,
+      "size": 0.022,
+      "life": 8,
+      "puffs": 6,
+      "spread": 0.03
+    },
+    {
+      "id": "steam",
+      "r": 0.95,
+      "g": 0.95,
+      "b": 0.97,
+      "rise": 0.3,
+      "size": 0.03,
+      "life": 7,
+      "puffs": 6,
+      "spread": 0.025
+    },
+    {
+      "id": "fire",
+      "r": 1.0,
+      "g": 0.42,
+      "b": 0.08,
+      "rise": 0.1,
+      "size": 0.025,
+      "life": 1.6,
+      "puffs": 5,
+      "spread": 0.04
+    },
+    {
+      "id": "war_smoke",
+      "r": 0.16,
+      "g": 0.15,
+      "b": 0.15,
+      "rise": 0.7,
+      "size": 0.04,
+      "life": 7,
+      "puffs": 7,
+      "spread": 0.05
+    }
+  ],
+  "futureStyle": [
+    {
+      "source": "tier",
+      "key": "kecerdasan_buatan",
+      "min": 4
+    },
+    {
+      "source": "year",
+      "key": "",
+      "min": 2100
+    }
+  ],
+  "networks": [
+    {
+      "id": "road",
+      "group": "road",
+      "rank": 1,
+      "model": "net_road",
+      "bridgeModel": "net_bridge",
+      "lateral": 0.0,
+      "widthBoost": 6.0,
+      "segmentLength": 0.1,
+      "requires": [
+        {
+          "source": "stock",
+          "key": "infrastruktur",
+          "min": 3
+        }
+      ],
+      "links": {
+        "source": "stock",
+        "key": "infrastruktur",
+        "full": 3000,
+        "low": 1,
+        "high": 10,
+        "isLog": true
+      },
+      "vehicles": [
+        {
+          "model": "veh_car",
+          "speed": 0.25,
+          "perLength": 0.12,
+          "scale": 5.0,
+          "lateral": 0.012,
+          "requires": []
+        },
+        {
+          "model": "veh_truck",
+          "speed": 0.18,
+          "perLength": 0.05,
+          "scale": 4.0,
+          "lateral": 0.012,
+          "requires": []
+        },
+        {
+          "model": "veh_bus",
+          "speed": 0.18,
+          "perLength": 0.02,
+          "scale": 4.0,
+          "lateral": 0.012,
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "highway",
+      "group": "road",
+      "rank": 2,
+      "model": "net_highway",
+      "bridgeModel": "net_bridge",
+      "lateral": 0.0,
+      "widthBoost": 4.0,
+      "segmentLength": 0.1,
+      "requires": [
+        {
+          "source": "tier",
+          "key": "transportasi",
+          "min": 1
+        },
+        {
+          "source": "stock",
+          "key": "infrastruktur",
+          "min": 100
+        }
+      ],
+      "links": {
+        "source": "stock",
+        "key": "infrastruktur",
+        "full": 5000,
+        "low": 0,
+        "high": 6,
+        "isLog": true
+      },
+      "vehicles": [
+        {
+          "model": "veh_car",
+          "speed": 0.45,
+          "perLength": 0.18,
+          "scale": 5.0,
+          "lateral": 0.02,
+          "requires": []
+        },
+        {
+          "model": "veh_truck",
+          "speed": 0.32,
+          "perLength": 0.08,
+          "scale": 4.0,
+          "lateral": 0.02,
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "rail",
+      "group": "rail",
+      "rank": 1,
+      "model": "net_rail",
+      "bridgeModel": "",
+      "lateral": 0.07,
+      "widthBoost": 3.0,
+      "segmentLength": 0.1,
+      "requires": [
+        {
+          "source": "tier",
+          "key": "kereta_api",
+          "min": 1
+        }
+      ],
+      "links": {
+        "source": "stock",
+        "key": "infrastruktur",
+        "full": 3000,
+        "low": 1,
+        "high": 10,
+        "isLog": true
+      },
+      "vehicles": [
+        {
+          "model": "train_freight",
+          "speed": 0.4,
+          "perLength": 0.02,
+          "scale": 1.5,
+          "lateral": 0.0,
+          "requires": []
+        },
+        {
+          "model": "train_electric",
+          "speed": 0.6,
+          "perLength": 0.02,
+          "scale": 1.5,
+          "lateral": 0.0,
+          "requires": [
+            {
+              "source": "tier",
+              "key": "kereta_api",
+              "min": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rail_highspeed",
+      "group": "rail",
+      "rank": 2,
+      "model": "net_rail_highspeed",
+      "bridgeModel": "",
+      "lateral": 0.07,
+      "widthBoost": 2.0,
+      "segmentLength": 0.1,
+      "requires": [
+        {
+          "source": "tier",
+          "key": "kereta_api",
+          "min": 3
+        }
+      ],
+      "links": {
+        "source": "stock",
+        "key": "infrastruktur",
+        "full": 5000,
+        "low": 0,
+        "high": 5,
+        "isLog": true
+      },
+      "vehicles": [
+        {
+          "model": "train_highspeed",
+          "speed": 1.1,
+          "perLength": 0.02,
+          "scale": 1.5,
+          "lateral": 0.0,
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "maglev",
+      "group": "rail",
+      "rank": 3,
+      "model": "net_maglev",
+      "bridgeModel": "",
+      "lateral": 0.07,
+      "widthBoost": 2.0,
+      "segmentLength": 0.1,
+      "requires": [
+        {
+          "source": "tier",
+          "key": "kereta_api",
+          "min": 4
+        }
+      ],
+      "links": {
+        "source": "stock",
+        "key": "infrastruktur",
+        "full": 8000,
+        "low": 0,
+        "high": 4,
+        "isLog": true
+      },
+      "vehicles": [
+        {
+          "model": "train_maglev",
+          "speed": 2.0,
+          "perLength": 0.02,
+          "scale": 1.5,
+          "lateral": 0.0,
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "vactrain",
+      "group": "rail",
+      "rank": 4,
+      "model": "net_vactrain",
+      "bridgeModel": "",
+      "lateral": 0.07,
+      "widthBoost": 1.5,
+      "segmentLength": 0.1,
+      "requires": [
+        {
+          "source": "tier",
+          "key": "kereta_api",
+          "min": 5
+        }
+      ],
+      "links": {
+        "source": "stock",
+        "key": "infrastruktur",
+        "full": 8000,
+        "low": 0,
+        "high": 3,
+        "isLog": true
+      },
+      "vehicles": [
+        {
+          "model": "pod_vactrain",
+          "speed": 3.5,
+          "perLength": 0.04,
+          "scale": 3.0,
+          "lateral": 0.0,
+          "requires": []
+        }
+      ]
+    },
+    {
+      "id": "hvdc",
+      "group": "power",
+      "rank": 1,
+      "model": "net_hvdc",
+      "bridgeModel": "",
+      "lateral": -0.08,
+      "widthBoost": 2.0,
+      "segmentLength": 0.1,
+      "requires": [
+        {
+          "source": "tier",
+          "key": "reaktor",
+          "min": 2
+        }
+      ],
+      "links": {
+        "source": "capacity",
+        "key": "pembangkit",
+        "full": 500,
+        "low": 0,
+        "high": 4,
+        "isLog": true
+      },
+      "vehicles": []
+    }
+  ],
+  "sites": [
+    {
+      "id": "port_container",
+      "kind": "coast",
+      "model": "hub_port_container",
+      "requires": [
+        {
+          "source": "stock",
+          "key": "infrastruktur",
+          "min": 3
+        },
+        {
+          "source": "trade",
+          "key": "",
+          "min": 20
+        }
+      ],
+      "amount": {
+        "source": "trade",
+        "key": "",
+        "full": 1000,
+        "low": 0,
+        "high": 2,
+        "isLog": true
+      },
+      "role": "port",
+      "minCityTier": 2,
+      "footprint": 0.18,
+      "decal": 0.24,
+      "sizeLow": 0.7,
+      "sizeHigh": 1.0,
+      "crane": {
+        "model": "part_gantry_crane",
+        "count": 2,
+        "span": 0.2,
+        "offsetZ": 0.085,
+        "speed": 0.04
+      }
+    },
+    {
+      "id": "port_oil",
+      "kind": "coast",
+      "model": "hub_port_oil",
+      "requires": [
+        {
+          "source": "stock",
+          "key": "energi",
+          "min": 200
+        }
+      ],
+      "amount": {
+        "source": "stock",
+        "key": "energi",
+        "full": 8000,
+        "low": 0,
+        "high": 1,
+        "isLog": true
+      },
+      "role": "port",
+      "minCityTier": 2,
+      "footprint": 0.1,
+      "decal": 0.14
+    },
+    {
+      "id": "harbour_fishing",
+      "kind": "coast",
+      "model": "hub_harbour_fishing",
+      "requires": [
+        {
+          "source": "stock",
+          "key": "pangan",
+          "min": 20
+        }
+      ],
+      "amount": {
+        "source": "stock",
+        "key": "pangan",
+        "full": 1000,
+        "low": 0,
+        "high": 1,
+        "isLog": true
+      },
+      "role": "port",
+      "minCityTier": 1,
+      "footprint": 0.03,
+      "decal": 0.05
+    },
+    {
+      "id": "airport_hub",
+      "kind": "land",
+      "model": "hub_airport_hub",
+      "requires": [
+        {
+          "source": "stock",
+          "key": "pesawat",
+          "min": 2
+        }
+      ],
+      "amount": {
+        "source": "stock",
+        "key": "pesawat",
+        "full": 100,
+        "low": 1,
+        "high": 1,
+        "isLog": true
+      },
+      "role": "airport",
+      "minCityTier": 3,
+      "ringMin": 1.4,
+      "ringMax": 2.4,
+      "footprint": 0.17,
+      "decal": 0.22
+    },
+    {
+      "id": "airport_regional",
+      "kind": "land",
+      "model": "hub_airport_regional",
+      "requires": [
+        {
+          "source": "stock",
+          "key": "pesawat",
+          "min": 1.5
+        }
+      ],
+      "amount": {
+        "source": "stock",
+        "key": "pesawat",
+        "full": 100,
+        "low": 1,
+        "high": 1,
+        "isLog": true
+      },
+      "role": "airport",
+      "minCityTier": 2,
+      "ringMin": 1.4,
+      "ringMax": 2.4,
+      "footprint": 0.11,
+      "decal": 0.15
+    },
+    {
+      "id": "coal",
+      "kind": "land",
+      "model": "energy_coal",
+      "requires": [
+        {
+          "source": "capacity",
+          "key": "pembangkit",
+          "min": 15
+        },
+        {
+          "source": "tier",
+          "key": "reaktor",
+          "max": 2
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pembangkit",
+        "full": 800,
+        "low": 0,
+        "high": 2,
+        "isLog": true
+      },
+      "minCityTier": 2,
+      "ringMin": 1.3,
+      "ringMax": 2.2,
+      "footprint": 0.08,
+      "decal": 0.11,
+      "plume": "smoke",
+      "chimneyTop": 0.8
+    },
+    {
+      "id": "gas",
+      "kind": "land",
+      "model": "energy_gas",
+      "requires": [
+        {
+          "source": "capacity",
+          "key": "pembangkit",
+          "min": 25
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pembangkit",
+        "full": 800,
+        "low": 0,
+        "high": 1,
+        "isLog": true
+      },
+      "minCityTier": 2,
+      "ringMin": 1.3,
+      "ringMax": 2.2,
+      "footprint": 0.05,
+      "decal": 0.07,
+      "plume": "smoke",
+      "chimneyTop": 0.8
+    },
+    {
+      "id": "nuclear",
+      "kind": "land",
+      "model": "energy_nuclear",
+      "requires": [
+        {
+          "source": "tier",
+          "key": "reaktor",
+          "min": 1
+        },
+        {
+          "source": "capacity",
+          "key": "pembangkit",
+          "min": 40
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pembangkit",
+        "full": 800,
+        "low": 0,
+        "high": 1,
+        "isLog": true
+      },
+      "minCityTier": 2,
+      "ringMin": 1.6,
+      "ringMax": 2.6,
+      "footprint": 0.09,
+      "decal": 0.12,
+      "plume": "steam",
+      "chimneyTop": 0.8
+    },
+    {
+      "id": "fusion",
+      "kind": "land",
+      "model": "energy_fusion",
+      "requires": [
+        {
+          "source": "tier",
+          "key": "reaktor",
+          "min": 3
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pembangkit",
+        "full": 800,
+        "low": 0,
+        "high": 1,
+        "isLog": true
+      },
+      "minCityTier": 2,
+      "ringMin": 1.6,
+      "ringMax": 2.6,
+      "footprint": 0.07,
+      "decal": 0.1
+    },
+    {
+      "id": "dam",
+      "kind": "land",
+      "model": "energy_dam",
+      "requires": [
+        {
+          "source": "capacity",
+          "key": "pembangkit",
+          "min": 30
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pembangkit",
+        "full": 800,
+        "low": 0,
+        "high": 1,
+        "isLog": true
+      },
+      "minCityTier": 1,
+      "ringMin": 1.6,
+      "ringMax": 3.0,
+      "footprint": 0.09,
+      "decal": 0.0,
+      "minHeight": 0.06
+    },
+    {
+      "id": "solar",
+      "kind": "land",
+      "model": "energy_solar",
+      "requires": [
+        {
+          "source": "tier",
+          "key": "reaktor",
+          "min": 2
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pembangkit",
+        "full": 800,
+        "low": 0,
+        "high": 2,
+        "isLog": true
+      },
+      "minCityTier": 1,
+      "ringMin": 1.2,
+      "ringMax": 2.4,
+      "footprint": 0.07,
+      "decal": 0.0
+    },
+    {
+      "id": "geothermal",
+      "kind": "land",
+      "model": "energy_geothermal",
+      "requires": [
+        {
+          "source": "tier",
+          "key": "reaktor",
+          "min": 2
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pembangkit",
+        "full": 800,
+        "low": 0,
+        "high": 1,
+        "isLog": true
+      },
+      "minCityTier": 1,
+      "ringMin": 1.6,
+      "ringMax": 3.0,
+      "footprint": 0.04,
+      "decal": 0.06,
+      "minHeight": 0.05,
+      "plume": "steam",
+      "chimneyTop": 0.7
+    },
+    {
+      "id": "wind_land",
+      "kind": "land",
+      "model": "part_wind_tower",
+      "requires": [
+        {
+          "source": "tier",
+          "key": "reaktor",
+          "min": 1
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pembangkit",
+        "full": 800,
+        "low": 0,
+        "high": 2,
+        "isLog": true
+      },
+      "rotor": "part_wind_rotor",
+      "cluster": 6,
+      "minCityTier": 1,
+      "ringMin": 1.8,
+      "ringMax": 3.2,
+      "footprint": 0.1,
+      "scale": 1.6
+    },
+    {
+      "id": "wind_sea",
+      "kind": "sea",
+      "model": "part_wind_tower",
+      "requires": [
+        {
+          "source": "tier",
+          "key": "reaktor",
+          "min": 2
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pembangkit",
+        "full": 800,
+        "low": 0,
+        "high": 2,
+        "isLog": true
+      },
+      "rotor": "part_wind_rotor",
+      "cluster": 6,
+      "minCityTier": 2,
+      "ringMin": 0.8,
+      "ringMax": 1.8,
+      "footprint": 0.1,
+      "scale": 1.6
+    },
+    {
+      "id": "factory",
+      "kind": "land",
+      "model": "ind_factory",
+      "requires": [
+        {
+          "source": "capacity",
+          "key": "pabrik",
+          "min": 20
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pabrik",
+        "full": 1000,
+        "low": 0,
+        "high": 3,
+        "isLog": true
+      },
+      "minCityTier": 2,
+      "ringMin": 1.1,
+      "ringMax": 2.0,
+      "footprint": 0.05,
+      "decal": 0.08,
+      "plume": "smoke",
+      "chimneyTop": 0.85
+    },
+    {
+      "id": "chip_fab",
+      "kind": "land",
+      "model": "ind_chip_fab",
+      "requires": [
+        {
+          "source": "capacity",
+          "key": "pabrik_cip",
+          "min": 1
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pabrik_cip",
+        "full": 30,
+        "low": 0,
+        "high": 1,
+        "isLog": true
+      },
+      "minCityTier": 3,
+      "ringMin": 1.1,
+      "ringMax": 2.0,
+      "footprint": 0.06,
+      "decal": 0.09
+    },
+    {
+      "id": "refinery",
+      "kind": "land",
+      "model": "ind_refinery",
+      "requires": [
+        {
+          "source": "capacity",
+          "key": "tambang",
+          "min": 30
+        },
+        {
+          "source": "stock",
+          "key": "energi",
+          "min": 300
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "tambang",
+        "full": 800,
+        "low": 0,
+        "high": 1,
+        "isLog": true
+      },
+      "minCityTier": 2,
+      "ringMin": 1.4,
+      "ringMax": 2.4,
+      "footprint": 0.08,
+      "decal": 0.11,
+      "plume": "smoke",
+      "chimneyTop": 0.85
+    },
+    {
+      "id": "steel",
+      "kind": "land",
+      "model": "ind_steel_mill",
+      "requires": [
+        {
+          "source": "capacity",
+          "key": "pabrik",
+          "min": 80
+        },
+        {
+          "source": "capacity",
+          "key": "tambang",
+          "min": 30
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pabrik",
+        "full": 1000,
+        "low": 0,
+        "high": 1,
+        "isLog": true
+      },
+      "minCityTier": 2,
+      "ringMin": 1.4,
+      "ringMax": 2.4,
+      "footprint": 0.08,
+      "decal": 0.11,
+      "plume": "smoke",
+      "chimneyTop": 0.85
+    },
+    {
+      "id": "open_pit",
+      "kind": "land",
+      "model": "ind_open_pit",
+      "requires": [
+        {
+          "source": "capacity",
+          "key": "tambang",
+          "min": 40
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "tambang",
+        "full": 800,
+        "low": 0,
+        "high": 2,
+        "isLog": true
+      },
+      "minCityTier": 1,
+      "ringMin": 2.0,
+      "ringMax": 3.6,
+      "footprint": 0.085,
+      "decal": 0.0
+    },
+    {
+      "id": "mine_shaft",
+      "kind": "land",
+      "model": "ind_mine_shaft",
+      "requires": [
+        {
+          "source": "capacity",
+          "key": "tambang",
+          "min": 15
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "tambang",
+        "full": 800,
+        "low": 0,
+        "high": 2,
+        "isLog": true
+      },
+      "minCityTier": 1,
+      "ringMin": 1.6,
+      "ringMax": 3.0,
+      "footprint": 0.035,
+      "decal": 0.05
+    },
+    {
+      "id": "paddy",
+      "kind": "cropland",
+      "model": "rural_paddy",
+      "requires": [
+        {
+          "source": "capacity",
+          "key": "pertanian",
+          "min": 10
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pertanian",
+        "full": 1000,
+        "low": 0,
+        "high": 4,
+        "isLog": true
+      },
+      "minCityTier": 1,
+      "ringMin": 1.2,
+      "ringMax": 3.0,
+      "footprint": 0.06,
+      "cropMin": 0.2,
+      "zoneMax": 0.25
+    },
+    {
+      "id": "paddy_terraced",
+      "kind": "cropland",
+      "model": "rural_paddy_terraced",
+      "requires": [
+        {
+          "source": "capacity",
+          "key": "pertanian",
+          "min": 10
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pertanian",
+        "full": 1000,
+        "low": 0,
+        "high": 2,
+        "isLog": true
+      },
+      "minCityTier": 1,
+      "ringMin": 1.2,
+      "ringMax": 3.0,
+      "footprint": 0.06,
+      "cropMin": 0.2,
+      "zoneMax": 0.25,
+      "minHeight": 0.04
+    },
+    {
+      "id": "farmland",
+      "kind": "cropland",
+      "model": "rural_farmland",
+      "requires": [
+        {
+          "source": "capacity",
+          "key": "pertanian",
+          "min": 10
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pertanian",
+        "full": 1000,
+        "low": 0,
+        "high": 4,
+        "isLog": true
+      },
+      "minCityTier": 1,
+      "ringMin": 1.2,
+      "ringMax": 3.2,
+      "footprint": 0.08,
+      "cropMin": 0.2,
+      "zoneMin": 0.25,
+      "zoneMax": 0.75
+    },
+    {
+      "id": "farmland_large",
+      "kind": "cropland",
+      "model": "rural_farmland_large",
+      "requires": [
+        {
+          "source": "capacity",
+          "key": "pertanian",
+          "min": 10
+        },
+        {
+          "source": "tier",
+          "key": "pertanian",
+          "min": 2
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pertanian",
+        "full": 1000,
+        "low": 0,
+        "high": 3,
+        "isLog": true
+      },
+      "minCityTier": 1,
+      "ringMin": 1.4,
+      "ringMax": 3.4,
+      "footprint": 0.1,
+      "cropMin": 0.2,
+      "zoneMin": 0.75
+    },
+    {
+      "id": "greenhouses",
+      "kind": "cropland",
+      "model": "rural_greenhouses",
+      "requires": [
+        {
+          "source": "tier",
+          "key": "pertanian",
+          "min": 3
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pertanian",
+        "full": 1000,
+        "low": 0,
+        "high": 2,
+        "isLog": true
+      },
+      "minCityTier": 1,
+      "ringMin": 1.1,
+      "ringMax": 2.6,
+      "footprint": 0.06,
+      "cropMin": 0.15
+    },
+    {
+      "id": "vertical_farm",
+      "kind": "land",
+      "model": "rural_vertical_farm",
+      "requires": [
+        {
+          "source": "tier",
+          "key": "pertanian",
+          "min": 4
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pertanian",
+        "full": 1000,
+        "low": 0,
+        "high": 2,
+        "isLog": true
+      },
+      "minCityTier": 2,
+      "ringMin": 1.0,
+      "ringMax": 1.8,
+      "footprint": 0.01,
+      "decal": 0.02,
+      "scale": 2.0
+    },
+    {
+      "id": "aquaculture",
+      "kind": "coast",
+      "model": "rural_aquaculture",
+      "requires": [
+        {
+          "source": "tier",
+          "key": "pertanian",
+          "min": 2
+        }
+      ],
+      "amount": {
+        "source": "capacity",
+        "key": "pertanian",
+        "full": 1000,
+        "low": 0,
+        "high": 1,
+        "isLog": true
+      },
+      "minCityTier": 1,
+      "footprint": 0.05
+    },
+    {
+      "id": "village",
+      "kind": "cropland",
+      "model": "rural_village_{style}",
+      "requires": [
+        {
+          "source": "stock",
+          "key": "pekerja",
+          "min": 20
+        }
+      ],
+      "amount": {
+        "source": "stock",
+        "key": "pekerja",
+        "full": 5000,
+        "low": 1,
+        "high": 4,
+        "isLog": true
+      },
+      "minCityTier": 1,
+      "ringMin": 1.0,
+      "ringMax": 2.0,
+      "footprint": 0.065,
+      "decal": 0.09,
+      "cropMin": 0.05,
+      "scale": 0.8
+    },
+    {
+      "id": "army_base",
+      "kind": "land",
+      "model": "mil_army_base",
+      "requires": [
+        {
+          "source": "stock",
+          "key": "pasukan",
+          "min": 3
+        }
+      ],
+      "amount": {
+        "source": "stock",
+        "key": "pasukan",
+        "full": 300,
+        "low": 0,
+        "high": 2,
+        "isLog": true
+      },
+      "minCityTier": 2,
+      "ringMin": 1.5,
+      "ringMax": 2.6,
+      "footprint": 0.06,
+      "decal": 0.09,
+      "units": [
+        {
+          "model": "mil_tank",
+          "speed": 0.15,
+          "perLength": 0.0,
+          "scale": 6.0,
+          "lateral": 0.0,
+          "requires": [
+            {
+              "source": "war",
+              "key": "",
+              "min": 1
+            }
+          ],
+          "count": 2
+        },
+        {
+          "model": "mil_artillery",
+          "speed": 0.12,
+          "perLength": 0.0,
+          "scale": 6.0,
+          "lateral": 0.0,
+          "requires": [
+            {
+              "source": "war",
+              "key": "",
+              "min": 1
+            }
+          ],
+          "count": 1
+        },
+        {
+          "model": "mil_infantry",
+          "speed": 0.08,
+          "perLength": 0.0,
+          "scale": 6.0,
+          "lateral": 0.0,
+          "requires": [
+            {
+              "source": "war",
+              "key": "",
+              "min": 1
+            }
+          ],
+          "count": 3
+        }
+      ]
+    },
+    {
+      "id": "air_base",
+      "kind": "land",
+      "model": "mil_air_base",
+      "requires": [
+        {
+          "source": "stock",
+          "key": "pesawat",
+          "min": 3
+        }
+      ],
+      "amount": {
+        "source": "stock",
+        "key": "pesawat",
+        "full": 100,
+        "low": 0,
+        "high": 1,
+        "isLog": true
+      },
+      "minCityTier": 2,
+      "ringMin": 1.8,
+      "ringMax": 3.0,
+      "footprint": 0.14,
+      "decal": 0.18,
+      "units": [
+        {
+          "model": "mil_drone_swarm",
+          "speed": 0.3,
+          "perLength": 0.0,
+          "scale": 2.0,
+          "lateral": 0.0,
+          "requires": [
+            {
+              "source": "tier",
+              "key": "kecerdasan_buatan",
+              "min": 2
+            }
+          ],
+          "count": 1,
+          "altitude": 0.12
+        }
+      ]
+    },
+    {
+      "id": "naval_base",
+      "kind": "coast",
+      "model": "mil_naval_base",
+      "requires": [
+        {
+          "source": "stock",
+          "key": "armada",
+          "min": 2
+        }
+      ],
+      "amount": {
+        "source": "stock",
+        "key": "armada",
+        "full": 50,
+        "low": 0,
+        "high": 1,
+        "isLog": true
+      },
+      "minCityTier": 2,
+      "footprint": 0.1,
+      "decal": 0.13
+    },
+    {
+      "id": "silo",
+      "kind": "land",
+      "model": "mil_silo",
+      "requires": [
+        {
+          "source": "stock",
+          "key": "hulu_ledak",
+          "min": 1
+        }
+      ],
+      "amount": {
+        "source": "stock",
+        "key": "hulu_ledak",
+        "full": 40,
+        "low": 0,
+        "high": 1,
+        "isLog": true
+      },
+      "minCityTier": 1,
+      "ringMin": 2.0,
+      "ringMax": 3.4,
+      "footprint": 0.02,
+      "decal": 0.03,
+      "scale": 1.5
+    },
+    {
+      "id": "sam",
+      "kind": "land",
+      "model": "mil_sam",
+      "requires": [
+        {
+          "source": "stock",
+          "key": "pertahanan_udara",
+          "min": 5
+        }
+      ],
+      "amount": {
+        "source": "stock",
+        "key": "pertahanan_udara",
+        "full": 100,
+        "low": 0,
+        "high": 2,
+        "isLog": true
+      },
+      "minCityTier": 2,
+      "ringMin": 0.9,
+      "ringMax": 1.5,
+      "footprint": 0.005,
+      "scale": 5.0
+    },
+    {
+      "id": "radar",
+      "kind": "land",
+      "model": "mil_radar",
+      "requires": [
+        {
+          "source": "stock",
+          "key": "pertahanan_udara",
+          "min": 5
+        }
+      ],
+      "amount": {
+        "source": "stock",
+        "key": "pertahanan_udara",
+        "full": 100,
+        "low": 0,
+        "high": 1,
+        "isLog": true
+      },
+      "minCityTier": 2,
+      "ringMin": 0.9,
+      "ringMax": 1.5,
+      "footprint": 0.005,
+      "scale": 5.0
+    }
+  ],
+  "war": [
+    {
+      "id": "war_fire",
+      "kind": "land",
+      "model": "",
+      "requires": [
+        {
+          "source": "war",
+          "key": "",
+          "min": 1
+        }
+      ],
+      "amount": {
+        "source": "stock",
+        "key": "pasukan",
+        "full": 200,
+        "low": 1,
+        "high": 3,
+        "isLog": true
+      },
+      "plume": "fire",
+      "ringMin": 0.1,
+      "ringMax": 0.7,
+      "footprint": 0.01
+    },
+    {
+      "id": "war_smoke",
+      "kind": "land",
+      "model": "",
+      "requires": [
+        {
+          "source": "war",
+          "key": "",
+          "min": 1
+        }
+      ],
+      "amount": {
+        "source": "stock",
+        "key": "pasukan",
+        "full": 200,
+        "low": 1,
+        "high": 3,
+        "isLog": true
+      },
+      "plume": "war_smoke",
+      "ringMin": 0.1,
+      "ringMax": 0.7,
+      "footprint": 0.01
+    }
+  ],
+  "air": {
+    "altitude": 0.35,
+    "speed": 0.9,
+    "perCity": 1,
+    "range": 6,
+    "scale": 2.0,
+    "traffic": {
+      "source": "stock",
+      "key": "pesawat",
+      "full": 100,
+      "low": 0,
+      "high": 1,
+      "isLog": true
+    },
+    "models": [
+      "plane_narrow",
+      "plane_wide",
+      "plane_turboprop",
+      "plane_supersonic"
+    ],
+    "requires": [
+      {
+        "source": "stock",
+        "key": "pesawat",
+        "min": 2
+      }
+    ]
+  },
+  "ships": {
+    "models": [
+      "ship_container",
+      "ship_tanker",
+      "ship_bulk",
+      "ship_ferry",
+      "ship_fishing"
+    ],
+    "speed": 0.25,
+    "laneMin": 3,
+    "laneMax": 8,
+    "perPort": 2,
+    "scale": 1.0,
+    "seaStep": 0.2,
+    "requires": [
+      {
+        "source": "stock",
+        "key": "infrastruktur",
+        "min": 3
+      }
+    ]
+  }
+}

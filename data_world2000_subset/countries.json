@@ -1,0 +1,1615 @@
+[
+  {
+    "id": "aus",
+    "stocks": {
+      "pekerja": 634.29,
+      "pangan": 314.95,
+      "mineral": 5080.0,
+      "energi": 6307.44,
+      "modal": 110.11,
+      "barang_industri": 38.02,
+      "uang": 373.58,
+      "pasukan": 3.44,
+      "peralatan": 8.94,
+      "amunisi": 34.4,
+      "bahan_bakar": 34.4,
+      "armada": 5.21,
+      "pesawat": 6.51,
+      "pertahanan_udara": 8.46,
+      "rudal": 4.56,
+      "cip": 2.83,
+      "komputasi": 1.89
+    },
+    "capacity": {
+      "pertanian": 143.16,
+      "tambang": 158.75,
+      "pembangkit": 115.94,
+      "pabrik": 316.87,
+      "investasi_modal": 29.49,
+      "amunisi": 2.28,
+      "bahan_bakar": 2.28,
+      "armada": 0.81,
+      "pesawat": 0.81,
+      "pertahanan_udara": 1.46,
+      "rudal": 0.81,
+      "pabrik_cip": 3.3,
+      "pusat_data": 3.3
+    },
+    "arahNegara": 0.45,
+    "stability": 0.64,
+    "ageStructure": {
+      "young": 0.2075,
+      "working": 0.6691,
+      "elderly": 0.1234
+    },
+    "groups": {
+      "pekerja": 0.493,
+      "kelas_menengah": 0.32,
+      "elite_bisnis": 0.08,
+      "militer": 0.107
+    },
+    "provinces": [
+      {
+        "id": "aus_p1",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.5,
+        "resourceShare": 0.5,
+        "identity": {
+          "ethnicity": {
+            "aus_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "aus_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "aus_p2"
+        ],
+        "seaZone": "pasifik"
+      },
+      {
+        "id": "aus_p2",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.5,
+        "resourceShare": 0.5,
+        "identity": {
+          "ethnicity": {
+            "aus_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "aus_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "aus_p1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bra",
+    "stocks": {
+      "pekerja": 5800.61,
+      "pangan": 2969.43,
+      "mineral": 22341.44,
+      "energi": 19040.4,
+      "modal": 480.66,
+      "barang_industri": 163.16,
+      "uang": 1630.82,
+      "pasukan": 44.88,
+      "peralatan": 67.32,
+      "amunisi": 448.8,
+      "bahan_bakar": 448.8,
+      "armada": 21.61,
+      "pesawat": 27.01,
+      "pertahanan_udara": 35.11,
+      "rudal": 18.91,
+      "cip": 4.12,
+      "komputasi": 2.75
+    },
+    "capacity": {
+      "pertanian": 1349.74,
+      "tambang": 698.17,
+      "pembangkit": 416.26,
+      "pabrik": 1359.69,
+      "investasi_modal": 128.75,
+      "amunisi": 9.45,
+      "bahan_bakar": 9.45,
+      "armada": 3.38,
+      "pesawat": 3.38,
+      "pertahanan_udara": 6.08,
+      "rudal": 3.38,
+      "pabrik_cip": 4.81,
+      "pusat_data": 4.81
+    },
+    "arahNegara": 0.35,
+    "stability": 0.52,
+    "ageStructure": {
+      "young": 0.2988,
+      "working": 0.6496,
+      "elderly": 0.0515
+    },
+    "groups": {
+      "pekerja": 0.614,
+      "kelas_menengah": 0.2,
+      "elite_bisnis": 0.08,
+      "militer": 0.106
+    },
+    "provinces": [
+      {
+        "id": "bra_p1",
+        "latitude": "tropis",
+        "terrain": "hutan",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "bra_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "bra_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "bra_p2"
+        ],
+        "seaZone": "atlantik"
+      },
+      {
+        "id": "bra_p2",
+        "latitude": "tropis",
+        "terrain": "hutan",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "bra_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "bra_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "bra_p1",
+          "bra_p3"
+        ]
+      },
+      {
+        "id": "bra_p3",
+        "latitude": "tropis",
+        "terrain": "hutan",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "bra_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "bra_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "bra_p2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chn",
+    "stocks": {
+      "pekerja": 42088.17,
+      "pangan": 25393.06,
+      "mineral": 156147.52,
+      "energi": 80612.67,
+      "modal": 1972.07,
+      "barang_industri": 837.28,
+      "uang": 6690.96,
+      "pasukan": 180.0,
+      "peralatan": 270.0,
+      "amunisi": 1800.0,
+      "bahan_bakar": 1800.0,
+      "armada": 93.08,
+      "pesawat": 116.35,
+      "pertahanan_udara": 151.25,
+      "rudal": 81.44,
+      "cip": 16.9,
+      "komputasi": 11.27,
+      "hulu_ledak": 40.0
+    },
+    "capacity": {
+      "pertanian": 11542.3,
+      "tambang": 4879.61,
+      "pembangkit": 1736.65,
+      "pabrik": 6977.36,
+      "investasi_modal": 528.23,
+      "amunisi": 40.72,
+      "bahan_bakar": 40.72,
+      "armada": 14.54,
+      "pesawat": 14.54,
+      "pertahanan_udara": 26.18,
+      "rudal": 14.54,
+      "pabrik_cip": 19.72,
+      "pusat_data": 19.72,
+      "hulu_ledak": 2.33
+    },
+    "arahNegara": 0.75,
+    "stability": 0.44,
+    "ageStructure": {
+      "young": 0.2454,
+      "working": 0.6844,
+      "elderly": 0.0702
+    },
+    "groups": {
+      "pekerja": 0.613,
+      "kelas_menengah": 0.2,
+      "elite_bisnis": 0.08,
+      "militer": 0.107
+    },
+    "provinces": [
+      {
+        "id": "chn_p1",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "chn_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "chn_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "chn_p2",
+          "rus_p1",
+          "ind_p1"
+        ],
+        "seaZone": "pasifik"
+      },
+      {
+        "id": "chn_p2",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "chn_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "chn_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "chn_p1",
+          "chn_p3"
+        ]
+      },
+      {
+        "id": "chn_p3",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "chn_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "chn_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "chn_p2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fra",
+    "stocks": {
+      "pekerja": 2030.62,
+      "pangan": 987.29,
+      "mineral": 12519.04,
+      "energi": 14413.27,
+      "modal": 355.4,
+      "barang_industri": 118.07,
+      "uang": 1205.82,
+      "pasukan": 25.96,
+      "peralatan": 67.5,
+      "amunisi": 259.6,
+      "bahan_bakar": 259.6,
+      "armada": 19.31,
+      "pesawat": 24.14,
+      "pertahanan_udara": 31.38,
+      "rudal": 16.9,
+      "cip": 9.14,
+      "komputasi": 6.09,
+      "hulu_ledak": 9.66
+    },
+    "capacity": {
+      "pertanian": 448.77,
+      "tambang": 391.22,
+      "pembangkit": 311.66,
+      "pabrik": 983.9,
+      "investasi_modal": 95.2,
+      "amunisi": 8.45,
+      "bahan_bakar": 8.45,
+      "armada": 3.02,
+      "pesawat": 3.02,
+      "pertahanan_udara": 5.43,
+      "rudal": 3.02,
+      "pabrik_cip": 10.66,
+      "pusat_data": 10.66,
+      "hulu_ledak": 0.48
+    },
+    "arahNegara": 0.35,
+    "stability": 0.64,
+    "ageStructure": {
+      "young": 0.1893,
+      "working": 0.6507,
+      "elderly": 0.1601
+    },
+    "groups": {
+      "pekerja": 0.489,
+      "kelas_menengah": 0.32,
+      "elite_bisnis": 0.08,
+      "militer": 0.111
+    },
+    "provinces": [
+      {
+        "id": "fra_p1",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.5,
+        "resourceShare": 0.5,
+        "identity": {
+          "ethnicity": {
+            "fra_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "fra_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "fra_p2",
+          "deu_p1"
+        ],
+        "seaZone": "atlantik"
+      },
+      {
+        "id": "fra_p2",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.5,
+        "resourceShare": 0.5,
+        "identity": {
+          "ethnicity": {
+            "fra_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "fra_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "fra_p1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "deu",
+    "stocks": {
+      "pekerja": 2740.38,
+      "pangan": 1332.36,
+      "mineral": 16610.88,
+      "energi": 19456.97,
+      "modal": 493.63,
+      "barang_industri": 175.65,
+      "uang": 1674.83,
+      "pasukan": 14.74,
+      "peralatan": 38.32,
+      "amunisi": 147.4,
+      "bahan_bakar": 147.4,
+      "armada": 17.23,
+      "pesawat": 21.54,
+      "pertahanan_udara": 28.01,
+      "rudal": 15.08,
+      "cip": 12.69,
+      "komputasi": 8.46
+    },
+    "capacity": {
+      "pertanian": 605.62,
+      "tambang": 519.09,
+      "pembangkit": 426.36,
+      "pabrik": 1463.77,
+      "investasi_modal": 132.22,
+      "amunisi": 7.54,
+      "bahan_bakar": 7.54,
+      "armada": 2.69,
+      "pesawat": 2.69,
+      "pertahanan_udara": 4.85,
+      "rudal": 2.69,
+      "pabrik_cip": 14.81,
+      "pusat_data": 14.81
+    },
+    "arahNegara": 0.35,
+    "stability": 0.64,
+    "ageStructure": {
+      "young": 0.1565,
+      "working": 0.6789,
+      "elderly": 0.1646
+    },
+    "groups": {
+      "pekerja": 0.5,
+      "kelas_menengah": 0.32,
+      "elite_bisnis": 0.08,
+      "militer": 0.1
+    },
+    "provinces": [
+      {
+        "id": "deu_p1",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.5,
+        "resourceShare": 0.5,
+        "identity": {
+          "ethnicity": {
+            "deu_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "deu_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "deu_p2",
+          "fra_p1"
+        ],
+        "seaZone": "atlantik"
+      },
+      {
+        "id": "deu_p2",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.5,
+        "resourceShare": 0.5,
+        "identity": {
+          "ethnicity": {
+            "deu_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "deu_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "deu_p1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ind",
+    "stocks": {
+      "pekerja": 35264.09,
+      "pangan": 23611.57,
+      "mineral": 100437.12,
+      "energi": 48859.15,
+      "modal": 1189.02,
+      "barang_industri": 423.43,
+      "uang": 4034.17,
+      "pasukan": 158.13,
+      "peralatan": 237.19,
+      "amunisi": 1581.3,
+      "bahan_bakar": 1581.3,
+      "armada": 91.07,
+      "pesawat": 113.84,
+      "pertahanan_udara": 147.99,
+      "rudal": 79.69,
+      "cip": 10.19,
+      "komputasi": 6.79,
+      "hulu_ledak": 40.0
+    },
+    "capacity": {
+      "pertanian": 10732.53,
+      "tambang": 3138.66,
+      "pembangkit": 1050.0,
+      "pabrik": 3528.55,
+      "investasi_modal": 318.49,
+      "amunisi": 39.84,
+      "bahan_bakar": 39.84,
+      "armada": 14.23,
+      "pesawat": 14.23,
+      "pertahanan_udara": 25.61,
+      "rudal": 14.23,
+      "pabrik_cip": 11.89,
+      "pusat_data": 11.89,
+      "hulu_ledak": 2.28
+    },
+    "arahNegara": 0.35,
+    "stability": 0.52,
+    "ageStructure": {
+      "young": 0.3555,
+      "working": 0.6004,
+      "elderly": 0.0441
+    },
+    "groups": {
+      "pekerja": 0.596,
+      "kelas_menengah": 0.2,
+      "elite_bisnis": 0.08,
+      "militer": 0.124
+    },
+    "provinces": [
+      {
+        "id": "ind_p1",
+        "latitude": "tropis",
+        "terrain": "dataran",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "ind_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "ind_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "ind_p2",
+          "chn_p1"
+        ],
+        "seaZone": "hindia"
+      },
+      {
+        "id": "ind_p2",
+        "latitude": "tropis",
+        "terrain": "dataran",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "ind_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "ind_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "ind_p1",
+          "ind_p3"
+        ]
+      },
+      {
+        "id": "ind_p3",
+        "latitude": "tropis",
+        "terrain": "dataran",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "ind_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "ind_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "ind_p2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "idn",
+    "stocks": {
+      "pekerja": 7202.59,
+      "pangan": 4423.08,
+      "mineral": 33187.52,
+      "energi": 18847.81,
+      "modal": 305.34,
+      "barang_industri": 125.98,
+      "uang": 1035.99,
+      "pasukan": 32.8,
+      "peralatan": 49.2,
+      "amunisi": 328.0,
+      "bahan_bakar": 328.0,
+      "armada": 5.43,
+      "pesawat": 6.79,
+      "pertahanan_udara": 8.82,
+      "rudal": 4.75,
+      "cip": 2.62,
+      "komputasi": 1.74
+    },
+    "capacity": {
+      "pertanian": 2010.49,
+      "tambang": 1037.11,
+      "pembangkit": 334.42,
+      "pabrik": 1049.86,
+      "investasi_modal": 81.79,
+      "amunisi": 2.38,
+      "bahan_bakar": 2.38,
+      "armada": 0.85,
+      "pesawat": 0.85,
+      "pertahanan_udara": 1.53,
+      "rudal": 0.85,
+      "pabrik_cip": 3.05,
+      "pusat_data": 3.05
+    },
+    "arahNegara": 0.35,
+    "stability": 0.52,
+    "ageStructure": {
+      "young": 0.308,
+      "working": 0.6418,
+      "elderly": 0.0501
+    },
+    "groups": {
+      "pekerja": 0.63,
+      "kelas_menengah": 0.2,
+      "elite_bisnis": 0.08,
+      "militer": 0.09
+    },
+    "provinces": [
+      {
+        "id": "idn_p1",
+        "latitude": "tropis",
+        "terrain": "hutan",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "idn_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "idn_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "idn_p2"
+        ],
+        "seaZone": "hindia"
+      },
+      {
+        "id": "idn_p2",
+        "latitude": "tropis",
+        "terrain": "hutan",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "idn_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "idn_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "idn_p1",
+          "idn_p3"
+        ]
+      },
+      {
+        "id": "idn_p3",
+        "latitude": "tropis",
+        "terrain": "hutan",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "idn_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "idn_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "idn_p2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jpn",
+    "stocks": {
+      "pekerja": 4228.1,
+      "pangan": 2055.7,
+      "mineral": 25279.68,
+      "energi": 36301.5,
+      "modal": 942.65,
+      "barang_industri": 354.45,
+      "uang": 3198.27,
+      "pasukan": 16.58,
+      "peralatan": 43.11,
+      "amunisi": 165.8,
+      "bahan_bakar": 165.8,
+      "armada": 22.1,
+      "pesawat": 27.62,
+      "pertahanan_udara": 35.91,
+      "rudal": 19.34,
+      "cip": 24.24,
+      "komputasi": 16.16
+    },
+    "capacity": {
+      "pertanian": 934.41,
+      "tambang": 789.99,
+      "pembangkit": 804.15,
+      "pabrik": 2953.73,
+      "investasi_modal": 252.5,
+      "amunisi": 9.67,
+      "bahan_bakar": 9.67,
+      "armada": 3.45,
+      "pesawat": 3.45,
+      "pertahanan_udara": 6.21,
+      "rudal": 3.45,
+      "pabrik_cip": 28.28,
+      "pusat_data": 28.28
+    },
+    "arahNegara": 0.2,
+    "stability": 0.64,
+    "ageStructure": {
+      "young": 0.1438,
+      "working": 0.6818,
+      "elderly": 0.1744
+    },
+    "groups": {
+      "pekerja": 0.506,
+      "kelas_menengah": 0.32,
+      "elite_bisnis": 0.08,
+      "militer": 0.094
+    },
+    "provinces": [
+      {
+        "id": "jpn_p1",
+        "latitude": "sedang",
+        "terrain": "gunung",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "jpn_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "jpn_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "jpn_p2"
+        ],
+        "seaZone": "pasifik"
+      },
+      {
+        "id": "jpn_p2",
+        "latitude": "sedang",
+        "terrain": "gunung",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "jpn_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "jpn_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "jpn_p1",
+          "jpn_p3"
+        ]
+      },
+      {
+        "id": "jpn_p3",
+        "latitude": "sedang",
+        "terrain": "gunung",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "jpn_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "jpn_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "jpn_p2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kor",
+    "stocks": {
+      "pekerja": 1566.94,
+      "pangan": 786.85,
+      "mineral": 9779.52,
+      "energi": 9271.08,
+      "modal": 216.4,
+      "barang_industri": 82.99,
+      "uang": 734.23,
+      "pasukan": 45.83,
+      "peralatan": 119.16,
+      "amunisi": 458.3,
+      "bahan_bakar": 458.3,
+      "armada": 12.98,
+      "pesawat": 16.23,
+      "pertahanan_udara": 21.1,
+      "rudal": 11.36,
+      "cip": 5.56,
+      "komputasi": 3.71
+    },
+    "capacity": {
+      "pertanian": 357.66,
+      "tambang": 305.61,
+      "pembangkit": 195.39,
+      "pabrik": 691.57,
+      "investasi_modal": 57.97,
+      "amunisi": 5.68,
+      "bahan_bakar": 5.68,
+      "armada": 2.03,
+      "pesawat": 2.03,
+      "pertahanan_udara": 3.65,
+      "rudal": 2.03,
+      "pabrik_cip": 6.49,
+      "pusat_data": 6.49
+    },
+    "arahNegara": 0.35,
+    "stability": 0.64,
+    "ageStructure": {
+      "young": 0.2098,
+      "working": 0.7193,
+      "elderly": 0.0709
+    },
+    "groups": {
+      "pekerja": 0.485,
+      "kelas_menengah": 0.32,
+      "elite_bisnis": 0.08,
+      "militer": 0.115
+    },
+    "provinces": [
+      {
+        "id": "kor_p1",
+        "latitude": "sedang",
+        "terrain": "gunung",
+        "populationShare": 0.5,
+        "resourceShare": 0.5,
+        "identity": {
+          "ethnicity": {
+            "kor_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "kor_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "kor_p2"
+        ],
+        "seaZone": "pasifik"
+      },
+      {
+        "id": "kor_p2",
+        "latitude": "sedang",
+        "terrain": "gunung",
+        "populationShare": 0.5,
+        "resourceShare": 0.5,
+        "identity": {
+          "ethnicity": {
+            "kor_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "kor_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "kor_p1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nga",
+    "stocks": {
+      "pekerja": 4212.75,
+      "pangan": 2810.7,
+      "mineral": 34868.16,
+      "energi": 24155.82,
+      "modal": 155.27,
+      "barang_industri": 59.19,
+      "uang": 526.82,
+      "pasukan": 7.1,
+      "peralatan": 10.65,
+      "amunisi": 71.0,
+      "bahan_bakar": 71.0,
+      "armada": 2.19,
+      "pesawat": 2.74,
+      "pertahanan_udara": 3.56,
+      "rudal": 1.92,
+      "cip": 1.33,
+      "komputasi": 0.89
+    },
+    "capacity": {
+      "pertanian": 1277.59,
+      "tambang": 1089.63,
+      "pembangkit": 275.28,
+      "pabrik": 493.22,
+      "investasi_modal": 41.59,
+      "amunisi": 0.96,
+      "bahan_bakar": 0.96,
+      "armada": 0.34,
+      "pesawat": 0.34,
+      "pertahanan_udara": 0.62,
+      "rudal": 0.34,
+      "pabrik_cip": 1.55,
+      "pusat_data": 1.55
+    },
+    "arahNegara": 0.75,
+    "stability": 0.44,
+    "ageStructure": {
+      "young": 0.4374,
+      "working": 0.5323,
+      "elderly": 0.0304
+    },
+    "groups": {
+      "pekerja": 0.632,
+      "kelas_menengah": 0.2,
+      "elite_bisnis": 0.08,
+      "militer": 0.088
+    },
+    "provinces": [
+      {
+        "id": "nga_p1",
+        "latitude": "tropis",
+        "terrain": "hutan",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "nga_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "nga_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "nga_p2"
+        ],
+        "seaZone": "atlantik"
+      },
+      {
+        "id": "nga_p2",
+        "latitude": "tropis",
+        "terrain": "hutan",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "nga_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "nga_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "nga_p1",
+          "nga_p3"
+        ]
+      },
+      {
+        "id": "nga_p3",
+        "latitude": "tropis",
+        "terrain": "hutan",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "nga_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "nga_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "nga_p2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rus",
+    "stocks": {
+      "pekerja": 4886.56,
+      "pangan": 2547.25,
+      "mineral": 45018.88,
+      "energi": 26818.82,
+      "modal": 294.98,
+      "barang_industri": 112.55,
+      "uang": 1000.81,
+      "pasukan": 95.14,
+      "peralatan": 142.71,
+      "amunisi": 951.4,
+      "bahan_bakar": 951.4,
+      "armada": 25.34,
+      "pesawat": 31.67,
+      "pertahanan_udara": 41.17,
+      "rudal": 22.17,
+      "cip": 2.53,
+      "komputasi": 1.69,
+      "hulu_ledak": 12.67
+    },
+    "capacity": {
+      "pertanian": 1157.84,
+      "tambang": 1406.84,
+      "pembangkit": 395.73,
+      "pabrik": 937.89,
+      "investasi_modal": 79.01,
+      "amunisi": 11.09,
+      "bahan_bakar": 11.09,
+      "armada": 3.96,
+      "pesawat": 3.96,
+      "pertahanan_udara": 7.13,
+      "rudal": 3.96,
+      "pabrik_cip": 2.95,
+      "pusat_data": 2.95,
+      "hulu_ledak": 0.63
+    },
+    "arahNegara": 0.35,
+    "stability": 0.52,
+    "ageStructure": {
+      "young": 0.1802,
+      "working": 0.6965,
+      "elderly": 0.1233
+    },
+    "groups": {
+      "pekerja": 0.59,
+      "kelas_menengah": 0.2,
+      "elite_bisnis": 0.08,
+      "militer": 0.13
+    },
+    "provinces": [
+      {
+        "id": "rus_p1",
+        "latitude": "tinggi",
+        "terrain": "hutan",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "rus_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "rus_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "rus_p2",
+          "chn_p1"
+        ],
+        "seaZone": "pasifik"
+      },
+      {
+        "id": "rus_p2",
+        "latitude": "tinggi",
+        "terrain": "hutan",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "rus_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "rus_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "rus_p1",
+          "rus_p3"
+        ]
+      },
+      {
+        "id": "rus_p3",
+        "latitude": "tinggi",
+        "terrain": "hutan",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "rus_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "rus_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "rus_p2"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sau",
+    "stocks": {
+      "pekerja": 539.26,
+      "pangan": 276.8,
+      "mineral": 6910.4,
+      "energi": 10872.85,
+      "modal": 71.97,
+      "barang_industri": 32.88,
+      "uang": 244.17,
+      "pasukan": 14.47,
+      "peralatan": 37.62,
+      "amunisi": 144.7,
+      "bahan_bakar": 144.7,
+      "armada": 19.69,
+      "pesawat": 24.61,
+      "pertahanan_udara": 32.0,
+      "rudal": 17.23,
+      "cip": 0.62,
+      "komputasi": 0.41
+    },
+    "capacity": {
+      "pertanian": 125.82,
+      "tambang": 215.95,
+      "pembangkit": 125.67,
+      "pabrik": 274.0,
+      "investasi_modal": 19.28,
+      "amunisi": 8.62,
+      "bahan_bakar": 8.62,
+      "armada": 3.08,
+      "pesawat": 3.08,
+      "pertahanan_udara": 5.54,
+      "rudal": 3.08,
+      "pabrik_cip": 0.72,
+      "pusat_data": 0.72
+    },
+    "arahNegara": 0.2,
+    "stability": 0.64,
+    "ageStructure": {
+      "young": 0.3829,
+      "working": 0.5948,
+      "elderly": 0.0223
+    },
+    "groups": {
+      "pekerja": 0.38,
+      "kelas_menengah": 0.32,
+      "elite_bisnis": 0.08,
+      "militer": 0.22
+    },
+    "provinces": [
+      {
+        "id": "sau_p1",
+        "latitude": "tropis",
+        "terrain": "dataran",
+        "populationShare": 1.0,
+        "resourceShare": 1.0,
+        "identity": {
+          "ethnicity": {
+            "sau_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "sau_rel": 0.75
+          }
+        },
+        "neighbours": [],
+        "seaZone": "hindia"
+      }
+    ]
+  },
+  {
+    "id": "zaf",
+    "stocks": {
+      "pekerja": 1571.99,
+      "pangan": 773.34,
+      "mineral": 8647.36,
+      "energi": 5730.99,
+      "modal": 121.93,
+      "barang_industri": 43.84,
+      "uang": 413.68,
+      "pasukan": 4.77,
+      "peralatan": 7.15,
+      "amunisi": 47.7,
+      "bahan_bakar": 47.7,
+      "armada": 4.39,
+      "pesawat": 5.49,
+      "pertahanan_udara": 7.14,
+      "rudal": 3.84,
+      "cip": 1.05,
+      "komputasi": 0.7
+    },
+    "capacity": {
+      "pertanian": 351.52,
+      "tambang": 270.23,
+      "pembangkit": 115.64,
+      "pabrik": 365.37,
+      "investasi_modal": 32.66,
+      "amunisi": 1.92,
+      "bahan_bakar": 1.92,
+      "armada": 0.69,
+      "pesawat": 0.69,
+      "pertahanan_udara": 1.24,
+      "rudal": 0.69,
+      "pabrik_cip": 1.22,
+      "pusat_data": 1.22
+    },
+    "arahNegara": 0.35,
+    "stability": 0.52,
+    "ageStructure": {
+      "young": 0.349,
+      "working": 0.6035,
+      "elderly": 0.0475
+    },
+    "groups": {
+      "pekerja": 0.619,
+      "kelas_menengah": 0.2,
+      "elite_bisnis": 0.08,
+      "militer": 0.101
+    },
+    "provinces": [
+      {
+        "id": "zaf_p1",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.5,
+        "resourceShare": 0.5,
+        "identity": {
+          "ethnicity": {
+            "zaf_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "zaf_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "zaf_p2"
+        ],
+        "seaZone": "hindia"
+      },
+      {
+        "id": "zaf_p2",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.5,
+        "resourceShare": 0.5,
+        "identity": {
+          "ethnicity": {
+            "zaf_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "zaf_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "zaf_p1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tur",
+    "stocks": {
+      "pekerja": 2180.87,
+      "pangan": 1223.84,
+      "mineral": 8538.88,
+      "energi": 7402.03,
+      "modal": 189.16,
+      "barang_industri": 66.98,
+      "uang": 641.8,
+      "pasukan": 55.18,
+      "peralatan": 82.77,
+      "amunisi": 551.8,
+      "bahan_bakar": 551.8,
+      "armada": 17.87,
+      "pesawat": 22.34,
+      "pertahanan_udara": 29.04,
+      "rudal": 15.64,
+      "cip": 1.62,
+      "komputasi": 1.08
+    },
+    "capacity": {
+      "pertanian": 556.29,
+      "tambang": 266.84,
+      "pembangkit": 162.75,
+      "pabrik": 558.19,
+      "investasi_modal": 50.67,
+      "amunisi": 7.82,
+      "bahan_bakar": 7.82,
+      "armada": 2.79,
+      "pesawat": 2.79,
+      "pertahanan_udara": 5.03,
+      "rudal": 2.79,
+      "pabrik_cip": 1.89,
+      "pusat_data": 1.89
+    },
+    "arahNegara": 0.2,
+    "stability": 0.52,
+    "ageStructure": {
+      "young": 0.3022,
+      "working": 0.6397,
+      "elderly": 0.0581
+    },
+    "groups": {
+      "pekerja": 0.585,
+      "kelas_menengah": 0.2,
+      "elite_bisnis": 0.08,
+      "militer": 0.135
+    },
+    "provinces": [
+      {
+        "id": "tur_p1",
+        "latitude": "sedang",
+        "terrain": "gunung",
+        "populationShare": 0.5,
+        "resourceShare": 0.5,
+        "identity": {
+          "ethnicity": {
+            "tur_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "tur_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "tur_p2"
+        ],
+        "seaZone": "mediterania"
+      },
+      {
+        "id": "tur_p2",
+        "latitude": "sedang",
+        "terrain": "gunung",
+        "populationShare": 0.5,
+        "resourceShare": 0.5,
+        "identity": {
+          "ethnicity": {
+            "tur_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "tur_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "tur_p1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gbr",
+    "stocks": {
+      "pekerja": 1963.08,
+      "pangan": 954.45,
+      "mineral": 12432.64,
+      "energi": 17235.83,
+      "modal": 379.92,
+      "barang_industri": 128.49,
+      "uang": 1289.03,
+      "pasukan": 14.17,
+      "peralatan": 36.84,
+      "amunisi": 141.7,
+      "bahan_bakar": 141.7,
+      "armada": 23.23,
+      "pesawat": 29.03,
+      "pertahanan_udara": 37.75,
+      "rudal": 20.32,
+      "cip": 9.77,
+      "komputasi": 6.51,
+      "hulu_ledak": 11.61
+    },
+    "capacity": {
+      "pertanian": 433.84,
+      "tambang": 388.52,
+      "pembangkit": 353.62,
+      "pabrik": 1070.75,
+      "investasi_modal": 101.77,
+      "amunisi": 10.16,
+      "bahan_bakar": 10.16,
+      "armada": 3.63,
+      "pesawat": 3.63,
+      "pertahanan_udara": 6.53,
+      "rudal": 3.63,
+      "pabrik_cip": 11.4,
+      "pusat_data": 11.4,
+      "hulu_ledak": 0.58
+    },
+    "arahNegara": 0.2,
+    "stability": 0.64,
+    "ageStructure": {
+      "young": 0.1893,
+      "working": 0.6518,
+      "elderly": 0.1589
+    },
+    "groups": {
+      "pekerja": 0.485,
+      "kelas_menengah": 0.32,
+      "elite_bisnis": 0.08,
+      "militer": 0.115
+    },
+    "provinces": [
+      {
+        "id": "gbr_p1",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.5,
+        "resourceShare": 0.5,
+        "identity": {
+          "ethnicity": {
+            "gbr_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "gbr_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "gbr_p2"
+        ],
+        "seaZone": "atlantik"
+      },
+      {
+        "id": "gbr_p2",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.5,
+        "resourceShare": 0.5,
+        "identity": {
+          "ethnicity": {
+            "gbr_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "gbr_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "gbr_p1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "usa",
+    "stocks": {
+      "pekerja": 9405.41,
+      "pangan": 4572.92,
+      "mineral": 72282.24,
+      "energi": 80317.1,
+      "modal": 2019.1,
+      "barang_industri": 681.07,
+      "uang": 6850.53,
+      "pasukan": 96.99,
+      "peralatan": 252.17,
+      "amunisi": 969.9,
+      "bahan_bakar": 969.9,
+      "armada": 128.0,
+      "pesawat": 160.0,
+      "pertahanan_udara": 208.0,
+      "rudal": 112.0,
+      "cip": 48.0,
+      "komputasi": 32.0,
+      "hulu_ledak": 40.0
+    },
+    "capacity": {
+      "pertanian": 2078.6,
+      "tambang": 2258.82,
+      "pembangkit": 1752.46,
+      "pabrik": 5675.59,
+      "investasi_modal": 540.83,
+      "amunisi": 56.0,
+      "bahan_bakar": 56.0,
+      "armada": 20.0,
+      "pesawat": 20.0,
+      "pertahanan_udara": 36.0,
+      "rudal": 20.0,
+      "pabrik_cip": 56.0,
+      "pusat_data": 56.0,
+      "hulu_ledak": 3.2
+    },
+    "arahNegara": 0.35,
+    "stability": 0.64,
+    "ageStructure": {
+      "young": 0.2116,
+      "working": 0.6665,
+      "elderly": 0.1219
+    },
+    "groups": {
+      "pekerja": 0.473,
+      "kelas_menengah": 0.32,
+      "elite_bisnis": 0.08,
+      "militer": 0.127
+    },
+    "provinces": [
+      {
+        "id": "usa_p1",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "usa_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "usa_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "usa_p2"
+        ],
+        "seaZone": "atlantik"
+      },
+      {
+        "id": "usa_p2",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "usa_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "usa_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "usa_p1",
+          "usa_p3"
+        ]
+      },
+      {
+        "id": "usa_p3",
+        "latitude": "sedang",
+        "terrain": "dataran",
+        "populationShare": 0.3333,
+        "resourceShare": 0.3333,
+        "identity": {
+          "ethnicity": {
+            "usa_lokal": 1.0
+          },
+          "religion": {
+            "sekuler": 0.25,
+            "usa_rel": 0.75
+          }
+        },
+        "neighbours": [
+          "usa_p2"
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=1995:2005&format=json&per_page=20000",
+  "retrieved": "2026-12-06",
+  "licence": "CC BY 4.0 (World Bank Open Data; underlying provider may differ, see source field)",
+  "citation": "World Bank, World Development Indicators, indicator SP.POP.TOTL",
+  "name": "Population, total",
+  "provider": "World Population Prospects, United Nations (UN), uri: https://population.un.org/wpp/, publisher: UN Population Division;\nStatistical databases and publications from national statistical offices, National Statistical Offices (NSOs), uri: https://unstats.un.org/home/nso_sites/, publisher: National Statistical Offices;\nEurostat: Demographic Statistics, Eurostat (ESTAT), uri: https://ec.europa.eu/eurostat/data/database?node_code=earn_ses_monthly, publisher: Eurostat;\nPopulation and Vital Statistics Report (various years), United Nations (UN), uri: https://unstats.un.org, publisher: UN Statistics Division"
+}

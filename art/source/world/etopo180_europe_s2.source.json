@@ -1,0 +1,7 @@
+{
+ "dataset": "ETOPO 1-arc-minute global relief (etopo180, ice surface), subsampled",
+ "provider": "NOAA NGDC/NCEI via ERDDAP (upwell.pfeg.noaa.gov)",
+ "request": "altitude[(lat0):stride:(lat1)][(lon0):stride:(lon1)] stride 5 world, stride 2 regions",
+ "licence": "US Government work, public domain (NOAA)",
+ "downloaded": "2026-12-06"
+}

@@ -1,0 +1,401 @@
+{
+  "heightSeaCut": 0.03,
+  "city": {
+    "defaultStyle": "europe",
+    "styles": [
+      {
+        "name": "nusantara",
+        "countries": [
+          "idn",
+          "mys",
+          "brn",
+          "sgp",
+          "tha",
+          "vnm",
+          "khm",
+          "lao",
+          "mmr",
+          "phl",
+          "png",
+          "slb",
+          "fji",
+          "vut",
+          "ton",
+          "wsm",
+          "kir",
+          "mhl",
+          "fsm",
+          "plw",
+          "nru",
+          "tuv"
+        ]
+      },
+      {
+        "name": "east_asia",
+        "countries": [
+          "chn",
+          "jpn",
+          "kor",
+          "prk",
+          "twn",
+          "mng"
+        ]
+      },
+      {
+        "name": "south",
+        "countries": [
+          "ind",
+          "bgd",
+          "lka",
+          "npl",
+          "btn",
+          "pak",
+          "mdv",
+          "afg",
+          "dza",
+          "ago",
+          "ben",
+          "bwa",
+          "bfa",
+          "bdi",
+          "cmr",
+          "cpv",
+          "caf",
+          "tcd",
+          "com",
+          "cog",
+          "cod",
+          "civ",
+          "dji",
+          "gnq",
+          "eri",
+          "eth",
+          "gab",
+          "gmb",
+          "gha",
+          "gin",
+          "gnb",
+          "ken",
+          "lso",
+          "lbr",
+          "mdg",
+          "mwi",
+          "mli",
+          "mrt",
+          "mus",
+          "moz",
+          "nam",
+          "ner",
+          "nga",
+          "rwa",
+          "stp",
+          "sen",
+          "syc",
+          "sle",
+          "som",
+          "zaf",
+          "sdn",
+          "swz",
+          "tza",
+          "tgo",
+          "uga",
+          "zmb",
+          "zwe"
+        ]
+      },
+      {
+        "name": "mena",
+        "countries": [
+          "irn",
+          "irq",
+          "isr",
+          "jor",
+          "kwt",
+          "lbn",
+          "omn",
+          "qat",
+          "sau",
+          "syr",
+          "tur",
+          "are",
+          "yem",
+          "bhr",
+          "egy",
+          "lby",
+          "mar",
+          "tun",
+          "arm",
+          "aze",
+          "geo",
+          "kaz",
+          "kgz",
+          "tjk",
+          "tkm",
+          "uzb",
+          "cyp"
+        ]
+      },
+      {
+        "name": "americas",
+        "countries": [
+          "usa",
+          "can",
+          "mex",
+          "arg",
+          "bhs",
+          "brb",
+          "blz",
+          "bol",
+          "bra",
+          "chl",
+          "col",
+          "cri",
+          "cub",
+          "dma",
+          "dom",
+          "ecu",
+          "slv",
+          "grd",
+          "gtm",
+          "guy",
+          "hti",
+          "hnd",
+          "jam",
+          "nic",
+          "pan",
+          "pry",
+          "per",
+          "kna",
+          "lca",
+          "vct",
+          "sur",
+          "tto",
+          "ury",
+          "ven",
+          "atg",
+          "aus",
+          "nzl"
+        ]
+      },
+      {
+        "name": "europe",
+        "countries": [
+          "alb",
+          "and",
+          "aut",
+          "blr",
+          "bel",
+          "bih",
+          "bgr",
+          "hrv",
+          "cze",
+          "dnk",
+          "est",
+          "fin",
+          "fra",
+          "deu",
+          "grc",
+          "hun",
+          "isl",
+          "irl",
+          "ita",
+          "lva",
+          "lie",
+          "ltu",
+          "lux",
+          "mkd",
+          "mlt",
+          "mda",
+          "mco",
+          "nld",
+          "nor",
+          "pol",
+          "prt",
+          "rou",
+          "rus",
+          "smr",
+          "svk",
+          "svn",
+          "esp",
+          "swe",
+          "che",
+          "ukr",
+          "gbr",
+          "vat",
+          "yug"
+        ]
+      }
+    ],
+    "tierModels": [
+      "small",
+      "medium",
+      "large"
+    ],
+    "tierBaseGrowth": [
+      0.62,
+      0.78,
+      0.95
+    ],
+    "populationExponent": 0.5,
+    "growthMin": 0.2,
+    "growthMax": 1.05,
+    "warGrowthPenalty": 0.12,
+    "softness": 0.08,
+    "snapKit": 0.06,
+    "aoHeightKit": 0.12,
+    "lod0Screen": 0.28,
+    "lod1Screen": 0.02,
+    "poolSize": 24,
+    "searchRadius": 36.0,
+    "levels": [
+      {
+        "maxZoom": 0.07,
+        "scale": 0.45
+      },
+      {
+        "maxZoom": 0.2,
+        "scale": 1.0
+      },
+      {
+        "maxZoom": 0.5,
+        "scale": 2.2
+      }
+    ],
+    "patchRadiusFactor": 1.25,
+    "tierRadiusKit": [
+      0.35,
+      0.65,
+      1.0
+    ],
+    "populationStock": "pekerja",
+    "regionTint": 0.45,
+    "decal": {
+      "tint": {
+        "r": 0.62,
+        "g": 0.58,
+        "b": 0.54,
+        "a": 1
+      },
+      "strength": 0.9,
+      "softness": 0.55,
+      "edgeNoise": 0.4,
+      "noiseScale": 4.0,
+      "grid": 20,
+      "lift": 0.004,
+      "tiling": 1.5,
+      "slice": 42
+    }
+  },
+  "forest": {
+    "tileKit": 0.5,
+    "minForest": 0.18,
+    "minCrop": 0.35,
+    "needleBoreal": 0.5,
+    "coverLow": 0.1,
+    "coverHigh": 0.6,
+    "softness": 0.1,
+    "snapKit": 0.03,
+    "aoHeightKit": 0.045,
+    "fieldWidth": 800,
+    "fieldHeight": 400,
+    "fieldMip": 2.0,
+    "tropical": [
+      "forest_tropical_v0",
+      "forest_tropical_v1",
+      "forest_tropical_v2"
+    ],
+    "temperate": [
+      "forest_temperate_v0",
+      "forest_temperate_v1",
+      "forest_temperate_v2"
+    ],
+    "boreal": [
+      "forest_boreal_v0",
+      "forest_boreal_v1",
+      "forest_boreal_v2"
+    ],
+    "plantation": [
+      "plantation_palm_v0",
+      "plantation_palm_v1"
+    ],
+    "levels": [
+      {
+        "maxZoom": 0.07,
+        "scale": 1.0,
+        "radius": 3.6,
+        "keep": 1.0,
+        "lod0Distance": 2.2
+      },
+      {
+        "maxZoom": 0.2,
+        "scale": 2.0,
+        "radius": 12.0,
+        "keep": 0.8,
+        "lod0Distance": 0.0
+      },
+      {
+        "maxZoom": 0.5,
+        "scale": 4.0,
+        "radius": 34.0,
+        "keep": 0.6,
+        "lod0Distance": 0.0
+      }
+    ],
+    "profiles": [
+      {
+        "name": "desktop",
+        "maxTiles": 420,
+        "lod0Scale": 1.0,
+        "keepScale": 1.0
+      },
+      {
+        "name": "mobile",
+        "maxTiles": 160,
+        "lod0Scale": 0.0,
+        "keepScale": 0.7
+      }
+    ],
+    "baseFadeKit": 0.012,
+    "baseDark": 0.55,
+    "regionTint": 0.4,
+    "floor": {
+      "tint": {
+        "r": 0.2,
+        "g": 0.32,
+        "b": 0.2,
+        "a": 1
+      },
+      "strength": 0.7,
+      "softness": 0.5,
+      "edgeNoise": 0.5,
+      "noiseScale": 3.0,
+      "grid": 6,
+      "lift": 0.004,
+      "tiling": 1.0,
+      "slice": 0
+    }
+  },
+  "detail": {
+    "tiling": 6.0,
+    "strength": 1.0,
+    "normal": 0.4,
+    "strengthById": [
+      0.0,
+      0.6,
+      0.4,
+      0.7,
+      0.5,
+      0.8,
+      0.7,
+      0.6,
+      0.6,
+      0.2,
+      0.3,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

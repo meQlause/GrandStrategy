@@ -1,0 +1,49 @@
+{
+  "name": "GHSL R2023A: GHS-SMOD V2.0 and GHS-BUILT-S V1.0, epoch 2000",
+  "provider": "European Commission Joint Research Centre (GHSL)",
+  "url": "https://human-settlement.emergency.copernicus.eu/",
+  "version": "R2023A",
+  "epoch": 2000,
+  "resolution": "30 arc-second (~1 km), EPSG:4326, 43200-ish x 21384 px",
+  "direct_urls": [
+    "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_SMOD_GLOBE_R2023A/GHS_SMOD_E2000_GLOBE_R2023A_4326_30ss/V2-0/GHS_SMOD_E2000_GLOBE_R2023A_4326_30ss_V2_0.zip",
+    "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_BUILT_S_GLOBE_R2023A/GHS_BUILT_S_E2000_GLOBE_R2023A_4326_30ss/V1-0/GHS_BUILT_S_E2000_GLOBE_R2023A_4326_30ss_V1_0.zip"
+  ],
+  "layers": {
+    "smod": "int16 degree-of-urbanisation classes: -200 nodata/water(ocean), 10 water, 11-13 rural (very low density / low density / rural cluster), 21-23 suburban/peri-urban/dense urban cluster, 30 urban centre",
+    "built_s": "uint32 built-up surface in m2 per cell (max 660361)"
+  },
+  "licence": {
+    "name": "Creative Commons Attribution 4.0 International (CC BY 4.0), EC Decision 2011/833/EU",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "sentence": "\"Unless otherwise noted, the reuse of this document is authorised under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence ... This means that reuse is allowed provided appropriate credit is given and any changes are indicated.\" and \"These can be downloaded and reused for free, for both commercial and non-commercial purposes.\" (GHSL_Data_Package_2023.pdf, shipped in the zips)",
+    "commercial_ok": true,
+    "attribution_required": true
+  },
+  "attribution": "Source: European Commission, Joint Research Centre (JRC), Global Human Settlement Layer GHSL R2023A (GHS-SMOD, GHS-BUILT-S), CC BY 4.0",
+  "download_date": "2026-12-10",
+  "files": [
+    {
+      "path": "smod/GHS_SMOD_E2000_GLOBE_R2023A_4326_30ss_V2_0.tif",
+      "bytes": 23188105,
+      "sha256": "a1d9a1f90396580453418a93bdee1c7de04faa795534eebad99428e3aec7cd5d"
+    },
+    {
+      "path": "built_s/GHS_BUILT_S_E2000_GLOBE_R2023A_4326_30ss_V1_0.tif",
+      "bytes": 123356061,
+      "sha256": "aafca46ad32871710b59bcc167939b46a0c0e5f4a35a3cb07a433f5331a64db0"
+    },
+    {
+      "path": "GHSL_Data_Package_2023.pdf",
+      "bytes": 15139500,
+      "sha256": "8b856f6e7e51066be62cb18e48476492f839211c89b40986259658de20bbde08"
+    }
+  ],
+  "previews": [
+    "smod_preview.png",
+    "built_s_preview.png"
+  ],
+  "notes": [
+    "Original zips and .ovr overviews deleted after extraction (re-downloadable)."
+  ]
+}

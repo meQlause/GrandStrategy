@@ -1,0 +1,13 @@
+<linker>
+  <assembly fullname="GS.Core" preserve="all" />
+  <assembly fullname="GS.Actors" preserve="all" />
+  <assembly fullname="GS.Data" preserve="all" />
+  <assembly fullname="GS.Economy" preserve="all" />
+  <assembly fullname="GS.Events" preserve="all" />
+  <assembly fullname="GS.Research" preserve="all" />
+  <assembly fullname="GS.Sim" preserve="all" />
+  <assembly fullname="GS.Society" preserve="all" />
+  <assembly fullname="GS.Trade" preserve="all" />
+  <assembly fullname="GS.War" preserve="all" />
+  <assembly fullname="Newtonsoft.Json" preserve="all" />
+</linker>
