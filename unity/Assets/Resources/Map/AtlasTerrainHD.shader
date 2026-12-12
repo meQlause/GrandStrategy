@@ -53,6 +53,7 @@ Shader "GrandStrategy/AtlasTerrainHD"
 
             #include "Assets/Shaders/Include/AtlasPoliticalLib.hlsl"
             #include "Assets/Shaders/Include/AtlasStyleLib.hlsl"
+            #include "Assets/Shaders/Include/AtlasVillageLib.hlsl"
 
             struct Attributes
             {
@@ -94,9 +95,11 @@ Shader "GrandStrategy/AtlasTerrainHD"
                 float crop = lc0.z * (_StyleFieldA.y + _StyleFieldMean.w * influence);
                 col = StyleFields(col, wp, saturate(crop * 1.3), pixel);
                 float forest = saturate((lc0.x + lc0.y) * 1.2) * (1.0 - _StyleForestA.x * influence);
+                float settle = saturate(lc0.z + influence) * (1.0 - saturate(forest * 1.5));
 #if defined(_SEA_LOW)
                 col = StyleForestFlat(col, forest);
 #else
+                col = StyleClumps(StyleVillage(col, wp, settle, pixel), wp, settle, pixel);
                 col = StyleForest(col, wp, forest, pixel);
 #endif
                 col = StyleRelief(col, tileNormal(terrain.rg), lerp(1.0, shadeTex.a, _TerrLook.z));

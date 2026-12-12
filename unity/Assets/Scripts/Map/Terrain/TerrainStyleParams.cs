@@ -9,6 +9,7 @@ namespace GS.Unity.Map
             PushBiome(style.biome);
             PushFields(style.fields);
             PushForest(style.forest);
+            PushVillage(style.village);
             PushShade(style.shade);
             PushUrban(style.urban);
             Vector4 rock = Hex(style.rock);
@@ -64,11 +65,31 @@ namespace GS.Unity.Map
         {
             Shader.SetGlobalVector(
                 "_StyleForestA",
-                new Vector4(forest.thinByCity, forest.cellSize, forest.dotAmount, forest.floorAmount)
+                new Vector4(forest.thinByCity, forest.shadowOffset, forest.dotAmount, forest.floorAmount)
             );
+            Shader.SetGlobalVector(
+                "_StyleForestB",
+                new Vector4(forest.floorFrom, forest.floorTo, forest.edgeNoise, forest.edgeNoiseScale)
+            );
+            Shader.SetGlobalFloat("_StyleForestCell", forest.cellSize);
             Shader.SetGlobalVector("_StyleFloor", Hex(forest.floor));
             Shader.SetGlobalVector("_StyleDot", Hex(forest.dot));
             Shader.SetGlobalVector("_StyleCanopyShadow", Hex(forest.shadow));
+        }
+
+        private static void PushVillage(StyleVillageSettings village)
+        {
+            Vector4 ground = Hex(village.ground);
+            Shader.SetGlobalVector(
+                "_StyleVillageA",
+                new Vector4(village.cell, village.chance, village.radius, village.clumpCell)
+            );
+            Shader.SetGlobalVector(
+                "_StyleVillageB",
+                new Vector4(village.houseCell, village.houseFill, village.farFill, village.clumpRadius)
+            );
+            Shader.SetGlobalVector("_StyleVillageC", new Vector4(ground.x, ground.y, ground.z, village.groundAmount));
+            Shader.SetGlobalFloat("_StyleClumpChance", village.clumpChance);
         }
 
         private static void PushShade(StyleShadeSettings shade)

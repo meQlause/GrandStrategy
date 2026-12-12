@@ -11,6 +11,8 @@ float4 _StyleFieldB;
 float4 _StyleFieldC;
 float4 _StyleFieldMean;
 float4 _StyleForestA;
+float4 _StyleForestB;
+float _StyleForestCell;
 float4 _StyleFloor;
 float4 _StyleDot;
 float4 _StyleCanopyShadow;
@@ -87,9 +89,15 @@ float3 StyleFields(float3 col, float2 wp, float strength, float pixel)
     return lerp(col, _StyleFieldC.rgb, max(hedge.x, hedge.y) * covered * fade * _StyleFieldA.x);
 }
 
+float ForestCover(float forest, float2 wp)
+{
+    float noise = ValueNoise(wp * _StyleForestB.w) - 0.5;
+    return smoothstep(_StyleForestB.x, _StyleForestB.y, forest + noise * _StyleForestB.z);
+}
+
 float3 StyleForest(float3 col, float2 wp, float forest, float pixel)
 {
-    float cell = _StyleForestA.y;
+    float cell = _StyleForestCell;
     float2 grid = wp / cell;
     float2 id = floor(grid);
     float2 jitter = 0.3 + 0.4 * float2(WrapHash(id, 3.0), WrapHash(id, 5.0));
@@ -98,10 +106,9 @@ float3 StyleForest(float3 col, float2 wp, float forest, float pixel)
     float soft = pixel / cell;
     float present = step(WrapHash(id, 13.0), forest * 1.15);
     float dotMask = (1.0 - smoothstep(radius - soft, radius + soft * 0.4, length(local))) * present;
-    float shade = (1.0 - smoothstep(radius - soft, radius + soft * 0.4, length(local - 0.22))) * present;
+    float shade = (1.0 - smoothstep(radius - soft, radius + soft * 0.4, length(local - float2(-_StyleForestA.y, _StyleForestA.y)))) * present;
     float fade = FadeFor(cell, pixel);
-    float floorMask = smoothstep(0.12, 0.55, forest) * _StyleForestA.w;
-    col = lerp(col, _StyleFloor.rgb, floorMask);
+    col = lerp(col, _StyleFloor.rgb, ForestCover(forest, wp) * _StyleForestA.w);
     float dotCover = lerp(forest * 0.5, dotMask, fade);
     col = lerp(col, _StyleCanopyShadow.rgb, saturate(shade - dotMask) * 0.8 * fade);
     return lerp(col, _StyleDot.rgb, dotCover * _StyleForestA.z);
@@ -109,7 +116,7 @@ float3 StyleForest(float3 col, float2 wp, float forest, float pixel)
 
 float3 StyleForestFlat(float3 col, float forest)
 {
-    col = lerp(col, _StyleFloor.rgb, smoothstep(0.12, 0.55, forest) * _StyleForestA.w);
+    col = lerp(col, _StyleFloor.rgb, smoothstep(_StyleForestB.x, _StyleForestB.y, forest) * _StyleForestA.w);
     return lerp(col, _StyleDot.rgb, forest * 0.5 * _StyleForestA.z);
 }
 

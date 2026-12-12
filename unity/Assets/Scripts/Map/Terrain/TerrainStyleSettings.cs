@@ -8,6 +8,7 @@ namespace GS.Unity.Map
         public StyleBiomeColors biome;
         public StyleFieldSettings fields;
         public StyleForestSettings forest;
+        public StyleVillageSettings village;
         public StyleShadeSettings shade;
         public StyleUrbanSettings urban;
         public string rock;

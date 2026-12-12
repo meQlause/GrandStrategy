@@ -43,6 +43,27 @@ namespace GS.Unity.Map
         public float cellSize;
         public float dotAmount;
         public float floorAmount;
+        public float shadowOffset;
+        public float floorFrom;
+        public float floorTo;
+        public float edgeNoise;
+        public float edgeNoiseScale;
+    }
+
+    [Serializable]
+    public sealed class StyleVillageSettings
+    {
+        public string ground;
+        public float groundAmount;
+        public float cell;
+        public float chance;
+        public float radius;
+        public float houseCell;
+        public float houseFill;
+        public float farFill;
+        public float clumpCell;
+        public float clumpChance;
+        public float clumpRadius;
     }
 
     [Serializable]

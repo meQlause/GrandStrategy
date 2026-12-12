@@ -36,7 +36,7 @@
   "politicalLineAlpha": 0.85,
   "politicalSelectedAlpha": 0.95,
   "borderSmoothTexels": 0.6,
-  "weightSmoothTexels": 0.6,
+  "weightSmoothTexels": 0.25,
   "weightWarpTexels": 1.2,
   "sideIdTexels": 2.5,
   "politicalLineColor": {
@@ -338,14 +338,14 @@
   ],
   "coastSdfRangeUnits": 0.8,
   "beachRampUnits": 0.16,
-  "beachSandUnits": 0.05,
-  "beachSandStrength": 0.7,
+  "beachSandUnits": 0.025,
+  "beachSandStrength": 0.45,
   "beachWetUnits": 0.012,
   "beachWetStrength": 0.35,
   "sea": {
     "highQualityLevel": 3,
-    "shelfUnits": 0.1,
-    "shelfOpacity": 0.15,
+    "shelfUnits": 0.04,
+    "shelfOpacity": 0.55,
     "sandColor": {
       "r": 0.86,
       "g": 0.8,
@@ -395,26 +395,44 @@
     "fields": {
       "colors": ["#F2C64A", "#B9D85A", "#EDB04A", "#D8DC66", "#9CCB55", "#F7D774"],
       "hedge": "#6B8A3A",
-      "hedgeAmount": 0.28,
+      "hedgeAmount": 0.5,
       "baseStrength": 0.3,
       "cityBoost": 1.0,
       "amount": 0.85,
       "blendBase": 0.1,
       "farBlend": 0.5,
-      "cellWidth": 0.052,
-      "cellHeight": 0.032,
-      "blockSize": 0.2,
+      "cellWidth": 0.04,
+      "cellHeight": 0.024,
+      "blockSize": 0.16,
       "warpAmount": 0.07,
       "warpFrequency": 6.0
     },
     "forest": {
-      "floor": "#2E8A45",
-      "dot": "#4CC262",
-      "shadow": "#1F6B38",
+      "floor": "#277931",
+      "dot": "#40AB46",
+      "shadow": "#1A5E28",
       "thinByCity": 0.8,
-      "cellSize": 0.01,
+      "cellSize": 0.084,
       "dotAmount": 1.0,
-      "floorAmount": 1.0
+      "floorAmount": 1.0,
+      "shadowOffset": 0.22,
+      "floorFrom": 0.18,
+      "floorTo": 0.5,
+      "edgeNoise": 0.3,
+      "edgeNoiseScale": 14.0
+    },
+    "village": {
+      "ground": "#C9A87C",
+      "groundAmount": 0.3,
+      "cell": 0.12,
+      "chance": 0.4,
+      "radius": 0.33,
+      "houseCell": 0.01,
+      "houseFill": 0.8,
+      "farFill": 0.55,
+      "clumpCell": 0.045,
+      "clumpChance": 0.35,
+      "clumpRadius": 0.3
     },
     "shade": {
       "light": "#FFF3D6",
@@ -444,7 +462,7 @@
     "tintMix": 0.08,
     "patchVariation": 0.06,
     "patchNoiseScale": 6.0,
-    "fadeFromPixels": 2.5,
-    "fadeToPixels": 6.0
+    "fadeFromPixels": 1.6,
+    "fadeToPixels": 4.5
   }
 }
