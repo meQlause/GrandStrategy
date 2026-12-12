@@ -1,0 +1,39 @@
+{
+  "westeurope": {
+    "title": "Eropa Barat",
+    "scale": 3,
+    "mesh_step": 2,
+    "relief": {"exaggeration": 14.0, "coast_lift": 0.008},
+    "camera": {"tilt": 32.0, "focal": 36.0, "target": [566, 452], "width_px": 770},
+    "houses": {"count": 3600, "size": 0.85, "tall": 3.0, "min_class": 0.62, "power": 2.5},
+    "routes": [
+      {"kind": "rail", "via": ["Paris", [515, 565], "Brussels", [680, 455], "Essen", [870, 330], "Hamburg"]},
+      {"kind": "road", "via": ["Frankfurt", "Mannheim", "Stuttgart"]},
+      {"kind": "road", "via": ["London", [205, 380], "Birmingham", "Manchester"]}
+    ],
+    "city_labels": ["Paris", "London", "Brussels", "The Hague", "Essen"],
+    "city_offset": {"Essen": [26, -4], "The Hague": [-30, -6], "Manchester": [-6, -12]},
+    "sea_labels": [{"name": "North Sea", "at": [560, 200]}, {"name": "English Channel", "at": [300, 548]}],
+    "country_at": {"France": [470, 590], "Germany": [820, 555], "United Kingdom": [305, 322]},
+    "hide": ["Denmark", "Luxembourg"],
+    "min_country_px": 5000
+  },
+  "java": {
+    "title": "Jawa – Bali",
+    "scale": 3,
+    "mesh_step": 2,
+    "relief": {"exaggeration": 9.0, "coast_lift": 0.008},
+    "camera": {"tilt": 25.0, "focal": 35.0, "target": [418, 300], "width_px": 675},
+    "houses": {"count": 2600, "size": 0.85, "tall": 3.0, "min_class": 0.62, "power": 2.5},
+    "routes": [
+      {"kind": "rail", "via": ["Bandung", [140, 228], [230, 236], "Semarang", [400, 268], "Surabaya"]},
+      {"kind": "road", "via": ["Semarang", [300, 300], [305, 335]]},
+      {"kind": "road", "via": ["Surabaya", [490, 315], [522, 346], [580, 354], [632, 364]]}
+    ],
+    "city_labels": ["Bandung", "Semarang", "Surabaya"],
+    "city_offset": {"Bandung": [66, -10]},
+    "country_at": {"Indonesia": [330, 300]},
+    "sea_labels": [{"name": "Java Sea", "at": [400, 135]}, {"name": "Indian Ocean", "at": [330, 440]}],
+    "min_country_px": 5000
+  }
+}

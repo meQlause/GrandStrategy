@@ -1,0 +1,662 @@
+{
+ "region": "westeurope",
+ "style": "campuran",
+ "seconds": 10.0,
+ "fps": 24,
+ "res": [
+  1920,
+  1080
+ ],
+ "samples": 24,
+ "camera": {
+  "tilt": 34.0,
+  "focal": 36.0,
+  "target": [
+   736,
+   242
+  ],
+  "width_from": 275,
+  "width_to": 232,
+  "drift": [
+   2,
+   -4
+  ]
+ },
+ "far_camera": {
+  "tilt": 28.0,
+  "focal": 36.0,
+  "target": [
+   690,
+   300
+  ],
+  "width": 620,
+  "time": 5.6
+ },
+ "stills": [
+  3.0,
+  5.2,
+  7.2
+ ],
+ "wind": [
+  1.6,
+  -0.9
+ ],
+ "map": {
+  "city_labels": [
+   "Essen",
+   "The Hague",
+   "Hamburg"
+  ],
+  "city_offset": {
+   "Essen": [
+    26,
+    -4
+   ],
+   "The Hague": [
+    -30,
+    -6
+   ]
+  },
+  "country_at": {
+   "Netherlands": [
+    648,
+    296
+   ]
+  },
+  "sea_labels": [
+   {
+    "name": "North Sea",
+    "at": [
+     640,
+     150
+    ]
+   }
+  ],
+  "hide": [
+   "Denmark",
+   "Luxembourg",
+   "France",
+   "United Kingdom",
+   "Germany",
+   "Belgium"
+  ],
+  "country_colours": {
+   "Netherlands": "#FF8A1E",
+   "Germany": "#A35BFF"
+  },
+  "routes": [
+   {
+    "kind": "rail",
+    "via": [
+     "Brussels",
+     [
+      680,
+      455
+     ],
+     "Essen",
+     [
+      870,
+      330
+     ],
+     "Hamburg"
+    ]
+   }
+  ],
+  "extra_cities": [
+   {
+    "name": "Groningen",
+    "at": [
+     735,
+     271
+    ],
+    "houses": 150,
+    "radius": 9
+   }
+  ],
+  "extra_labels": [
+   {
+    "text": "GERMANY",
+    "at": [
+     846,
+     322
+    ],
+    "size": 0.17
+   }
+  ]
+ },
+ "countries": {
+  "Netherlands": {
+   "colour": "#FF8A1E",
+   "dark": "#6E2A00",
+   "light": "#FFD2A6"
+  },
+  "Germany": {
+   "colour": "#A35BFF",
+   "dark": "#2E1266",
+   "light": "#E2CCFF"
+  }
+ },
+ "front": {
+  "sides": [
+   "Netherlands",
+   "Germany"
+  ],
+  "line": [
+   [
+    766,
+    257
+   ],
+   [
+    765,
+    280
+   ],
+   [
+    760,
+    302
+   ],
+   [
+    755,
+    325
+   ],
+   [
+    752,
+    345
+   ],
+   [
+    748,
+    370
+   ]
+  ],
+  "west": "Netherlands",
+  "width_px": 5.0,
+  "intensity": 0.8
+ },
+ "fleets": [
+  {
+   "id": "NL-1",
+   "owner": "Netherlands",
+   "strength": 36,
+   "anchor": [
+    668,
+    212
+   ],
+   "course": [
+    2.0,
+    -0.2
+   ],
+   "ships": [
+    {
+     "id": "cv",
+     "kind": "carrier",
+     "offset": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "destroyer",
+     "offset": [
+      17,
+      -10
+     ]
+    },
+    {
+     "id": "d2",
+     "kind": "destroyer",
+     "offset": [
+      12,
+      11
+     ]
+    },
+    {
+     "id": "ss",
+     "kind": "submarine",
+     "offset": [
+      30,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DE-1",
+   "owner": "Germany",
+   "strength": 41,
+   "anchor": [
+    790,
+    170
+   ],
+   "course": [
+    -2.0,
+    0.3
+   ],
+   "ships": [
+    {
+     "id": "cv",
+     "kind": "carrier",
+     "offset": [
+      0,
+      0
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "destroyer",
+     "offset": [
+      -18,
+      10
+     ]
+    },
+    {
+     "id": "d2",
+     "kind": "destroyer",
+     "offset": [
+      -12,
+      -11
+     ]
+    },
+    {
+     "id": "ss",
+     "kind": "submarine",
+     "offset": [
+      -31,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "gunnery": {
+  "NL-1": {
+   "targets": [
+    "DE-1/d1",
+    "DE-1/d2"
+   ],
+   "period": 1.15,
+   "start": 0.4
+  },
+  "DE-1": {
+   "targets": [
+    "NL-1/d1",
+    "NL-1/d2"
+   ],
+   "period": 1.05,
+   "start": 0.2
+  }
+ },
+ "missiles": [
+  {
+   "t": 2.2,
+   "from": "DE-1/d2",
+   "to": "NL-1/d1",
+   "result": "intercepted",
+   "flight": 1.0
+  },
+  {
+   "t": 2.6,
+   "from": "DE-1/d2",
+   "to": "NL-1/cv",
+   "result": "intercepted",
+   "flight": 1.0
+  },
+  {
+   "t": 3.6,
+   "from": "NL-1/d1",
+   "to": "DE-1/d1",
+   "result": "miss",
+   "flight": 1.1
+  },
+  {
+   "t": 3.9,
+   "from": "NL-1/d1",
+   "to": "DE-1/d1",
+   "result": "hit",
+   "flight": 1.1
+  }
+ ],
+ "losses": [
+  {
+   "ship": "DE-1/d1",
+   "t": 5.0,
+   "sink_after": 0.8,
+   "sink_time": 5.5
+  }
+ ],
+ "sorties": [
+  {
+   "id": "NL-J1",
+   "from": "NL-1/cv",
+   "launch": 0.9,
+   "target": "DE-1/d2",
+   "strafe": [
+    4.8,
+    5.6
+   ],
+   "path": [
+    [
+     705,
+     196,
+     7
+    ],
+    [
+     738,
+     178,
+     6
+    ],
+    [
+     762,
+     163,
+     2.5
+    ],
+    [
+     792,
+     140,
+     8
+    ],
+    [
+     830,
+     120,
+     11
+    ],
+    [
+     870,
+     105,
+     13
+    ]
+   ],
+   "times": [
+    2.4,
+    3.8,
+    5.2,
+    6.6,
+    8.4,
+    10.5
+   ]
+  },
+  {
+   "id": "NL-J2",
+   "from": "NL-1/cv",
+   "launch": 1.6,
+   "target": "DE-1/d2",
+   "strafe": [
+    5.5,
+    6.3
+   ],
+   "path": [
+    [
+     700,
+     205,
+     7
+    ],
+    [
+     734,
+     186,
+     6
+    ],
+    [
+     760,
+     166,
+     2.5
+    ],
+    [
+     788,
+     146,
+     8
+    ],
+    [
+     824,
+     126,
+     11
+    ],
+    [
+     864,
+     110,
+     13
+    ]
+   ],
+   "times": [
+    3.1,
+    4.5,
+    5.9,
+    7.3,
+    9.1,
+    11.0
+   ]
+  },
+  {
+   "id": "DE-J1",
+   "from": "DE-1/cv",
+   "launch": 0.4,
+   "target": "city:Groningen",
+   "bomb": 4.8,
+   "path": [
+    [
+     752,
+     178,
+     7
+    ],
+    [
+     712,
+     200,
+     9
+    ],
+    [
+     700,
+     240,
+     8
+    ],
+    [
+     722,
+     268,
+     5
+    ],
+    [
+     760,
+     290,
+     8
+    ],
+    [
+     800,
+     262,
+     11
+    ],
+    [
+     835,
+     215,
+     13
+    ],
+    [
+     870,
+     180,
+     14
+    ]
+   ],
+   "times": [
+    1.9,
+    3.0,
+    3.9,
+    4.8,
+    5.9,
+    7.2,
+    9.0,
+    10.5
+   ]
+  },
+  {
+   "id": "DE-J2",
+   "from": "DE-1/cv",
+   "launch": 1.1,
+   "target": "city:Groningen",
+   "bomb": 5.5,
+   "path": [
+    [
+     756,
+     186,
+     7
+    ],
+    [
+     716,
+     208,
+     9
+    ],
+    [
+     704,
+     248,
+     8
+    ],
+    [
+     728,
+     276,
+     5
+    ],
+    [
+     766,
+     296,
+     8
+    ],
+    [
+     806,
+     268,
+     11
+    ],
+    [
+     840,
+     222,
+     13
+    ],
+    [
+     875,
+     186,
+     14
+    ]
+   ],
+   "times": [
+    2.6,
+    3.7,
+    4.6,
+    5.5,
+    6.6,
+    7.9,
+    9.7,
+    11.2
+   ]
+  }
+ ],
+ "air_defence": [
+  {
+   "from": "NL-1/d2",
+   "at": "DE-J1",
+   "window": [
+    2.6,
+    3.3
+   ]
+  }
+ ],
+ "armies": [
+  {
+   "id": "DE-A1",
+   "owner": "Germany",
+   "strength": 24,
+   "order": "advance",
+   "speed": 0.7,
+   "units": [
+    [
+     "tank",
+     779,
+     274
+    ],
+    [
+     "tank",
+     774,
+     298
+    ],
+    [
+     "artillery",
+     795,
+     286
+    ]
+   ]
+  },
+  {
+   "id": "DE-A2",
+   "owner": "Germany",
+   "strength": 19,
+   "order": "advance",
+   "speed": 0.7,
+   "units": [
+    [
+     "tank",
+     768,
+     320
+    ],
+    [
+     "artillery",
+     788,
+     312
+    ]
+   ]
+  },
+  {
+   "id": "NL-A1",
+   "owner": "Netherlands",
+   "strength": 17,
+   "order": "hold",
+   "speed": 0.0,
+   "units": [
+    [
+     "tank",
+     752,
+     272
+    ],
+    [
+     "infantry",
+     747,
+     296
+    ],
+    [
+     "artillery",
+     729,
+     284
+    ]
+   ]
+  },
+  {
+   "id": "NL-A2",
+   "owner": "Netherlands",
+   "strength": 12,
+   "order": "hold",
+   "speed": 0.0,
+   "units": [
+    [
+     "tank",
+     741,
+     318
+    ],
+    [
+     "artillery",
+     724,
+     308
+    ]
+   ]
+  }
+ ],
+ "cities": [
+  {
+   "name": "Groningen",
+   "under_attack": 0.7,
+   "at": [
+    735,
+    271
+   ],
+   "strikes": [
+    "DE-J1",
+    "DE-J2"
+   ]
+  }
+ ],
+ "far": {
+  "merge_px": 40,
+  "battle_marker": true
+ }
+}

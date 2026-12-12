@@ -1,0 +1,104 @@
+{
+  "status": "USULAN (D-157). Semua angka di file ini adalah angka penyetelan awal, bukan desain final.",
+  "units": "metre, Y-up di Unity (FBX dari Blender Z-up, axis_forward -Z, axis_up Y)",
+  "budgets": {
+    "note": "segitiga per LOD; batas atas = keras, target = sasaran rata-rata",
+    "land": {"lod0": [2500, 5000], "lod1": [800, 1500], "lod2": [150, 400], "tex": [1024, 512, 256]},
+    "air": {"lod0": [2000, 4000], "lod1": [600, 1200], "lod2": [100, 300], "tex": [1024, 512, 256]},
+    "sea": {"lod0": [4000, 8000], "lod1": [1500, 2500], "lod2": [300, 600], "tex": [2048, 1024, 256]},
+    "structure": {"lod0": [1500, 6000], "lod1": [500, 1500], "lod2": [100, 400], "tex": [1024, 512, 256]}
+  },
+  "lod": {
+    "switch_screen_px": {"lod0": 140, "lod1": 60, "lod2": 24, "token": 24},
+    "note": "lebar unit di layar (px pada 1080p). Di bawah 'token' unit diganti token SVG (D-116)."
+  },
+  "textures": {
+    "normal": "RGB tangent space OpenGL (Y+), sama dengan Unity",
+    "ao": "grey, linear",
+    "mask": {"R": "team_primary", "G": "team_tint", "B": "edge_wear", "A": "dirt"},
+    "matid": "grey, indeks material = round(v*8-0.5), dibaca dengan filter point",
+    "packed_unity_suggestion": "mask RGBA + normal + ao_matid (R=ao, G=matid) = 3 tekstur per LOD"
+  },
+  "mask_slots": {
+    "team_primary": {"channel": "R", "use": "panel pengenal udara di atap turret, plat taktis di rok samping", "strength": 1.0},
+    "team_tint": {"channel": "G", "use": "seluruh permukaan cat; condong ke warna negara (dicampur di ruang linear, jadi kecil)", "strength": 0.05},
+    "edge_wear": {"channel": "B", "use": "cat terkelupas di tepi, memperlihatkan baja"},
+    "dirt": {"channel": "A", "use": "debu/lumpur dari bawah dan di celah (AO)"}
+  },
+  "team_examples": {
+    "orange": {"colour": "#E8742A"},
+    "blue": {"colour": "#3F78D8"},
+    "purple": {"colour": "#8E55E0"}
+  },
+  "materials": ["paint", "rubber", "metal_dark", "steel_bare", "glass", "canvas", "sensor"],
+  "eras": {
+    "era_2000_2040": {
+      "label": "2000-2040 baja + komposit, cat matte",
+      "paint": "#535B35", "rubber": "#25272A", "metal_dark": "#3B3D3C", "steel_bare": "#9A978E",
+      "glass": "#1D3440", "canvas": "#6E6549", "sensor": "#2B3B44",
+      "roughness": {"paint": 0.78, "rubber": 0.92, "metal_dark": 0.6, "steel_bare": 0.42, "glass": 0.08, "canvas": 0.95, "sensor": 0.2},
+      "metallic": {"paint": 0.0, "rubber": 0.0, "metal_dark": 0.4, "steel_bare": 0.85, "glass": 0.0, "canvas": 0.0, "sensor": 0.0},
+      "emit": {"sensor": 0.0},
+      "macro_var": 0.16
+    },
+    "era_2050_2150": {
+      "label": "2050-2150 panel keramik, lapisan peredam sinyal",
+      "paint": "#5E656B", "rubber": "#2A2D31", "metal_dark": "#363B41", "steel_bare": "#A7ADB3",
+      "glass": "#18323F", "canvas": "#4E5458", "sensor": "#5FC3E8",
+      "roughness": {"paint": 0.62, "rubber": 0.85, "metal_dark": 0.5, "steel_bare": 0.35, "glass": 0.05, "canvas": 0.8, "sensor": 0.15},
+      "metallic": {"paint": 0.1, "rubber": 0.0, "metal_dark": 0.5, "steel_bare": 0.9, "glass": 0.0, "canvas": 0.0, "sensor": 0.0},
+      "emit": {"sensor": 1.5},
+      "macro_var": 0.06
+    },
+    "era_2200_plus": {
+      "label": "2200+ metamaterial grafit, garis energi",
+      "paint": "#353A42", "rubber": "#22252B", "metal_dark": "#2B2F36", "steel_bare": "#8E99A6",
+      "glass": "#102A38", "canvas": "#3A4048", "sensor": "#8FF0FF",
+      "roughness": {"paint": 0.4, "rubber": 0.7, "metal_dark": 0.35, "steel_bare": 0.25, "glass": 0.03, "canvas": 0.6, "sensor": 0.1},
+      "metallic": {"paint": 0.35, "rubber": 0.0, "metal_dark": 0.7, "steel_bare": 0.95, "glass": 0.0, "canvas": 0.0, "sensor": 0.0},
+      "emit": {"sensor": 3.0},
+      "macro_var": 0.04
+    }
+  },
+  "dust": "#8C7B5E",
+  "wear_levels": {
+    "fresh": {"wear": 0.15, "dirt": 0.15},
+    "field": {"wear": 0.45, "dirt": 0.5},
+    "worn": {"wear": 0.8, "dirt": 0.9}
+  },
+  "ao_strength": 0.85,
+  "edge_highlight": 0.22,
+  "rim": {
+    "approach": "tanpa outline hull terbalik (terlalu mainan); rim fresnel tipis + bayangan kontak decal",
+    "colour": "#FFF4DE", "power": 3.0, "strength": 0.18,
+    "contact_shadow": {"alpha": 0.55, "scale": [1.25, 1.45], "offset": [0.25, -0.35]}
+  },
+  "proportion": {
+    "scale_rule": "ukuran nyata 1:1 untuk mesh; pembesaran unit di peta dilakukan oleh kamera/skala instance, bukan dengan merusak proporsi",
+    "silhouette_boost": {"gun_radius": 1.15, "roof_detail_height": 1.1, "track_width": 1.0, "max": 1.2},
+    "forbid": ["kepala/turret dibesar-besarkan", "roda bulat besar ala kartun", "tepi bevel tebal membulat", "warna negara menutupi seluruh bodi"],
+    "top_read": "dari atas harus terbaca: arah laras, turret vs hull, sepasang track, panel warna negara"
+  },
+  "bake": {
+    "cage_extrusion": 0.06, "max_ray_distance": 0.35, "margin_px": 6, "ao_samples": 96, "ao_distance": 0.6,
+    "source_bevel": {"width": 0.028, "segments": 3},
+    "grain_scale": 11.0, "grain": 0.25, "nonskid": 0.25,
+    "wear_bevel_radius": 0.035, "wear_noise_scale": 22.0
+  },
+  "token": {
+    "style": "D-116: kotak isi warna negara, tepi gelap, simbol NATO putih, angka kekuatan, lencana jumlah",
+    "stroke": "#16222E", "symbol": "#FFFFFF", "badge_fill": "#FFFFFF"
+  },
+  "tank": {
+    "name": "mbt_gen3",
+    "category": "land",
+    "era": "era_2000_2040",
+    "levels": {
+      "src": {"detail": 3, "seg": 32, "seg_small": 12, "track": "links", "wheels": "full", "bevel": true},
+      "lod0": {"detail": 2, "seg": 12, "seg_small": 6, "track": "belt", "belt_seg": 44, "wheels": "simple", "bevel": false},
+      "lod1": {"detail": 1, "seg": 8, "seg_small": 5, "track": "belt", "belt_seg": 18, "wheels": "none", "bevel": false},
+      "lod2": {"detail": 0, "seg": 6, "seg_small": 4, "track": "box", "wheels": "none", "bevel": false}
+    },
+    "tex": {"lod0": 1024, "lod1": 512, "lod2": 256}
+  }
+}
