@@ -23,6 +23,7 @@ namespace GS.Unity.Map
         private readonly GameSession _session;
         private readonly Material _patchMaterial;
         private readonly FutureStyleRule _future;
+        private readonly ViewCull _cull;
 
         public CityLayer(CityLayerContext context)
         {
@@ -34,6 +35,7 @@ namespace GS.Unity.Map
             _settings = context.Settings;
             _session = context.Session;
             _future = context.Future;
+            _cull = context.Cull;
             foreach (WorldCityEntry city in _cities)
             {
                 _positions.Add(context.Map.UvToWorld(city.uvX, city.uvY));
@@ -61,6 +63,9 @@ namespace GS.Unity.Map
         {
             CollectNear(center);
             int level = KitLevels.Pick(_config.levels, zoom);
+            RemoveOffscreen(
+                _config.levels[level].scale * _config.tierRadiusKit[TierCount - 1] * _config.patchRadiusFactor
+            );
             for (int index = 0; index < _pool.Count; index++)
             {
                 if (index >= _near.Count)
@@ -110,6 +115,11 @@ namespace GS.Unity.Map
             }
 
             _near.Sort((left, right) => left.distSq.CompareTo(right.distSq));
+        }
+
+        private void RemoveOffscreen(float radius)
+        {
+            _near.RemoveAll(entry => !_cull.Sees(_positions[entry.index], radius));
         }
 
         private void Bind(CitySlot slot, int cityIndex, int level)

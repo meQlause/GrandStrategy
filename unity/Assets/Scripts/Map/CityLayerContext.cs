@@ -16,5 +16,6 @@ namespace GS.Unity.Map
         public MapState State { get; set; }
         public MapAssetsConfig MapConfig { get; set; }
         public ForestField Field { get; set; }
+        public ViewCull Cull { get; set; }
     }
 }

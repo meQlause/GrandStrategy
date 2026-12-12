@@ -1,0 +1,12 @@
+{"shots":[
+{"name":"c01_zoomout_center","uvX":0.5,"uvY":0.5,"zoom":1.0,"focus":""},
+{"name":"c02_zoomout_left","uvX":0.0,"uvY":0.5,"zoom":1.0,"focus":""},
+{"name":"c03_zoomout_right","uvX":1.0,"uvY":0.5,"zoom":1.0,"focus":""},
+{"name":"c04_zoomout_top","uvX":0.5,"uvY":1.0,"zoom":1.0,"focus":""},
+{"name":"c05_zoomout_bottom","uvX":0.5,"uvY":0.0,"zoom":1.0,"focus":""},
+{"name":"c06_zoomin_city","uvX":0.5052,"uvY":0.8243,"zoom":0.0,"focus":""},
+{"name":"c07_zoomin_tank","uvX":0.5064,"uvY":0.8137,"zoom":0.0,"focus":"army_base"},
+{"name":"c08_mid_zoom","uvX":0.5052,"uvY":0.8243,"zoom":0.08,"focus":""},
+{"name":"c09_zoomin_corner_topleft","uvX":0.0,"uvY":1.0,"zoom":0.0,"focus":""},
+{"name":"c10_zoomout_corner_bottomright","uvX":1.0,"uvY":0.0,"zoom":1.0,"focus":""}
+]}

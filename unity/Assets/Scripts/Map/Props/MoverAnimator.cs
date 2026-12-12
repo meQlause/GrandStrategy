@@ -29,6 +29,11 @@ namespace GS.Unity.Map
 
             foreach (PropRotor rotor in registry.Rotors)
             {
+                if (!_batch.IsSeen(rotor.Hub))
+                {
+                    continue;
+                }
+
                 Quaternion spin =
                     Quaternion.Euler(0f, rotor.Yaw, 0f)
                     * Quaternion.Euler(time * _anim.rotorSpin + rotor.Phase * Mathf.Rad2Deg, 0f, 0f);
@@ -43,6 +48,11 @@ namespace GS.Unity.Map
 
         private void AddCrane(PropCrane crane, float time)
         {
+            if (!_batch.IsSeen(crane.Origin))
+            {
+                return;
+            }
+
             float slide = Mathf.Sin((time * crane.Speed + crane.Phase) * Mathf.PI * 2f) * crane.Span * 0.5f;
             Quaternion turn = Quaternion.Euler(0f, crane.Yaw, 0f);
             Vector3 position = crane.Origin + turn * new Vector3(slide, 0f, 0f);
@@ -62,6 +72,11 @@ namespace GS.Unity.Map
             Vector3 right = new Vector3(heading.z, 0f, -heading.x);
             Vector3 position = mover.From + span * along + right * mover.Lateral;
             position.y = Height(mover, along);
+            if (!_batch.IsSeen(position))
+            {
+                return;
+            }
+
             float yaw = Mathf.Atan2(-heading.z, heading.x) * Mathf.Rad2Deg;
             if (mover.Look != null)
             {

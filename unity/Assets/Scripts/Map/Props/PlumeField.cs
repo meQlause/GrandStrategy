@@ -27,6 +27,11 @@ namespace GS.Unity.Map
             _plumeScale = plumeScale;
             foreach (PropEmitter emitter in emitters)
             {
+                if (!_batch.IsSeen(emitter.Position))
+                {
+                    continue;
+                }
+
                 MapPlumeStyle style = emitter.Style;
                 for (int index = 0; index < style.puffs; index++)
                 {

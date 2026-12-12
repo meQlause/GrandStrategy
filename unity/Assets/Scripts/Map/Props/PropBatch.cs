@@ -11,9 +11,22 @@ namespace GS.Unity.Map
         private readonly Dictionary<(PropMesh, Material), List<Matrix4x4>> _lists =
             new Dictionary<(PropMesh, Material), List<Matrix4x4>>();
         private readonly Matrix4x4[] _chunk = new Matrix4x4[ChunkSize];
+        private readonly ViewCull _cull;
 
+        public PropBatch(ViewCull cull)
+        {
+            _cull = cull;
+        }
+
+        public float Margin { get; set; }
         public int Count { get; private set; }
         public int Triangles { get; private set; }
+        public int DrawnTriangles { get; private set; }
+
+        public bool IsSeen(Vector3 point)
+        {
+            return _cull.Sees(point, Margin);
+        }
 
         public void Clear()
         {
@@ -42,24 +55,43 @@ namespace GS.Unity.Map
 
         public void Draw()
         {
+            DrawnTriangles = 0;
             foreach (KeyValuePair<(PropMesh, Material), List<Matrix4x4>> item in _lists)
             {
-                for (int start = 0; start < item.Value.Count; start += ChunkSize)
+                DrawList(item.Key.Item1, item.Key.Item2, item.Value);
+            }
+        }
+
+        private void DrawList(PropMesh mesh, Material material, List<Matrix4x4> list)
+        {
+            int filled = 0;
+            foreach (Matrix4x4 world in list)
+            {
+                if (!IsSeen(new Vector3(world.m03, world.m13, world.m23)))
                 {
-                    int count = Mathf.Min(ChunkSize, item.Value.Count - start);
-                    item.Value.CopyTo(start, _chunk, 0, count);
-                    Graphics.DrawMeshInstanced(
-                        item.Key.Item1.Mesh,
-                        0,
-                        item.Key.Item2,
-                        _chunk,
-                        count,
-                        null,
-                        ShadowCastingMode.Off,
-                        false
-                    );
+                    continue;
+                }
+
+                _chunk[filled++] = world;
+                if (filled == ChunkSize)
+                {
+                    Flush(mesh, material, filled);
+                    filled = 0;
                 }
             }
+
+            Flush(mesh, material, filled);
+        }
+
+        private void Flush(PropMesh mesh, Material material, int count)
+        {
+            if (count == 0)
+            {
+                return;
+            }
+
+            DrawnTriangles += mesh.Triangles * count;
+            Graphics.DrawMeshInstanced(mesh.Mesh, 0, material, _chunk, count, null, ShadowCastingMode.Off, false);
         }
     }
 }

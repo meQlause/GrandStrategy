@@ -291,6 +291,7 @@
     "minForest": 0.18,
     "minCrop": 0.35,
     "needleBoreal": 0.5,
+    "fadeStart": 0.55,
     "coverLow": 0.1,
     "coverHigh": 0.6,
     "softness": 0.1,

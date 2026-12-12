@@ -14,6 +14,7 @@ namespace GS.Unity.Editor
     {
         private const string ScenePath = "Assets/Scenes/Main.unity";
         private const string CaptureOutputVariable = "GS_CAPTURE_OUT";
+        private const string CaptureDevVariable = "GS_CAPTURE_DEV";
 
         [MenuItem("GrandStrategy/Prepare Main Scene")]
         public static void PrepareMainScene()
@@ -67,7 +68,10 @@ namespace GS.Unity.Editor
                 scenes = new[] { ScenePath },
                 locationPathName = exePath,
                 target = BuildTarget.StandaloneWindows64,
-                options = BuildOptions.None,
+                options =
+                    Environment.GetEnvironmentVariable(CaptureDevVariable) == "1"
+                        ? BuildOptions.Development
+                        : BuildOptions.None,
             };
             BuildReport report = BuildPipeline.BuildPlayer(options);
             Debug.Log($"Windows capture build result: {report.summary.result} -> {exePath}");

@@ -19,6 +19,7 @@ namespace GS.Unity.Map
         private ForestLayer _forests;
         private KitConfig _kit;
         private ForestField _field;
+        private readonly ViewCull _cull = new ViewCull();
         private float _refreshTimer;
 
         public bool LowGraphicsMode { get; set; }
@@ -79,6 +80,7 @@ namespace GS.Unity.Map
                 State = state,
                 MapConfig = mapConfig,
                 Field = _field,
+                Cull = _cull,
             };
             _cities = new CityLayer(context);
             _props = new MapPropsLayer(context, _cities);
@@ -92,6 +94,7 @@ namespace GS.Unity.Map
                 return;
             }
 
+            _cull.Update(_camera.View);
             if (LowGraphicsMode || _camera.Zoom > ZoomRevealThreshold)
             {
                 _cities.HideAll();

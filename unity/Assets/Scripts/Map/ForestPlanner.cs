@@ -45,6 +45,26 @@ namespace GS.Unity.Map
             {
                 output.RemoveRange(MaxTiles, output.Count - MaxTiles);
             }
+
+            Feather(output, Mathf.Min(level.radius, Mathf.Sqrt(output.Count > 0 ? output[^1].DistSq : 0f)), cell);
+        }
+
+        private void Feather(List<ForestTile> output, float edge, float cell)
+        {
+            float start = edge * _config.fadeStart;
+            int kept = 0;
+            for (int index = 0; index < output.Count; index++)
+            {
+                ForestTile tile = output[index];
+                float keep = Mathf.InverseLerp(edge, start, Mathf.Sqrt(tile.DistSq));
+                float roll = (CellHash(tile.X, tile.Z, cell) >> 8) / (float)(1 << 24);
+                if (keep > roll)
+                {
+                    output[kept++] = tile;
+                }
+            }
+
+            output.RemoveRange(kept, output.Count - kept);
         }
 
         public bool Accepts(float centerX, float centerZ, float cell, out int group)

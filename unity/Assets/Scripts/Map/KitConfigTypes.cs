@@ -92,6 +92,7 @@ namespace GS.Unity.Map
         public float aoHeightKit;
         public float baseFadeKit;
         public float baseDark = 0.6f;
+        public float fadeStart = 0.55f;
         public float regionTint = 0.5f;
         public KitDecalConfig floor = new KitDecalConfig();
         public int fieldWidth = 800;

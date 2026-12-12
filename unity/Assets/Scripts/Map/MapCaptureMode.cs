@@ -99,6 +99,7 @@ namespace GS.Unity.Map
             yield return new WaitForSecondsRealtime(StreamSeconds);
             yield return new WaitForEndOfFrame();
             SaveScreen(shot.Name);
+            yield return MapCapturePerf.Sample(shot.Name);
             Debug.Log("KIT_SHOT " + shot.Name + " " + living.Describe());
         }
 

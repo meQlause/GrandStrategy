@@ -5,7 +5,7 @@ namespace GS.Unity.Map
     internal sealed class MapPropsLayer
     {
         private readonly PlanContext _plan;
-        private readonly PropBatch _dynamic = new PropBatch();
+        private readonly PropBatch _dynamic;
         private readonly SitePlanner _sites;
         private readonly NetworkPlanner _networks;
         private readonly ShipPlanner _ships;
@@ -20,6 +20,7 @@ namespace GS.Unity.Map
         public MapPropsLayer(CityLayerContext context, CityLayer cities)
         {
             MapAssetsConfig config = context.MapConfig;
+            _dynamic = new PropBatch(context.Cull);
             var units = new UnitLibrary(context.Map.Colors, context.State);
             var materials = new PropMaterials(context.Assets, config.anim.propSnapKit, config.siteDecal);
             _plan = new PlanContext
@@ -31,7 +32,7 @@ namespace GS.Unity.Map
                 Meshes = new PropMeshes(),
                 Units = units,
                 Materials = materials,
-                Statics = new PropBatch(),
+                Statics = new PropBatch(context.Cull),
                 Registry = new PropRegistry(),
                 Field = context.Field,
                 DecalMesh = new PropMesh(context.DecalMesh, Matrix4x4.identity),
@@ -71,7 +72,9 @@ namespace GS.Unity.Map
                 + " airports="
                 + registry.Airports.Count
                 + " triangles="
-                + _plan.Statics.Triangles;
+                + _plan.Statics.Triangles
+                + " drawn_triangles="
+                + (_plan.Statics.DrawnTriangles + _dynamic.DrawnTriangles);
         }
 
         public void Reset()
@@ -114,6 +117,9 @@ namespace GS.Unity.Map
 
         public void Animate(float time)
         {
+            float margin = _plan.Config.camera.cullMargin * _plan.Scale;
+            _dynamic.Margin = margin;
+            _plan.Statics.Margin = margin;
             _dynamic.Clear();
             _movers.Animate(_plan.Registry, time);
             float plume = _plan.Config.levels[Mathf.Max(_lastLevel, 0)].plumeScale * _plan.Config.exaggeration.plume;
