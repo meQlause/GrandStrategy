@@ -57,3 +57,4 @@ sources/geo/ghsl/*.pdf
 unity/Assets/Plugins/GS/*.dll
 unity/Assets/StreamingAssets/data_world2000/*.json
 unity/Assets/StreamingAssets/data_world2000_subset/*.json
+unity/Assets/StreamingAssets/events/*.mp4
