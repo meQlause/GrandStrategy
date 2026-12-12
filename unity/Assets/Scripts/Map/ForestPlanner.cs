@@ -9,6 +9,9 @@ namespace GS.Unity.Map
         private static readonly Comparison<ForestTile> ByDistance = (left, right) =>
             left.DistSq.CompareTo(right.DistSq);
 
+        private static readonly float[] ProbeX = { 0f, -1f, 1f, -1f, 1f };
+        private static readonly float[] ProbeZ = { 0f, -1f, -1f, 1f, 1f };
+
         private readonly ForestKitConfig _config;
         private readonly ForestGroups _groups;
         private readonly ForestField _field;
@@ -60,7 +63,20 @@ namespace GS.Unity.Map
 
         public bool Accepts(float centerX, float centerZ, float cell, out int group)
         {
-            return TryGroup(centerX, centerZ, cell, out group) && _grounding.IsLand(centerX, centerZ);
+            float reach = cell * _config.coastProbe;
+            uint hash = CellHash(centerX, centerZ, cell);
+            for (int probe = 0; probe < ProbeX.Length; probe++)
+            {
+                float probeX = centerX + ProbeX[probe] * reach;
+                float probeZ = centerZ + ProbeZ[probe] * reach;
+                if (_grounding.IsLand(probeX, probeZ) && TryGroup(probeX, probeZ, hash, out group))
+                {
+                    return true;
+                }
+            }
+
+            group = -1;
+            return false;
         }
 
         private void TryAdd(Vector2Int index, float cell, Vector3 target, List<ForestTile> output)
@@ -85,10 +101,10 @@ namespace GS.Unity.Map
             return window.width * window.height * _config.coverage / (cell * cell);
         }
 
-        private bool TryGroup(float centerX, float centerZ, float cell, out int group)
+        private bool TryGroup(float probeX, float probeZ, uint hash, out int group)
         {
-            int biome = BiomeOf(_field.At(centerX, centerZ));
-            group = biome < 0 ? -1 : _groups.Pick(biome, CellHash(centerX, centerZ, cell));
+            int biome = BiomeOf(_field.At(probeX, probeZ));
+            group = biome < 0 ? -1 : _groups.Pick(biome, hash);
             return group >= 0;
         }
 

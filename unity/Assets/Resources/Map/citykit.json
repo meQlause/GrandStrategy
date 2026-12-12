@@ -326,13 +326,13 @@
       {
         "maxZoom": 0.2,
         "scale": 2.0,
-        "keep": 0.8,
+        "keep": 1.0,
         "lod0Distance": 0.0
       },
       {
         "maxZoom": 0.5,
         "scale": 4.0,
-        "keep": 0.0,
+        "keep": 0.5,
         "lod0Distance": 0.0
       }
     ],
@@ -357,7 +357,8 @@
     "regionTint": 0.4,
     "coverage": 0.3,
     "scaleStep": 1.25,
-    "maxGrow": 1.5
+    "maxGrow": 3.0,
+    "coastProbe": 0.35
   },
   "detail": {
     "tiling": 6.0,

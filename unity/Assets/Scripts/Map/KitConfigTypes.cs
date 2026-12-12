@@ -103,5 +103,6 @@ namespace GS.Unity.Map
         public float coverage = 0.3f;
         public float scaleStep = 1.25f;
         public float maxGrow = 3f;
+        public float coastProbe = 0.35f;
     }
 }
