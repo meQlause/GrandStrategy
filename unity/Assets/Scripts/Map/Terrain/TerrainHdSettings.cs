@@ -131,6 +131,7 @@ namespace GS.Unity.Map
         public float beachWetStrength;
         public int seamBlendCells;
         public SeaSettings sea;
+        public TerrainStyleSettings style;
         public float seaFrameExtent;
         public float seaFrameFade;
         public TerrainMaterialDef[] materials;

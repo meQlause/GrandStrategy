@@ -36,10 +36,8 @@ Shader "GrandStrategy/AtlasTerrainHD"
             TEXTURE2D(_TileTerrain); SAMPLER(sampler_TileTerrain);
             TEXTURE2D(_TileInk); SAMPLER(sampler_TileInk);
 
-            TEXTURE2D(_AtlasMacroTex); SAMPLER(sampler_AtlasMacroTex);
             TEXTURE2D(_IdTex); SAMPLER(sampler_IdTex);
             TEXTURE2D(_PaletteTex); SAMPLER(sampler_PaletteTex);
-            TEXTURE2D(_ClimateTex); SAMPLER(sampler_ClimateTex);
 
             float4 _IdTexelSize;
             float _TintStrength;
@@ -54,6 +52,7 @@ Shader "GrandStrategy/AtlasTerrainHD"
             CBUFFER_END
 
             #include "Assets/Shaders/Include/AtlasPoliticalLib.hlsl"
+            #include "Assets/Shaders/Include/AtlasStyleLib.hlsl"
 
             struct Attributes
             {
@@ -83,85 +82,25 @@ Shader "GrandStrategy/AtlasTerrainHD"
                 return float3(xy.x, sqrt(max(0.0, 1.0 - dot(xy, xy))), xy.y);
             }
 
-            float3 nearColor(Varyings input, float2 tuv, float4 terrain, float builtUp, out float3 normalWS)
+            float3 styleColor(Varyings input, float2 tuv, float4 terrain, float4 shadeTex, float builtUp)
             {
                 float2 wp = input.positionWS.xz;
+                float pixel = PixelSize(wp);
                 float4 lc0;
                 float4 lc1;
                 SampleLandCover(tuv, wp, lc0, lc1);
-                float4 climate = SAMPLE_TEXTURE2D(_ClimateTex, sampler_ClimateTex, input.uv);
-                float2 slopeBuilt = float2(terrain.b, builtUp);
-                float w[16];
-                [unroll] for (int m = 0; m < 16; m++)
-                {
-                    w[m] = MaterialWeight(m, lc0, lc1, slopeBuilt, climate.a * 90.0, climate.rgb, wp);
-                }
-
-                int idx[3];
-                float val[3];
-                [unroll] for (int k = 0; k < 3; k++)
-                {
-                    int best = 0;
-                    [unroll] for (int j = 1; j < 16; j++)
-                    {
-                        best = w[j] > w[best] ? j : best;
-                    }
-                    idx[k] = best;
-                    val[k] = k < _TerrMix.y ? w[best] : 0.0;
-                    w[best] = -1.0;
-                }
-
-                float total = max(val[0] + val[1] + val[2], 0.0001);
-                float2 p = wp / max(_TerrTint.w, 0.0001);
-                float2 dx = ddx(p);
-                float2 dy = ddy(p);
-                float3 vw = VariantWeights(wp);
-                float4 ah[3];
-                float score[3];
-                float top = 0.0;
-                [unroll] for (int a = 0; a < 3; a++)
-                {
-                    float2 pa = p * _MatD[idx[a]].x;
-                    ah[a] = 0.0;
-                    score[a] = 0.0;
-                    if (val[a] > 0.0)
-                    {
-                        ah[a] = FetchKitAlbedo(idx[a], pa, dx * _MatD[idx[a]].x, dy * _MatD[idx[a]].x, vw);
-                        ah[a].rgb *= _MatF[idx[a]].rgb;
-                        score[a] = val[a] / total + ah[a].a * _TerrBlend.x;
-                    }
-                    top = max(top, score[a]);
-                }
-
-                float3 albedo = 0;
-                float3 detail = 0;
-                float fsum = 0.0001;
-                float fw[3];
-                [unroll] for (int b = 0; b < 3; b++)
-                {
-                    fw[b] = val[b] > 0.0 ? max(score[b] - (top - _TerrBlend.y), 0.0) : 0.0;
-                    fsum += fw[b];
-                }
-
-                [unroll] for (int c = 0; c < 3; c++)
-                {
-                    float f = fw[c] / fsum;
-                    albedo += ah[c].rgb * f;
-                    float2 pc = p * _MatD[idx[c]].x;
-                    if (f > 0.03)
-                    {
-                        detail += f * FetchKitNormal(idx[c], pc, dx * _MatD[idx[c]].x, dy * _MatD[idx[c]].x, vw);
-                    }
-                }
-
-                float2 pd = p * _TerrExtra.z;
-                float4 fine = SAMPLE_TEXTURE2D_ARRAY_GRAD(_KitAlbedo, sampler_KitAlbedo, pd, idx[0] * 3, dx * _TerrExtra.z, dy * _TerrExtra.z);
-                float meanLuma = max(dot(ah[0].rgb, LumaWeights), 0.02);
-                albedo *= lerp(1.0, clamp(dot(fine.rgb, LumaWeights) / meanLuma, 0.5, 1.8), _TerrExtra.w);
-                float3 nT = tileNormal(terrain.rg);
-                float3 nd = detail * _TerrLook.w;
-                normalWS = normalize(float3(nT.x + nd.x, nT.y, nT.z + nd.y));
-                return albedo;
+                float3 col = LandBase(BiomeColor(lc0, lc1), AtlasToDisplay(shadeTex.rgb), terrain.b, wp);
+                float influence = saturate(SampleBuiltBlur(tuv) * _StyleStreet.w);
+                float crop = lc0.z * (_StyleFieldA.y + _StyleFieldMean.w * influence);
+                col = StyleFields(col, wp, saturate(crop * 1.3), pixel);
+                float forest = saturate((lc0.x + lc0.y) * 1.2) * (1.0 - _StyleForestA.x * influence);
+#if defined(_SEA_LOW)
+                col = StyleForestFlat(col, forest);
+#else
+                col = StyleForest(col, wp, forest, pixel);
+#endif
+                col = StyleRelief(col, tileNormal(terrain.rg), lerp(1.0, shadeTex.a, _TerrLook.z));
+                return AtlasToWorking(StyleUrban(col, wp, builtUp, pixel));
             }
 
             half4 frag(Varyings input) : SV_Target
@@ -178,35 +117,17 @@ Shader "GrandStrategy/AtlasTerrainHD"
                 float coastUnits = CoastUnits(coastPx, _TerrMix.z, unitsPerPx, uv);
 
                 float camDist = distance(_WorldSpaceCameraPos, input.positionWS);
-                float farMix = smoothstep(_TerrFar.x, _TerrFar.y, camDist);
-
-                float3 macro = SAMPLE_TEXTURE2D(_AtlasMacroTex, sampler_AtlasMacroTex, uv).rgb;
-                float3 n = tileNormal(terrain.rg);
-                float3 col = macro;
-                float ao = 1.0;
-                if (farMix < 0.999)
-                {
-                    float3 nearN;
-                    float3 nearCol = nearColor(input, tuv, terrain, ink.a, nearN);
-                    nearCol = ApplyRegionalTint(nearCol, shadeTex.rgb);
-                    col = lerp(nearCol, macro, farMix);
-                    n = normalize(lerp(nearN, n, farMix));
-                    ao = lerp(1.0, shadeTex.a, _TerrLook.z * (1.0 - farMix));
-                }
+                float3 col = styleColor(input, tuv, terrain, shadeTex, ink.a);
 
                 float flatness = 1.0 - smoothstep(0.3, 0.7, terrain.b);
                 float sand = (1.0 - smoothstep(0.0, _SeaCoast.y, coastUnits)) * flatness * _SeaCoast.z;
-                col = lerp(col, _SeaSand.rgb, sand * landCov * (1.0 - 0.5 * farMix));
+                col = lerp(col, _SeaSand.rgb, sand * landCov);
                 col *= 1.0 - _SeaShelf.w * (1.0 - smoothstep(0.0, _SeaCoast.w, coastUnits));
 
                 float lakeCov = LandCoverage((ink.b * 2.0 - 1.0) * _TerrMix.z);
                 float riverCov = InkCoverage(ink.g * _TerrMix.z, _TerrLines.z) * landCov;
-                float3 waterCol = AtlasToWorking(float3(0.20, 0.45, 0.58));
+                float3 waterCol = lerp(_StyleWater.rgb, _SeaShallow.rgb, saturate(lakeCov));
                 col = lerp(col, waterCol, max(lakeCov * _TerrLines.w, riverCov * 0.85));
-
-                float ndl = saturate(dot(n, normalize(_LightDir.xyz)));
-                float shade = (0.68 + 0.38 * ndl) * ao;
-                col = col * shade;
 
                 float idx = sampleId(uv);
                 float rawSigned = (ink.r * 2.0 - 1.0) * _TerrMix.z;

@@ -39,6 +39,7 @@ namespace GS.Unity.Map
             Shader.SetGlobalFloat("_TerrSelectTint", s.selectedTint);
             PushPolitical(s);
             SeaShaderParams.Apply(s);
+            TerrainStyleParams.Apply(s.style);
             PushMaterials(s.materials);
             Shader.SetGlobalTexture("_KitAlbedo", Resources.Load<Texture2DArray>("Map/Kit/kit_albedo"));
             Shader.SetGlobalTexture("_KitNormal", Resources.Load<Texture2DArray>("Map/Kit/kit_normal"));
