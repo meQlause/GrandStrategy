@@ -8,7 +8,8 @@ namespace GS.Unity.Map
         {
             foreach (MapVehicle unit in site.units)
             {
-                PropMesh mesh = context.Meshes.Get(unit.model);
+                UnitLook look = context.Units.Look(unit.unit, info.Snap, hub.CountryId);
+                PropMesh mesh = look != null ? look.Model.Lod(0) : context.Meshes.Get(unit.model);
                 if (mesh == null || !context.State.Passes(info.Snap, unit.requires))
                 {
                     continue;
@@ -20,7 +21,10 @@ namespace GS.Unity.Map
                     index++
                 )
                 {
-                    context.Registry.Movers.Add(Build(context, hub, unit, index));
+                    PropMover mover = Build(context, hub, unit, index);
+                    mover.Look = look;
+                    mover.Mesh = mesh;
+                    context.Registry.Movers.Add(mover);
                 }
             }
         }
@@ -31,7 +35,6 @@ namespace GS.Unity.Map
             Vector3 reach = new Vector3(Mathf.Sin(angle), 0f, Mathf.Cos(angle)) * hub.Footprint * 1.3f;
             return new PropMover
             {
-                Mesh = context.Meshes.Get(unit.model),
                 From = hub.Position + reach,
                 End = hub.Position - reach,
                 Speed = unit.speed * context.Scale,

@@ -13,6 +13,7 @@ namespace GS.Unity.Map
         public float Lateral;
         public float Altitude;
         public bool IsFree;
+        public UnitLook Look;
     }
 
     internal struct PropRotor

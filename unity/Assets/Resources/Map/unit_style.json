@@ -1,0 +1,179 @@
+{
+  "lod": {
+    "lod0Pixels": 140,
+    "lod1Pixels": 60,
+    "lod2Pixels": 24,
+    "referenceHeight": 1080,
+    "tokenWidthPixels": 34
+  },
+  "eras": [
+    {
+      "id": "era_2200_plus",
+      "requires": [
+        {
+          "source": "tier",
+          "key": "kecerdasan_buatan",
+          "min": 4
+        }
+      ],
+      "colors": [
+        "#353A42",
+        "#22252B",
+        "#2B2F36",
+        "#8E99A6",
+        "#102A38",
+        "#3A4048",
+        "#8FF0FF"
+      ],
+      "roughness": [
+        0.4,
+        0.7,
+        0.35,
+        0.25,
+        0.03,
+        0.6,
+        0.1
+      ],
+      "metallic": [
+        0.35,
+        0.0,
+        0.7,
+        0.95,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emit": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0
+      ],
+      "macroVar": 0.04
+    },
+    {
+      "id": "era_2050_2150",
+      "requires": [
+        {
+          "source": "tier",
+          "key": "rudal",
+          "min": 3
+        }
+      ],
+      "colors": [
+        "#5E656B",
+        "#2A2D31",
+        "#363B41",
+        "#A7ADB3",
+        "#18323F",
+        "#4E5458",
+        "#5FC3E8"
+      ],
+      "roughness": [
+        0.62,
+        0.85,
+        0.5,
+        0.35,
+        0.05,
+        0.8,
+        0.15
+      ],
+      "metallic": [
+        0.1,
+        0.0,
+        0.5,
+        0.9,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emit": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.5
+      ],
+      "macroVar": 0.06
+    },
+    {
+      "id": "era_2000_2040",
+      "requires": [],
+      "colors": [
+        "#535B35",
+        "#25272A",
+        "#3B3D3C",
+        "#9A978E",
+        "#1D3440",
+        "#6E6549",
+        "#2B3B44"
+      ],
+      "roughness": [
+        0.78,
+        0.92,
+        0.6,
+        0.42,
+        0.08,
+        0.95,
+        0.2
+      ],
+      "metallic": [
+        0.0,
+        0.0,
+        0.4,
+        0.85,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emit": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "macroVar": 0.16
+    }
+  ],
+  "teamPrimary": 1.0,
+  "teamTint": 0.05,
+  "aoStrength": 0.85,
+  "edgeHighlight": 0.22,
+  "dust": "#8C7B5E",
+  "wear": 0.45,
+  "dirt": 0.5,
+  "rim": {
+    "color": "#FFF4DE",
+    "power": 3.0,
+    "strength": 0.18
+  },
+  "shadow": {
+    "alpha": 0.55,
+    "scaleX": 1.25,
+    "scaleZ": 1.45,
+    "offsetX": 0.25,
+    "offsetZ": -0.35,
+    "lift": 0.0004,
+    "widthRatio": 0.55
+  },
+  "token": {
+    "stroke": "#16222E",
+    "symbol": "#FFFFFF",
+    "lift": 0.01
+  },
+  "models": [
+    {
+      "id": "mbt_gen3",
+      "length": 0.08,
+      "yawOffset": 180.0
+    }
+  ]
+}

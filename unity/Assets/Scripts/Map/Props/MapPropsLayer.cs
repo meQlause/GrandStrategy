@@ -20,6 +20,7 @@ namespace GS.Unity.Map
         public MapPropsLayer(CityLayerContext context, CityLayer cities)
         {
             MapAssetsConfig config = context.MapConfig;
+            var units = new UnitLibrary(context.Map.Colors, context.State);
             var materials = new PropMaterials(context.Assets, config.anim.propSnapKit, config.siteDecal);
             _plan = new PlanContext
             {
@@ -28,6 +29,7 @@ namespace GS.Unity.Map
                 State = context.State,
                 Terrain = new PropTerrain(context.Map, context.Grounding, context.Settings),
                 Meshes = new PropMeshes(),
+                Units = units,
                 Materials = materials,
                 Statics = new PropBatch(),
                 Registry = new PropRegistry(),
@@ -43,7 +45,7 @@ namespace GS.Unity.Map
             _networks = new NetworkPlanner(_plan, new LinkGraph(cities.Cities, cities.Positions, config));
             _ships = new ShipPlanner(_plan);
             _air = new AirPlanner(_plan);
-            _movers = new MoverAnimator(materials, _dynamic, config.anim);
+            _movers = new MoverAnimator(materials, _dynamic, config.anim, new UnitDrawer(units, _dynamic));
             _plumes = new PlumeField(materials, _dynamic);
         }
 

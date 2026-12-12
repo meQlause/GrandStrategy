@@ -26,6 +26,7 @@ namespace GS.Unity.Map
     public sealed class MapVehicle
     {
         public string model = string.Empty;
+        public string unit = string.Empty;
         public float speed;
         public float perLength;
         public int count = 1;

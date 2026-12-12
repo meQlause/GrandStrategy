@@ -1,0 +1,10 @@
+{"shots":[
+{"name":"v13_01_overview_west_europe","uvX":0.5052,"uvY":0.8243,"zoom":0.114,"focus":""},
+{"name":"v13_02_netherlands_germany","uvX":0.5181,"uvY":0.846,"zoom":0.05,"focus":""},
+{"name":"v13_03_java","uvX":0.7965,"uvY":0.4499,"zoom":0.03,"focus":""},
+{"name":"v13_04_city_close","uvX":0.5052,"uvY":0.8243,"zoom":0.0,"focus":""},
+{"name":"v13_05_port_close","uvX":0.5026,"uvY":0.8291,"zoom":0.0,"focus":"port_container"},
+{"name":"v13_06_tanks_lod0","uvX":0.5064,"uvY":0.8137,"zoom":0.0,"focus":"army_base"},
+{"name":"v13_07_tanks_mid","uvX":0.5064,"uvY":0.8137,"zoom":0.0155,"focus":"army_base"},
+{"name":"v13_08_tanks_far_tokens","uvX":0.5064,"uvY":0.8137,"zoom":0.15,"focus":"army_base"}
+]}

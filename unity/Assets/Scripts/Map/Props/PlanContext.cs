@@ -9,6 +9,7 @@ namespace GS.Unity.Map
         public MapState State { get; set; }
         public PropTerrain Terrain { get; set; }
         public PropMeshes Meshes { get; set; }
+        public UnitLibrary Units { get; set; }
         public PropMaterials Materials { get; set; }
         public PropBatch Statics { get; set; }
         public PropRegistry Registry { get; set; }

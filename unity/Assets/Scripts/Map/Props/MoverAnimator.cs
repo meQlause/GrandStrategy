@@ -10,9 +10,11 @@ namespace GS.Unity.Map
         private readonly PropMaterials _materials;
         private readonly PropBatch _batch;
         private readonly MapAnimConfig _anim;
+        private readonly UnitDrawer _units;
 
-        public MoverAnimator(PropMaterials materials, PropBatch batch, MapAnimConfig anim)
+        public MoverAnimator(PropMaterials materials, PropBatch batch, MapAnimConfig anim, UnitDrawer units)
         {
+            _units = units;
             _materials = materials;
             _batch = batch;
             _anim = anim;
@@ -61,6 +63,12 @@ namespace GS.Unity.Map
             Vector3 position = mover.From + span * along + right * mover.Lateral;
             position.y = Height(mover, along);
             float yaw = Mathf.Atan2(-heading.z, heading.x) * Mathf.Rad2Deg;
+            if (mover.Look != null)
+            {
+                _units.Draw(mover, position, yaw);
+                return;
+            }
+
             Matrix4x4 world = Matrix4x4.TRS(position, Quaternion.Euler(0f, yaw, 0f), Vector3.one * mover.Scale);
             _batch.Add(mover.Mesh, mover.IsFree ? _materials.Free : _materials.Net, world);
         }

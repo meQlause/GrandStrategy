@@ -1229,7 +1229,8 @@
       "decal": 1.0,
       "units": [
         {
-          "model": "mil_tank",
+          "model": "",
+          "unit": "mbt_gen3",
           "speed": 0.15,
           "perLength": 0.0,
           "scale": 1.0,
