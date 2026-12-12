@@ -9,6 +9,16 @@ namespace GS.Unity.Map
         public float maxDistance = 130f;
         public float panNear = 0.014f;
         public float panFar = 0.22f;
+        public float nearLimit = 1.6f;
+        public float farLimit = 20f;
+        public float pitchNear = 58f;
+        public float pitchFar = 82f;
+        public float pinchGain = 0.8f;
+        public float scrollStep = 0.12f;
+        public float zoomRate = 10f;
+        public float edgeMargin = 0f;
+        public float cullMargin = 1.5f;
+        public int fitIterations = 24;
     }
 
     [Serializable]

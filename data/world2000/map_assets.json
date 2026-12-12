@@ -5,7 +5,17 @@
     "minDistance": 1.2,
     "maxDistance": 130,
     "panNear": 0.0053,
-    "panFar": 0.22
+    "panFar": 0.1,
+    "nearLimit": 1.6,
+    "farLimit": 20,
+    "pitchNear": 58,
+    "pitchFar": 82,
+    "pinchGain": 0.8,
+    "scrollStep": 0.12,
+    "zoomRate": 10,
+    "edgeMargin": 0,
+    "cullMargin": 1.5,
+    "fitIterations": 24
   },
   "siteDecal": {
     "red": 0.6,
@@ -1532,4 +1542,4 @@
     "aircraft": 1.2,
     "plume": 1.0
   }
-}
+}

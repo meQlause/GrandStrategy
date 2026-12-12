@@ -12,7 +12,8 @@ namespace GS.Unity.Map
         private WorldMap25D _map;
         private Camera _cam;
         private Vector3 _target = Vector3.zero;
-        private float _zoom = 0.75f;
+        private readonly MapCameraZoom _zoomState = new MapCameraZoom(0.75f);
+        private float _fitAspect = -1f;
         private MapCameraConfig _limits = new MapCameraConfig();
         private bool _pressing;
         private bool _dragged;
@@ -20,9 +21,9 @@ namespace GS.Unity.Map
         private float _pressStart;
         private Vector2 _pressPos;
         private Vector2 _lastPos;
-        private float _lastPinchDist;
+        private readonly MapCameraZoomInput _zoomInput = new MapCameraZoomInput();
 
-        public float Zoom => _zoom;
+        public float Zoom => _zoomState.Value;
         public Vector3 Target => _target;
         public Camera View => _cam;
 
@@ -39,6 +40,8 @@ namespace GS.Unity.Map
         public void Configure(MapCameraConfig limits)
         {
             _limits = limits;
+            _zoomState.Configure(limits);
+            _fitAspect = -1f;
         }
 
         public void FocusOn(float uvX, float uvY, float targetZoom = 0.25f)
@@ -49,7 +52,8 @@ namespace GS.Unity.Map
             }
 
             _target = _map.UvToWorld(uvX, uvY);
-            _zoom = Mathf.Clamp01(targetZoom);
+            RefitZoom();
+            _zoomState.Snap(targetZoom);
             ClampTarget();
             ApplyCameraTransform();
         }
@@ -61,9 +65,11 @@ namespace GS.Unity.Map
                 return;
             }
 
+            RefitZoom();
             if (Input.touchCount == 2)
             {
-                HandlePinch();
+                _pressing = false;
+                _zoomInput.Pinch(Input.GetTouch(0), Input.GetTouch(1), _zoomState);
             }
             else if (Input.touchCount == 1)
             {
@@ -74,24 +80,18 @@ namespace GS.Unity.Map
                 HandleMouseFallback();
             }
 
+            _zoomState.Step(Time.unscaledDeltaTime);
+            ClampTarget();
             ApplyCameraTransform();
         }
 
-        private void HandlePinch()
+        private void RefitZoom()
         {
-            _pressing = false;
-            Touch t0 = Input.GetTouch(0);
-            Touch t1 = Input.GetTouch(1);
-            float dist = Vector2.Distance(t0.position, t1.position);
-            if (t0.phase == TouchPhase.Began || t1.phase == TouchPhase.Began)
+            if (!Mathf.Approximately(_fitAspect, _cam.aspect))
             {
-                _lastPinchDist = dist;
-                return;
+                _fitAspect = _cam.aspect;
+                _zoomState.Refit(_cam);
             }
-
-            float delta = (dist - _lastPinchDist) * 0.0018f;
-            _zoom = Mathf.Clamp01(_zoom - delta);
-            _lastPinchDist = dist;
         }
 
         private void HandleTouch(Touch touch)
@@ -118,10 +118,9 @@ namespace GS.Unity.Map
 
         private void HandleMouseFallback()
         {
-            float scroll = Input.mouseScrollDelta.y;
-            if (Mathf.Abs(scroll) > 0.01f && !IsPointerOverUi())
+            if (!IsPointerOverUi())
             {
-                _zoom = Mathf.Clamp01(_zoom - scroll * 0.08f);
+                _zoomInput.Scroll(Input.mouseScrollDelta.y, _zoomState);
             }
 
             if (Input.GetMouseButtonDown(0) && !IsPointerOverUi())
@@ -161,7 +160,7 @@ namespace GS.Unity.Map
             if (_dragged)
             {
                 Vector2 delta = pos - _lastPos;
-                float speed = Mathf.Lerp(_limits.panNear, _limits.panFar, _zoom);
+                float speed = Mathf.Lerp(_limits.panNear, _limits.panFar, _zoomState.Value);
                 _target.x -= delta.x * speed;
                 _target.z -= delta.y * speed;
                 ClampTarget();
@@ -188,8 +187,12 @@ namespace GS.Unity.Map
             _pressing = false;
         }
 
-        private void ClampTarget() => _target = MapCameraPose.Clamp(_target);
+        private void ClampTarget()
+        {
+            Rect footprint = MapCameraPose.Footprint(_limits, _zoomState.Value, _cam);
+            _target = MapCameraPose.Clamp(_target, footprint, _limits.edgeMargin);
+        }
 
-        private void ApplyCameraTransform() => MapCameraPose.Apply(_cam.transform, _target, _limits, _zoom);
+        private void ApplyCameraTransform() => MapCameraPose.Apply(_cam.transform, _target, _limits, _zoomState.Value);
     }
 }
