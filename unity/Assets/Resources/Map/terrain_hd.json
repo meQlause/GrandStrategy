@@ -1,5 +1,5 @@
 {
-  "bundledMaxLevel": 1,
+  "bundledMaxLevel": 2,
   "maxLevel": 3,
   "externalRoot": "",
   "texelPixelRatio": 2.0,
@@ -408,13 +408,13 @@
       "warpFrequency": 6.0
     },
     "forest": {
-      "floor": "#3F8A4D",
-      "dot": "#5DB466",
-      "shadow": "#2C693E",
+      "floor": "#2E8A45",
+      "dot": "#4CC262",
+      "shadow": "#1F6B38",
       "thinByCity": 0.8,
       "cellSize": 0.01,
-      "dotAmount": 0.9,
-      "floorAmount": 0.9
+      "dotAmount": 1.0,
+      "floorAmount": 1.0
     },
     "shade": {
       "light": "#FFF3D6",
