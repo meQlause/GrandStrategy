@@ -422,7 +422,7 @@ namespace GS.Unity.UI
             wrt.offsetMin = Vector2.zero;
             wrt.offsetMax = Vector2.zero;
 
-            Button closeBtn = UiFactory.ActionButton(
+            Button closeBtn = UiFactory.CloseButton(
                 header,
                 "Close",
                 "X",
@@ -635,7 +635,7 @@ namespace GS.Unity.UI
             _tooltipBody.rectTransform.offsetMin = Vector2.zero;
             _tooltipBody.rectTransform.offsetMax = Vector2.zero;
 
-            Button ok = UiFactory.ActionButton(
+            Button ok = UiFactory.CloseButton(
                 tip,
                 "CloseTip",
                 "Tutup",

@@ -129,6 +129,21 @@ namespace GS.Unity.UI
             return btn;
         }
 
+        public static Button CloseButton(
+            Transform parent,
+            string name,
+            string caption,
+            Action onClick,
+            Color? bg = null,
+            Color? fg = null,
+            int fontSize = 18
+        )
+        {
+            Button button = ActionButton(parent, name, caption, onClick, bg, fg, fontSize);
+            UiTouchSettings.Current.Widen(button.targetGraphic);
+            return button;
+        }
+
         public static Image Icon(Transform parent, string name, string iconName)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image));

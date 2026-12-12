@@ -142,7 +142,7 @@ namespace GS.Unity.UI
             title.rectTransform.offsetMin = Vector2.zero;
             title.rectTransform.offsetMax = Vector2.zero;
 
-            Button close = UiFactory.ActionButton(
+            Button close = UiFactory.CloseButton(
                 panel,
                 "CloseStats",
                 "Tutup",
@@ -233,7 +233,7 @@ namespace GS.Unity.UI
             title.rectTransform.offsetMin = Vector2.zero;
             title.rectTransform.offsetMax = Vector2.zero;
 
-            Button close = UiFactory.ActionButton(
+            Button close = UiFactory.CloseButton(
                 panel,
                 "CloseGallery",
                 "Tutup",
