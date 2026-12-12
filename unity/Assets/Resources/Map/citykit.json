@@ -357,7 +357,9 @@
     "regionTint": 0.4,
     "coverage": 0.3,
     "scaleStep": 1.25,
-    "maxGrow": 3.0,
+    "canopyCell": 0.021,
+    "fadeFromZoom": 0.3,
+    "fadeToZoom": 0.48,
     "coastProbe": 0.35
   },
   "detail": {

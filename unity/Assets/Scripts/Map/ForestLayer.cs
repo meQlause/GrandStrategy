@@ -5,6 +5,8 @@ namespace GS.Unity.Map
 {
     public sealed class ForestLayer
     {
+        private static readonly int CanopyCellId = Shader.PropertyToID("_StyleForestCell");
+
         private readonly KitConfig _config;
         private readonly KitProfile _profile;
         private readonly ForestPlanner _planner;
@@ -26,13 +28,16 @@ namespace GS.Unity.Map
 
         internal void Refresh(ViewCull cull, Vector3 target, float zoom)
         {
-            KitScaleLevel level = _config.forest.levels[KitLevels.Pick(_config.forest.levels, zoom)];
+            ForestKitConfig forest = _config.forest;
+            KitScaleLevel level = forest.levels[KitLevels.Pick(forest.levels, zoom)];
+            float fade = 1f - Mathf.InverseLerp(forest.fadeFromZoom, forest.fadeToZoom, zoom);
+            float keep = level.keep * _profile.keepScale * fade;
             float scale = _planner.ScaleFor(cull.Padded, level.scale);
-            float keep = level.keep * _profile.keepScale * _planner.DensityFor(cull.Padded, scale);
             _tiles.Clear();
             if (keep > 0f)
             {
-                _planner.Plan(cull, target, scale, _tiles);
+                scale = _planner.Plan(cull, target, scale, _tiles);
+                Shader.SetGlobalFloat(CanopyCellId, forest.canopyCell * scale);
             }
 
             _drawer.Fill(_tiles, level, scale, keep);

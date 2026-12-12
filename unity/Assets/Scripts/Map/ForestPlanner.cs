@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -6,9 +5,6 @@ namespace GS.Unity.Map
 {
     public sealed class ForestPlanner
     {
-        private static readonly Comparison<ForestTile> ByDistance = (left, right) =>
-            left.DistSq.CompareTo(right.DistSq);
-
         private static readonly float[] ProbeX = { 0f, -1f, 1f, -1f, 1f };
         private static readonly float[] ProbeZ = { 0f, -1f, -1f, 1f, 1f };
 
@@ -29,21 +25,27 @@ namespace GS.Unity.Map
 
         public float ScaleFor(Rect window, float baseScale)
         {
-            float ratio = Mathf.Min(Mathf.Sqrt(Mathf.Max(Expected(window, baseScale) / MaxTiles, 1f)), _config.maxGrow);
-            float steps = Mathf.Ceil(Mathf.Log(ratio) / Mathf.Log(_config.scaleStep));
-            return baseScale * Mathf.Pow(_config.scaleStep, steps);
+            float ratio = Mathf.Sqrt(Mathf.Max(Expected(window, baseScale) / MaxTiles, 1f));
+            return GrowBy(baseScale, ratio);
         }
 
-        public float DensityFor(Rect window, float scale)
+        internal float Plan(ViewCull cull, Vector3 target, float scale, List<ForestTile> output)
         {
-            return Mathf.Clamp01(MaxTiles / Mathf.Max(Expected(window, scale), 1f));
+            float current = scale;
+            Collect(cull.Padded, target, current, output);
+            while (output.Count > MaxTiles)
+            {
+                current = GrowBy(current, Mathf.Sqrt((float)output.Count / MaxTiles));
+                Collect(cull.Padded, target, current, output);
+            }
+
+            return current;
         }
 
-        internal void Plan(ViewCull cull, Vector3 target, float scale, List<ForestTile> output)
+        private void Collect(Rect window, Vector3 target, float scale, List<ForestTile> output)
         {
             output.Clear();
             float cell = _config.tileKit * scale;
-            Rect window = cull.Padded;
             Vector2Int low = CellOf(window.xMin, window.yMin, cell);
             Vector2Int high = CellOf(window.xMax, window.yMax, cell);
             for (int cellZ = low.y; cellZ <= high.y; cellZ++)
@@ -53,12 +55,12 @@ namespace GS.Unity.Map
                     TryAdd(new Vector2Int(cellX, cellZ), cell, target, output);
                 }
             }
+        }
 
-            output.Sort(ByDistance);
-            if (output.Count > MaxTiles)
-            {
-                output.RemoveRange(MaxTiles, output.Count - MaxTiles);
-            }
+        private float GrowBy(float scale, float ratio)
+        {
+            float steps = Mathf.Ceil(Mathf.Log(ratio) / Mathf.Log(_config.scaleStep));
+            return scale * Mathf.Pow(_config.scaleStep, steps);
         }
 
         public bool Accepts(float centerX, float centerZ, float cell, out int group)
