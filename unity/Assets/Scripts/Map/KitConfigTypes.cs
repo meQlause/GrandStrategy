@@ -15,7 +15,6 @@ namespace GS.Unity.Map
     {
         public float maxZoom;
         public float scale = 1f;
-        public float radius;
         public float keep = 1f;
         public float lod0Distance;
     }
@@ -25,6 +24,7 @@ namespace GS.Unity.Map
     {
         public string name = string.Empty;
         public int maxTiles;
+        public int maxCities;
         public float lod0Scale = 1f;
         public float keepScale = 1f;
     }
@@ -68,8 +68,6 @@ namespace GS.Unity.Map
         public float aoHeightKit;
         public float lod0Screen = 0.3f;
         public float lod1Screen = 0.02f;
-        public int poolSize = 24;
-        public float searchRadius = 36f;
         public float patchRadiusFactor = 1f;
         public float regionTint = 0.5f;
         public KitDecalConfig decal = new KitDecalConfig();
@@ -92,7 +90,6 @@ namespace GS.Unity.Map
         public float aoHeightKit;
         public float baseFadeKit;
         public float baseDark = 0.6f;
-        public float fadeStart = 0.55f;
         public float regionTint = 0.5f;
         public KitDecalConfig floor = new KitDecalConfig();
         public int fieldWidth = 800;
@@ -104,5 +101,8 @@ namespace GS.Unity.Map
         public string[] plantation = Array.Empty<string>();
         public KitScaleLevel[] levels = Array.Empty<KitScaleLevel>();
         public KitProfile[] profiles = Array.Empty<KitProfile>();
+        public float coverage = 0.3f;
+        public float scaleStep = 1.25f;
+        public float maxGrow = 3f;
     }
 }

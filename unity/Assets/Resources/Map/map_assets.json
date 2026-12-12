@@ -15,7 +15,8 @@
     "zoomRate": 10,
     "edgeMargin": 0,
     "cullMargin": 1.5,
-    "fitIterations": 24
+    "fitIterations": 24,
+    "prefetch": 0.2
   },
   "siteDecal": {
     "red": 0.6,
@@ -40,7 +41,6 @@
     "sampleStep": 0.15,
     "bridgeMax": 3.0,
     "endGrace": 0.8,
-    "refreshMove": 0.35,
     "placeTries": 10,
     "focusRadius": 15,
     "segmentClearance": 0.02,
@@ -57,8 +57,7 @@
       "maxMovers": 260,
       "maxSites": 140,
       "maxPlumes": 60,
-      "maxTriangles": 1200000,
-      "radiusScale": 1.0
+      "maxTriangles": 1200000
     },
     {
       "name": "mobile",
@@ -66,29 +65,25 @@
       "maxMovers": 90,
       "maxSites": 60,
       "maxPlumes": 20,
-      "maxTriangles": 300000,
-      "radiusScale": 0.7
+      "maxTriangles": 300000
     }
   ],
   "levels": [
     {
       "maxZoom": 0.07,
       "scale": 0.8,
-      "radius": 3.6,
       "moverScale": 1.5,
       "plumeScale": 1.0
     },
     {
       "maxZoom": 0.2,
       "scale": 1.8,
-      "radius": 12.0,
       "moverScale": 1.2,
       "plumeScale": 1.0
     },
     {
       "maxZoom": 0.5,
       "scale": 4.0,
-      "radius": 34.0,
       "moverScale": 1.0,
       "plumeScale": 1.0
     }
@@ -1542,4 +1537,4 @@
     "aircraft": 1.2,
     "plume": 1.0
   }
-}
+}

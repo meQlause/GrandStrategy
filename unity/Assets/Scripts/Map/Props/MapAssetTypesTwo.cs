@@ -18,6 +18,7 @@ namespace GS.Unity.Map
         public float zoomRate = 10f;
         public float edgeMargin = 0f;
         public float cullMargin = 1.5f;
+        public float prefetch = 0.2f;
         public int fitIterations = 24;
     }
 
@@ -42,7 +43,6 @@ namespace GS.Unity.Map
     {
         public float maxZoom;
         public float scale = 1f;
-        public float radius;
         public float moverScale = 1f;
         public float plumeScale = 1f;
     }
@@ -67,7 +67,6 @@ namespace GS.Unity.Map
         public int maxSites;
         public int maxPlumes;
         public int maxTriangles;
-        public float radiusScale = 1f;
     }
 
     [Serializable]
@@ -124,7 +123,6 @@ namespace GS.Unity.Map
         public float sampleStep;
         public float bridgeMax;
         public float endGrace;
-        public float refreshMove = 0.5f;
         public int placeTries = 10;
         public float focusRadius = 15f;
         public float segmentClearance = 0.02f;

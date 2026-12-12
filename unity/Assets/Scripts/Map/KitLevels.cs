@@ -28,7 +28,7 @@ namespace GS.Unity.Map
                 }
             }
 
-            return new KitProfile { maxTiles = 128 };
+            return new KitProfile { maxTiles = 128, maxCities = 24 };
         }
     }
 }

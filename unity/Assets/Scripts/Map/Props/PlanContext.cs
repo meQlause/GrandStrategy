@@ -21,8 +21,8 @@ namespace GS.Unity.Map
         public AuditLog Audit { get; set; }
         public float[] TierRadius { get; set; }
         public float Scale { get; set; }
-        public float Radius { get; set; }
-        public Vector3 Target { get; set; }
+        public Rect Window { get; set; }
+        public Rect Visible { get; set; }
         public int Level { get; set; }
 
         public float MoverScale(float category)

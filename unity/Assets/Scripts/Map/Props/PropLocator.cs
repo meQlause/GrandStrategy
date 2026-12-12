@@ -33,19 +33,25 @@ namespace GS.Unity.Map
             var log = new AuditLog();
             plan.Audit = log;
             int level = _layer.LevelOf(zoom);
-            float radius = plan.Config.levels[level].radius * plan.Profile.radiusScale;
+            float reach = plan.Config.anim.focusRadius;
             for (int index = 0; index < _cities.Cities.Count; index++)
             {
-                if (Flat(_cities.Positions[index] - origin).magnitude <= plan.Config.anim.focusRadius)
+                if (Flat(_cities.Positions[index] - origin).magnitude <= reach)
                 {
-                    _cities.Select(_cities.Positions[index]);
-                    _layer.Rebuild(_cities.Positions[index], level, radius);
+                    Rect window = Around(_cities.Positions[index], reach);
+                    _cities.Select(window);
+                    _layer.Rebuild(window, window, level);
                 }
             }
 
             plan.Audit = null;
             _layer.Reset();
             return Nearest(log, name, origin, out found);
+        }
+
+        public static Rect Around(Vector3 center, float reach)
+        {
+            return Rect.MinMaxRect(center.x - reach, center.z - reach, center.x + reach, center.z + reach);
         }
 
         private static bool Nearest(AuditLog log, string name, Vector3 origin, out Vector3 found)

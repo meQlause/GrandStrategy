@@ -35,9 +35,9 @@ namespace GS.Unity.Map
             return _triangles;
         }
 
-        public void Fill(List<ForestTile> tiles, KitScaleLevel level, KitProfile profile)
+        public void Fill(List<ForestTile> tiles, KitScaleLevel level, float scale, KitProfile profile)
         {
-            ApplyLevel(level, profile);
+            ApplyLevel(level, scale, profile);
             float nearSq = level.lod0Distance * profile.lod0Scale;
             nearSq *= nearSq;
             _triangles = 0;
@@ -49,7 +49,7 @@ namespace GS.Unity.Map
                     continue;
                 }
 
-                ShowTile(_views[index], tiles[index], level.scale, tiles[index].DistSq < nearSq);
+                ShowTile(_views[index], tiles[index], scale, tiles[index].DistSq < nearSq);
             }
         }
 
@@ -61,14 +61,14 @@ namespace GS.Unity.Map
             _triangles += mesh != null ? (int)(mesh.GetIndexCount(0) / 3) : 0;
         }
 
-        private void ApplyLevel(KitScaleLevel level, KitProfile profile)
+        private void ApplyLevel(KitScaleLevel level, float scale, KitProfile profile)
         {
             ForestKitConfig forest = _assets.Config.forest;
             float keep = level.keep * profile.keepScale;
             foreach (Material material in _materials)
             {
-                material.SetFloat("_SnapSize", forest.snapKit * level.scale);
-                material.SetFloat("_BaseFade", forest.baseFadeKit * level.scale);
+                material.SetFloat("_SnapSize", forest.snapKit * scale);
+                material.SetFloat("_BaseFade", forest.baseFadeKit * scale);
                 Vector4 range = material.GetVector("_CoverRange");
                 material.SetVector("_CoverRange", new Vector4(range.x, range.y, keep, 0f));
             }

@@ -19,6 +19,7 @@ namespace GS.Unity.Map
         private ForestLayer _forests;
         private KitConfig _kit;
         private ForestField _field;
+        private MapCameraConfig _limits;
         private readonly ViewCull _cull = new ViewCull();
         private float _refreshTimer;
 
@@ -65,6 +66,8 @@ namespace GS.Unity.Map
             new PropHeightField(map.Surface).Bind();
             MapAssetsConfig mapConfig = MapAssetsConfig.Load();
             camera.Configure(mapConfig.camera);
+            _limits = mapConfig.camera;
+            _cull.Prefetch = _limits.prefetch;
             var state = new MapState(session);
             _field = ForestField.Build(_kit.forest);
             var context = new CityLayerContext
@@ -94,7 +97,7 @@ namespace GS.Unity.Map
                 return;
             }
 
-            _cull.Update(_camera.View);
+            _cull.Update(_camera.View, GroundRect());
             if (LowGraphicsMode || _camera.Zoom > ZoomRevealThreshold)
             {
                 _cities.HideAll();
@@ -107,12 +110,19 @@ namespace GS.Unity.Map
             if (_refreshTimer <= 0f)
             {
                 _refreshTimer = RefreshSeconds;
-                _cities.Refresh(_camera.Target, _camera.Zoom);
-                _props.Refresh(_camera.Target, _camera.Zoom);
-                _forests?.Refresh(_camera.View, _camera.Target, _camera.Zoom);
+                _cities.Refresh(_camera.Zoom);
+                _props.Refresh(_camera.Zoom);
+                _forests?.Refresh(_cull, _camera.Target, _camera.Zoom);
             }
 
             _props.Animate(Time.unscaledTime);
+        }
+
+        private Rect GroundRect()
+        {
+            Rect local = MapCameraPose.Footprint(_limits, _camera.Zoom, _camera.View);
+            Vector3 target = _camera.Target;
+            return new Rect(local.x + target.x, local.y + target.z, local.width, local.height);
         }
     }
 }

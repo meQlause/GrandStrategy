@@ -14,7 +14,7 @@ namespace GS.Unity.Map
         public ForestLayer(KitAssets assets, ForestField field, PropGrounding grounding, Transform parent)
         {
             _config = assets.Config;
-            _profile = KitLevels.PickProfile(_config.forest.profiles, Application.isMobilePlatform);
+            _profile = KitLevels.PickProfile(_config.forest.profiles, ProfileMode.IsMobile);
             _planner = new ForestPlanner(_config.forest, assets.ForestGroups, field, grounding)
             {
                 MaxTiles = _profile.maxTiles,
@@ -24,17 +24,18 @@ namespace GS.Unity.Map
 
         public int TileCount => _tiles.Count;
 
-        public void Refresh(Camera view, Vector3 target, float zoom)
+        internal void Refresh(ViewCull cull, Vector3 target, float zoom)
         {
             KitScaleLevel level = _config.forest.levels[KitLevels.Pick(_config.forest.levels, zoom)];
-            _planner.Plan(view, target, level, _tiles);
-            _drawer.Fill(_tiles, level, _profile);
+            float scale = _planner.ScaleFor(cull.Padded, level.scale);
+            _planner.Plan(cull, target, scale, _tiles);
+            _drawer.Fill(_tiles, level, scale, _profile);
         }
 
         public void Clear()
         {
             _tiles.Clear();
-            _drawer.Fill(_tiles, _config.forest.levels[0], _profile);
+            _drawer.Fill(_tiles, _config.forest.levels[0], _config.forest.levels[0].scale, _profile);
         }
 
         public int TriangleCount()

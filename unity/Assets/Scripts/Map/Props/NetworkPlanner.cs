@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using GS.Sim;
 using UnityEngine;
 
@@ -7,6 +8,7 @@ namespace GS.Unity.Map
     {
         private readonly PlanContext _context;
         private readonly LinkGraph _graph;
+        private readonly List<CityLink> _order = new List<CityLink>();
         private int _segments;
 
         public NetworkPlanner(PlanContext context, LinkGraph graph)
@@ -20,18 +22,37 @@ namespace GS.Unity.Map
         public void Plan()
         {
             _segments = 0;
+            _order.Clear();
             foreach (CityLink link in _graph.Links)
+            {
+                if (link.Clip(_context.Window, out _))
+                {
+                    _order.Add(link);
+                }
+            }
+
+            _order.Sort(Compare);
+            foreach (CityLink link in _order)
             {
                 if (_segments >= _context.Profile.maxSegments)
                 {
                     return;
                 }
 
-                if (link.DistanceTo(_context.Target) <= _context.Radius)
-                {
-                    PlanLink(link);
-                }
+                PlanLink(link);
             }
+        }
+
+        private int Compare(CityLink left, CityLink right)
+        {
+            bool isLeftRing = !left.Clip(_context.Visible, out _);
+            bool isRightRing = !right.Clip(_context.Visible, out _);
+            if (isLeftRing != isRightRing)
+            {
+                return isLeftRing ? 1 : -1;
+            }
+
+            return left.Rank != right.Rank ? left.Rank.CompareTo(right.Rank) : left.Roll.CompareTo(right.Roll);
         }
 
         private void PlanLink(CityLink link)
@@ -69,8 +90,8 @@ namespace GS.Unity.Map
 
         private void Lay(CityLink link, MapNetwork network, CountrySnapshot snap)
         {
+            link.Clip(_context.Window, out Vector2 window);
             float step = network.segmentLength * _context.Scale;
-            Vector2 window = ViewWindow(link);
             int first = Mathf.Max(0, Mathf.FloorToInt(window.x / step));
             int last = Mathf.Min(Mathf.CeilToInt(link.Length / step) - 1, Mathf.CeilToInt(window.y / step));
             for (int index = first; index <= last && _segments < _context.Profile.maxSegments; index++)
@@ -79,15 +100,6 @@ namespace GS.Unity.Map
             }
 
             LayVehicles(link, network, snap, window);
-        }
-
-        private Vector2 ViewWindow(CityLink link)
-        {
-            Vector3 toTarget = _context.Target - link.Start;
-            float along = Vector3.Dot(toTarget, link.Direction);
-            float lateralDist = Mathf.Abs(toTarget.x * link.Direction.z - toTarget.z * link.Direction.x);
-            float half = Mathf.Sqrt(Mathf.Max(0f, _context.Radius * _context.Radius - lateralDist * lateralDist));
-            return new Vector2(along - half, along + half);
         }
 
         private void LayVehicles(CityLink link, MapNetwork network, CountrySnapshot snap, Vector2 window)

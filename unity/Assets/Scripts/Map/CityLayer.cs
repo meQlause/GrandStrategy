@@ -13,7 +13,9 @@ namespace GS.Unity.Map
         private readonly List<WorldCityEntry> _cities = WorldCityTable.Load();
         private readonly List<Vector3> _positions = new List<Vector3>();
         private readonly List<CitySlot> _pool = new List<CitySlot>();
-        private readonly List<(int index, float distSq)> _near = new List<(int, float)>();
+        private readonly List<int> _shown = new List<int>();
+        private readonly List<CitySlot> _spare = new List<CitySlot>();
+        private readonly CityWindow _window = new CityWindow();
         private readonly KitAssets _assets;
         private readonly CityKitConfig _config;
         private readonly CityStyles _styles;
@@ -47,35 +49,32 @@ namespace GS.Unity.Map
 
         public IReadOnlyList<WorldCityEntry> Cities => _cities;
         public IReadOnlyList<Vector3> Positions => _positions;
-        public int NearCount => Mathf.Min(_near.Count, _pool.Count);
+        public int NearCount => _shown.Count;
 
         public int NearIndex(int slot)
         {
-            return _near[slot].index;
+            return _shown[slot];
         }
 
-        public void Select(Vector3 center)
+        public void Select(Rect window)
         {
-            CollectNear(center);
+            _window.Collect(_positions, window, window);
+            _window.Nearest(_positions, window.center, _pool.Count, _shown);
         }
 
-        public void Refresh(Vector3 center, float zoom)
+        public void Refresh(float zoom)
         {
-            CollectNear(center);
             int level = KitLevels.Pick(_config.levels, zoom);
-            RemoveOffscreen(
-                _config.levels[level].scale * _config.tierRadiusKit[TierCount - 1] * _config.patchRadiusFactor
-            );
-            for (int index = 0; index < _pool.Count; index++)
+            _window.Collect(_positions, _cull.Padded, _cull.Ground);
+            _shown.Clear();
+            _spare.Clear();
+            foreach (CitySlot slot in _pool)
             {
-                if (index >= _near.Count)
-                {
-                    _pool[index].Root.SetActive(false);
-                    continue;
-                }
-
-                Bind(_pool[index], _near[index].index, level);
+                KeepOrFree(slot, level);
             }
+
+            FillSpare(level);
+            _shown.Sort((left, right) => _window.KeyOf(left).CompareTo(_window.KeyOf(right)));
         }
 
         public void HideAll()
@@ -91,7 +90,8 @@ namespace GS.Unity.Map
 
         private void BuildPool(CityLayerContext context)
         {
-            for (int index = 0; index < _config.poolSize; index++)
+            int size = KitLevels.PickProfile(_assets.Config.forest.profiles, ProfileMode.IsMobile).maxCities;
+            for (int index = 0; index < size; index++)
             {
                 Material material = _assets.CreateCityMaterial();
                 var slot = new CitySlot(context, index, material, _patchMaterial);
@@ -100,26 +100,35 @@ namespace GS.Unity.Map
             }
         }
 
-        private void CollectNear(Vector3 center)
+        private void KeepOrFree(CitySlot slot, int level)
         {
-            _near.Clear();
-            float maxSq = _config.searchRadius * _config.searchRadius;
-            for (int index = 0; index < _cities.Count; index++)
+            if (slot.Root.activeSelf && _window.Has(slot.BoundIndex))
             {
-                float dx = _positions[index].x - center.x;
-                float dz = _positions[index].z - center.z;
-                if (dx * dx + dz * dz <= maxSq)
+                Bind(slot, slot.BoundIndex, level);
+                _shown.Add(slot.BoundIndex);
+                return;
+            }
+
+            _spare.Add(slot);
+        }
+
+        private void FillSpare(int level)
+        {
+            int next = 0;
+            for (int rank = 0; rank < _window.Count && next < _spare.Count; rank++)
+            {
+                int city = _window.IndexAt(rank);
+                if (!_shown.Contains(city))
                 {
-                    _near.Add((index, dx * dx + dz * dz));
+                    Bind(_spare[next++], city, level);
+                    _shown.Add(city);
                 }
             }
 
-            _near.Sort((left, right) => left.distSq.CompareTo(right.distSq));
-        }
-
-        private void RemoveOffscreen(float radius)
-        {
-            _near.RemoveAll(entry => !_cull.Sees(_positions[entry.index], radius));
+            for (; next < _spare.Count; next++)
+            {
+                _spare[next].Root.SetActive(false);
+            }
         }
 
         private void Bind(CitySlot slot, int cityIndex, int level)

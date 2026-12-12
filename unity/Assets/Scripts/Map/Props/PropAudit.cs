@@ -17,11 +17,12 @@ namespace GS.Unity.Map
             var log = new AuditLog();
             plan.Audit = log;
             plan.State.ForceAll = true;
-            MapLevel level = plan.Config.levels[AuditLevel];
+            float reach = plan.Config.anim.focusRadius;
             for (int index = 0; index < cities.Cities.Count; index++)
             {
-                cities.Select(cities.Positions[index]);
-                layer.Rebuild(cities.Positions[index], AuditLevel, level.radius);
+                Rect window = PropLocator.Around(cities.Positions[index], reach);
+                cities.Select(window);
+                layer.Rebuild(window, window, AuditLevel);
             }
 
             plan.Audit = null;

@@ -13,20 +13,22 @@ namespace GS.Unity.Map
         private readonly MoverAnimator _movers;
         private readonly PlumeField _plumes;
         private readonly CityLayer _cities;
-        private Vector3 _lastTarget;
+        private readonly ViewCull _cull;
+        private Rect _planned;
         private object _lastStamp;
         private int _lastLevel = -1;
 
         public MapPropsLayer(CityLayerContext context, CityLayer cities)
         {
             MapAssetsConfig config = context.MapConfig;
+            _cull = context.Cull;
             _dynamic = new PropBatch(context.Cull);
             var units = new UnitLibrary(context.Map.Colors, context.State);
             var materials = new PropMaterials(context.Assets, config.anim.propSnapKit, config.siteDecal);
             _plan = new PlanContext
             {
                 Config = config,
-                Profile = config.Profile(Application.isMobilePlatform),
+                Profile = config.Profile(ProfileMode.IsMobile),
                 State = context.State,
                 Terrain = new PropTerrain(context.Map, context.Grounding, context.Settings),
                 Meshes = new PropMeshes(),
@@ -82,30 +84,28 @@ namespace GS.Unity.Map
             _lastLevel = -1;
         }
 
-        public void Refresh(Vector3 target, float zoom)
+        public void Refresh(float zoom)
         {
             int level = LevelOf(zoom);
-            MapLevel config = _plan.Config.levels[level];
-            float radius = config.radius * _plan.Profile.radiusScale;
-            float moved = Vector2.Distance(new Vector2(target.x, target.z), new Vector2(_lastTarget.x, _lastTarget.z));
-            bool isStale = level != _lastLevel || _plan.State.Stamp != _lastStamp;
-            if (!isStale && moved < radius * _plan.Config.anim.refreshMove)
+            bool isStale =
+                level != _lastLevel || _plan.State.Stamp != _lastStamp || !ViewCull.Covers(_planned, _cull.Ground);
+            if (!isStale)
             {
                 return;
             }
 
             _lastLevel = level;
-            _lastTarget = target;
             _lastStamp = _plan.State.Stamp;
-            Rebuild(target, level, radius);
+            _planned = _cull.Padded;
+            Rebuild(_planned, _cull.Ground, level);
         }
 
-        public void Rebuild(Vector3 target, int level, float radius)
+        public void Rebuild(Rect window, Rect visible, int level)
         {
             _plan.Level = level;
             _plan.Scale = _plan.Config.levels[level].scale;
-            _plan.Radius = radius;
-            _plan.Target = new Vector3(target.x, 0f, target.z);
+            _plan.Window = window;
+            _plan.Visible = visible;
             _plan.Materials.ApplyLevel(_plan.Scale);
             _plan.Statics.Clear();
             _plan.Registry.Clear();
