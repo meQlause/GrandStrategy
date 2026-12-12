@@ -21,14 +21,15 @@
     "prefetch": 0.2
   },
   "siteDecal": {
-    "red": 0.6,
-    "green": 0.58,
-    "blue": 0.54,
-    "strength": 0.3,
-    "softness": 0.22,
-    "edgeNoise": 0.15,
+    "red": 0.62,
+    "green": 0.55,
+    "blue": 0.42,
+    "strength": 0.42,
+    "softness": 0.5,
+    "edgeNoise": 0.3,
     "noiseScale": 9.0,
-    "squareness": 5.0,
+    "squareness": 2.6,
+    "terrainMix": 0.6,
     "lift": 0.003,
     "padInner": 0.6,
     "shoreFade": 0.015

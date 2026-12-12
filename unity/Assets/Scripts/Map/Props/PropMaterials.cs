@@ -35,6 +35,7 @@ namespace GS.Unity.Map
             material.SetFloat("_EdgeNoise", decal.edgeNoise);
             material.SetFloat("_NoiseScale", decal.noiseScale);
             material.SetFloat("_Shape", decal.squareness);
+            material.SetFloat("_TerrainMix", decal.terrainMix);
             material.SetFloat("_Lift", decal.lift);
             material.SetFloat("_PadInner", decal.padInner);
             material.SetFloat("_ShoreFade", decal.shoreFade);

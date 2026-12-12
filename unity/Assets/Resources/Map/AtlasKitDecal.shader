@@ -14,6 +14,7 @@ Shader "GrandStrategy/AtlasKitDecal"
         _UrbanSlice ("Urban Slice", Float) = 42
         _UrbanTiling ("Urban Tiling", Float) = 1.5
         _Shape ("Corner Exponent", Float) = 2
+        _TerrainMix ("Terrain Mix", Range(0, 1)) = 0.5
         [Toggle(_KIT_SITE)] _IsSite ("Site Mode", Float) = 0
     }
     SubShader
@@ -43,6 +44,7 @@ Shader "GrandStrategy/AtlasKitDecal"
             TEXTURE2D(_PropHeightTex); SAMPLER(sampler_PropHeightTex);
             TEXTURE2D_ARRAY(_KitAlbedo); SAMPLER(sampler_KitAlbedo);
             TEXTURE2D(_CoastSdfTex); SAMPLER(sampler_CoastSdfTex);
+            TEXTURE2D(_AtlasMacroTex); SAMPLER(sampler_AtlasMacroTex);
             float4 _PropHeightMap;
             float4 _SeaCoast;
             float4 _TerrTint;
@@ -61,6 +63,7 @@ Shader "GrandStrategy/AtlasKitDecal"
                 float _UrbanSlice;
                 float _UrbanTiling;
                 float _Shape;
+                float _TerrainMix;
             CBUFFER_END
 
             struct Attributes
@@ -129,7 +132,8 @@ Shader "GrandStrategy/AtlasKitDecal"
             float3 GroundColor(float2 xz, float2 uv)
             {
             #if defined(_KIT_SITE)
-                return _Tint.rgb;
+                float3 macro = SAMPLE_TEXTURE2D(_AtlasMacroTex, sampler_AtlasMacroTex, uv).rgb;
+                return lerp(_Tint.rgb, macro * _Tint.rgb * 1.5, _TerrainMix);
             #else
                 float2 p = xz / max(_TerrTint.w, 0.0001) * _UrbanTiling;
                 float3 urban = SAMPLE_TEXTURE2D_ARRAY(_KitAlbedo, sampler_KitAlbedo, p, _UrbanSlice).rgb;

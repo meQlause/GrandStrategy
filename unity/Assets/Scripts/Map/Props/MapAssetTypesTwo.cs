@@ -35,6 +35,7 @@ namespace GS.Unity.Map
         public float edgeNoise = 0.35f;
         public float noiseScale = 8f;
         public float squareness = 6f;
+        public float terrainMix = 0.5f;
         public float lift = 0.003f;
         public float padInner = 0.6f;
         public float shoreFade = 0.015f;
