@@ -19,7 +19,7 @@ namespace GS.Unity.Map
             {
                 MaxTiles = _profile.maxTiles,
             };
-            _drawer = new ForestDrawer(assets, parent, _profile.maxTiles);
+            _drawer = new ForestDrawer(assets, parent, _profile);
         }
 
         public int TileCount => _tiles.Count;
@@ -28,14 +28,20 @@ namespace GS.Unity.Map
         {
             KitScaleLevel level = _config.forest.levels[KitLevels.Pick(_config.forest.levels, zoom)];
             float scale = _planner.ScaleFor(cull.Padded, level.scale);
-            _planner.Plan(cull, target, scale, _tiles);
-            _drawer.Fill(_tiles, level, scale, _profile);
+            float keep = level.keep * _profile.keepScale * _planner.DensityFor(cull.Padded, scale);
+            _tiles.Clear();
+            if (keep > 0f)
+            {
+                _planner.Plan(cull, target, scale, _tiles);
+            }
+
+            _drawer.Fill(_tiles, level, scale, keep);
         }
 
         public void Clear()
         {
             _tiles.Clear();
-            _drawer.Fill(_tiles, _config.forest.levels[0], _config.forest.levels[0].scale, _profile);
+            _drawer.Fill(_tiles, _config.forest.levels[0], _config.forest.levels[0].scale, 0f);
         }
 
         public int TriangleCount()

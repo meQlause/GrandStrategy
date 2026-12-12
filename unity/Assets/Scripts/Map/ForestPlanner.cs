@@ -6,9 +6,8 @@ namespace GS.Unity.Map
 {
     public sealed class ForestPlanner
     {
-        private static readonly Comparison<ForestTile> ByRoll = (left, right) => left.Roll.CompareTo(right.Roll);
-
-        private const float RingPenalty = 1f;
+        private static readonly Comparison<ForestTile> ByDistance = (left, right) =>
+            left.DistSq.CompareTo(right.DistSq);
 
         private readonly ForestKitConfig _config;
         private readonly ForestGroups _groups;
@@ -27,11 +26,14 @@ namespace GS.Unity.Map
 
         public float ScaleFor(Rect window, float baseScale)
         {
-            float cell = _config.tileKit * baseScale;
-            float expected = window.width * window.height * _config.coverage / (cell * cell);
-            float ratio = Mathf.Min(Mathf.Sqrt(Mathf.Max(expected / MaxTiles, 1f)), _config.maxGrow);
+            float ratio = Mathf.Min(Mathf.Sqrt(Mathf.Max(Expected(window, baseScale) / MaxTiles, 1f)), _config.maxGrow);
             float steps = Mathf.Ceil(Mathf.Log(ratio) / Mathf.Log(_config.scaleStep));
             return baseScale * Mathf.Pow(_config.scaleStep, steps);
+        }
+
+        public float DensityFor(Rect window, float scale)
+        {
+            return Mathf.Clamp01(MaxTiles / Mathf.Max(Expected(window, scale), 1f));
         }
 
         internal void Plan(ViewCull cull, Vector3 target, float scale, List<ForestTile> output)
@@ -45,11 +47,11 @@ namespace GS.Unity.Map
             {
                 for (int cellX = low.x; cellX <= high.x; cellX++)
                 {
-                    TryAdd(new Vector2Int(cellX, cellZ), cell, new ForestView(cull.Ground, target), output);
+                    TryAdd(new Vector2Int(cellX, cellZ), cell, target, output);
                 }
             }
 
-            output.Sort(ByRoll);
+            output.Sort(ByDistance);
             if (output.Count > MaxTiles)
             {
                 output.RemoveRange(MaxTiles, output.Count - MaxTiles);
@@ -61,7 +63,7 @@ namespace GS.Unity.Map
             return TryGroup(centerX, centerZ, cell, out group) && _grounding.IsLand(centerX, centerZ);
         }
 
-        private void TryAdd(Vector2Int index, float cell, ForestView view, List<ForestTile> output)
+        private void TryAdd(Vector2Int index, float cell, Vector3 target, List<ForestTile> output)
         {
             float centerX = (index.x + 0.5f) * cell - WorldMap25D.MapWidth * 0.5f;
             float centerZ = (index.y + 0.5f) * cell - WorldMap25D.MapHeight * 0.5f;
@@ -72,11 +74,15 @@ namespace GS.Unity.Map
                 return;
             }
 
-            float dx = centerX - view.Target.x;
-            float dz = centerZ - view.Target.z;
-            float roll = (CellHash(centerX, centerZ, cell) >> 8) / (float)(1 << 24);
-            roll += view.Ground.Contains(new Vector2(centerX, centerZ)) ? 0f : RingPenalty;
-            output.Add(new ForestTile(new Vector2(centerX, centerZ), group, dx * dx + dz * dz, roll));
+            float dx = centerX - target.x;
+            float dz = centerZ - target.z;
+            output.Add(new ForestTile(new Vector2(centerX, centerZ), group, dx * dx + dz * dz));
+        }
+
+        private float Expected(Rect window, float scale)
+        {
+            float cell = _config.tileKit * scale;
+            return window.width * window.height * _config.coverage / (cell * cell);
         }
 
         private bool TryGroup(float centerX, float centerZ, float cell, out int group)

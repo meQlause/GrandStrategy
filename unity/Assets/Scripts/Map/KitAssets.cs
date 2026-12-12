@@ -82,12 +82,7 @@ namespace GS.Unity.Map
 
         public Material CreateCityDecalMaterial()
         {
-            return CreateDecal(Config.city.decal, false, false);
-        }
-
-        public Material CreateForestDecalMaterial(bool isPlantation)
-        {
-            return CreateDecal(Config.forest.floor, true, isPlantation);
+            return CreateDecal(Config.city.decal);
         }
 
         public static Mesh FindLod(GameObject prefab, bool isHigh)
@@ -131,7 +126,7 @@ namespace GS.Unity.Map
             return material;
         }
 
-        private Material CreateDecal(KitDecalConfig decal, bool isForest, bool isPlantation)
+        private Material CreateDecal(KitDecalConfig decal)
         {
             var material = new Material(_decalShader) { enableInstancing = true };
             material.SetColor("_Tint", decal.tint);
@@ -143,12 +138,6 @@ namespace GS.Unity.Map
             material.SetFloat("_SeaCut", Config.heightSeaCut);
             material.SetFloat("_UrbanTiling", decal.tiling);
             material.SetFloat("_UrbanSlice", decal.slice);
-            if (isForest)
-            {
-                material.EnableKeyword("_KIT_FOREST");
-                ApplyCover(material, isPlantation);
-            }
-
             return material;
         }
 

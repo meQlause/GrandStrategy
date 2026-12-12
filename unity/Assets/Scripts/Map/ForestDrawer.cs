@@ -9,24 +9,22 @@ namespace GS.Unity.Map
 
         private readonly KitAssets _assets;
         private readonly Material[] _materials = new Material[KindCount];
-        private readonly Material[] _floors = new Material[KindCount];
         private readonly List<ForestTileView> _views = new List<ForestTileView>();
+        private readonly float _nearScale;
         private int _triangles;
 
-        public ForestDrawer(KitAssets assets, Transform parent, int capacity)
+        public ForestDrawer(KitAssets assets, Transform parent, KitProfile profile)
         {
             _assets = assets;
-            ForestKitConfig forest = assets.Config.forest;
-            Mesh floorMesh = DecalGrid.Create(forest.tileKit * 0.5f, forest.floor.grid);
+            _nearScale = profile.lod0Scale;
             for (int kind = 0; kind < KindCount; kind++)
             {
                 _materials[kind] = assets.CreateForestMaterial(kind == 1);
-                _floors[kind] = assets.CreateForestDecalMaterial(kind == 1);
             }
 
-            for (int index = 0; index < capacity; index++)
+            for (int index = 0; index < profile.maxTiles; index++)
             {
-                _views.Add(new ForestTileView(parent, floorMesh));
+                _views.Add(new ForestTileView(parent));
             }
         }
 
@@ -35,10 +33,10 @@ namespace GS.Unity.Map
             return _triangles;
         }
 
-        public void Fill(List<ForestTile> tiles, KitScaleLevel level, float scale, KitProfile profile)
+        public void Fill(List<ForestTile> tiles, KitScaleLevel level, float scale, float keep)
         {
-            ApplyLevel(level, scale, profile);
-            float nearSq = level.lod0Distance * profile.lod0Scale;
+            ApplyLevel(scale, keep);
+            float nearSq = level.lod0Distance * _nearScale;
             nearSq *= nearSq;
             _triangles = 0;
             for (int index = 0; index < _views.Count; index++)
@@ -57,14 +55,13 @@ namespace GS.Unity.Map
         {
             int kind = _assets.ForestGroups.IsPlantation(tile.Group) ? 1 : 0;
             Mesh mesh = isNear ? _assets.ForestLod0[tile.Group] : _assets.ForestLod1[tile.Group];
-            view.Show(new Vector3(tile.X, 0f, tile.Z), scale, mesh, _materials[kind], _floors[kind]);
+            view.Show(new Vector3(tile.X, 0f, tile.Z), scale, mesh, _materials[kind]);
             _triangles += mesh != null ? (int)(mesh.GetIndexCount(0) / 3) : 0;
         }
 
-        private void ApplyLevel(KitScaleLevel level, float scale, KitProfile profile)
+        private void ApplyLevel(float scale, float keep)
         {
             ForestKitConfig forest = _assets.Config.forest;
-            float keep = level.keep * profile.keepScale;
             foreach (Material material in _materials)
             {
                 material.SetFloat("_SnapSize", forest.snapKit * scale);
