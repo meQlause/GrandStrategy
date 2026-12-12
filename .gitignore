@@ -32,3 +32,28 @@ out/
 
 # Large regenerable map intermediates
 art/worldmap_world/work/
+
+# Unused / archived (kept locally, untracked)
+art/placeholder/
+art/mockup/
+art/blender_lowpoly/map/
+art/worldmap_sample/*
+!art/worldmap_sample/props/
+!art/worldmap_sample/landmarks/
+art/events_sample/*
+!art/events_sample/*.mp4
+art/citykit/fbx/
+art/citykit/preview/
+art/citykit/detail/
+art/propkit/
+
+# Raw downloadable data (re-fetch: art/source/README.md, sources/geo/*/*.source.json)
+art/source/**/*.nc
+art/source/**/*.geojson
+art/source/**/*.csv
+sources/geo/ghsl/*.pdf
+
+# Generated copies (restore with tools/sync/sync_sim_dlls.ps1; .meta files stay tracked)
+unity/Assets/Plugins/GS/*.dll
+unity/Assets/StreamingAssets/data_world2000/*.json
+unity/Assets/StreamingAssets/data_world2000_subset/*.json
