@@ -55,6 +55,15 @@ Standar koding ada di [CODING_STANDARDS.md](CODING_STANDARDS.md) (D-93): tanpa k
 
 KODING DIIZINKAN sejak 2026-12-06 (D-111); patuhi standar itu tanpa pengecualian. Angka penyetelan ditaruh di `data/*/*.json`, bukan di kode dan bukan di dokumen desain. Jangan mengedit CODING_STANDARDS.md kecuali tugasnya memang itu. Urutan: prototipe konsol dulu, lalu uji visual Unity/Android; aset HUD (ikon UI, simbol unit) dibuat sebagai SVG di `tools/svg` (D-116); peta = 2.5D Blender geografi nyata di `tools/blender` (D-125).
 
+## Commit git
+
+Aturan pengguna (2026-12-12), berlaku untuk semua agen:
+
+- Pesan commit dalam **Bahasa Inggris** dengan format **Conventional Commits**: `type(scope): summary`. Type yang dipakai: `feat`, `fix`, `refactor`, `perf`, `docs`, `test`, `build`, `chore`, `style`. Scope opsional (mis. `sim`, `map`, `ui`, `data`, `tools`, `docs`). Ringkasan huruf kecil, mode perintah, tanpa titik, maksimal ±72 karakter; badan pesan opsional untuk alasan.
+- **Tanpa baris atribusi**: tidak ada `Co-Authored-By`, `Claude-Session`, atau tautan sesi apa pun di pesan commit maupun deskripsi PR.
+- Contoh: `refactor(data): move data folders under data/`, `fix(map): keep runways flat on site pads`.
+- Push ke `origin` (`meQlause/GrandStrategy`, privat) memakai akun GitHub meQlause tanpa mengganti akun `gh` aktif; jangan pernah memakai `--no-verify`.
+
 ## Aturan arsitektur (arah yang disepakati)
 
 - Prototipe dulu, Unity belakangan. Prototipe = konsol C# murni, headless, TIGA negara fiktif iterasi pertama (D-112; menambah negara = menambah JSON), tanpa peta, dengan provinsi abstrak kecil (D-96, D-103). Prototipe KECIL sudah disetujui (D-94). Lihat [13-prototype-plan](docs/design/13-prototype-plan.md).
