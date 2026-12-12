@@ -9,8 +9,8 @@ namespace GS.Unity.Map
         public float maxDistance = 130f;
         public float panNear = 0.014f;
         public float panFar = 0.22f;
-        public float nearLimit = 1.6f;
-        public float farLimit = 20f;
+        public float nearLimit = 2f;
+        public float farLimit = 15f;
         public float pitchNear = 58f;
         public float pitchFar = 82f;
         public float pinchGain = 0.8f;
