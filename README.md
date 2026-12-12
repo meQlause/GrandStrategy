@@ -1,10 +1,10 @@
 # Grand Strategy 2000–2500 (judul kerja, belum ada judul resmi)
 
 Tujuan: satu file yang cukup dibaca dari atas ke bawah untuk memahami SELURUH desain proyek ini. Dokumen lain di `docs/` hanya dibutuhkan untuk detail.
-Status: Desain + pengembangan dimulai (2026-12-06, D-111): Fase 1 prototipe konsol sedang berjalan; dokumen desain tetap tanpa rumus atau angka penyetelan (angka ada di data/*.json).
-Terkait: [AGENTS.md](AGENTS.md) · [Keputusan](docs/01-decisions.md) · [Building blocks](docs/02-building-blocks.md) · [Roadmap](docs/14-roadmap.md)
+Status: Desain + pengembangan dimulai (2026-12-06, D-111): Fase 1 prototipe konsol sedang berjalan; dokumen desain tetap tanpa rumus atau angka penyetelan (angka ada di data/*/*.json).
+Terkait: [AGENTS.md](AGENTS.md) · [Keputusan](docs/design/01-decisions.md) · [Building blocks](docs/design/02-building-blocks.md) · [Roadmap](docs/design/14-roadmap.md)
 
-Penanda status dipakai persis seperti di [01-decisions](docs/01-decisions.md): **[DISEPAKATI]** = sudah diputuskan pengguna, tidak boleh diubah tanpa pengguna; **[USULAN]** = draf yang belum dikonfirmasi, boleh dipakai sebagai asumsi kerja; **[DIGANTI]** = keputusan lama yang sudah digantikan (baris dipertahankan untuk sejarah di log keputusan).
+Penanda status dipakai persis seperti di [01-decisions](docs/design/01-decisions.md): **[DISEPAKATI]** = sudah diputuskan pengguna, tidak boleh diubah tanpa pengguna; **[USULAN]** = draf yang belum dikonfirmasi, boleh dipakai sebagai asumsi kerja; **[DIGANTI]** = keputusan lama yang sudah digantikan (baris dipertahankan untuk sejarah di log keputusan).
 
 ## Daftar isi
 
@@ -86,13 +86,13 @@ Momen yang dituju: "ah, jadi karena itu!" — konflik di satu kawasan, harga min
 | Satu negara kabur terlalu jauh (terutama lewat AI) | Batas difusi, chip, energi, keruntuhan internal |
 | Strategi dominan (semua menyatu ke satu kombinasi) | Tiap pilihan wajib punya penangkal; uji headless 500 tahun memeriksa konvergensi strategi AI (D-65) |
 
-Detail: [00-vision](docs/00-vision.md)
+Detail: [00-vision](docs/design/00-vision.md)
 
 ---
 
 ## 2. Status dan keputusan utama
 
-Platform target: ANDROID SAJA, UI touch-first sejak awal **[DISEPAKATI, D-107]**. PENGEMBANGAN DIMULAI (D-111): Fase 1, prototipe konsol C# murni headless dengan TIGA negara fiktif (D-112), sedang berjalan; standar koding di [CODING_STANDARDS.md](CODING_STANDARDS.md) (D-93) berlaku dan angka penyetelan hidup di data/*.json, bukan di dokumen desain. Setelah simulasi menunjukkan emergence: uji visual di Unity/Android dengan aset placeholder SVG 2D (peta 3 negara, simbol unit, ikon UI; skrip di tools/svg; D-116). Urutan bangun prototipe dan daftar konten minimal (USULAN, D-114) ada di [13](docs/13-prototype-plan.md). Peta = negara dengan provinsi (D-96; pendudukan per provinsi) dan prototipe kecil disetujui (D-94).
+Platform target: ANDROID SAJA, UI touch-first sejak awal **[DISEPAKATI, D-107]**. PENGEMBANGAN DIMULAI (D-111): Fase 1, prototipe konsol C# murni headless dengan TIGA negara fiktif (D-112), sedang berjalan; standar koding di [CODING_STANDARDS.md](CODING_STANDARDS.md) (D-93) berlaku dan angka penyetelan hidup di data/*/*.json, bukan di dokumen desain. Setelah simulasi menunjukkan emergence: uji visual di Unity/Android dengan aset placeholder SVG 2D (peta 3 negara, simbol unit, ikon UI; skrip di tools/svg; D-116). Urutan bangun prototipe dan daftar konten minimal (USULAN, D-114) ada di [13](docs/design/13-prototype-plan.md). Peta = negara dengan provinsi (D-96; pendudukan per provinsi) dan prototipe kecil disetujui (D-94).
 
 ### Sudah [DISEPAKATI] (jangan diubah tanpa pengguna)
 
@@ -164,10 +164,10 @@ Platform target: ANDROID SAJA, UI touch-first sejak awal **[DISEPAKATI, D-107]**
 | D-106 | Fitur UI tambahan (hanya UI, tanpa mekanik baru): peringatan separatisme + mode peta, perang proksi, seksi koloni antariksa, layar akhir/game over; mode peta, statistik dan grafik, perbandingan negara, log kejadian, ensiklopedia, tutorial, autosave + beberapa slot, pengaturan notifikasi/jeda otomatis, cari negara (pintasan keyboard DIGANTI oleh D-107); kesulitan tetap terbuka; total kontrol 190, tetap 190 setelah D-107 (2026-12-06) |
 | D-107 | PLATFORM = ANDROID SAJA, UI touch-first sejak awal; pintasan keyboard dihapus (diganti tombol cepat dan gestur); prototipe tetap konsol di PC (D-94), hanya fase Unity menargetkan Android (2026-12-06) |
 | D-110 | PRIORITAS KUALITAS; target minimum perangkat Android kelas menengah; HP kelas bawah bukan target (2026-12-06) |
-| D-111 | PENGEMBANGAN DIMULAI: koding diizinkan, standar D-93 berlaku, angka penyetelan di data/*.json; prototipe konsol dulu, lalu uji visual Unity/Android (2026-12-06) |
+| D-111 | PENGEMBANGAN DIMULAI: koding diizinkan, standar D-93 berlaku, angka penyetelan di data/*/*.json; prototipe konsol dulu, lalu uji visual Unity/Android (2026-12-06) |
 | D-112 | TIGA negara untuk iterasi pertama prototipe (menggantikan 5–10 di D-07/D-94); berbasis data; USULAN: saling berbatasan, profil kaya sumber daya / padat penduduk / berteknologi tinggi (2026-12-06) |
 | D-113 | DIGANTI D-116: Blender untuk aset placeholder (2026-12-06) |
-| D-114 | USULAN: konten minimal prototipe 3 negara (nama saja) dan urutan bangun 7 vertical slice, lihat [13](docs/13-prototype-plan.md) bagian 10 (2026-12-06) |
+| D-114 | USULAN: konten minimal prototipe 3 negara (nama saja) dan urutan bangun 7 vertical slice, lihat [13](docs/design/13-prototype-plan.md) bagian 10 (2026-12-06) |
 | D-115 | Transisi demografi, biaya hidup (porsi pendapatan untuk kebutuhan pokok), dan kebutuhan taraf hidup; rantai harga pangan/energi → biaya hidup → kelahiran dan taraf hidup → kepuasan (2026-12-06) |
 | D-116 | Aset placeholder uji visual simbol unit dan ikon UI (HUD) = SVG 2D; bagian peta DIGANTI oleh D-125; skrip di tools/svg; bukan seni final (2026-12-06) |
 | D-117 | Kualitas produksi militer: tuas per kategori (Massal / Standar / Unggul), murah-cepat-lemah vs mahal-lambat-kuat; di atas varian riset D-76; terkait hukum rekrutmen; ganti tingkat butuh transisi (2026-12-06) |
@@ -217,7 +217,7 @@ D-25 (sembilan kelompok → D-71), D-26 (tangga eskalasi → D-70), D-27 (jenis 
 
 Pertanyaan yang belum dijawab pengguna ada di bagian 17.
 
-Detail: [01-decisions](docs/01-decisions.md)
+Detail: [01-decisions](docs/design/01-decisions.md)
 
 ---
 
@@ -311,7 +311,7 @@ Aturan praktis: sebelum menulis kode baru, tanyakan "bisakah ini diekspresikan s
 
 Block tidak berubah selama 500 tahun; yang berubah hanya isi data (stok baru, resep baru, kelompok baru, bobot baru). Prototipe memuat seluruh block dalam bentuk minimal.
 
-Detail: [02-building-blocks](docs/02-building-blocks.md) · [glossary](docs/glossary.md)
+Detail: [02-building-blocks](docs/design/02-building-blocks.md) · [glossary](docs/design/glossary.md)
 
 ---
 
@@ -338,7 +338,7 @@ Detail: [02-building-blocks](docs/02-building-blocks.md) · [glossary](docs/glos
 - Jangka panjang: era AI mungkin butuh tier tambahan atau frekuensi berpikir lebih tinggi (terbuka); era antarplanet mengekspresikan jarak sebagai sisi jaringan dengan latensi, bukan sistem waktu baru **[USULAN]**.
 - Prototipe: tick (mingguan atau tier sederhana), seed, determinisme, headless 500 tahun, statistik, simpan/muat minimal. Ditunda: kecepatan dan UI pause, lompat waktu, replay, kompatibilitas save.
 
-Detail: [03-time](docs/03-time.md)
+Detail: [03-time](docs/design/03-time.md)
 
 ---
 
@@ -357,7 +357,7 @@ Detail: [03-time](docs/03-time.md)
 - **Pemetaan ke block:** populasi, uang, cadangan, modal = stok; sektor = resep aktif; teknologi awal = modifier + resep terbuka; posisi Arah Negara = titik awal bobot kekuasaan; empat kelompok sosial = definisi kelompok dan bobot kebutuhan; hukum 2000 = modifier yang sudah aktif; pemimpin = sifat (modifier kecil) dan agenda; aliansi dan perdagangan = tautan jaringan; harga awal = harga pasar global; probabilitas konflik/krisis/keruntuhan tidak ditulis, muncul dari kondisi. GDP bukan input, melainkan hasil output sektor yang dipakai untuk memeriksa kalibrasi. Konflik yang sedang berjalan di 2000 ditulis sebagai keadaan awal (pasukan, wilayah, tautan permusuhan), bukan skrip.
 - Prototipe tidak memakai data nyata (negara fiktif). Yang boleh disiapkan awal: skema data dan daftar sumber/lisensi. Setelah prototipe: subset kecil negara nyata, lalu dilebarkan; validasi kalibrasi jadi syarat sebelum konten dunia penuh.
 
-Detail: [04-world-data-2000](docs/04-world-data-2000.md)
+Detail: [04-world-data-2000](docs/design/04-world-data-2000.md)
 
 ---
 
@@ -386,7 +386,7 @@ Ekonomi bukan modul dengan aturan sendiri: ia stok yang diubah resep, dihargai p
 
 Obligasi negara sudah diputuskan (D-63); yang masih terbuka hanya apakah pasar saham/harga obligasi jadi stok sendiri.
 
-Detail: [05-economy-resources](docs/05-economy-resources.md)
+Detail: [05-economy-resources](docs/design/05-economy-resources.md)
 
 ---
 
@@ -420,7 +420,7 @@ Sistem ini adalah jembatan antara ekonomi/kebijakan/perang (yang mengubah kondis
 - **Model layanan sosial** **[DISEPAKATI, D-61]:** kesehatan (gratis universal dibiayai negara / asuransi wajib / swasta), pendidikan (gratis sampai universitas / gratis sampai SMA / berbayar), pensiun (negara / tabungan wajib / tidak ada), kesejahteraan (tunjangan pengangguran, transfer tunai, UBI di era otomasi). Rantai contoh kesehatan gratis: Pekerja miskin dan lansia terlayani → harapan hidup naik → tenaga kerja lebih sehat; tetapi anggaran besar → pajak atau utang naik → lansia hidup lebih lama, biaya terus tumbuh → bila kapasitas rumah sakit kurang, antrean → kepuasan turun lagi.
 - **Prototipe:** struktur umur kasar (2–3 kelompok umur), empat kelompok sosial, kebutuhan dasar (pangan, pekerjaan, keamanan, kebebasan), harapan naik, Stabilitas dengan modifier bertingkat minimal, migrasi sederhana. Menunggu: tingkat ekstrem Stabilitas, data etnis/agama rinci, kejahatan, media, pandemi.
 
-Detail: [06-population-society](docs/06-population-society.md)
+Detail: [06-population-society](docs/design/06-population-society.md)
 
 ---
 
@@ -452,7 +452,7 @@ Elemen:
 - **Utang sebagai alat diplomasi** **[DISEPAKATI, D-63]:** pemberi pinjaman (negara atau lembaga internasional fiktif) bisa menekan negara berutang lewat syarat pinjaman yang datang sebagai tawaran diplomatik; terima/tolak adalah keputusan aktor; krisis utang menular lewat jaringan.
 - **Prototipe:** kekuasaan empat kelompok dengan bobot dari Arah Negara, Stabilitas dengan modifier bertingkat minimal, beberapa kebijakan sebagai modifier (pajak, subsidi, UBI), satu jalur kebijakan (modal politik + masa transisi), rotasi pemimpin dengan sifat dan agenda sederhana. Menunggu: tingkat ekstrem rinci, lobi, darurat, hukum internasional, kebijakan procedural dari teknologi.
 
-Detail: [07-politics-law](docs/07-politics-law.md)
+Detail: [07-politics-law](docs/design/07-politics-law.md)
 
 ---
 
@@ -487,7 +487,7 @@ Rantai besar: kelangkaan/ancaman/peluang → aktor menilai "perang" sebagai aksi
 - **Jangka panjang:** unit manusia berkurang sehingga biaya korban turun dan ambang perang turun (dunia berisiko); medan bertambah (siber, orbit); tujuan bergeser ke air, lahan subur, mineral strategis, orbit; hukum internasional berevolusi; aktor non-negara bisa sangat berpengaruh; negara besar yang terlalu melar mudah pecah.
 - **Prototipe:** pertempuran sebagai satu resep, keputusan perang dari mesin aktor, dukungan perang lewat kepuasan, efek ke ekonomi, damai dasar (status quo atau aneksasi). Menunggu: komandan, medan, udara/laut/rudal, nuklir penuh, okupasi, proksi, siber, intelijen, jenderal AI, era 2050+. Sukses = perang muncul, berakhir, dan berdampak tanpa skrip.
 
-Detail: [08-war](docs/08-war.md)
+Detail: [08-war](docs/design/08-war.md)
 
 ---
 
@@ -498,7 +498,7 @@ Tech adalah data. Riset adalah resep (uang + peneliti + komputasi → stok penge
 - **Sumber riset:** anggaran riset, jumlah dan kualitas peneliti (pendidikan, universitas, kebebasan akademik), sektor swasta, kapasitas komputasi, bonus AI (dengan pengimbang), kolaborasi internasional, stabilitas dan infrastruktur. Pengetahuan disimpan per negara per cabang.
 - **Perbedaan awal 2000** **[USULAN]:** negara maju (AS, Jepang, Eropa Barat) lebih maju di komputasi, biotek, material, militer; berkembang menengah punya sebagian; miskin tertinggal. Bukan nasib tetap: yang tertinggal bisa mengejar, yang maju bisa stagnan atau runtuh.
 - **Difusi, spionase, brain drain** **[USULAN, D-40]:** meneliti yang sudah dimiliki orang lain lebih murah. Jalur: perdagangan, aliansi dan perjanjian, lisensi/transfer, investasi asing dan multinasional, mahasiswa/peneliti yang pulang, spionase (berisiko terbongkar), kebocoran. Brain drain: peneliti berpindah dari negara miskin/represif ke kaya/bebas mengikuti kepuasan. Hambatan: embargo, kontrol ekspor, perang dagang, kekayaan intelektual. Pengejar cepat di awal, melambat di frontier.
-- **Cabang** **[DISEPAKATI, D-134]:** 18 cabang riset: energi; transportasi; komputasi dan AI; telekomunikasi dan internet; kedokteran; genetika dan biotek; industri dan material; pertanian dan pangan; air dan lingkungan; konstruksi dan kota; militer darat, laut, serta udara dan rudal; nuklir dan strategis; siber dan intelijen; luar angkasa; ekonomi dan tata kelola; sosial dan pendidikan; ditambah rumpun procedural Keluarga eksotis 2300+. Tiap cabang berisi sekitar 20 teknologi dalam beberapa lajur (sekitar 350–400 teknologi tetap 2000–2100). AI adalah satu cabang dengan lima level (D-41) yang mempercepat riset lain tetapi dibatasi chip × energi × data × talenta (D-42, talenta = peneliti, D-133). Setiap teknologi punya tingkat, tiga sumbu atribut, dan 2–3 arah varian dengan trade-off (D-132, D-76). Cabang saling bergantung. Katalog: [09a](docs/09a-katalog-teknologi.md), [09b](docs/09b-katalog-teknologi.md).
+- **Cabang** **[DISEPAKATI, D-134]:** 18 cabang riset: energi; transportasi; komputasi dan AI; telekomunikasi dan internet; kedokteran; genetika dan biotek; industri dan material; pertanian dan pangan; air dan lingkungan; konstruksi dan kota; militer darat, laut, serta udara dan rudal; nuklir dan strategis; siber dan intelijen; luar angkasa; ekonomi dan tata kelola; sosial dan pendidikan; ditambah rumpun procedural Keluarga eksotis 2300+. Tiap cabang berisi sekitar 20 teknologi dalam beberapa lajur (sekitar 350–400 teknologi tetap 2000–2100). AI adalah satu cabang dengan lima level (D-41) yang mempercepat riset lain tetapi dibatasi chip × energi × data × talenta (D-42, talenta = peneliti, D-133). Setiap teknologi punya tingkat, tiga sumbu atribut, dan 2–3 arah varian dengan trade-off (D-132, D-76). Cabang saling bergantung. Katalog: [09a](docs/catalog/09a-katalog-teknologi.md), [09b](docs/catalog/09b-katalog-teknologi.md).
 - **Pohon:** 2000–2100 pohon tetap yang realistis (mudah dipahami dan dikalibrasi); 2100–2500 procedural (urutan dan ketersediaan diacak seed, ada teknologi yang hanya muncul di sebagian dunia, bisa digantikan alternatif). Generator harus menghasilkan data valid (prasyarat tidak sirkular, semua punya efek), diuji headless. Ukuran pohon tetap kira-kira 350–400 teknologi (D-134) ditambah keluarga procedural; tiap node tetap bermakna, bukan sekadar "+x%". **[USULAN, D-39; ukuran DISEPAKATI, D-134]**
 - **Terobosan dan jalan buntu:** terobosan = peristiwa berpeluang dari tumpukan pengetahuan, kebebasan akademik, kolaborasi; jalan buntu = jalur menjanjikan tak berujung (di sebagian seed fusi komersial tak pernah jadi). Keduanya menjaga masa depan tak terprediksi dan tercatat di kronik.
 - **Teknologi berisiko:** geoengineering (efek samping, pemutusan mendadak = lonjakan suhu), biotek (pandemi buatan, senjata biologis), AI (insiden, konsentrasi kekuasaan), nuklir/fusi (kecelakaan, proliferasi). Risiko = probabilitas dari kondisi (tingkat teknologi, regulasi, pengawasan, tekanan kompetisi); negara yang tertekan mengambil risiko lebih besar.
@@ -507,7 +507,7 @@ Tech adalah data. Riset adalah resep (uang + peneliti + komputasi → stok penge
 - **Varian riset** **[DISEPAKATI, D-76]:** teknologi adalah TEMPLATE; hasil akhirnya dibentuk negara yang meneliti: template + kondisi negara (sumber daya, industri, geografi, Arah Negara) + keahlian/tradisi nasional yang menumpuk + faktor acak kecil (seed) = varian unik negara itu. Saat riset selesai pemain memilih SATU dari 2–3 arah rancangan (mis. berat / ringan / cerdas) dengan satu klik; arah yang ditawarkan dan kualitasnya bergantung kondisi negara, lalu ditambah kuirk acak kecil (positif, mis. mesin sangat andal sehingga upkeep murah; negatif, mis. transmisi cacat sehingga sering mogok di medan berat). Contoh "Tank Generasi 3": negara dataran kaya baja → tank berat (baja tebal, lambat, haus baja); negara berpegunungan ekonomi menengah → tank ringan (lincah, murah, baja tipis); pemimpin cip/AI → tank cerdas (sensor dan penargetan unggul, mahal, rentan embargo cip); negara miskin berpenduduk besar → tank massal (sederhana, murah, cepat dibuat). Tidak ada varian yang selalu terbaik (D-65). Tradisi: negara yang puluhan tahun membuat tank berat makin mahir di situ; selama 500 tahun tiap negara membentuk "gaya" sendiri secara emergent. Berlaku untuk semua teknologi: reaktor nuklir (lebih aman / murah / kecil), AI (hemat energi / sangat kuat / militer), pertanian (tahan kekeringan / hasil maksimum), kedokteran (massal murah / canggih mahal). Efek turunan: pasar senjata beragam (membeli dari A beda dengan dari B), spionase mencuri varian negara itu (mungkin sedikit terdegradasi), lisensi menghasilkan varian negara pemilik. Di bawah block: hanya paket modifier + varian resep (input/output berbeda); tidak ada sistem baru.
 - **Prototipe:** riset sebagai satu resep, 5–10 teknologi fiktif (modifier + satu resep + satu opsi hukum), difusi sederhana, satu teknologi kontroversial untuk menguji larangan. Menunggu: pohon lengkap, procedural 2100+, brain drain rinci, spionase, risiko tinggi.
 
-Detail: [09-research-tech](docs/09-research-tech.md)
+Detail: [09-research-tech](docs/design/09-research-tech.md)
 
 ---
 
@@ -539,7 +539,7 @@ Lima level **[DISEPAKATI, D-41]**. Tingkat 1 awal sudah ada di sebagian negara p
 - **Jangka panjang:** 2000–2050 tingkat 1–2 (otomasi kerah putih, deepfake, perlombaan chip); 2050–2150 tingkat 3 (otomasi industri, ketimpangan, UBI/pajak robot, drone otonom, perjanjian senjata otonom); 2150–2300 tingkat 4 jika tercapai; 2300–2500 tingkat 5 opsional, atau pasca-kelangkaan, atau krisis AI. Dunia tanpa tingkat tinggi tetap valid.
 - **Prototipe:** satu teknologi "otomasi" fiktif yang mengurangi kebutuhan pekerja (uji alur UBI/pajak robot), satu stok chip dan satu resep pusat data, opsi kebijakan "pajak otomasi" dan "tunjangan dasar". Menunggu: lima tingkat, geopolitik chip penuh, AI militer, penasihat pintar, peristiwa risiko, tingkat 5.
 
-Detail: [10-ai-technology](docs/10-ai-technology.md)
+Detail: [10-ai-technology](docs/design/10-ai-technology.md)
 
 ---
 
@@ -565,7 +565,7 @@ Dunia hidup karena ada pihak yang bertindak. Satu mesin yang sama untuk semua ak
 - **Jangka panjang:** aktor baru (negara hasil separatisme, korporasi raksasa, entitas supranasional, koloni antariksa); pendukung dan bobot berubah mengikuti struktur sosial; mesin "ditingkatkan" teknologi (kandidat lebih banyak, pandangan lebih jelas) tetapi tetap mesin yang sama; tata kelola AI = aktor dengan pendukung dan bobot lain (pergeseran Arah Negara), bukan jenis aktor baru.
 - **Prototipe:** satu mesin sederhana untuk negara, beberapa jenis aksi (perdagangan, pajak/anggaran, kebijakan, perang), rotasi pemimpin dengan sifat/agenda sederhana, bobot kepribadian minimal, jejak keputusan teks. Ditunda: penasihat dan otomasi, jenderal AI, intelijen, aktor procedural, korporasi, diplomasi kompleks, optimasi 190 negara.
 
-Detail: [11-actors-decisions](docs/11-actors-decisions.md)
+Detail: [11-actors-decisions](docs/design/11-actors-decisions.md)
 
 ---
 
@@ -585,7 +585,7 @@ Unsur masa depan (semua komposisi block):
 - **Demografi:** penuaan, penurunan kelahiran, migrasi massal; memicu beban pensiun, kekurangan atau surplus pekerja, ketegangan, perubahan kekuasaan kelompok.
 - **Penipisan sumber daya:** fosil menipis → harga naik → transisi atau perebutan; air tawar jadi sumber konflik; mineral strategis penting; helium-3 dan asteroid membuka rivalitas baru.
 - **Variasi teknologi:** pohon realistis tetap sampai 2100, procedural 2100–2500 (berhingga; habis pada 2500, tanpa riset baru sesudahnya, D-105), teknologi berisiko bisa berbalik.
-- **Akhir permainan** **[DISEPAKATI, D-105]:** layar akhir di 2500 (boleh lanjut), game over bila negara pemain dianeksasi/runtuh, tanpa kemenangan dini; lihat bagian 4 dan [12](docs/12-procedural-future.md) 3.18.
+- **Akhir permainan** **[DISEPAKATI, D-105]:** layar akhir di 2500 (boleh lanjut), game over bila negara pemain dianeksasi/runtuh, tanpa kemenangan dini; lihat bagian 4 dan [12](docs/design/12-procedural-future.md) 3.18.
 - **Budaya dan identitas** bergeser lewat kontak, migrasi, media; identitas regional baru terbentuk, yang lama memudar.
 - **Koloni antariksa (2200+, opsional)** **[USULAN, D-53]:** Bulan, Mars, orbit sebagai entitas/negara koloni baru dengan resep dan kebutuhan khas (oksigen, energi, transport); bisa menuntut otonomi dan punya ekonomi dan perang sendiri; jarak = sisi jaringan dengan latensi/biaya tinggi.
 
@@ -610,7 +610,7 @@ Aturan desain: bila ingin menambah unsur masa depan baru, tentukan sel mana di t
 
 Prototipe: masuk — event berpemicu angka dengan beberapa template, rotasi pemimpin dengan sifat dan agenda sederhana, satu rantai iklim kecil, demografi minimal, kronik teks sederhana, seed. Ditunda: separatisme dan negara baru, nama dan bendera procedural, persatuan lanjut, variasi teknologi 2100–2500, koloni, era dan tujuan per era, budaya penuh, tuning anti-snowball, pemimpin procedural lengkap.
 
-Detail: [12-procedural-future](docs/12-procedural-future.md)
+Detail: [12-procedural-future](docs/design/12-procedural-future.md)
 
 ---
 
@@ -642,7 +642,7 @@ Tujuan: membuktikan tesis inti — dengan sedikit block + perhitungan generik + 
 
 **Arah arsitektur yang disepakati:** simulasi terpisah dari presentasi (UI/rendering hanya membaca state); deterministik dengan seed dan save/load penuh sejak awal (status USULAN di log, D-14); data-driven (JSON/ScriptableObject nanti, D-55 USULAN), konten tidak di-hardcode.
 
-Detail: [13-prototype-plan](docs/13-prototype-plan.md)
+Detail: [13-prototype-plan](docs/design/13-prototype-plan.md)
 
 ---
 
@@ -697,13 +697,13 @@ Tanpa estimasi waktu atau angka. Fase hanya maju setelah kriteria keluar terpenu
 
 Lintas fase: setiap fase boleh kembali ke fase sebelumnya bila fondasi keliru; setiap keputusan baru dicatat di log keputusan; standar koding sudah didefinisikan (D-93) dan koding dimulai 2026-12-06 (D-111); tes headless 500 tahun menjadi alat regresi di semua fase setelah fase 1.
 
-Detail: [14-roadmap](docs/14-roadmap.md)
+Detail: [14-roadmap](docs/design/14-roadmap.md)
 
 ---
 
 ## 17. Pertanyaan terbuka
 
-Gabungan dari log keputusan dan tiap dokumen, tanpa duplikat. Jawaban pengguna harus dicatat di [01-decisions](docs/01-decisions.md).
+Gabungan dari log keputusan dan tiap dokumen, tanpa duplikat. Jawaban pengguna harus dicatat di [01-decisions](docs/design/01-decisions.md).
 
 **A. Sudah ditanyakan ke pengguna, belum dijawab (menghalangi banyak hal)**
 
@@ -777,30 +777,30 @@ Gabungan dari log keputusan dan tiap dokumen, tanpa duplikat. Jawaban pengguna h
 
 ## 18. Peta dokumen
 
-Untuk agen AI: baca [AGENTS.md](AGENTS.md) lebih dulu. Intinya — jangan mulai bekerja sebelum membaca README, [00-vision](docs/00-vision.md), [01-decisions](docs/01-decisions.md), dan [02-building-blocks](docs/02-building-blocks.md); jangan mengubah **[DISEPAKATI]**; jangan menaikkan **[USULAN]** menjadi **[DISEPAKATI]** tanpa pernyataan eksplisit pengguna; jangan menulis angka/rumus penyetelan, aturan "jika X maka Y" untuk perilaku yang seharusnya emergent, atau judul game; jangan menyalin dari game lain; jangan menulis kode sampai pengguna secara eksplisit memintanya (standar koding sudah ada di [CODING_STANDARDS.md](CODING_STANDARDS.md)); perbarui log keputusan dan dokumen terdampak setiap kali pengguna memutuskan sesuatu.
+Untuk agen AI: baca [AGENTS.md](AGENTS.md) lebih dulu. Intinya — jangan mulai bekerja sebelum membaca README, [00-vision](docs/design/00-vision.md), [01-decisions](docs/design/01-decisions.md), dan [02-building-blocks](docs/design/02-building-blocks.md); jangan mengubah **[DISEPAKATI]**; jangan menaikkan **[USULAN]** menjadi **[DISEPAKATI]** tanpa pernyataan eksplisit pengguna; jangan menulis angka/rumus penyetelan, aturan "jika X maka Y" untuk perilaku yang seharusnya emergent, atau judul game; jangan menyalin dari game lain; jangan menulis kode sampai pengguna secara eksplisit memintanya (standar koding sudah ada di [CODING_STANDARDS.md](CODING_STANDARDS.md)); perbarui log keputusan dan dokumen terdampak setiap kali pengguna memutuskan sesuatu.
 
 | Dokumen | Isi singkat |
 |---|---|
 | [AGENTS.md](AGENTS.md) | Aturan kerja agen AI: urutan baca, prinsip inti, perlakuan keputusan |
-| [00-vision](docs/00-vision.md) | Visi, fantasi pemain, pilar, setting, scope, yang BUKAN game ini |
-| [01-decisions](docs/01-decisions.md) | Log keputusan (DISEPAKATI/USULAN) dan pertanyaan terbuka |
-| [02-building-blocks](docs/02-building-blocks.md) | 8 building block, inti emergent |
-| [03-time](docs/03-time.md) | Waktu, tick bertingkat, determinisme, save/load |
-| [04-world-data-2000](docs/04-world-data-2000.md) | Data dunia 2000, sumber, lisensi, koreksi perbatasan |
-| [05-economy-resources](docs/05-economy-resources.md) | Sumber daya, sektor, perdagangan, keuangan negara |
-| [06-population-society](docs/06-population-society.md) | Demografi, kelompok sosial, kebutuhan, kepuasan |
-| [07-politics-law](docs/07-politics-law.md) | Kekuasaan, Arah Negara, Stabilitas, rotasi pemimpin, kebijakan |
-| [08-war](docs/08-war.md) | Logistik, pertempuran, nuklir, pendudukan, damai |
-| [09-research-tech](docs/09-research-tech.md) | Riset dan tech tree |
-| [09a-katalog-teknologi](docs/09a-katalog-teknologi.md) | Katalog teknologi per cabang (cabang 1–9) dan keluarga procedural (D-134) |
-| [09b-katalog-teknologi](docs/09b-katalog-teknologi.md) | Katalog teknologi (cabang 10–18) dan keluarga procedural, termasuk rumpun eksotis 2300+ (D-134) |
-| [10-ai-technology](docs/10-ai-technology.md) | AI sebagai teknologi dalam dunia game |
-| [11-actors-decisions](docs/11-actors-decisions.md) | Aktor dan mesin keputusan |
-| [12-procedural-future](docs/12-procedural-future.md) | Event, negara baru, iklim, era, kronik |
-| [13-prototype-plan](docs/13-prototype-plan.md) | Prototipe skala kecil |
-| [14-roadmap](docs/14-roadmap.md) | Fase 0 sampai 7 |
+| [00-vision](docs/design/00-vision.md) | Visi, fantasi pemain, pilar, setting, scope, yang BUKAN game ini |
+| [01-decisions](docs/design/01-decisions.md) | Log keputusan (DISEPAKATI/USULAN) dan pertanyaan terbuka |
+| [02-building-blocks](docs/design/02-building-blocks.md) | 8 building block, inti emergent |
+| [03-time](docs/design/03-time.md) | Waktu, tick bertingkat, determinisme, save/load |
+| [04-world-data-2000](docs/design/04-world-data-2000.md) | Data dunia 2000, sumber, lisensi, koreksi perbatasan |
+| [05-economy-resources](docs/design/05-economy-resources.md) | Sumber daya, sektor, perdagangan, keuangan negara |
+| [06-population-society](docs/design/06-population-society.md) | Demografi, kelompok sosial, kebutuhan, kepuasan |
+| [07-politics-law](docs/design/07-politics-law.md) | Kekuasaan, Arah Negara, Stabilitas, rotasi pemimpin, kebijakan |
+| [08-war](docs/design/08-war.md) | Logistik, pertempuran, nuklir, pendudukan, damai |
+| [09-research-tech](docs/design/09-research-tech.md) | Riset dan tech tree |
+| [09a-katalog-teknologi](docs/catalog/09a-katalog-teknologi.md) | Katalog teknologi per cabang (cabang 1–9) dan keluarga procedural (D-134) |
+| [09b-katalog-teknologi](docs/catalog/09b-katalog-teknologi.md) | Katalog teknologi (cabang 10–18) dan keluarga procedural, termasuk rumpun eksotis 2300+ (D-134) |
+| [10-ai-technology](docs/design/10-ai-technology.md) | AI sebagai teknologi dalam dunia game |
+| [11-actors-decisions](docs/design/11-actors-decisions.md) | Aktor dan mesin keputusan |
+| [12-procedural-future](docs/design/12-procedural-future.md) | Event, negara baru, iklim, era, kronik |
+| [13-prototype-plan](docs/design/13-prototype-plan.md) | Prototipe skala kecil |
+| [14-roadmap](docs/design/14-roadmap.md) | Fase 0 sampai 7 |
 | [ui/01-menus](docs/ui/01-menus.md) | Menu dan submenu UI: apa yang dilihat dan diatur pemain (D-95 DISEPAKATI) |
 | [ui/02-tombol](docs/ui/02-tombol.md) | Inventaris tombol, pilihan tingkat, pilihan, dan toggle per menu, HUD, peta, pop-up (D-95 DISEPAKATI; butir individual USULAN) |
-| [glossary](docs/glossary.md) | Istilah penting Indonesia/Inggris |
+| [glossary](docs/design/glossary.md) | Istilah penting Indonesia/Inggris |
 
 Struktur folder: `README.md` (file ini), `AGENTS.md`, `CLAUDE.md` (hanya mengimpor AGENTS.md), dan `docs/`. `CODING_STANDARDS.md` (standar koding, D-93). Belum ada folder kode; ia dibuat setelah pengguna meminta mulai koding.

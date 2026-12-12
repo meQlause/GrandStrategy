@@ -1,8 +1,8 @@
 # 12d — Katalog Event: Masyarakat, Politik Dalam Negeri, Budaya, Migrasi, Demografi, Pendidikan, Masa Depan
 
 Tujuan: katalog event TETAP dan KELUARGA EVENT PROCEDURAL untuk ranah masyarakat, politik dalam negeri (dalam batas D-66/D-70), budaya/identitas, migrasi dan pengungsi, demografi, pendidikan, urbanisasi, ideologi, korupsi, pemimpin, separatisme/negara baru/keruntuhan, perayaan/landmark, dan era masa depan (AI, perpanjangan usia, augmentasi, pikiran digital, koloni antariksa). Kontak pertama dengan makhluk asing TIDAK termasuk.
-Status: DISEPAKATI D-138 (format katalog event); isi per event = USULAN konten, tanpa angka penyetelan (angka hidup di `data/*.json`, D-111).
-Terkait: [06 Populasi](06-population-society.md) · [07 Politik & hukum](07-politics-law.md) · [11 Aktor](11-actors-decisions.md) · [12 Masa depan](12-procedural-future.md) · [01 Keputusan](01-decisions.md) (D-65, D-66, D-70, D-71, D-72, D-73, D-77, D-86, D-100, D-105, D-115, D-127, D-131, D-133, D-139) · [12a](12a-katalog-event-perang-diplomasi.md) · [12b](12b-katalog-event-ekonomi-teknologi.md) · [12c](12c-katalog-event-alam-kesehatan.md)
+Status: DISEPAKATI D-138 (format katalog event); isi per event = USULAN konten, tanpa angka penyetelan (angka hidup di `data/*/*.json`, D-111).
+Terkait: [06 Populasi](../design/06-population-society.md) · [07 Politik & hukum](../design/07-politics-law.md) · [11 Aktor](../design/11-actors-decisions.md) · [12 Masa depan](../design/12-procedural-future.md) · [01 Keputusan](../design/01-decisions.md) (D-65, D-66, D-70, D-71, D-72, D-73, D-77, D-86, D-100, D-105, D-115, D-127, D-131, D-133, D-139) · [12a](12a-katalog-event-perang-diplomasi.md) · [12b](12b-katalog-event-ekonomi-teknologi.md) · [12c](12c-katalog-event-alam-kesehatan.md)
 
 ## Aturan katalog (ringkas)
 - Event dipicu KONDISI/angka (kebutuhan, kepuasan, Stabilitas, demografi, teknologi), bukan tanggal atau skrip (D-73, AGENTS). Kolom "Era/syarat" hanya menyebut era sebagai konteks; era adalah kumpulan modifier dunia, bukan sakelar (12 3.11).

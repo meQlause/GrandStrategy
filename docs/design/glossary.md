@@ -2,7 +2,7 @@
 
 Tujuan: arti istilah penting yang dipakai di seluruh dokumen.
 Status: Draft konsep — diperbarui bersama dokumen lain
-Terkait: [README](../README.md) · [Building blocks](02-building-blocks.md) · [Keputusan](01-decisions.md)
+Terkait: [README](../../README.md) · [Building blocks](02-building-blocks.md) · [Keputusan](01-decisions.md)
 
 Urut abjad berdasarkan istilah Indonesia (atau istilah utama).
 
@@ -20,7 +20,7 @@ Urut abjad berdasarkan istilah Indonesia (atau istilah utama).
 | Bank sentral | Central bank | Mengatur suku bunga dan uang beredar; mencetak uang memicu inflasi |
 | Biaya hidup | Cost of living | Porsi pendapatan rumah tangga yang habis untuk kebutuhan pokok (pangan, energi; daftar = data); menekan kelahiran dan konsumsi lain (D-115) |
 | Brain drain | Brain drain | Orang terdidik pindah ke negara lebih kaya/bebas; bagian dari migrasi antarnegara (D-127) |
-| Cabang riset | Research branch | Satu rumpun teknologi dengan stok pengetahuan sendiri; ada 18 cabang, tiap cabang sekitar 20 teknologi tetap 2000–2100 dalam beberapa lajur (D-134, [09a](09a-katalog-teknologi.md)) |
+| Cabang riset | Research branch | Satu rumpun teknologi dengan stok pengetahuan sendiri; ada 18 cabang, tiap cabang sekitar 20 teknologi tetap 2000–2100 dalam beberapa lajur (D-134, [09a](../catalog/09a-katalog-teknologi.md)) |
 | Jatah berpikir AI | AI thinking budget | Batas tetap per giliran: kandidat disaring, hanya beberapa terbaik diramal penuh, keputusan negara digilir (D-135) |
 | Kebijakan imigrasi | Immigration policy | Satu tuas per negara dengan tiga tingkat Tertutup / Selektif / Terbuka (D-124; Selektif mengutamakan migran terdidik); dipakai AI juga lewat mesin keputusan biasa (D-127) |
 | Building block | Building block | Salah satu dari 8 elemen fondasi simulasi |
@@ -58,7 +58,7 @@ Urut abjad berdasarkan istilah Indonesia (atau istilah utama).
 | Kekuatan Besar | Great power | Tingkat status di bawah Adidaya dalam peringkat kekuatan (D-85) |
 | Kekuatan Regional | Regional power | Tingkat status menengah: berpengaruh di kawasannya (D-85) |
 | Kelompok sosial | Social group | Empat kelompok: Pekerja, Kelas menengah, Elite/bisnis, Militer (D-71) |
-| Keluarga teknologi | Technology family | Template procedural (tiga sumbu atribut, arah varian khas, prasyarat umum) yang dipakai seed untuk membangkitkan teknologi konkret 2100–2500 (D-39, D-134, [09a](09a-katalog-teknologi.md)) |
+| Keluarga teknologi | Technology family | Template procedural (tiga sumbu atribut, arah varian khas, prasyarat umum) yang dipakai seed untuk membangkitkan teknologi konkret 2100–2500 (D-39, D-134, [09a](../catalog/09a-katalog-teknologi.md)) |
 | Kepuasan | Satisfaction | Kenyataan dibanding ekspektasi untuk kebutuhan sebuah kelompok |
 | Kronik | Chronicle | Buku sejarah otomatis dari kejadian dalam permainan |
 | Kualitas produksi militer | Military production quality | Tuas per kategori peralatan (nama kerja Massal / Standar / Unggul): murah-cepat-lemah-cepat aus-syarat pelatihan rendah vs mahal-lambat-kuat-butuh prajurit terlatih; di atas varian riset; ganti tingkat butuh alih lini (D-117) |

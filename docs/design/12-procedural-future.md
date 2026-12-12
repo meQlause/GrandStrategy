@@ -45,7 +45,7 @@ Katalog ratusan event dibagi dua jenis, keduanya data (bukan kode) dan keduanya 
 - **Cakupan:** provinsi (lokal), negara, regional (sekelompok negara bertetangga/terhubung), global (3.15, D-77).
 - **Bukan event (D-139):** ajakan ikut perang, tawaran/permintaan aliansi, permintaan bantuan, tawaran damai, ajakan sanksi bersama, dan tawaran pakta dagang dari AI adalah aksi kandidat mesin keputusan yang dipilih dari bobot ([docs/11](11-actors-decisions.md) 3.3), tampil sebagai kartu usulan diplomatik, dan tidak punya paket efek event.
 
-**Skema event (dalam kata, angka di `data/*.json`):**
+**Skema event (dalam kata, angka di `data/*/*.json`):**
 - `id`; `jenis` (tetap / procedural); `keluarga`; `cakupan` (provinsi / negara / regional / global).
 - `pemicu`: kondisi pada stok, kebutuhan, hubungan, teknologi, atau era.
 - `syarat era/teknologi`: kapan event boleh muncul sama sekali.
@@ -66,10 +66,10 @@ Katalog ratusan event dibagi dua jenis, keduanya data (bukan kode) dan keduanya 
 **Pendingin dan anti-spam (D-135):** tiap keluarga/event punya masa pendingin dan batas bersamaan per cakupan; bobot menurun bila event sejenis baru terjadi; event yang sudah aktif tidak dibangkitkan ulang; beban event tidak tumbuh dengan waktu (riwayat event lama diringkas ke kronik, event berdurasi habis dilepas).
 
 **Indeks katalog:**
-- [12a — Perang & diplomasi](12a-katalog-event-perang-diplomasi.md)
-- [12b — Ekonomi & teknologi](12b-katalog-event-ekonomi-teknologi.md)
-- [12c — Alam & kesehatan](12c-katalog-event-alam-kesehatan.md)
-- [12d — Sosial, politik & masa depan](12d-katalog-event-sosial-politik-masadepan.md)
+- [12a — Perang & diplomasi](../catalog/12a-katalog-event-perang-diplomasi.md)
+- [12b — Ekonomi & teknologi](../catalog/12b-katalog-event-ekonomi-teknologi.md)
+- [12c — Alam & kesehatan](../catalog/12c-katalog-event-alam-kesehatan.md)
+- [12d — Sosial, politik & masa depan](../catalog/12d-katalog-event-sosial-politik-masadepan.md)
 
 ### 3.3 Negara baru: separatisme, nama & bendera
 - Kondisi (tingkat ekstrem Stabilitas, sangat langka; D-70; etnis/agama hanya modifier, D-86): kelompok etnis/regional dengan identitas kuat, Stabilitas sangat rendah dalam waktu lama, punya kekuasaan (jumlah, organisasi, senjata) dan rezim lemah → peluang separatisme naik; bisa melalui negosiasi atau perang.
@@ -232,7 +232,7 @@ Dibangun dari block yang sama: stok (ekonomi, militer, teknologi, populasi sebag
 - Landmark/megaproyek masa depan (bendungan raksasa, elevator antariksa, pusat data raksasa, dan sejenisnya) dibangkitkan dari kit bagian: alas/plinth, badan, mahkota, ornamen, proporsi. Masukan: budaya/gaya negara, tingkat teknologi, dan seed (deterministik, jadi save/load dan replay konsisten). Konten kit adalah data, bukan kode (menambah bagian = menambah data).
 - Saat landmark/megaproyek selesai, pemain memilih 1 dari 3 rancangan hasil bangkitan dengan satu ketukan (pola sama dengan arah rancangan riset, D-76; selaras D-66). AI memilih lewat mesin keputusan biasa. Penempatan UI "pilih 1 dari 3" **[USULAN]**: pilihan kejadian, bukan kontrol permanen baru.
 - Muncul di peta hanya bila megaproyek benar-benar selesai (D-130); bisa rusak/runtuh karena perang atau bencana dan masuk kronik (D-120). Landmark nyata 2000 tetap model stilisasi buatan tangan.
-- Blok: 2 (megaproyek = resep/proyek), 4 (teknologi), 6 (aktor memilih), 8 (seed). Lihat [ui/01-menus](ui/01-menus.md) 10.2.3.
+- Blok: 2 (megaproyek = resep/proyek), 4 (teknologi), 6 (aktor memilih), 8 (seed). Lihat [ui/01-menus](../ui/01-menus.md) 10.2.3.
 
 ## 4. Bagaimana dibangun dari building block
 

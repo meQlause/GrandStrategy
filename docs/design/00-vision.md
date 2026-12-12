@@ -2,7 +2,7 @@
 
 Tujuan: menjelaskan mengapa game ini ada, pengalaman apa yang dituju, dan batasannya.
 Status: Draft konsep — belum ada kalkulasi
-Terkait: [Keputusan](01-decisions.md) · [Building blocks](02-building-blocks.md) · [Procedural future](12-procedural-future.md) · [Roadmap](14-roadmap.md) · [README](../README.md)
+Terkait: [Keputusan](01-decisions.md) · [Building blocks](02-building-blocks.md) · [Procedural future](12-procedural-future.md) · [Roadmap](14-roadmap.md) · [README](../../README.md)
 
 ## Visi satu paragraf
 

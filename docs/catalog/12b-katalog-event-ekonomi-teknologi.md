@@ -1,18 +1,18 @@
 # 12b — Katalog Event Ekonomi, Keuangan, Sumber Daya, Energi, Teknologi, dan AI
 
-Tujuan: katalog event konkret (tetap) dan keluarga event procedural untuk domain ekonomi, keuangan, perdagangan, sumber daya, industri, energi, riset/teknologi, dan AI, sebagai bahan data (template naratif + pemicu + paket pilihan) bagi pembangkit event ([12](12-procedural-future.md) 3.2, 3.15).
+Tujuan: katalog event konkret (tetap) dan keluarga event procedural untuk domain ekonomi, keuangan, perdagangan, sumber daya, industri, energi, riset/teknologi, dan AI, sebagai bahan data (template naratif + pemicu + paket pilihan) bagi pembangkit event ([12](../design/12-procedural-future.md) 3.2, 3.15).
 Status: DISEPAKATI D-138 (kerangka katalog event). Isi tiap entri adalah konten data yang boleh direvisi lewat prototipe; belum ada angka penyetelan.
-Terkait: [05](05-economy-resources.md) · [09](09-research-tech.md) · [09a](09a-katalog-teknologi.md) · [09b](09b-katalog-teknologi.md) · [10](10-ai-technology.md) · [11](11-actors-decisions.md) · [12](12-procedural-future.md) · [01-decisions](01-decisions.md) (D-42, D-43, D-65, D-66, D-73, D-74, D-77, D-115, D-118, D-122..D-124, D-126, D-127, D-132..D-134, D-137, D-139)
+Terkait: [05](../design/05-economy-resources.md) · [09](../design/09-research-tech.md) · [09a](09a-katalog-teknologi.md) · [09b](09b-katalog-teknologi.md) · [10](../design/10-ai-technology.md) · [11](../design/11-actors-decisions.md) · [12](../design/12-procedural-future.md) · [01-decisions](../design/01-decisions.md) (D-42, D-43, D-65, D-66, D-73, D-74, D-77, D-115, D-118, D-122..D-124, D-126, D-127, D-132..D-134, D-137, D-139)
 
 ## Aturan baca (berlaku untuk semua entri)
 
 - **Pemicu = kondisi kualitatif pada stok, kebutuhan, harga, jaringan, atau teknologi yang sudah dimiliki**, bukan tanggal dan bukan skrip (AGENTS.md, D-77). Kolom "Era/syarat" hanya menandai KAPAN kondisi itu mungkin terpenuhi: E1 = realistis awal (teknologi 2000-an sampai paruh pertama abad 21), E2 = realistis lanjut (sampai 2100), E3 = procedural (2100–2300), E4 = 2300+ dan antariksa. Era bukan jadwal.
-- **Tanpa angka penyetelan.** Arah efek kualitatif (naik/turun/geser). Besar efek, ambang, dan peluang hidup di `data/*.json` (D-111).
-- **Pilihan = pop-up 2–3 pilihan (D-73)**, tiap pilihan punya lawan (D-65); hasil = paket modifier dan perubahan stok; tooltip "mengapa" menjelaskan rantai sebab (D-66). Pilihan bergaya kebijakan (pajak robot, UBI, pelatihan ulang, larangan) adalah OPSI dari data hukum ([07](07-politics-law.md)) yang tersedia bila relevan, diterapkan sekali lewat event; tidak ada jawaban skrip atas otomatisasi (D-43).
+- **Tanpa angka penyetelan.** Arah efek kualitatif (naik/turun/geser). Besar efek, ambang, dan peluang hidup di `data/*/*.json` (D-111).
+- **Pilihan = pop-up 2–3 pilihan (D-73)**, tiap pilihan punya lawan (D-65); hasil = paket modifier dan perubahan stok; tooltip "mengapa" menjelaskan rantai sebab (D-66). Pilihan bergaya kebijakan (pajak robot, UBI, pelatihan ulang, larangan) adalah OPSI dari data hukum ([07](../design/07-politics-law.md)) yang tersedia bila relevan, diterapkan sekali lewat event; tidak ada jawaban skrip atas otomatisasi (D-43).
 - **Durasi:** singkat (beberapa tick bulanan), sedang (beberapa tahun), panjang (puluhan tahun), permanen (mengubah stok/hukum), memudar (kuat lalu meluruh).
 - **NPC:** negara AI memilih lewat mesin keputusan yang sama (D-45, D-123): tiap pilihan = kandidat yang dinilai lewat perkiraan (forecast) terhadap kebutuhan kelompok pendukung, horison dan sifat pemimpin, Arah Negara. Kolom NPC hanya meringkas kecenderungan tipikal.
 - **Visual:** satu ide ilustrasi SVG animasi untuk pop-up (+ animasi peta bila ada), pipeline aset SVG (D-116).
-- **D-139:** tawaran/permintaan dari negara AI BUKAN event. Tawaran pakta dagang, undangan kartel, permintaan pinjaman/bantuan, sanksi bersama, ajakan aliansi adalah aksi aktor dari mesin keputusan dan tampil sebagai kartu proposal diplomatik ([11](11-actors-decisions.md)). Katalog ini hanya memuat event yang dipicu kondisi (mis. kartel yang SUDAH ada mulai pecah; perang tarif yang SUDAH berjalan memukul ekspor).
+- **D-139:** tawaran/permintaan dari negara AI BUKAN event. Tawaran pakta dagang, undangan kartel, permintaan pinjaman/bantuan, sanksi bersama, ajakan aliansi adalah aksi aktor dari mesin keputusan dan tampil sebagai kartu proposal diplomatik ([11](../design/11-actors-decisions.md)). Katalog ini hanya memuat event yang dipicu kondisi (mis. kartel yang SUDAH ada mulai pecah; perang tarif yang SUDAH berjalan memukul ekspor).
 - **ID:** `EK-`/`EKF-` milik dokumen ini. Lanjutan ke katalog lain ditulis sebagai kategori ("event pangan", "event keamanan"), bukan ID.
 - **Keluarga procedural:** membangkitkan event konkret dari STATE (stok, harga, teknologi yang dimiliki, geografi provinsi) + SEED; teks dari template naratif kecil; pilihan dari daftar aksi data. Menambah keluarga = menambah data.
 
@@ -961,5 +961,5 @@ Format keluarga: **slot** (bagian yang diisi dari state/seed) · **pembangkitan*
 **Catatan integrasi.**
 - Event dengan efek lintas domain memicu event di katalog lain lewat kategori (event pangan, kesehatan, keamanan, politik) tanpa ID lintas dokumen.
 - Pembangkit procedural memeriksa Era/syarat sebagai syarat teknologi (tech yang dimiliki di negara/dunia), bukan sebagai tanggal.
-- Tidak ada event yang berisi tawaran dari negara AI (D-139); kartu proposal diplomatik berada di [11](11-actors-decisions.md).
+- Tidak ada event yang berisi tawaran dari negara AI (D-139); kartu proposal diplomatik berada di [11](../design/11-actors-decisions.md).
 - Pertanyaan terbuka: apakah event "Perlombaan AI mengunci" (EK-086) dan "Insiden AI global" (EK-080) perlu dikunci di balik opsi pengaturan risiko AI (10 bagian 3.8) atau selalu aktif.

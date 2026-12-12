@@ -2,7 +2,7 @@
 
 Tujuan dokumen: lanjutan [09a](09a-katalog-teknologi.md): cabang Konstruksi & kota sampai Sosial & pendidikan untuk pohon tetap 2000–2100, ditambah keluarga procedural 2100–2500 untuk cabang-cabang ini dan rumpun Keluarga eksotis 2300+.
 Status: Draft konsep. Pohon besar dan kaya **[DISEPAKATI, D-134]**; baris adalah USULAN kerja yang boleh disesuaikan; tanpa angka penyetelan (D-111).
-Terkait: [09a Katalog (cabang 1–9)](09a-katalog-teknologi.md) · [Riset & tech](09-research-tech.md) · [Teknologi AI](10-ai-technology.md) · [Perang](08-war.md) · [Masa depan procedural](12-procedural-future.md) · [Keputusan](01-decisions.md) · [Glosarium](glossary.md)
+Terkait: [09a Katalog (cabang 1–9)](09a-katalog-teknologi.md) · [Riset & tech](../design/09-research-tech.md) · [Teknologi AI](../design/10-ai-technology.md) · [Perang](../design/08-war.md) · [Masa depan procedural](../design/12-procedural-future.md) · [Keputusan](../design/01-decisions.md) · [Glosarium](../design/glossary.md)
 
 Cara membaca kolom dan tanda ‡ (prasyarat lintas cabang) sama dengan [09a bagian 1](09a-katalog-teknologi.md). Urutan baris dalam satu tabel: kelompok lajur, lalu kira-kira menurut era; prasyarat yang menentukan urutan sebenarnya.
 

@@ -2,7 +2,7 @@
 
 Tujuan: aturan kerja bagi agen AI mana pun yang melanjutkan proyek ini tanpa melihat percakapan asli.
 Status: Berlaku sejak fase desain. Pengembangan DIMULAI 2026-12-06 (D-111): koding diizinkan, Fase 1 sedang berjalan.
-Terkait: [README](README.md) · [Visi](docs/00-vision.md) · [Keputusan](docs/01-decisions.md) · [Building blocks](docs/02-building-blocks.md) · [Roadmap](docs/14-roadmap.md)
+Terkait: [README](README.md) · [Visi](docs/design/00-vision.md) · [Keputusan](docs/design/01-decisions.md) · [Building blocks](docs/design/02-building-blocks.md) · [Roadmap](docs/design/14-roadmap.md)
 
 ## Konteks singkat
 
@@ -11,12 +11,12 @@ Grand strategy geopolitik real-time-with-pause, dunia nyata tahun 2000 sampai 25
 ## Urutan baca wajib
 
 1. [README.md](README.md)
-2. [docs/00-vision.md](docs/00-vision.md)
-3. [docs/01-decisions.md](docs/01-decisions.md)
-4. [docs/02-building-blocks.md](docs/02-building-blocks.md)
-5. Dokumen sistem yang relevan dengan tugas (03–12). Contoh: tugas ekonomi → [05](docs/05-economy-resources.md); tugas perang → [08](docs/08-war.md); tugas UI → [docs/ui/01-menus.md](docs/ui/01-menus.md) dan [docs/ui/02-tombol.md](docs/ui/02-tombol.md).
-6. Jika tugasnya prototipe/kode: [13-prototype-plan](docs/13-prototype-plan.md) dan [14-roadmap](docs/14-roadmap.md).
-7. [glossary](docs/glossary.md) bila ada istilah yang belum jelas.
+2. [docs/design/00-vision.md](docs/design/00-vision.md)
+3. [docs/design/01-decisions.md](docs/design/01-decisions.md)
+4. [docs/design/02-building-blocks.md](docs/design/02-building-blocks.md)
+5. Dokumen sistem yang relevan dengan tugas (03–12). Contoh: tugas ekonomi → [05](docs/design/05-economy-resources.md); tugas perang → [08](docs/design/08-war.md); tugas UI → [docs/ui/01-menus.md](docs/ui/01-menus.md) dan [docs/ui/02-tombol.md](docs/ui/02-tombol.md).
+6. Jika tugasnya prototipe/kode: [13-prototype-plan](docs/design/13-prototype-plan.md) dan [14-roadmap](docs/design/14-roadmap.md).
+7. [glossary](docs/design/glossary.md) bila ada istilah yang belum jelas.
 
 Jangan mulai bekerja sebelum langkah 1–4 dibaca.
 
@@ -28,7 +28,7 @@ Lebih baik data + building block daripada aturan tulisan tangan. Sebelum menamba
 - Siapa suka/benci suatu hukum TIDAK ditulis tangan; dihitung dari efeknya pada kebutuhan tiap kelompok.
 - Event dipicu oleh angka/kondisi, bukan skrip. Template naratif hanya untuk rasa cerita.
 - **Simulasi dalam, kontrol sederhana (D-66):** kalkulasi tetap dalam di bawah kap, tetapi pemain memegang sedikit tuas besar dan melihat hasil dengan tooltip "mengapa". Jangan menambah mekanik yang menuntut pemain mengelola detail (parlemen, pemilu, protes, obligasi satu per satu, mata-mata satu per satu). Pemain adalah bangsa, bukan presiden.
-- Kalau terpaksa menambah aturan khusus, catat alasannya di [01-decisions](docs/01-decisions.md) sebagai USULAN dan jelaskan mengapa building block tidak cukup.
+- Kalau terpaksa menambah aturan khusus, catat alasannya di [01-decisions](docs/design/01-decisions.md) sebagai USULAN dan jelaskan mengapa building block tidak cukup.
 
 ## Cara memperlakukan penanda keputusan
 
@@ -39,9 +39,9 @@ Lebih baik data + building block daripada aturan tulisan tangan. Sebelum menamba
 
 ## Kewajiban pemeliharaan dokumen
 
-- Setiap kali pengguna memutuskan sesuatu: perbarui [01-decisions.md](docs/01-decisions.md) (status, catatan, tanggal bila perlu) DAN dokumen sistem yang terdampak, pada sesi yang sama.
+- Setiap kali pengguna memutuskan sesuatu: perbarui [01-decisions.md](docs/design/01-decisions.md) (status, catatan, tanggal bila perlu) DAN dokumen sistem yang terdampak, pada sesi yang sama.
 - Pertanyaan terbuka yang terjawab dipindahkan dari daftar pertanyaan ke tabel keputusan.
-- Jangan membuat angka/rumus penyetelan di DOKUMEN desain. Angka penyetelan hidup di `data/*.json` (D-111) dan dibahas lewat hasil prototipe.
+- Jangan membuat angka/rumus penyetelan di DOKUMEN desain. Angka penyetelan hidup di `data/*/*.json` (D-111) dan dibahas lewat hasil prototipe.
 - Jangan menciptakan judul game. Jangan menyalin sistem atau nama dari game yang sudah ada; inspirasi genre boleh.
 
 ## Bahasa
@@ -53,11 +53,11 @@ Lebih baik data + building block daripada aturan tulisan tangan. Sebelum menamba
 
 Standar koding ada di [CODING_STANDARDS.md](CODING_STANDARDS.md) (D-93): tanpa komentar di kode, batas ukuran fungsi/file, panjang nama minimum, zero dead code, linter + formatter, modul = proyek/assembly terpisah tanpa siklus.
 
-KODING DIIZINKAN sejak 2026-12-06 (D-111); patuhi standar itu tanpa pengecualian. Angka penyetelan ditaruh di `data/*.json`, bukan di kode dan bukan di dokumen desain. Jangan mengedit CODING_STANDARDS.md kecuali tugasnya memang itu. Urutan: prototipe konsol dulu, lalu uji visual Unity/Android; aset HUD (ikon UI, simbol unit) dibuat sebagai SVG di `tools/svg` (D-116); peta = 2.5D Blender geografi nyata di `tools/blender` (D-125).
+KODING DIIZINKAN sejak 2026-12-06 (D-111); patuhi standar itu tanpa pengecualian. Angka penyetelan ditaruh di `data/*/*.json`, bukan di kode dan bukan di dokumen desain. Jangan mengedit CODING_STANDARDS.md kecuali tugasnya memang itu. Urutan: prototipe konsol dulu, lalu uji visual Unity/Android; aset HUD (ikon UI, simbol unit) dibuat sebagai SVG di `tools/svg` (D-116); peta = 2.5D Blender geografi nyata di `tools/blender` (D-125).
 
 ## Aturan arsitektur (arah yang disepakati)
 
-- Prototipe dulu, Unity belakangan. Prototipe = konsol C# murni, headless, TIGA negara fiktif iterasi pertama (D-112; menambah negara = menambah JSON), tanpa peta, dengan provinsi abstrak kecil (D-96, D-103). Prototipe KECIL sudah disetujui (D-94). Lihat [13-prototype-plan](docs/13-prototype-plan.md).
+- Prototipe dulu, Unity belakangan. Prototipe = konsol C# murni, headless, TIGA negara fiktif iterasi pertama (D-112; menambah negara = menambah JSON), tanpa peta, dengan provinsi abstrak kecil (D-96, D-103). Prototipe KECIL sudah disetujui (D-94). Lihat [13-prototype-plan](docs/design/13-prototype-plan.md).
 - Platform target: ANDROID SAJA, UI touch-first (D-107 DISEPAKATI); prototipe konsol tetap di PC. Tanpa hotkey/hover; aturan sentuh = D-108, batasan teknis = D-109 (USULAN).
 - Simulasi terpisah dari presentasi: inti C# murni yang bisa jalan headless; UI/rendering hanya membaca state.
 - Deterministik dengan seed; save/load penuh sejak awal (masih USULAN, D-14).

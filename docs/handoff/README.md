@@ -1,0 +1,24 @@
+# Serah-terima — GrandStrategy
+
+Catatan serah-terima dipecah per fase/periode. Dokumen ini hanya ringkasan status dan indeks. Aturan kerja agen ada di [AGENTS](../../AGENTS.md) dan [CLAUDE](../../CLAUDE.md); keputusan ada di [01-decisions](../design/01-decisions.md).
+
+## Status saat ini (per log terakhir, 2026-12-11)
+- Simulasi: prototipe konsol C# (3 negara fiktif, `data/proto3`) lengkap sampai irisan 5c, B3–B7 dan skala 192 negara. Data dunia nyata 2000 ada di `data/world2000` (192 negara) dan `data/world2000_subset` (16 negara).
+- Unity 6 (`unity/`): peta 2.5D, kampanye turn-based (D-147), HUD touch-first, build APK Android sudah berjalan (APK v1–v19). Migrasi URP (D-149/D-153) dan peta HD offline (irisan 2a–2c, D-153/D-154) sudah selesai.
+- Sisa yang tercatat: pita sian samar di tepi bingkai laut pada zoom jauh; pengiriman L2/L3 lewat Play Asset Delivery (butuh AAB) belum dikerjakan.
+- Lint penuh: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/lint/lint.ps1` (3–5 menit; jalankan di background).
+
+## Indeks
+1. [Konteks dan status kode](01-konteks-dan-status.md)
+2. [Irisan S dan irisan 6](02-irisan-s-dan-6.md)
+3. [Urutan berikutnya](03-urutan-berikutnya.md)
+4. [Irisan 5 (5c, 5b2, keputusan sesi)](04-irisan-5.md)
+5. [Verifikasi B3 dan B4](05-b3-b4.md)
+6. [Aset/render dan pertanyaan terbuka](06-aset-render-dan-pertanyaan.md)
+7. [Verifikasi B5-3, B6, B7](07-b5-b7.md)
+8. [Fase 2: data dunia 2000 dan skala 192 negara](08-fase2-data-dunia-2000.md)
+9. [Simulasi 192 negara dan fondasi Unity](09-sim-192-negara-dan-fondasi-unity.md)
+10. [APK v1–v7](10-apk-v1-v7.md)
+11. [APK v8–v15](11-apk-v8-v15.md)
+12. [APK v16–v17](12-apk-v16-v17.md)
+13. [Irisan 2 peta HD (2a, 2b, 2c)](13-irisan-2-peta-hd.md)

@@ -1,8 +1,8 @@
 # 13 — Rencana prototipe
 
 Tujuan: mendefinisikan bukti skala KECIL bahwa perilaku emergent benar-benar muncul dari 8 building block, sebelum investasi besar (data nyata, peta, Unity).
-Status: Fase 1 SEDANG BERJALAN (D-111, koding dimulai 2026-12-06); prototipe kecil disetujui (D-94); iterasi pertama tiga negara (D-112); angka penyetelan di data/*.json, bukan di dokumen ini
-Terkait: [Building blocks](02-building-blocks.md) · [Waktu](03-time.md) · [Aktor](11-actors-decisions.md) · [Roadmap](14-roadmap.md) · [Keputusan](01-decisions.md) · [CODING_STANDARDS](../CODING_STANDARDS.md)
+Status: Fase 1 SEDANG BERJALAN (D-111, koding dimulai 2026-12-06); prototipe kecil disetujui (D-94); iterasi pertama tiga negara (D-112); angka penyetelan di data/*/*.json, bukan di dokumen ini
+Terkait: [Building blocks](02-building-blocks.md) · [Waktu](03-time.md) · [Aktor](11-actors-decisions.md) · [Roadmap](14-roadmap.md) · [Keputusan](01-decisions.md) · [CODING_STANDARDS](../../CODING_STANDARDS.md)
 
 ## 1. Tujuan
 
@@ -22,7 +22,7 @@ Pengguna menyetujui prototipe KECIL ("prototype kecil aja disetujui"). Daftar MA
 - Sedikit stok, resep, kebutuhan, dan aktor; daftar persisnya belum ditentukan (pertanyaan terbuka).
 - Berjalan 500 tahun simulasi sekali jalan, bisa diulang dengan seed berbeda dan hasil dibandingkan. **[USULAN]** untuk detail seed.
 - Inti simulasi terpisah dari keluaran, sehingga nanti dipindah ke Unity tanpa ditulis ulang. **[DISEPAKATI]**
-- Koding DIIZINKAN sejak 2026-12-06 (D-111); standar di [CODING_STANDARDS](../CODING_STANDARDS.md) (D-93) berlaku. Versi .NET dan struktur solusi ditentukan agen koding dan dicatat di sini.
+- Koding DIIZINKAN sejak 2026-12-06 (D-111); standar di [CODING_STANDARDS](../../CODING_STANDARDS.md) (D-93) berlaku. Versi .NET dan struktur solusi ditentukan agen koding dan dicatat di sini.
 
 ## 3. Yang MASUK prototipe (bentuk minimal)
 
@@ -112,7 +112,7 @@ Pengguna menyetujui prototipe KECIL ("prototype kecil aja disetujui"). Daftar MA
 
 ## 10. Konten prototipe 3 negara [USULAN]
 
-Daftar MINIMAL, nama saja tanpa angka (angka di `data/*.json`). **[USULAN]** menunggu konfirmasi pengguna (D-114); boleh dipakai sebagai asumsi kerja.
+Daftar MINIMAL, nama saja tanpa angka (angka di `data/*/*.json`). **[USULAN]** menunggu konfirmasi pengguna (D-114); boleh dipakai sebagai asumsi kerja.
 
 **Tiga negara** (D-112), saling berbatasan, masing-masing dengan beberapa provinsi abstrak (D-103):
 - Negara kaya sumber daya: mineral dan energi melimpah, industri dan teknologi lemah.

@@ -4,7 +4,7 @@ Tujuan dokumen: mendefinisikan bagaimana pengetahuan dan teknologi dihasilkan, m
 
 Status: Draft konsep — belum ada kalkulasi
 
-Dokumen terkait: [Visi](00-vision.md) · [Keputusan](01-decisions.md) · [Building blocks](02-building-blocks.md) · [Waktu & tick](03-time.md) · [Data dunia 2000](04-world-data-2000.md) · [Ekonomi & sumber daya](05-economy-resources.md) · [Populasi & masyarakat](06-population-society.md) · [Politik & hukum](07-politics-law.md) · [Perang](08-war.md) · [Katalog teknologi 09a](09a-katalog-teknologi.md) · [09b](09b-katalog-teknologi.md) · [Teknologi AI](10-ai-technology.md) · [Aktor & keputusan](11-actors-decisions.md) · [Masa depan procedural](12-procedural-future.md) · [Rencana prototipe](13-prototype-plan.md) · [Glosarium](glossary.md)
+Dokumen terkait: [Visi](00-vision.md) · [Keputusan](01-decisions.md) · [Building blocks](02-building-blocks.md) · [Waktu & tick](03-time.md) · [Data dunia 2000](04-world-data-2000.md) · [Ekonomi & sumber daya](05-economy-resources.md) · [Populasi & masyarakat](06-population-society.md) · [Politik & hukum](07-politics-law.md) · [Perang](08-war.md) · [Katalog teknologi 09a](../catalog/09a-katalog-teknologi.md) · [09b](../catalog/09b-katalog-teknologi.md) · [Teknologi AI](10-ai-technology.md) · [Aktor & keputusan](11-actors-decisions.md) · [Masa depan procedural](12-procedural-future.md) · [Rencana prototipe](13-prototype-plan.md) · [Glosarium](glossary.md)
 
 ---
 
@@ -65,7 +65,7 @@ Pengetahuan disimpan per negara per cabang (stok), bukan satu angka global.
 
 ### 3.4 Cabang & progres **[DISEPAKATI, D-134]**
 
-Pohon riset terdiri dari **cabang** (cabang riset: satu rumpun teknologi dengan stok pengetahuan sendiri). Daftar cabang diperluas menjadi 18, dan tiap cabang berisi sekitar 20 teknologi tersebar dalam beberapa lajur, agar pohon kaya dan tidak membosankan. Semua cabang adalah data (nama, node, prasyarat). Katalog lengkap teknologi per cabang, termasuk tiap teknologi dengan prasyarat, tiga sumbu atribut, arah varian, dan efeknya: [09a](09a-katalog-teknologi.md) (cabang 1–9) dan [09b](09b-katalog-teknologi.md) (cabang 10–18 dan keluarga eksotis).
+Pohon riset terdiri dari **cabang** (cabang riset: satu rumpun teknologi dengan stok pengetahuan sendiri). Daftar cabang diperluas menjadi 18, dan tiap cabang berisi sekitar 20 teknologi tersebar dalam beberapa lajur, agar pohon kaya dan tidak membosankan. Semua cabang adalah data (nama, node, prasyarat). Katalog lengkap teknologi per cabang, termasuk tiap teknologi dengan prasyarat, tiga sumbu atribut, arah varian, dan efeknya: [09a](../catalog/09a-katalog-teknologi.md) (cabang 1–9) dan [09b](../catalog/09b-katalog-teknologi.md) (cabang 10–18 dan keluarga eksotis).
 
 | Cabang | Jalur progres (gambaran, urutan konseptual) |
 |---|---|
@@ -92,7 +92,7 @@ Catatan:
 - **AI adalah satu cabang** dengan lima level D-41 (sempit → generatif → agen otonom/robotik → AGI → superintelijen opsional). AI mempercepat riset cabang lain tetapi dibatasi chip × energi × data × talenta (D-42; talenta = peneliti, D-133). Detail di [10](10-ai-technology.md).
 - **Setiap teknologi punya tingkat, tiga sumbu atribut, dan 2–3 arah varian dengan trade-off** (D-132 digeneralisasi, D-76), sebagai data paket modifier.
 - Cabang saling bergantung (fusi butuh material + komputasi; luar angkasa butuh energi + industri). Prasyarat lintas cabang ditandai di katalog.
-- Tiap node punya waktu/biaya relatif tanpa angka di dokumen ini (angka menunggu prototipe; hidup di `data/*.json`, D-111).
+- Tiap node punya waktu/biaya relatif tanpa angka di dokumen ini (angka menunggu prototipe; hidup di `data/*/*.json`, D-111).
 - Tech militer terhubung erat ke [08](08-war.md); tech AI terhubung ke [10](10-ai-technology.md).
 - Cabang bukan sistem baru: pemain memilih fokus cabang di layar Riset yang sudah ada (ui/02-tombol 6.4).
 
@@ -135,7 +135,7 @@ Catatan:
 
 ### 3.9 Ukuran pohon **[USULAN]**
 
-- Kira-kira **350–400 teknologi tetap 2000–2100** (sekitar 20 per cabang, 18 cabang, [DISEPAKATI, D-134]; katalog di [09a](09a-katalog-teknologi.md) dan [09b](09b-katalog-teknologi.md)), ditambah keluarga procedural 2100–2500 (sekitar delapan per cabang dan rumpun eksotis) yang membangkitkan teknologi konkret per seed. Menggantikan perkiraan lama 150–250 (D-39).
+- Kira-kira **350–400 teknologi tetap 2000–2100** (sekitar 20 per cabang, 18 cabang, [DISEPAKATI, D-134]; katalog di [09a](../catalog/09a-katalog-teknologi.md) dan [09b](../catalog/09b-katalog-teknologi.md)), ditambah keluarga procedural 2100–2500 (sekitar delapan per cabang dan rumpun eksotis) yang membangkitkan teknologi konkret per seed. Menggantikan perkiraan lama 150–250 (D-39).
 - Prinsip: banyak teknologi tetapi tiap node tetap bermakna (mengubah resep/hukum/kebutuhan/peta secara nyata, bukan hanya "+x%"), dengan tiga sumbu dan arah varian sebagai pembeda.
 - Ukuran final dapat dikalibrasi setelah prototipe; menambah teknologi hanya menambah data.
 
@@ -178,7 +178,7 @@ Menambah teknologi tahun 2300 = menambah satu data seperti ini. Data ini adalah 
 
 - Teknologi adalah data yang membuka resep/bangunan (D-38). Peta hidup (D-120) menampilkan bangunan/infrastruktur hanya bila teknologinya sudah diriset DAN infrastrukturnya benar-benar terbangun di negara itu: rel butuh riset kereta api, gedung pencakar langit/menara futuristik butuh teknologi arsitektur, pelabuhan butuh infrastruktur pelabuhan, tanggul laut, bendungan, pembangkit, dan landmark megaproyek serupa.
 - Tanpa riset, tanpa tampilan, bahkan di tahun 2500. Per negara: negara yang meneliti lebih dulu tampak maju, tetangganya bisa tetap tradisional. Varian (3.11, D-76) memengaruhi rupa bangunan; difusi/lisensi (3.3) memungkinkan negara lain ikut memiliki dan menampilkannya.
-- Hanya presentasi di atas state; tanpa mekanik baru. Lihat [ui/01-menus](ui/01-menus.md) 10.2.2.
+- Hanya presentasi di atas state; tanpa mekanik baru. Lihat [ui/01-menus](../ui/01-menus.md) 10.2.2.
 
 ## 4. Bagaimana dibangun dari building block
 
@@ -209,7 +209,7 @@ Aset peta per teknologi (D-155): setiap teknologi yang terlihat dari udara memba
 - [06 Populasi](06-population-society.md): pendidikan → peneliti; teknologi mengubah pekerjaan, kesehatan, usia hidup; reaksi kelompok.
 - [07 Politik & hukum](07-politics-law.md): opsi hukum otomatis, larangan, regulasi, hukum internasional.
 - [08 Perang](08-war.md): cabang militer, perlombaan senjata, spionase tech.
-- [09a](09a-katalog-teknologi.md) dan [09b](09b-katalog-teknologi.md): katalog teknologi per cabang dan keluarga procedural.
+- [09a](../catalog/09a-katalog-teknologi.md) dan [09b](../catalog/09b-katalog-teknologi.md): katalog teknologi per cabang dan keluarga procedural.
 - [10 Teknologi AI](10-ai-technology.md): cabang komputasi & AI, bonus riset, chip dan energi.
 - [11 Aktor & keputusan](11-actors-decisions.md): keputusan riset, penasihat sains.
 - [12 Masa depan procedural](12-procedural-future.md): pohon procedural, terobosan, iklim (karbon, geoengineering), kronik.

@@ -79,6 +79,6 @@ Pemetaan teknologi/event ke aset ditambahkan sebagai data bersama katalog teknol
 
 - Setiap fase boleh kembali ke fase sebelumnya bila fondasi terbukti keliru.
 - Setiap keputusan baru dicatat di [01-decisions](01-decisions.md).
-- Standar koding sudah didefinisikan ([CODING_STANDARDS](../CODING_STANDARDS.md), D-93); koding diizinkan sejak 2026-12-06 (D-111).
+- Standar koding sudah didefinisikan ([CODING_STANDARDS](../../CODING_STANDARDS.md), D-93); koding diizinkan sejak 2026-12-06 (D-111).
 - Tes headless 500 tahun adalah alat regresi di semua fase setelah fase 1.
 - Platform: Android saja (D-107). Prototipe konsol (fase 1-2) tetap berjalan di PC; fase Unity (3 dan seterusnya) menargetkan Android dan perlu pengujian perangkat nyata sejak fase 3; batasan teknis di [03-time](03-time.md) 3.8 (D-109 USULAN).

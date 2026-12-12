@@ -2,7 +2,7 @@
 
 Tujuan: satu file yang menjelaskan SEMUA menu dan submenu game, apa yang dilihat pemain di tiap menu, dan apa yang bisa diatur.
 Status: Draft — STRUKTUR menu (pengelompokan, jumlah menu) adalah **[USULAN]**; tuas di dalamnya diturunkan dari keputusan yang ada dan diberi ID-nya. Hal yang tidak tercakup keputusan mana pun ditandai **[USULAN]** di barisnya. Bahwa bilah tombol utama DIKELOMPOKKAN (dari 12 menjadi 5 tombol) dan isinya (5 tombol; Intelijen di dalam Dunia; satu tombol "Terapkan" per layar dengan pratinjau total biaya modal politik) sudah **[DISEPAKATI]** pengguna (2026-12-06, D-95). Butir individual di dalam layar yang ditandai **[USULAN]** tetap USULAN, kecuali provinsi (D-97 sampai D-104) yang kini [DISEPAKATI]; tidak ada layar atau kontrol manajemen provinsi (D-104). Fitur UI tambahan (mode peta, statistik, perbandingan negara, log kejadian, ensiklopedia, tutorial, autosave dan slot save, pengaturan notifikasi/jeda otomatis, pencarian negara, peringatan separatisme, perang proksi, seksi koloni antariksa, layar akhir dan game over) sudah **[DISEPAKATI]** ADA (D-105, D-106, 2026-12-06); tata letak dan detail persisnya tetap **[USULAN]**. Semuanya hanya UI/kenyamanan atau menampilkan mekanik yang sudah ada, tanpa mekanik simulasi baru.
-Terkait: [README](../../README.md) · [Keputusan](../01-decisions.md) · [AGENTS](../../AGENTS.md) · [Waktu](../03-time.md) · [Ekonomi](../05-economy-resources.md) · [Masyarakat](../06-population-society.md) · [Politik](../07-politics-law.md) · [Perang](../08-war.md) · [Riset](../09-research-tech.md) · [AI](../10-ai-technology.md) · [Aktor](../11-actors-decisions.md) · [Masa depan](../12-procedural-future.md) · [Prototipe](../13-prototype-plan.md) · [Tombol](02-tombol.md)
+Terkait: [README](../../README.md) · [Keputusan](../design/01-decisions.md) · [AGENTS](../../AGENTS.md) · [Waktu](../design/03-time.md) · [Ekonomi](../design/05-economy-resources.md) · [Masyarakat](../design/06-population-society.md) · [Politik](../design/07-politics-law.md) · [Perang](../design/08-war.md) · [Riset](../design/09-research-tech.md) · [AI](../design/10-ai-technology.md) · [Aktor](../design/11-actors-decisions.md) · [Masa depan](../design/12-procedural-future.md) · [Prototipe](../design/13-prototype-plan.md) · [Tombol](02-tombol.md)
 
 Arah seni (UI berevolusi per era, peta hidup, sentuhan jiwa; D-119 sampai D-121 DISEPAKATI): bagian 10.
 
@@ -480,7 +480,7 @@ Murni presentasi: membaca state simulasi, tanpa mekanik baru dan tanpa kontrol b
 - Hutan muncul/menyusut mengikuti tata guna lahan, deforestasi, dan iklim; bergoyang pelan; berubah per musim.
 - Landmark: ikon per negara. Negara nyata 2000 memakai landmark nyata yang dikenali (stilisasi); landmark procedural lahir belakangan dari teknologi dan megaproyek emergent; bisa rusak/runtuh karena perang atau bencana dan masuk kronik.
 - Siklus siang-malam (D-136, lihat 10.2.4), musim, asap/api di front perang.
-- Aset peta per teknologi dan event (D-155 DISEPAKATI): tiap teknologi dan event yang terlihat dari udara punya aset sendiri, sering beranimasi, yang tumbuh dari state (teknologi diriset ditambah kapasitas/stok yang sesuai), bukan skrip; pemetaannya hidup di data. Jaringan (jalan, rel, pelabuhan, bandara) dengan kendaraan bergerak, energi, industri, pedesaan, militer, dan efek event sementara (perang, alam, wabah, krisis, masa depan) mengikuti urutan di [14](14-roadmap.md). Animasi lewat shader/GPU instancing. Hanya presentasi, tanpa kontrol baru.
+- Aset peta per teknologi dan event (D-155 DISEPAKATI): tiap teknologi dan event yang terlihat dari udara punya aset sendiri, sering beranimasi, yang tumbuh dari state (teknologi diriset ditambah kapasitas/stok yang sesuai), bukan skrip; pemetaannya hidup di data. Jaringan (jalan, rel, pelabuhan, bandara) dengan kendaraan bergerak, energi, industri, pedesaan, militer, dan efek event sementara (perang, alam, wabah, krisis, masa depan) mengikuti urutan di [14](../design/14-roadmap.md). Animasi lewat shader/GPU instancing. Hanya presentasi, tanpa kontrol baru.
 
 #### 10.2.1 Palet Atlas Hijau (D-129) **[DISEPAKATI; wajah zoom jauh menurut D-154]**
 
@@ -490,11 +490,11 @@ Murni presentasi: membaca state simulasi, tanpa mekanik baru dan tanpa kontrol b
 
 - Elemen peta muncul hanya bila kondisinya di simulasi terpenuhi: teknologi diriset, infrastruktur terbangun (stok/tingkat), populasi/urbanisasi, ekonomi. Contoh: tanpa riset kereta api selesai, tidak ada rel, sekalipun tahun 2500.
 - Berlaku untuk rel, gedung pencakar langit/menara futuristik (teknologi arsitektur), pelabuhan, tanggul laut, bendungan, pembangkit, landmark megaproyek. Hutan mengikuti tata guna lahan; kerusakan perang mengikuti pertempuran nyata. Tidak ada konten ditambah/ditingkatkan oleh tanggal.
-- PER NEGARA: dua negara bertetangga bisa tampak sangat berbeda pada tahun yang sama. Kaitan: D-120 (peta hidup), D-128, [09](../09-research-tech.md) 3.12 (teknologi membuka konten peta), D-76 (varian).
+- PER NEGARA: dua negara bertetangga bisa tampak sangat berbeda pada tahun yang sama. Kaitan: D-120 (peta hidup), D-128, [09](../design/09-research-tech.md) 3.12 (teknologi membuka konten peta), D-76 (varian).
 
 #### 10.2.3 Landmark procedural dan pilih 1 dari 3 (D-131) **[DISEPAKATI]**
 
-- Landmark masa depan dibangkitkan dari kit bagian (alas, badan, mahkota, ornamen, proporsi) menurut budaya/gaya negara, tingkat teknologi, dan seed; rincian di [12](../12-procedural-future.md) 3.19. Landmark nyata 2000 tetap model stilisasi buatan tangan.
+- Landmark masa depan dibangkitkan dari kit bagian (alas, badan, mahkota, ornamen, proporsi) menurut budaya/gaya negara, tingkat teknologi, dan seed; rincian di [12](../design/12-procedural-future.md) 3.19. Landmark nyata 2000 tetap model stilisasi buatan tangan.
 - Saat landmark/megaproyek selesai, pemain memilih 1 dari 3 rancangan dengan satu ketukan (pola D-76). Penempatan UI **[USULAN]**: pop-up pilihan kejadian (bagian 6), bukan kontrol permanen baru; tidak ada perubahan di [02-tombol](02-tombol.md). AI memilih lewat mesin keputusan biasa.
 #### 10.2.4 Siklus siang–malam otomatis (D-136) **[DISEPAKATI]**
 
@@ -504,7 +504,7 @@ Murni presentasi: membaca state simulasi, tanpa mekanik baru dan tanpa kontrol b
 - Android: lampu sebagai tekstur emisif yang dibaking + pergantian palet bertahap (murah), selaras D-109, D-125, D-135 prinsip 7. HUD tetap mengikuti 10.1 (tidak ikut siklus kecuali keterbacaan menuntut kontras).
 
 - Render peta HD **[DISEPAKATI, D-149 sampai D-153; dataset akhir D-151 menunggu cek lisensi]**: URP + Linear; detail dari data raster geografi nyata yang dishade di shader dan di-stream sebagai piramida tile, mesh medan LOD, pencahayaan matahari realistis dari DEM + AO di zoom dekat, batas/pantai/sungai sebagai garis overlay bertebal konstan (SDF; kontur dan garis tinta untuk wajah zoom jauh), laut berkedalaman nyata dengan buih pantai dan kilau matahari, props 3D ter-instance, color grading, tingkat kualitas untuk Android (dua wajah menurut zoom, D-154). Blender tetap untuk props dan bake berat. Hanya presentasi.
-- Performa: sprite/props batched/instanced, tekstur baked + mesh ringan, tiling/streaming, tekstur terkompresi, level detail menurut zoom, setelan kualitas grafis (Pengaturan > Tampilan & Audio, sudah ada) dapat menurunkan animasi ([03](../03-time.md) 3.8).
+- Performa: sprite/props batched/instanced, tekstur baked + mesh ringan, tiling/streaming, tekstur terkompresi, level detail menurut zoom, setelan kualitas grafis (Pengaturan > Tampilan & Audio, sudah ada) dapat menurunkan animasi ([03](../design/03-time.md) 3.8).
 
 ### 10.3 Sentuhan jiwa (D-121)
 
