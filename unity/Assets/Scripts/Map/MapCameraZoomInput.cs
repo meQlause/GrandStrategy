@@ -9,16 +9,23 @@ namespace GS.Unity.Map
 
         private float _lastSpread;
 
-        public void Pinch(Touch first, Touch second, MapCameraZoom zoom)
+        public void Release()
         {
+            _lastSpread = 0f;
+        }
+
+        public bool Pinch(Touch first, Touch second, MapCameraZoom zoom, out Vector2 midpoint)
+        {
+            midpoint = (first.position + second.position) * 0.5f;
+            bool isLifting = IsEnding(first) || IsEnding(second);
             float spread = Vector2.Distance(first.position, second.position);
-            bool isStart = first.phase == TouchPhase.Began || second.phase == TouchPhase.Began;
-            if (!isStart && _lastSpread > MinSpread && spread > MinSpread)
+            if (!isLifting && _lastSpread > MinSpread && spread > MinSpread)
             {
                 zoom.Pinch(spread / _lastSpread);
             }
 
-            _lastSpread = spread;
+            _lastSpread = isLifting ? 0f : spread;
+            return !isLifting;
         }
 
         public void Scroll(float notches, MapCameraZoom zoom)
@@ -27,6 +34,11 @@ namespace GS.Unity.Map
             {
                 zoom.Scroll(notches);
             }
+        }
+
+        private static bool IsEnding(Touch touch)
+        {
+            return touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled;
         }
     }
 }

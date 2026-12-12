@@ -16,6 +16,7 @@ namespace GS.Unity.Map
 
         public float Value => ToZoom(_nowLog);
         public float Ceiling => _ceiling;
+        public bool IsSettled => Mathf.Abs(_goalLog - _nowLog) < _limits.settleEpsilon;
 
         public void Configure(MapCameraConfig limits)
         {

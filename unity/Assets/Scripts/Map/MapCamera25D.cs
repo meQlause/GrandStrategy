@@ -1,26 +1,18 @@
 using System;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 namespace GS.Unity.Map
 {
     public sealed class MapCamera25D : MonoBehaviour
     {
-        private const float DragThreshold = 14f;
-        private const float LongPressTime = 0.45f;
-
         private WorldMap25D _map;
         private Camera _cam;
         private Vector3 _target = Vector3.zero;
         private readonly MapCameraZoom _zoomState = new MapCameraZoom(0.75f);
         private float _fitAspect = -1f;
         private MapCameraConfig _limits = new MapCameraConfig();
-        private bool _pressing;
-        private bool _dragged;
-        private bool _longFired;
-        private float _pressStart;
-        private Vector2 _pressPos;
-        private Vector2 _lastPos;
+        private readonly MapPointerInput _pointer = new MapPointerInput();
+        private readonly MapPinchAnchor _anchor = new MapPinchAnchor();
         private readonly MapCameraZoomInput _zoomInput = new MapCameraZoomInput();
 
         public float Zoom => _zoomState.Value;
@@ -66,23 +58,93 @@ namespace GS.Unity.Map
             }
 
             RefitZoom();
+            _pointer.Observe();
+            ReadInput();
+            _zoomState.Step(Time.unscaledDeltaTime);
+            ApplyCameraTransform();
+            if (_anchor.IsHeld)
+            {
+                _target += _anchor.Shift(_cam);
+            }
+
+            SoftClampTarget();
+            ApplyCameraTransform();
+            SettleAnchor();
+        }
+
+        private void ReadInput()
+        {
             if (Input.touchCount == 2)
             {
-                _pressing = false;
-                _zoomInput.Pinch(Input.GetTouch(0), Input.GetTouch(1), _zoomState);
+                HandlePinch(Input.GetTouch(0), Input.GetTouch(1));
+                return;
             }
-            else if (Input.touchCount == 1)
+
+            _zoomInput.Release();
+            Apply(_pointer.Poll(Time.unscaledTime));
+            float notches = _pointer.ScrollNotches();
+            if (Mathf.Abs(notches) > 0f)
             {
-                HandleTouch(Input.GetTouch(0));
+                _zoomInput.Scroll(notches, _zoomState);
+                _anchor.Hold(_cam, Input.mousePosition);
+            }
+        }
+
+        private void HandlePinch(Touch first, Touch second)
+        {
+            _pointer.Cancel();
+            if (_pointer.IsBlocked(first) || _pointer.IsBlocked(second))
+            {
+                _zoomInput.Release();
+            }
+            else if (_zoomInput.Pinch(first, second, _zoomState, out Vector2 midpoint))
+            {
+                _anchor.Hold(_cam, midpoint);
+            }
+        }
+
+        private void Apply(PointerStep step)
+        {
+            if (step.Kind == PointerKind.Began)
+            {
+                _anchor.Release();
+            }
+            else if (step.Kind == PointerKind.Dragged)
+            {
+                float speed = Mathf.Lerp(_limits.panNear, _limits.panFar, _zoomState.Value);
+                _target.x -= step.Delta.x * speed;
+                _target.z -= step.Delta.y * speed;
+                ClampTarget();
+            }
+            else if (step.Kind != PointerKind.None)
+            {
+                Pick(step);
+            }
+        }
+
+        private void Pick(PointerStep step)
+        {
+            if (_map.PickCountry(_cam.ScreenPointToRay(step.Position), out WorldCountryEntry entry))
+            {
+                (step.Kind == PointerKind.Tapped ? CountryTapped : CountryLongPressed)?.Invoke(entry);
+            }
+        }
+
+        private void SettleAnchor()
+        {
+            if (!_anchor.IsHeld)
+            {
+                return;
+            }
+
+            if (Input.touchCount != 2 && _zoomState.IsSettled)
+            {
+                _anchor.Release();
             }
             else
             {
-                HandleMouseFallback();
+                _anchor.Regrab(_cam);
             }
-
-            _zoomState.Step(Time.unscaledDeltaTime);
-            ClampTarget();
-            ApplyCameraTransform();
         }
 
         private void RefitZoom()
@@ -94,97 +156,11 @@ namespace GS.Unity.Map
             }
         }
 
-        private void HandleTouch(Touch touch)
+        private void SoftClampTarget()
         {
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject(touch.fingerId))
-            {
-                _pressing = false;
-                return;
-            }
-
-            if (touch.phase == TouchPhase.Began)
-            {
-                BeginPress(touch.position);
-            }
-            else if (touch.phase == TouchPhase.Moved || touch.phase == TouchPhase.Stationary)
-            {
-                ContinuePress(touch.position);
-            }
-            else if (touch.phase == TouchPhase.Ended)
-            {
-                EndPress(touch.position);
-            }
-        }
-
-        private void HandleMouseFallback()
-        {
-            if (!IsPointerOverUi())
-            {
-                _zoomInput.Scroll(Input.mouseScrollDelta.y, _zoomState);
-            }
-
-            if (Input.GetMouseButtonDown(0) && !IsPointerOverUi())
-            {
-                BeginPress(Input.mousePosition);
-            }
-            else if (Input.GetMouseButton(0) && _pressing)
-            {
-                ContinuePress(Input.mousePosition);
-            }
-            else if (Input.GetMouseButtonUp(0) && _pressing)
-            {
-                EndPress(Input.mousePosition);
-            }
-        }
-
-        private static bool IsPointerOverUi() =>
-            EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
-
-        private void BeginPress(Vector2 pos)
-        {
-            _pressing = true;
-            _dragged = false;
-            _longFired = false;
-            _pressStart = Time.unscaledTime;
-            _pressPos = pos;
-            _lastPos = pos;
-        }
-
-        private void ContinuePress(Vector2 pos)
-        {
-            if (Vector2.Distance(pos, _pressPos) > DragThreshold)
-            {
-                _dragged = true;
-            }
-
-            if (_dragged)
-            {
-                Vector2 delta = pos - _lastPos;
-                float speed = Mathf.Lerp(_limits.panNear, _limits.panFar, _zoomState.Value);
-                _target.x -= delta.x * speed;
-                _target.z -= delta.y * speed;
-                ClampTarget();
-            }
-            else if (!_longFired && Time.unscaledTime - _pressStart >= LongPressTime)
-            {
-                _longFired = true;
-                if (_map.PickCountry(_cam.ScreenPointToRay(pos), out WorldCountryEntry entry))
-                {
-                    CountryLongPressed?.Invoke(entry);
-                }
-            }
-
-            _lastPos = pos;
-        }
-
-        private void EndPress(Vector2 pos)
-        {
-            if (!_dragged && !_longFired && _map.PickCountry(_cam.ScreenPointToRay(pos), out WorldCountryEntry entry))
-            {
-                CountryTapped?.Invoke(entry);
-            }
-
-            _pressing = false;
+            Rect footprint = MapCameraPose.Footprint(_limits, _zoomState.Value, _cam);
+            Vector3 goal = MapCameraPose.Clamp(_target, footprint, _limits.edgeMargin);
+            _target = Vector3.Lerp(_target, goal, 1f - Mathf.Exp(-_limits.clampRate * Time.unscaledDeltaTime));
         }
 
         private void ClampTarget()

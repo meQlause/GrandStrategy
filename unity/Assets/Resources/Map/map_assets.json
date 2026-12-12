@@ -16,6 +16,8 @@
     "edgeMargin": 0,
     "cullMargin": 1.5,
     "fitIterations": 24,
+    "clampRate": 12.0,
+    "settleEpsilon": 0.002,
     "prefetch": 0.2
   },
   "siteDecal": {

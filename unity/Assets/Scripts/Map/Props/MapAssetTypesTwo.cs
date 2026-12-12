@@ -20,6 +20,8 @@ namespace GS.Unity.Map
         public float cullMargin = 1.5f;
         public float prefetch = 0.2f;
         public int fitIterations = 24;
+        public float clampRate = 12f;
+        public float settleEpsilon = 0.002f;
     }
 
     [Serializable]
