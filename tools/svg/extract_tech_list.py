@@ -6,7 +6,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-OUT = HERE / "tech_list.json"
+OUT = HERE / "data" / "tech_list.json"
 
 
 def load(path):
@@ -81,7 +81,7 @@ def build(icons):
 
 
 def main():
-    icons = load(HERE / "tech_icons.json")
+    icons = load(HERE / "data" / "tech_icons.json")
     techs = build(icons)
     ids = [t["id"] for t in techs]
     assert len(ids) == len(set(ids)), "duplicate tech id"

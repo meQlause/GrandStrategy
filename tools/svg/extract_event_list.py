@@ -5,7 +5,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-OUT = HERE / "event_list.json"
+OUT = HERE / "data" / "event_list.json"
 MIN_FIXED = 70
 
 

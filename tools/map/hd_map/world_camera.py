@@ -7,7 +7,7 @@ import numpy as np
 from .config import REPO
 
 sys.path.insert(0, str(REPO / "tools" / "blender" / "worldmap"))
-sys.path.insert(0, str(REPO / "tools" / "unity"))
+sys.path.insert(0, str(REPO / "tools" / "map"))
 from world_proj import EqualEarth  # noqa: E402
 from build_map_textures import make_blender_camera  # noqa: E402
 

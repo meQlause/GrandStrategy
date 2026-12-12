@@ -354,8 +354,8 @@ def write_all(events, cfg):
 
 
 def main():
-    cfg = load(HERE / "event_art.json")
-    events = load(sys.argv[1] if len(sys.argv) > 1 else HERE / "event_list.json")
+    cfg = load(HERE / "data" / "event_art.json")
+    events = load(sys.argv[1] if len(sys.argv) > 1 else HERE / "data" / "event_list.json")
     validate(events, cfg)
     write_all(events, cfg)
     print(f"ok: {len(events)} events x {len(cfg['eras'])} eras, unmatched={unmatched_report(events, cfg)}")

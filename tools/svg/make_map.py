@@ -144,7 +144,7 @@ def render(cfg, countries, rings):
 
 
 def main():
-    cfg = load(HERE / "placeholder.json")
+    cfg = load(HERE / "data" / "placeholder.json")
     countries = load(ROOT / "data" / "proto3" / "countries.json")
     listing = province_list(countries)
     ids = [i for _, i, _ in listing]

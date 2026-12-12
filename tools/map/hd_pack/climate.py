@@ -7,7 +7,7 @@ from PIL import Image
 from scipy import ndimage
 
 REPO = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO / "tools" / "unity"))
+sys.path.insert(0, str(REPO / "tools" / "map"))
 from hd_map.world_camera import WorldCamera  # noqa: E402
 
 WIDTH, HEIGHT = 512, 256

@@ -242,8 +242,8 @@ def write(path, text):
 
 
 def main():
-    cfg = load(HERE / "tech_icons.json")
-    techs = load(HERE / "tech_list.json")
+    cfg = load(HERE / "data" / "tech_icons.json")
+    techs = load(HERE / "data" / "tech_list.json")
     validate(techs, cfg)
     for era in cfg["eras"]:
         for tech in techs:
