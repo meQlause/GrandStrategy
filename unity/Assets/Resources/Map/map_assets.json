@@ -6,7 +6,7 @@
     "maxDistance": 130,
     "panNear": 0.0053,
     "panFar": 0.1,
-    "nearLimit": 2.0,
+    "nearLimit": 2.5,
     "farLimit": 15,
     "pitchNear": 58,
     "pitchFar": 82,
