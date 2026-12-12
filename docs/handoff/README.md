@@ -8,6 +8,9 @@ Catatan serah-terima dipecah per fase/periode. Dokumen ini hanya ringkasan statu
 - Sisa yang tercatat: pita sian samar di tepi bingkai laut pada zoom jauh; pengiriman L2/L3 lewat Play Asset Delivery (butuh AAB) belum dikerjakan.
 - Lint penuh: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/lint/lint.ps1` (3–5 menit; jalankan di background).
 
+## Clone baru: langkah sebelum membuka Unity
+DLL `GS.*.dll` di `unity/Assets/Plugins/GS/` dan JSON skenario di `unity/Assets/StreamingAssets/data_world2000*` tidak di-track git (file `.meta` tetap). Jalankan `dotnet build src/Sim -c Release`, lalu `powershell -NoProfile -ExecutionPolicy Bypass -File tools/sync/sync_sim_dlls.ps1` (lihat [tools/README.md](../../tools/README.md)). Data mentah geo (`art/source`, GHSL pdf) diunduh ulang sesuai `art/source/README.md` dan `sources/geo/*/*.source.json`; aset hasil render yang tidak di-track dibangkitkan ulang oleh skrip di `tools/blender` dan `tools/svg`.
+
 ## Indeks
 1. [Konteks dan status kode](01-konteks-dan-status.md)
 2. [Irisan S dan irisan 6](02-irisan-s-dan-6.md)
