@@ -9,11 +9,11 @@ namespace GS.Sim
 {
     internal sealed class MetricInputs
     {
-        public MetricInputs(ModelSet models, string countryId)
+        public MetricInputs(ModelSet models, string countryId, bool isNow)
         {
             ForecastRules forecast = models.Content.World.Politics.Actors.Scoring.Forecast;
-            Society = models.Society.Read(countryId);
-            Finance = models.Finance.Read(countryId);
+            Society = isNow ? models.Society.ReadNow(countryId) : models.Society.Read(countryId);
+            Finance = isNow ? models.Finance.ReadNow(countryId) : models.Finance.Read(countryId);
             Relation = models.Trade.Relations.Reciprocity(countryId);
             Hostility = models.Trade.Relations.Hostility(countryId);
             Territory = models.War.Territory(countryId);

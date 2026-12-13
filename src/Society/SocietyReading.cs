@@ -5,10 +5,10 @@ namespace GS.Society
 {
     public sealed class SocietyReading
     {
-        internal SocietyReading(SocietyState state)
+        internal SocietyReading(SocietyState state, bool isNow)
         {
-            Stability = state.Stability;
-            Band = state.Band;
+            Stability = isNow ? state.ShownStability : state.Stability;
+            Band = isNow ? state.ShownBand : state.Band;
             Direction = state.Direction;
             Corruption = state.Corruption;
             ExtremeYears = state.ExtremeYears;
@@ -17,8 +17,9 @@ namespace GS.Society
             Flights = new Dictionary<string, double>(state.Flights);
             Unemployment = state.Unemployment;
             Levels = new Dictionary<string, double>(state.Levels);
-            Satisfaction = new Dictionary<string, double>(state.Satisfaction);
+            Satisfaction = new Dictionary<string, double>(isNow ? state.ShownSatisfaction : state.Satisfaction);
             Trace = state.Trace.ToList();
+            Parts = (isNow ? state.ShownParts : state.Parts).ToList();
             Power = new Dictionary<string, double>(state.Power);
         }
 
@@ -45,6 +46,8 @@ namespace GS.Society
         public IReadOnlyDictionary<string, double> Satisfaction { get; }
 
         public IReadOnlyList<Contribution> Trace { get; }
+
+        public IReadOnlyList<Contribution> Parts { get; }
 
         public IReadOnlyDictionary<string, double> Power { get; }
     }

@@ -24,6 +24,11 @@ namespace GS.Core
             return new TickInfo(week, year, tiers);
         }
 
+        public static int MonthOfYear(long week)
+        {
+            return MonthOf((int)(week % WeeksPerYear)) + 1;
+        }
+
         private static int MonthOf(int weekOfYear)
         {
             return weekOfYear * MonthsPerYear / WeeksPerYear;

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using GS.Core;
 using Steps = System.Collections.Generic.IReadOnlyDictionary<string, int>;
 
 namespace GS.Sim
@@ -49,21 +50,22 @@ namespace GS.Sim
             return LeverProjector.Run(_models, _actors, id, (changes, delay));
         }
 
-        internal void Record()
+        internal void Record(TickInfo info)
         {
             string? id = _player.PlayerCountryId;
-            if (id == null || !_models.IsLive(id))
+            if (!info.Fires(TickTier.Monthly) || id == null || !_models.IsLive(id))
             {
                 return;
             }
 
+            _models.Society.Refresh(_models.ById[id], TickScheduler.MonthOfYear(info.Week));
             if (_seriesOwner != id)
             {
                 _series.Clear();
                 _seriesOwner = id;
             }
 
-            int keep = _models.Content.World.Politics.Actors.Scoring.Forecast.Scale.History.RecentWeeks;
+            int keep = _models.Content.World.Politics.Actors.Scoring.Forecast.Scale.History.RecentMonths;
             foreach (string metric in Metrics)
             {
                 if (!_series.TryGetValue(metric, out List<double>? list))

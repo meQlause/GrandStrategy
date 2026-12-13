@@ -12,10 +12,17 @@ namespace GS.Core
 
         public int RecentWeeks { get; }
 
+        public int RecentMonths { get; private set; }
+
         public int BucketWeeks { get; }
 
         public int BucketYears { get; }
 
         public int KronikDecades { get; }
+
+        public HistoryRules WithRecentMonths(int months)
+        {
+            return new HistoryRules(RecentWeeks, BucketWeeks, BucketYears, KronikDecades) { RecentMonths = months };
+        }
     }
 }

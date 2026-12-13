@@ -11,15 +11,15 @@ namespace GS.Sim
             switch (metric)
             {
                 case HudMetricIds.Stability:
-                    return models.Society.Read(countryId).Stability;
+                    return models.Society.ReadNow(countryId).Stability;
                 case HudMetricIds.Satisfaction:
-                    return MeanSatisfaction(models.Society.Read(countryId).Satisfaction.Values.ToList());
+                    return MeanSatisfaction(models.Society.ReadNow(countryId).Satisfaction.Values.ToList());
                 case HudMetricIds.Output:
-                    return models.Finance.Read(countryId).Output;
+                    return models.Finance.ReadNow(countryId).Output;
                 case HudMetricIds.Budget:
-                    return -models.Finance.Read(countryId).Deficit;
+                    return -models.Finance.ReadNow(countryId).Deficit;
                 case HudMetricIds.Trust:
-                    return models.Finance.Read(countryId).Trust;
+                    return models.Finance.ReadNow(countryId).Trust;
                 case HudMetricIds.Capital:
                     return actors.TryGovernment(countryId, out Government? government) ? government!.Capital : 0.0;
                 default:

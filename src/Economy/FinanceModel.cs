@@ -84,6 +84,8 @@ namespace GS.Economy
 
         public FinanceReading Read(string countryId) => _states[countryId].Last!;
 
+        public FinanceReading ReadNow(string countryId) => _states[countryId].Now!;
+
         public HouseholdPlan BeginMonth(Country country)
         {
             Country checkedCountry = country ?? throw new ArgumentNullException(nameof(country));
@@ -118,23 +120,32 @@ namespace GS.Economy
             checkedCountry.Ledger.Add(Household.Savings.StockId, saved - lent);
             checkedCountry.Ledger.Add(_rules.Money.FundsStockId, lent);
             SpendingEffects.StepPrices(state);
-            Settle(checkedCountry, state, stability);
+            MonthSettle.Run(checkedCountry, state, _rules, stability);
             return books.Basket > 0.0 ? books.Consumed / books.Basket : 0.0;
         }
 
         public void CloseYear(Country country)
         {
             FinanceState state = _states[(country ?? throw new ArgumentNullException(nameof(country))).CountryId];
-            state.Last = new FinanceReading(state);
-            state.Year = FlowBooks.Empty(_rules.Spending);
+            state.Last = new FinanceReading(state, 1.0);
+            state.Now = state.Last;
+            RestartBooks(country.CountryId);
             state.Prices.CloseYear();
+        }
+
+        public void RestartBooks(string countryId)
+        {
+            FinanceState state = _states[countryId];
+            state.Year = FlowBooks.Empty(_rules.Spending);
+            state.MonthsBooked = 0;
         }
 
         private FinanceState NewState(FiscalPolicy policy)
         {
             var state = new FinanceState(policy, FlowBooks.Empty(_rules.Spending), _rules.Money);
             state.Rate = _rules.Lender.Interest.Rate(state.Trust);
-            state.Last = new FinanceReading(state);
+            state.Last = new FinanceReading(state, 1.0);
+            state.Now = state.Last;
             return state;
         }
 
@@ -175,21 +186,6 @@ namespace GS.Economy
             books.Disposable = Math.Max(0.0, income);
             books.PrimaryCost = BasketPricing.Cost(state.Prices.Consumer, _primaryNeeds, state.Population, null) * tax;
             return HouseholdBudget.Plan(income, books.Basket * tax, books.PrimaryCost, Household.Propensity);
-        }
-
-        private void Settle(Country country, FinanceState state, double stability)
-        {
-            FlowBooks books = state.Month;
-            double cap = _rules.Spending.ReserveMonths * books.Revenue;
-            var before = new TreasuryPosition(state.Debt, state.Reserve, 0.0, 0.0);
-            TreasuryPosition after = DebtRule.Settle(before, books.Deficit, cap, !state.IsInCrisis);
-            state.Debt = after.Debt;
-            state.Reserve = after.Reserve;
-            state.Fund += after.Overflow;
-            books.Unpaid = after.Unpaid;
-            state.LastRevenue = books.Revenue;
-            LenderStep.Update(country, state, _rules.Lender, stability);
-            state.Year.Add(books);
         }
 
         private double BasketCost(FinanceState state, IReadOnlyDictionary<string, double>? coverage) =>

@@ -4,7 +4,6 @@ using System.Threading.Tasks;
 using GS.Actors;
 using GS.Core;
 using GS.Economy;
-using GS.Society;
 using GS.Trade;
 
 namespace GS.Sim
@@ -49,6 +48,13 @@ namespace GS.Sim
             return outlooks;
         }
 
+        public IReadOnlyList<Outlook> ForecastMonthly(IReadOnlyList<Candidate> candidates)
+        {
+            var outlooks = new Outlook[candidates.Count];
+            Parallel.For(0, candidates.Count, index => outlooks[index] = Months(Open(candidates[index])));
+            return outlooks;
+        }
+
         private static List<Participant> Ghosts(FinanceModel finance, IReadOnlyList<Country> others)
         {
             return others.Select(other => Ghost(finance, other)).ToList();
@@ -72,32 +78,10 @@ namespace GS.Sim
             return models.Countries.Select(item => item.CountryId).Where(ids.Contains).ToList();
         }
 
-        private static Outlook ReadOutlook(Country country, ModelSet models)
-        {
-            string id = country.CountryId;
-            SocietyReading society = models.Society.Read(id);
-            IReadOnlyList<AssetValue> assets = models.Content.World.Politics.Actors.Scoring.Forecast.Assets;
-            var inputs = new MetricInputs(models, id);
-            var metrics = OutlookReader.Metrics(country, inputs, assets);
-            return new Outlook(society.Satisfaction, metrics, metrics);
-        }
-
-        private static void StepResearch(Country[] single, ModelSet models)
-        {
-            if (models.Research != null)
-            {
-                models.Research.Month(single, models.Finance, models.Content.AiRules);
-                if (models.War.Book.Fronts.Count > 0)
-                {
-                    models.War.SetTech(models.Research.Powers());
-                }
-            }
-        }
-
         private static Dictionary<string, Country> SelfOnly(Country self) =>
             new Dictionary<string, Country>(1) { { self.CountryId, self } };
 
-        private Outlook Project(Candidate candidate)
+        private ForecastSession Open(Candidate candidate)
         {
             string id = _country.CountryId;
             bool hasWar = candidate.Edit.War != null || _models.War.Book.IsAtWar(id);
@@ -112,15 +96,42 @@ namespace GS.Sim
             string people = models.Content.World.Population.PopulationStockId;
             models.War.Bind(parties == null ? SelfOnly(country) : Rivals(country, parties), people);
             var run = new CountryRun(country, models, desk, weather);
-            var market = new MarketStep(models, _ghosts);
-            var single = new[] { country };
+            return new ForecastSession(run, new MarketStep(models, _ghosts), country, models);
+        }
+
+        private Outlook Project(Candidate candidate)
+        {
+            ForecastSession session = Open(candidate);
             var years = new List<Outlook>(_plan.HorizonYears);
             for (int year = 0; year < _plan.HorizonYears; year++)
             {
-                years.Add(Year(run, market, single, models));
+                years.Add(Year(session));
             }
 
             return OutlookReader.Average(years);
+        }
+
+        private Outlook Months(ForecastSession session)
+        {
+            session.Models.Finance.RestartBooks(session.Country.CountryId);
+            Outlook last = session.Read(true);
+            foreach (TickInfo info in _schedule)
+            {
+                bool isMonth = info.Fires(TickTier.Monthly);
+                if (isMonth)
+                {
+                    session.SettleMonth();
+                }
+
+                session.Advance(info);
+                if (isMonth)
+                {
+                    session.Models.Society.Refresh(session.Country, TickScheduler.MonthOfYear(info.Week));
+                    last = session.Read(true);
+                }
+            }
+
+            return last;
         }
 
         private List<string> Active(HashSet<string> parties)
@@ -149,34 +160,27 @@ namespace GS.Sim
             country.UpdateIdentity(nodes[0].Identity);
         }
 
-        private Outlook Year(CountryRun run, MarketStep market, Country[] single, ModelSet models)
+        private Outlook Year(ForecastSession session)
         {
-            Country country = single[0];
             foreach (TickInfo info in _schedule)
             {
                 if (info.Fires(TickTier.Monthly))
                 {
-                    market.Settle(single);
-                    models.Depletion.AdvanceMonth(single);
-                    models.Focus?.AdvanceMonth(single);
+                    session.SettleMonth();
                 }
 
-                run.Advance(info);
-                if (info.Fires(TickTier.Monthly))
-                {
-                    StepResearch(single, models);
-                    double weeks = (double)TickScheduler.WeeksPerYear / TickScheduler.MonthsPerYear;
-                    models.War.Tick(info, weeks);
-                }
+                session.Advance(info);
             }
 
-            run.CloseYear();
-            models.Focus?.AdvanceLife(single);
+            Country country = session.Country;
+            ModelSet models = session.Models;
+            session.Run.CloseYear();
+            models.Focus?.AdvanceLife(session.Single);
             models.War.CloseYear();
             models.Climate.ForecastYear(country, models);
             Migrate(country, models);
-            market.Trim(country);
-            return ReadOutlook(country, models);
+            session.Market.Trim(country);
+            return session.Read(false);
         }
     }
 }

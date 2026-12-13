@@ -14,7 +14,13 @@ namespace GS.Tests.Sim
         private static readonly IReadOnlyDictionary<string, string> NoLinks = new Dictionary<string, string>();
         private static readonly double[] Single = { 5.0 };
         private static readonly string[] Wanted = { "stabilitas", "kepercayaan", "kepuasan" };
-        private static readonly string[] Weekly = { HudMetricIds.Stability, HudMetricIds.Budget, HudMetricIds.Capital };
+        private static readonly string[] Monthly =
+        {
+            HudMetricIds.Stability,
+            HudMetricIds.Budget,
+            HudMetricIds.Capital,
+        };
+
         private static readonly string[] Labels = { "stabilitas", "inflasi" };
         private static readonly string[] Steps = { "stabilitas", "besar" };
         private static readonly string[] Suffixes = { string.Empty, " rb", " jt" };
@@ -81,15 +87,15 @@ namespace GS.Tests.Sim
         }
 
         [Test]
-        public void HudSeriesRecordsRealMetricsEveryWeekForThePlayerOnly()
+        public void HudSeriesRecordsRealMetricsEveryMonthForThePlayerOnly()
         {
             var sim = new Simulation(ContentLoader.Load(DataDirectory.Find()), 5);
             sim.SetPlayerCountry("ardenia");
             sim.RunWeeks(6);
             HudDesk hud = sim.Player.Hud;
-            foreach (string metric in Weekly)
+            foreach (string metric in Monthly)
             {
-                Assert.That(hud.Series(metric).Count, Is.EqualTo(6));
+                Assert.That(hud.Series(metric).Count, Is.EqualTo(2));
             }
 
             IReadOnlyList<double> stability = hud.Series(HudMetricIds.Stability);
@@ -125,7 +131,7 @@ namespace GS.Tests.Sim
                 Assert.That(second.Baseline[key], Is.EqualTo(first.Baseline[key]).Within(1e-12));
             }
 
-            Assert.That(first.HorizonYears, Is.GreaterThan(0));
+            Assert.That(first.HorizonMonths, Is.GreaterThan(0));
             foreach (string metric in Wanted)
             {
                 double live = probed.Player.Hud.Value(metric);

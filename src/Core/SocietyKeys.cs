@@ -10,5 +10,8 @@ namespace GS.Core
         public const string Integration = "integrasi";
         public const string Security = "keamanan";
         public const string CorruptionSource = "korupsi";
+        public const string Base = "dasar_tahun_lalu";
+        public const string Satisfaction = "kepuasan";
+        public const string Adjustment = "penyesuaian";
     }
 }

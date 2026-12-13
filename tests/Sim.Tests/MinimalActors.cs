@@ -29,7 +29,8 @@ namespace GS.Tests.Sim
         private static ScaleRules Scale()
         {
             var coarse = new CoarseRules(0.0, 2, 4);
-            return new ScaleRules(3, new ThinkRules(48, 24), coarse, new HistoryRules(104, 4, 10, 5));
+            var history = new HistoryRules(104, 4, 10, 5).WithRecentMonths(24);
+            return new ScaleRules(3, new ThinkRules(48, 24), coarse, history);
         }
     }
 }

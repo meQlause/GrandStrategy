@@ -17,6 +17,7 @@
       "coarseIntervalYears": 4,
       "history": {
         "recentWeeks": 104,
+        "recentMonths": 24,
         "bucketWeeks": 4,
         "bucketYears": 10,
         "kronikDecades": 5

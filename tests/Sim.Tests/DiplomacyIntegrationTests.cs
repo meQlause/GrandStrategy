@@ -119,7 +119,7 @@ namespace GS.Tests.Sim
 
         private static double ReadSecurity(ModelSet models, string id, IReadOnlyList<AssetValue> assets)
         {
-            var inputs = new MetricInputs(models, id);
+            var inputs = new MetricInputs(models, id, false);
             return OutlookReader.Metrics(models.ById[id], inputs, assets)[ActorKeys.AllianceSecurity];
         }
 

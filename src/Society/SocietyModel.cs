@@ -55,15 +55,41 @@ namespace GS.Society
             state.ExtremeYears = 0;
             state.IsExtreme = false;
             state.Band = BandRule.Find(_rules.Reporting.Bands, stability);
+            state.ShownStability = stability;
+            state.ShownBand = state.Band;
             foreach (GroupDefinition group in _rules.Groups)
             {
                 state.Satisfaction[group.GroupId] = stability;
             }
+
+            state.ShownSatisfaction = new Dictionary<string, double>(state.Satisfaction);
+            var blend = new StabilityBlend(stability, stability, 0.0);
+            state.Parts = SocietyView.Parts(state.Power, state.Satisfaction, blend);
+            state.ShownParts = state.Parts;
         }
 
         public SocietyReading Read(string countryId)
         {
-            return new SocietyReading(_states[countryId]);
+            return new SocietyReading(_states[countryId], false);
+        }
+
+        public SocietyReading ReadNow(string countryId)
+        {
+            return new SocietyReading(_states[countryId], true);
+        }
+
+        public void Refresh(Country country, int month)
+        {
+            Country checkedCountry = country ?? throw new ArgumentNullException(nameof(country));
+            SocietyState state = _states[checkedCountry.CountryId];
+            double share = (double)month / TickScheduler.MonthsPerYear;
+            SocietyView.Satisfy(checkedCountry, state, _rules, checkedCountry.IdleShare(_populationId));
+            var power = PowerRule.Weights(_rules.Groups, state.Profile, state.Direction);
+            double target = SocietyView.Aim(checkedCountry, power, state.ShownSatisfaction, _identityRules);
+            var blend = new StabilityBlend(state.Stability, target, _rules.Tuning.StabilityRate * share);
+            state.ShownParts = SocietyView.Parts(power, state.ShownSatisfaction, blend);
+            state.ShownStability = blend.Value;
+            state.ShownBand = BandRule.Find(_rules.Reporting.Bands, state.ShownStability);
         }
 
         public void Step(Country country)
@@ -80,7 +106,8 @@ namespace GS.Society
             GovernanceRule.StepDirection(state, _rules.DirectionDrift, context);
             GovernanceRule.StepCorruption(checkedCountry, state, _rules.Corruption, context);
             state.Unemployment = checkedCountry.IdleShare(_populationId);
-            Dictionary<string, double> levels = Observe(checkedCountry, state);
+            Dictionary<string, double> levels = SocietyView.Levels(checkedCountry, state, state.Unemployment);
+            checkedCountry.Coverage.Reset();
             var used = new Appraisal(levels, state.Expectations);
             Appraise(state, levels);
             UpdateStability(checkedCountry, state, used);
@@ -93,27 +120,15 @@ namespace GS.Society
             return country.Ledger.Remove(flight.StockId, country.Ledger.Get(flight.StockId) * rate);
         }
 
-        private static Dictionary<string, double> Observe(Country country, SocietyState state)
-        {
-            double security = Math.Clamp(country.Modifiers.Resolve(AiKeys.UbiSecurityTarget, 0.0), 0.0, 1.0);
-            double employment = 1.0 - (state.Unemployment * (1.0 - security));
-            var levels = new Dictionary<string, double>();
-            foreach (string id in state.Levels.Keys)
-            {
-                bool isJobs = id == SocietyKeys.Jobs;
-                levels[id] = isJobs ? employment : country.Coverage.Average(id);
-            }
-
-            country.Coverage.Reset();
-            return levels;
-        }
-
         private SocietyState NewState(SocialProfile profile)
         {
             string band = BandRule.Find(_rules.Reporting.Bands, profile.Stability);
             var state = new SocietyState(profile, _rules.Groups, band);
             state.Corruption = Math.Clamp(profile.Direction * _rules.Corruption.InitialScale, 0.0, 1.0);
             state.Power = PowerRule.Weights(_rules.Groups, profile, state.Direction);
+            var blend = new StabilityBlend(profile.Stability, profile.Stability, 0.0);
+            state.Parts = SocietyView.Parts(state.Power, state.Satisfaction, blend);
+            state.ShownParts = state.Parts;
             return state;
         }
 
@@ -138,20 +153,19 @@ namespace GS.Society
         {
             Dictionary<string, double> power = PowerRule.Weights(_rules.Groups, state.Profile, state.Direction);
             state.Power = power;
-            double raw = StabilityRule.Target(power, state.Satisfaction);
-            double sensitivity = _identityRules.Get(IdentityKeys.Stability);
-            if (sensitivity > 0.0 && !country.Identity.IsEmpty)
-            {
-                raw = Math.Max(0.0, 1.0 - ((1.0 - raw) * (1.0 + (country.Identity.Diversity * sensitivity))));
-            }
-
-            double target = country.Modifiers.Resolve(SocietyKeys.Stability, raw);
-            state.Stability = StabilityRule.Smooth(state.Stability, target, _rules.Tuning.StabilityRate);
+            double target = SocietyView.Aim(country, power, state.Satisfaction, _identityRules);
+            var blend = new StabilityBlend(state.Stability, target, _rules.Tuning.StabilityRate);
+            state.Parts = SocietyView.Parts(power, state.Satisfaction, blend);
+            state.ShownParts = state.Parts;
+            state.Stability = blend.Value;
             ConsequenceRules effects = _rules.Consequences;
             int years = StabilityRule.NextExtremeYears(state.ExtremeYears, state.Stability, effects.ExtremeThreshold);
             state.ExtremeYears = years;
             state.IsExtreme = years >= effects.ExtremeYears;
             state.Band = BandRule.Find(_rules.Reporting.Bands, state.Stability);
+            state.ShownStability = state.Stability;
+            state.ShownBand = state.Band;
+            state.ShownSatisfaction = new Dictionary<string, double>(state.Satisfaction);
             state.Trace = _trace.Compute(power, used, state.Last);
             state.Last = used;
         }

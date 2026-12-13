@@ -1,31 +1,32 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace GS.Economy
 {
     public sealed class FinanceReading
     {
-        internal FinanceReading(FinanceState state)
+        internal FinanceReading(FinanceState state, double scale)
         {
             FlowBooks year = state.Year;
-            Revenue = year.Revenue;
-            Output = year.Output;
-            Interest = year.Interest;
-            Bureaucracy = year.Bureaucracy;
-            AgingBurden = year.AgingBurden;
-            Deficit = year.Deficit;
-            Unpaid = year.Unpaid;
-            WrittenOff = year.WrittenOff;
+            Revenue = year.Revenue * scale;
+            Output = year.Output * scale;
+            Interest = year.Interest * scale;
+            Bureaucracy = year.Bureaucracy * scale;
+            AgingBurden = year.AgingBurden * scale;
+            Deficit = year.Deficit * scale;
+            Unpaid = year.Unpaid * scale;
+            WrittenOff = year.WrittenOff * scale;
             Fund = state.Fund;
             PriceLevel = state.Prices.Level;
             Inflation = state.Prices.Inflation;
             CostOfLiving = year.Disposable > 0.0 ? Math.Min(1.0, year.PrimaryCost / year.Disposable) : 1.0;
             LivingStandard = year.Basket > 0.0 ? year.Consumed / year.Basket : 0.0;
-            Spending = new Dictionary<string, double>(year.Spending);
+            Spending = year.Spending.ToDictionary(item => item.Key, item => item.Value * scale);
             Debt = state.Debt;
             NetDebt = state.Debt - state.Reserve;
-            DebtToOutput = year.Output > 0.0 ? state.Debt / year.Output : 0.0;
-            NetDebtToOutput = year.Output > 0.0 ? (state.Debt - state.Reserve) / year.Output : 0.0;
+            DebtToOutput = Output > 0.0 ? state.Debt / Output : 0.0;
+            NetDebtToOutput = Output > 0.0 ? (state.Debt - state.Reserve) / Output : 0.0;
             Trust = state.Trust;
             InterestRate = state.Rate;
             IsInCrisis = state.IsInCrisis;

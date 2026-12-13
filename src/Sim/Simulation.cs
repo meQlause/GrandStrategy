@@ -129,7 +129,7 @@ namespace GS.Sim
                 CountryRun.StepAll(_runs, _models, info);
                 _models.War.Tick(info, 1.0);
                 _history.Record(_week);
-                _player.Hud.Record();
+                _player.Hud.Record(info);
                 TickInfo next = TickScheduler.Resolve(_week + 1);
                 if (next.Fires(TickTier.Yearly))
                 {

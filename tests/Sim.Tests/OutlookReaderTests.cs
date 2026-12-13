@@ -62,7 +62,7 @@ namespace GS.Tests.Sim
         private static double ReadLivingStandard(ModelSet models, string countryId)
         {
             IReadOnlyList<AssetValue> assets = models.Content.World.Politics.Actors.Scoring.Forecast.Assets;
-            var inputs = new MetricInputs(models, countryId);
+            var inputs = new MetricInputs(models, countryId, false);
             return OutlookReader.Metrics(models.ById[countryId], inputs, assets)[SocietyKeys.LivingStandard];
         }
 

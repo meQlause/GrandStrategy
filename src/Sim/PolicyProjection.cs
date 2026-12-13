@@ -4,15 +4,15 @@ namespace GS.Sim
 {
     public sealed class PolicyProjection
     {
-        public PolicyProjection(int years, int delay, Amounts baseline, Amounts changed)
+        public PolicyProjection(int months, int delay, Amounts baseline, Amounts changed)
         {
-            HorizonYears = years;
+            HorizonMonths = months;
             DelayMonths = delay;
             Baseline = baseline;
             Changed = changed;
         }
 
-        public int HorizonYears { get; }
+        public int HorizonMonths { get; }
 
         public int DelayMonths { get; }
 

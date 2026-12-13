@@ -62,7 +62,11 @@ namespace GS.Economy
 
         public FlowBooks Year { get; set; }
 
+        public int MonthsBooked { get; set; }
+
         public FinanceReading? Last { get; set; }
+
+        public FinanceReading? Now { get; set; }
 
         public FinanceState Clone()
         {

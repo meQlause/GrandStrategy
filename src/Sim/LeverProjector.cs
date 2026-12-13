@@ -24,8 +24,9 @@ namespace GS.Sim
             var forecaster = new CountryForecaster(models, country, government!.Queue, plan);
             var label = new CandidateLabel(CandidateKind.Step, string.Empty, 0.0, new List<LeverMove>());
             var moved = new Candidate(label, new PolicyEdit(valid, null), 0.0, move.Item2);
-            IReadOnlyList<Outlook> outlooks = forecaster.Forecast(new[] { Candidate.Keep, moved });
-            return new PolicyProjection(plan.HorizonYears, move.Item2, Summarize(outlooks[0]), Summarize(outlooks[1]));
+            IReadOnlyList<Outlook> outlooks = forecaster.ForecastMonthly(new[] { Candidate.Keep, moved });
+            int months = TickScheduler.MonthsPerYear;
+            return new PolicyProjection(months, move.Item2, Summarize(outlooks[0]), Summarize(outlooks[1]));
         }
 
         private static Dictionary<string, double> Summarize(Outlook outlook)

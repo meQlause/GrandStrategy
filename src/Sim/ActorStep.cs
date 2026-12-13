@@ -168,7 +168,7 @@ namespace GS.Sim
 
         private Dictionary<string, double> Metrics(Country country)
         {
-            var inputs = new MetricInputs(_models, country.CountryId);
+            var inputs = new MetricInputs(_models, country.CountryId, false);
             return OutlookReader.Metrics(country, inputs, _rules.Scoring.Forecast.Assets);
         }
 

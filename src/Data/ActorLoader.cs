@@ -150,6 +150,7 @@ namespace GS.Data
         {
             JToken section = scale["history"] ?? throw new InvalidDataException("forecast scale needs 'history'");
             int recent = ContentCheck.Count(section, "recentWeeks", "history");
+            int months = ContentCheck.Count(section, "recentMonths", "history");
             int bucket = ContentCheck.Count(section, "bucketWeeks", "history");
             int years = ContentCheck.Count(section, "bucketYears", "history");
             int decades = ContentCheck.Count(section, "kronikDecades", "history");
@@ -158,7 +159,7 @@ namespace GS.Data
                 throw new InvalidDataException("history buckets must divide a year and fit the recent window");
             }
 
-            return new HistoryRules(recent, bucket, years, decades);
+            return new HistoryRules(recent, bucket, years, decades).WithRecentMonths(months);
         }
 
         private static List<AssetValue> LoadAssets(JToken section, ISet<string> stockIds)

@@ -26,7 +26,7 @@ namespace GS.Sim
 
             if (key == "STABILITAS")
             {
-                return Stability(models, country);
+                return StabilityCause.Build(models, country);
             }
 
             return key == "KEPERCAYAAN" || key == "UTANG"
@@ -53,29 +53,9 @@ namespace GS.Sim
             }
         }
 
-        private static CauseReport Stability(ModelSet models, Country country)
-        {
-            SocietyReading society = models.Society.Read(country.CountryId);
-            var factors = new List<CauseFactor>();
-            foreach (Contribution item in society.Trace.OrderByDescending(entry => Math.Abs(entry.Delta)).Take(5))
-            {
-                string label = item.NeedId + " (" + item.GroupId + ")";
-                factors.Add(new CauseFactor(label, item.Delta, item.Delta, "kelompok"));
-            }
-
-            double modFactor = country.Modifiers.Resolve(SocietyKeys.Stability, 1.0);
-            if (Math.Abs(modFactor - 1.0) > 0.001)
-            {
-                factors.Add(new CauseFactor("modifier stabilitas", modFactor, modFactor - 1.0, "kebijakan/krisis"));
-            }
-
-            factors.Add(new CauseFactor("korupsi", society.Corruption, -society.Corruption, "pita: " + society.Band));
-            return new CauseReport(country.CountryId, "stabilitas", society.Stability, factors);
-        }
-
         private static CauseReport Satisfaction(ModelSet models, string countryId)
         {
-            SocietyReading society = models.Society.Read(countryId);
+            SocietyReading society = models.Society.ReadNow(countryId);
             int groups = Math.Max(1, society.Satisfaction.Count);
             var factors = society
                 .Satisfaction.Select(item => new CauseFactor(item.Key, item.Value, item.Value / groups, "kelompok"))
@@ -86,7 +66,7 @@ namespace GS.Sim
 
         private static CauseReport Trust(ModelSet models, string countryId)
         {
-            FinanceReading fin = models.Finance.Read(countryId);
+            FinanceReading fin = models.Finance.ReadNow(countryId);
             string mode = fin.IsInCrisis ? "krisis" : "normal";
             var factors = new List<CauseFactor>
             {
@@ -101,7 +81,7 @@ namespace GS.Sim
 
         private static CauseReport Deficit(ModelSet models, string countryId)
         {
-            FinanceReading fin = models.Finance.Read(countryId);
+            FinanceReading fin = models.Finance.ReadNow(countryId);
             var factors = new List<CauseFactor>
             {
                 new CauseFactor("pendapatan", fin.Revenue, fin.Revenue, "pajak & bea"),
