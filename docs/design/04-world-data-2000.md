@@ -137,6 +137,8 @@ Data jaringan (building block 7):
 
 Setiap hubungan dimodelkan sebagai tautan dengan atribut (kepercayaan, ketergantungan, perjanjian), bukan teks.
 
+**Hubungan awal dari data [DISEPAKATI, D-158].** Hubungan bilateral awal tahun 2000 diisi dari data, bukan ditulis tangan: dasarnya kesamaan suara Sidang Umum PBB, ditambah aliansi dan keanggotaan organisasi, dikurangi daftar pendek permusuhan terkenal; hasilnya tampil di mode peta Hubungan. Dataset yang lisensinya melarang penggunaan komersial tidak dipakai. Rincian sumber dan alasannya ada di D-158.
+
 ### 3.8 Sumber data dan peringatan lisensi
 
 - Kandidat sumber: World Bank (indikator ekonomi, demografi, sektor), PBB (proyeksi dan data populasi), badan statistik energi dan pangan internasional, data militer terbuka, indeks demokrasi/tata kelola yang terbuka, dan Natural Earth untuk peta.
