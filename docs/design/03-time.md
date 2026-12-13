@@ -41,6 +41,8 @@ Catatan:
 - Efek tier lambat tetap mempengaruhi tier cepat lewat stok dan modifier (misal panen tahunan mengubah stok pangan yang dipakai resep bulanan).
 - Event mingguan dapat memicu perhitungan out-of-cycle pada sistem lambat (misal perang besar memicu penghitungan ulang opini sebelum akhir bulan).
 
+**Pembacaan negara dihitung tiap bulan [DISEPAKATI, D-159]:** stabilitas, kepuasan, output, anggaran/defisit, dan kepercayaan dihitung ulang setiap bulan, tidak hanya di tutup tahun. Yang memang tahunan (tutup buku anggaran, peringkat) tetap tahunan. Grafik HUD dan proyeksi "coba tuas" memakai langkah bulanan; rinciannya di [ui/01-menus](../ui/01-menus.md). Angka penyetelan tidak ditulis di dokumen ini.
+
 ### 3.3 Real-time dengan pause
 - Waktu dunia maju otomatis sesuai kecepatan yang dipilih; pemain bisa pause kapan saja dan memberi perintah saat pause. **[DISEPAKATI]**
 - Beberapa tingkat kecepatan, dari sangat lambat (menikmati perang) hingga sangat cepat (masa damai). Nilai konkret tidak ditentukan di sini.
