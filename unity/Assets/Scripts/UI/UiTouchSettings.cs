@@ -13,6 +13,7 @@ namespace GS.Unity.UI
 
         public float closePadX = 28f;
         public float closePadY = 28f;
+        public float minTouchHeight = 56f;
 
         public static UiTouchSettings Current => _current ??= Load();
 

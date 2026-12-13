@@ -87,17 +87,12 @@ namespace GS.Unity.Sim
             return true;
         }
 
-        public string FormattedDate()
-        {
-            if (Sim == null)
-            {
-                return "2000 M1";
-            }
+        public string FormattedDate() => YearText() + " M" + WeekOfYear();
 
-            TickInfo info = TickScheduler.Resolve(Sim.CurrentWeek);
-            long weekInYear = (info.Week % TickScheduler.WeeksPerYear) + 1;
-            return $"{info.Year} M{weekInYear}";
-        }
+        public string YearText() => Sim == null ? "2000" : TickScheduler.Resolve(Sim.CurrentWeek).Year.ToString();
+
+        public long WeekOfYear() =>
+            Sim == null ? 1 : (TickScheduler.Resolve(Sim.CurrentWeek).Week % TickScheduler.WeeksPerYear) + 1;
 
         private void OnYearCompleted(object sender, YearSnapshotEventArgs args)
         {

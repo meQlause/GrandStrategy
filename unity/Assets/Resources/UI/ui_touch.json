@@ -1,4 +1,5 @@
 {
   "closePadX": 28.0,
-  "closePadY": 28.0
+  "closePadY": 28.0,
+  "minTouchHeight": 56.0
 }

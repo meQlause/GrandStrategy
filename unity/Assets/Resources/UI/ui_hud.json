@@ -1,0 +1,85 @@
+{
+  "colors": {
+    "paper": "#f6ecd2",
+    "paperDark": "#efe3c6",
+    "paperSelected": "#fffaf0",
+    "ink": "#3a2d1f",
+    "text": "#2a2016",
+    "muted": "#5c4a35",
+    "line": "#b9a47e",
+    "good": "#2f6a3a",
+    "bad": "#a5201c",
+    "accent": "#7a2a1c",
+    "badge": "#a5201c",
+    "navActive": "#fffaf0",
+    "turnText": "#f6ecd2"
+  },
+  "sizes": {
+    "topBarMinY": 0.905,
+    "topBarMaxY": 0.995,
+    "bottomBarMaxY": 0.105,
+    "panelMinX": 0.6,
+    "panelMinY": 0.115,
+    "panelMaxY": 0.9,
+    "chipMinWidth": 150,
+    "sparkWidth": 70,
+    "sparkHeight": 30,
+    "sparkLine": 2.5,
+    "bigSparkHeight": 70,
+    "turnWidth": 96,
+    "labelFont": 17,
+    "valueFont": 34,
+    "deltaFont": 18,
+    "bodyFont": 20,
+    "titleFont": 28,
+    "navFont": 26,
+    "rowHeight": 54,
+    "tierHeight": 64,
+    "summaryWidth": 420,
+    "summaryHeight": 150,
+    "longPressSeconds": 0.55
+  },
+  "format": {
+    "compactSuffixes": ["", " rb", " jt", " M", " T"],
+    "compactStep": 1000,
+    "trendWeeks": 12,
+    "chainDepth": 3,
+    "zeroEpsilon": 0.00001
+  },
+  "indicators": [
+    { "id": "stabilitas", "label": "Stabilitas", "topic": "stabilitas", "format": "percent", "lever": "tax:income", "leverLabel": "Pajak penghasilan", "inverse": false },
+    { "id": "kepuasan", "label": "Kepuasan", "topic": "kepuasan", "format": "percent", "lever": "tax:income", "leverLabel": "Pajak penghasilan", "inverse": false },
+    { "id": "output", "label": "Output", "topic": "", "format": "compact", "lever": "", "leverLabel": "", "inverse": false },
+    { "id": "anggaran", "label": "Anggaran", "topic": "defisit", "format": "compact", "lever": "", "leverLabel": "", "inverse": false },
+    { "id": "kepercayaan", "label": "Kepercayaan", "topic": "kepercayaan", "format": "percent", "lever": "tax:income", "leverLabel": "Pajak penghasilan", "inverse": false },
+    { "id": "modal_politik", "label": "Modal politik", "topic": "", "format": "number", "lever": "", "leverLabel": "", "inverse": false }
+  ],
+  "projection": [
+    { "id": "stabilitas", "label": "Stabilitas", "format": "percent", "inverse": false },
+    { "id": "kepuasan", "label": "Kepuasan", "format": "percent", "inverse": false },
+    { "id": "kepercayaan", "label": "Kepercayaan", "format": "percent", "inverse": false },
+    { "id": "beban_utang", "label": "Beban utang", "format": "percent", "inverse": true }
+  ],
+  "links": [
+    { "key": "kepercayaan|rasio utang/output", "topic": "defisit" },
+    { "key": "kepercayaan|stabilitas", "topic": "stabilitas" },
+    { "key": "defisit|bunga utang", "topic": "kepercayaan" }
+  ],
+  "leverTitle": "Coba tuas",
+  "texts": {
+    "why": "Kenapa {0} {1}?",
+    "perWeeks": "/ {0} mgg",
+    "parts": "Penyusun angka  (ketuk baris untuk menelusuri)",
+    "chain": "Rantai sebab",
+    "because": "karena",
+    "noParts": "Simulasi belum menyediakan rincian penyusun untuk angka ini.",
+    "projection": "Proyeksi rata-rata {0} tahun (simulasi bayangan, game asli tidak berubah)",
+    "current": "sekarang: {0}",
+    "apply": "Terapkan",
+    "applyHint": "Terapkan memakai Modal Politik dan berlaku setelah jeda kebijakan.",
+    "lainnya": "Lainnya",
+    "close": "Tutup",
+    "week": "mgg {0}",
+    "summary": "{0}: {1}   {2} / {3} mgg"
+  }
+}
