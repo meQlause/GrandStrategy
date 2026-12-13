@@ -13,6 +13,9 @@ namespace GS.Unity.Map
         public float tintStrength;
         public bool hasLegend;
         public bool normalize;
+        public int classes;
+        public string peopleStock = string.Empty;
+        public string capitalStock = string.Empty;
         public string lowLabel = string.Empty;
         public string highLabel = string.Empty;
         public Color lowColor = Color.gray;

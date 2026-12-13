@@ -14,6 +14,8 @@ namespace GS.Unity.UI
         private readonly MapModeCatalog _catalog;
         private float _low;
         private float _high = 1f;
+        private PercentileScale _percentiles;
+        private bool _useOutput;
 
         public MapModeColors(GameSession session, MapModeCatalog catalog)
         {
@@ -25,29 +27,56 @@ namespace GS.Unity.UI
         {
             _low = 0f;
             _high = 1f;
-            if (!_catalog.Of(mode).normalize)
+            _percentiles = null;
+            _useOutput = AnyOutput(ids);
+            MapModeDef def = _catalog.Of(mode);
+            if (!def.normalize)
             {
                 return;
             }
 
-            float min = float.MaxValue;
-            float max = float.MinValue;
+            var values = new List<float>();
             foreach (string id in ids)
             {
                 CountrySnapshot snap = _session.ReadCountry(id);
                 if (snap != null)
                 {
-                    float value = Level(mode, snap);
-                    min = Mathf.Min(min, value);
-                    max = Mathf.Max(max, value);
+                    values.Add(Level(mode, snap));
                 }
             }
 
+            if (def.classes > 1)
+            {
+                _percentiles = new PercentileScale(values, def.classes);
+                return;
+            }
+
+            if (values.Count == 0)
+            {
+                return;
+            }
+
+            float min = Mathf.Min(values.ToArray());
+            float max = Mathf.Max(values.ToArray());
             if (max - min > 0.0001f)
             {
                 _low = min;
                 _high = max;
             }
+        }
+
+        private bool AnyOutput(IEnumerable<string> ids)
+        {
+            foreach (string id in ids)
+            {
+                CountrySnapshot snap = _session.ReadCountry(id);
+                if (snap != null && snap.Finance.Output > 0.0)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         public Color For(MapOverlayMode mode, string id)
@@ -59,22 +88,50 @@ namespace GS.Unity.UI
             }
 
             MapModeDef def = _catalog.Of(mode);
-            return Color.Lerp(def.lowColor, def.highColor, Mathf.InverseLerp(_low, _high, Level(mode, snap)));
+            float value = Level(mode, snap);
+            float position =
+                _percentiles != null ? _percentiles.Position(value) : Mathf.InverseLerp(_low, _high, value);
+            return Color.Lerp(def.lowColor, def.highColor, position);
         }
 
-        private static float Level(MapOverlayMode mode, CountrySnapshot snap)
+        public float Value(MapOverlayMode mode, string id)
+        {
+            CountrySnapshot snap = _session.ReadCountry(id);
+            return snap == null ? 0f : Level(mode, snap);
+        }
+
+        public int ClassOf(MapOverlayMode mode, string id) =>
+            _percentiles == null ? -1 : _percentiles.ClassOf(Value(mode, id));
+
+        private float Level(MapOverlayMode mode, CountrySnapshot snap)
         {
             switch (mode)
             {
                 case MapOverlayMode.Stabilitas:
                     return Mathf.Clamp01((float)snap.Society.Stability);
                 case MapOverlayMode.Ekonomi:
-                    return Mathf.Clamp01((float)snap.Ranking.Score);
+                    return PerCapitaOutput(snap);
                 case MapOverlayMode.Perang:
                     return snap.War.AtWar ? 1f : 0f;
                 default:
                     return 0f;
             }
         }
+
+        private float PerCapitaOutput(CountrySnapshot snap)
+        {
+            MapModeDef def = _catalog.Of(MapOverlayMode.Ekonomi);
+            double people = Amount(snap, def.peopleStock);
+            if (people <= 0.0)
+            {
+                return 0f;
+            }
+
+            double numerator = _useOutput ? snap.Finance.Output : Amount(snap, def.capitalStock);
+            return (float)(numerator / people);
+        }
+
+        private static double Amount(CountrySnapshot snap, string stock) =>
+            snap.Stocks.TryGetValue(stock, out double value) ? value : 0.0;
     }
 }
