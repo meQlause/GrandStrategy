@@ -8,6 +8,7 @@ Shader "GrandStrategy/AtlasKitLit"
         _AoMin ("AO Floor", Range(0, 1)) = 0.72
         _SnapSize ("Ground Snap", Float) = 0.02
         _SeaCut ("Sea Cut Height", Float) = 0.03
+        _ShoreMin ("Shore Min Distance", Float) = 0.02
         _BaseFade ("Ground Fade Height", Float) = 0
         _BaseDark ("Base Darkening", Range(0, 1)) = 0.6
         _RegionTint ("Regional Tint", Range(0, 1)) = 0.5
@@ -44,6 +45,8 @@ Shader "GrandStrategy/AtlasKitLit"
             #include "Assets/Shaders/Include/AtlasCommon.hlsl"
 
             TEXTURE2D(_LcTex); SAMPLER(sampler_LcTex);
+            TEXTURE2D(_CoastSdfTex); SAMPLER(sampler_CoastSdfTex);
+            float4 _SeaCoast;
             TEXTURE2D(_PropHeightTex); SAMPLER(sampler_PropHeightTex);
             TEXTURE2D(_AtlasMacroTex); SAMPLER(sampler_AtlasMacroTex);
             TEXTURE2D(_IdTex); SAMPLER(sampler_IdTex);
@@ -65,6 +68,7 @@ Shader "GrandStrategy/AtlasKitLit"
                 float _AoMin;
                 float _SnapSize;
                 float _SeaCut;
+                float _ShoreMin;
                 float _BaseFade;
                 float _BaseDark;
                 float _RegionTint;
@@ -119,6 +123,12 @@ Shader "GrandStrategy/AtlasKitLit"
                 return lowest;
             }
 
+            float ShoreUnits(float2 xz)
+            {
+                float2 uv = xz * _PropHeightMap.xy + 0.5;
+                return (SAMPLE_TEXTURE2D_LOD(_CoastSdfTex, sampler_CoastSdfTex, uv, 0).r * 2.0 - 1.0) * _SeaCoast.x;
+            }
+
             float RevealAmount(float2 xz)
             {
             #if defined(_KIT_FOREST)
@@ -140,7 +150,12 @@ Shader "GrandStrategy/AtlasKitLit"
                 float2 cell = _SnapSize > 0.0 ? (floor(ws.xz / _SnapSize) + 0.5) * _SnapSize : ws.xz;
                 float ground = GroundHeight(cell);
                 float reveal = saturate((RevealAmount(cell) - input.color.a) / _Soft + 0.0001);
-                float visible = (ground >= _SeaCut && reveal > 0.02) ? 1.0 : 0.0;
+                #if defined(_KIT_FOREST)
+                bool onLand = ShoreUnits(cell) >= _ShoreMin;
+            #else
+                bool onLand = ground >= _SeaCut;
+            #endif
+                float visible = (onLand && reveal > 0.02) ? 1.0 : 0.0;
                 float rise = (ws.y - originY) * sqrt(reveal);
             #if defined(_KIT_PAD)
                 visible = reveal > 0.02 ? 1.0 : 0.0;

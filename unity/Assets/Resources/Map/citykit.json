@@ -360,7 +360,8 @@
     "canopyCell": 0.021,
     "fadeFromZoom": 0.3,
     "fadeToZoom": 0.48,
-    "coastProbe": 0.35
+    "coastProbe": 0.35,
+    "shoreUnits": 0.02
   },
   "detail": {
     "tiling": 6.0,

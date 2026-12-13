@@ -106,5 +106,6 @@ namespace GS.Unity.Map
         public float fadeFromZoom = 0.3f;
         public float fadeToZoom = 0.48f;
         public float coastProbe = 0.35f;
+        public float shoreUnits = 0.02f;
     }
 }

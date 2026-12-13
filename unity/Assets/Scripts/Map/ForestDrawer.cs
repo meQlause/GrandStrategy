@@ -65,6 +65,7 @@ namespace GS.Unity.Map
             foreach (Material material in _materials)
             {
                 material.SetFloat("_SnapSize", forest.snapKit * scale);
+                material.SetFloat("_ShoreMin", forest.shoreUnits);
                 material.SetFloat("_BaseFade", forest.baseFadeKit * scale);
                 Vector4 range = material.GetVector("_CoverRange");
                 material.SetVector("_CoverRange", new Vector4(range.x, range.y, keep, 0f));
