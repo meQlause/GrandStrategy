@@ -1,0 +1,347 @@
+{
+  "status": "USULAN",
+  "game_time_scale": 1,
+  "seed": 157,
+  "speed_jitter": 0.045,
+  "phase_range_deg": [
+    0,
+    360
+  ],
+  "wind_heading_deg": 18,
+  "wind_m_s": 4.5,
+  "profiles": {
+    "tracked": {
+      "speed_m_s": 13,
+      "acceleration_m_s2": 1.7,
+      "turn_radius_m": 6,
+      "bank_deg": 3,
+      "sway_deg": 0.35,
+      "spacing_m": 15,
+      "wagon_gap_m": 0,
+      "cycle_s": 8
+    },
+    "wheeled": {
+      "speed_m_s": 18,
+      "acceleration_m_s2": 2,
+      "turn_radius_m": 12,
+      "bank_deg": 2,
+      "sway_deg": 0.3,
+      "spacing_m": 21,
+      "wagon_gap_m": 0,
+      "cycle_s": 9
+    },
+    "foot": {
+      "speed_m_s": 1.6,
+      "acceleration_m_s2": 0.8,
+      "turn_radius_m": 1,
+      "bank_deg": 2,
+      "sway_deg": 0.5,
+      "spacing_m": 1.7,
+      "wagon_gap_m": 0,
+      "cycle_s": 1.1
+    },
+    "heavy": {
+      "speed_m_s": 10,
+      "acceleration_m_s2": 1.1,
+      "turn_radius_m": 10,
+      "bank_deg": 2,
+      "sway_deg": 0.2,
+      "spacing_m": 19,
+      "wagon_gap_m": 0,
+      "cycle_s": 12
+    },
+    "car": {
+      "speed_m_s": 19,
+      "acceleration_m_s2": 2.7,
+      "turn_radius_m": 6,
+      "bank_deg": 2,
+      "sway_deg": 0.15,
+      "spacing_m": 12,
+      "wagon_gap_m": 0,
+      "cycle_s": 6
+    },
+    "bus": {
+      "speed_m_s": 14,
+      "acceleration_m_s2": 1.4,
+      "turn_radius_m": 14,
+      "bank_deg": 2,
+      "sway_deg": 0.2,
+      "spacing_m": 23,
+      "wagon_gap_m": 0,
+      "cycle_s": 10
+    },
+    "truck": {
+      "speed_m_s": 15,
+      "acceleration_m_s2": 1.4,
+      "turn_radius_m": 12,
+      "bank_deg": 2,
+      "sway_deg": 0.2,
+      "spacing_m": 26,
+      "wagon_gap_m": 0,
+      "cycle_s": 10
+    },
+    "ship": {
+      "speed_m_s": 11,
+      "acceleration_m_s2": 0.36,
+      "turn_radius_m": 460,
+      "bank_deg": 1.4,
+      "sway_deg": 0.6,
+      "spacing_m": 310,
+      "wagon_gap_m": 0,
+      "cycle_s": 17
+    },
+    "boat": {
+      "speed_m_s": 8,
+      "acceleration_m_s2": 0.65,
+      "turn_radius_m": 65,
+      "bank_deg": 3,
+      "sway_deg": 1,
+      "spacing_m": 85,
+      "wagon_gap_m": 0,
+      "cycle_s": 8
+    },
+    "jet": {
+      "speed_m_s": 235,
+      "acceleration_m_s2": 5,
+      "turn_radius_m": 2600,
+      "bank_deg": 28,
+      "sway_deg": 0.25,
+      "spacing_m": 340,
+      "wagon_gap_m": 0,
+      "cycle_s": 80
+    },
+    "airliner": {
+      "speed_m_s": 215,
+      "acceleration_m_s2": 3,
+      "turn_radius_m": 3500,
+      "bank_deg": 22,
+      "sway_deg": 0.16,
+      "spacing_m": 520,
+      "wagon_gap_m": 0,
+      "cycle_s": 120
+    },
+    "rotorcraft": {
+      "speed_m_s": 61,
+      "acceleration_m_s2": 3,
+      "turn_radius_m": 95,
+      "bank_deg": 9,
+      "sway_deg": 1,
+      "spacing_m": 60,
+      "wagon_gap_m": 0,
+      "cycle_s": 5
+    },
+    "drone": {
+      "speed_m_s": 36,
+      "acceleration_m_s2": 2,
+      "turn_radius_m": 140,
+      "bank_deg": 18,
+      "sway_deg": 0.65,
+      "spacing_m": 90,
+      "wagon_gap_m": 0,
+      "cycle_s": 8
+    },
+    "freight": {
+      "speed_m_s": 24,
+      "acceleration_m_s2": 0.38,
+      "turn_radius_m": 250,
+      "bank_deg": 0,
+      "sway_deg": 0.12,
+      "spacing_m": 100,
+      "wagon_gap_m": 1,
+      "cycle_s": 40
+    },
+    "electric": {
+      "speed_m_s": 36,
+      "acceleration_m_s2": 0.8,
+      "turn_radius_m": 200,
+      "bank_deg": 1,
+      "sway_deg": 0.12,
+      "spacing_m": 120,
+      "wagon_gap_m": 0.6,
+      "cycle_s": 36
+    },
+    "highspeed": {
+      "speed_m_s": 83,
+      "acceleration_m_s2": 0.65,
+      "turn_radius_m": 3000,
+      "bank_deg": 4,
+      "sway_deg": 0.1,
+      "spacing_m": 400,
+      "wagon_gap_m": 0.5,
+      "cycle_s": 70
+    },
+    "maglev": {
+      "speed_m_s": 120,
+      "acceleration_m_s2": 0.85,
+      "turn_radius_m": 5200,
+      "bank_deg": 4,
+      "sway_deg": 0.08,
+      "spacing_m": 650,
+      "wagon_gap_m": 0.5,
+      "cycle_s": 90
+    },
+    "tube": {
+      "speed_m_s": 205,
+      "acceleration_m_s2": 1.2,
+      "turn_radius_m": 9200,
+      "bank_deg": 2,
+      "sway_deg": 0.05,
+      "spacing_m": 900,
+      "wagon_gap_m": 0.45,
+      "cycle_s": 120
+    },
+    "wind": {
+      "speed_m_s": 0,
+      "acceleration_m_s2": 0,
+      "turn_radius_m": 0,
+      "bank_deg": 0,
+      "sway_deg": 0,
+      "spacing_m": 0,
+      "wagon_gap_m": 0,
+      "cycle_s": 7.8
+    },
+    "crane": {
+      "speed_m_s": 2,
+      "acceleration_m_s2": 0.5,
+      "turn_radius_m": 0,
+      "bank_deg": 0,
+      "sway_deg": 0,
+      "spacing_m": 0,
+      "wagon_gap_m": 0,
+      "cycle_s": 42
+    },
+    "static": {
+      "speed_m_s": 0,
+      "acceleration_m_s2": 0,
+      "turn_radius_m": 0,
+      "bank_deg": 0,
+      "sway_deg": 0,
+      "spacing_m": 0,
+      "wagon_gap_m": 0,
+      "cycle_s": 0
+    }
+  },
+  "assets": {
+    "tracked": [
+      "mbt_gen3",
+      "ifv"
+    ],
+    "wheeled": [
+      "apc_wheeled",
+      "recon_light"
+    ],
+    "heavy": [
+      "spg",
+      "mlrs",
+      "sam_mobile"
+    ],
+    "foot": [
+      "infantry_squad"
+    ],
+    "car": [
+      "veh_car"
+    ],
+    "bus": [
+      "veh_bus"
+    ],
+    "truck": [
+      "veh_truck",
+      "truck_logistics"
+    ],
+    "ship": [
+      "frigate",
+      "destroyer",
+      "carrier",
+      "submarine",
+      "amphibious_ship",
+      "ship_container",
+      "ship_tanker",
+      "ship_bulk",
+      "ship_ferry"
+    ],
+    "boat": [
+      "landing_craft",
+      "corvette_patrol",
+      "ship_fishing"
+    ],
+    "jet": [
+      "fighter",
+      "strike",
+      "plane_supersonic"
+    ],
+    "airliner": [
+      "transport_air",
+      "awacs",
+      "plane_narrow",
+      "plane_wide",
+      "plane_turboprop"
+    ],
+    "rotorcraft": [
+      "heli_attack",
+      "heli_transport",
+      "air_evtol"
+    ],
+    "drone": [
+      "air_drone",
+      "uav_male"
+    ],
+    "freight": [
+      "train_freight"
+    ],
+    "electric": [
+      "train_electric"
+    ],
+    "highspeed": [
+      "train_highspeed"
+    ],
+    "maglev": [
+      "train_maglev"
+    ],
+    "tube": [
+      "pod_vactrain"
+    ],
+    "wind": [
+      "energy_wind_farm",
+      "energy_wind_offshore",
+      "part_wind_rotor"
+    ],
+    "crane": [
+      "port_container",
+      "part_gantry_crane"
+    ]
+  },
+  "fallback": "static",
+  "motion": {
+    "gear_s": 3.4,
+    "rotor_rpm": 301,
+    "prop_rpm": 1190,
+    "radar_s": 11,
+    "hover_m": 0.34,
+    "taxi_m_s": 8,
+    "flare_deg": 6,
+    "dock_m_s": 0.6,
+    "contrail_altitude_m": 8000,
+    "headway_s": 1.8,
+    "smoke_s": 5,
+    "flash_s": 0.12,
+    "recoil_s": 0.45,
+    "formation_shift_m": 0.17
+  },
+  "preview": {
+    "fps": 24,
+    "seconds": 6,
+    "samples": 2,
+    "resolution": [
+      1280,
+      720
+    ],
+    "span_m": {
+      "land": 84,
+      "air": 145,
+      "sea": 450,
+      "road": 104,
+      "rail": 180,
+      "energy_port": 370
+    }
+  }
+}
