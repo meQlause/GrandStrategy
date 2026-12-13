@@ -12,6 +12,7 @@ namespace GS.Unity.Map
         public bool countryFill;
         public float tintStrength;
         public bool hasLegend;
+        public bool normalize;
         public string lowLabel = string.Empty;
         public string highLabel = string.Empty;
         public Color lowColor = Color.gray;

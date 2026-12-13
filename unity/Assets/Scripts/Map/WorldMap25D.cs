@@ -105,7 +105,7 @@ namespace GS.Unity.Map
 
             if (Modes.Of(mode).hasLegend && colorOf != null)
             {
-                _palette.Fill(Table, colorOf, false);
+                _palette.Fill(Table, colorOf, true);
                 return;
             }
 

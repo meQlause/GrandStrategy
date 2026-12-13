@@ -10,5 +10,6 @@ namespace GS.Unity.Map
         public float legendHeight = 130f;
         public int fontSize = 22;
         public int legendFontSize = 17;
+        public float safeMargin = 24f;
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using GS.Unity.Map;
 using UnityEngine;
 using UnityEngine.UI;
@@ -17,6 +18,7 @@ namespace GS.Unity.UI
         private readonly Button[] _rows;
         private Text _buttonText;
         private GameObject _panel;
+        private GameObject _blocker;
         private Text _hintText;
         private Text _lowText;
         private Text _highText;
@@ -45,8 +47,14 @@ namespace GS.Unity.UI
         {
             if (_map.Modes.Of(_map.Mode).hasLegend)
             {
-                _map.UpdatePalette(_map.Mode, id => _colors.For(_map.Mode, id));
+                Paint(_map.Mode);
             }
+        }
+
+        private void Paint(MapOverlayMode mode)
+        {
+            _colors.Prepare(mode, _map.Table.All.Select(entry => entry.id));
+            _map.UpdatePalette(mode, id => _colors.For(mode, id));
         }
 
         private MapOverlayMode Saved()
@@ -58,12 +66,18 @@ namespace GS.Unity.UI
         private void Toggle()
         {
             _onClick();
-            _panel.SetActive(!_panel.activeSelf);
+            SetOpen(!_panel.activeSelf);
+        }
+
+        private void SetOpen(bool isOpen)
+        {
+            _blocker.SetActive(isOpen);
+            _panel.SetActive(isOpen);
         }
 
         private void Apply(MapOverlayMode mode, bool shouldSave)
         {
-            _map.UpdatePalette(mode, id => _colors.For(mode, id));
+            Paint(mode);
             MapModeDef def = _map.Modes.Of(mode);
             _buttonText.text = "Peta: " + def.label;
             ShowLegend(def);
@@ -83,7 +97,7 @@ namespace GS.Unity.UI
         {
             _onClick();
             Apply(mode, true);
-            _panel.SetActive(false);
+            SetOpen(false);
         }
 
         private void ShowLegend(MapModeDef def)
@@ -102,10 +116,14 @@ namespace GS.Unity.UI
         private void BuildPanel(Transform root)
         {
             float height = _layout.rowHeight * _rows.Length + _layout.legendHeight + 16f;
+            BuildBlocker(root);
             RectTransform rt = UiFactory.BorderedPanel(root, "MapModePanel", UiFactory.PaperPanel);
-            rt.anchorMin = new Vector2(0.992f, 0.9f);
-            rt.anchorMax = new Vector2(0.992f, 0.9f);
+            Rect safe = Screen.safeArea;
+            var anchor = new Vector2(safe.xMax / Screen.width, 0.9f * safe.yMax / Screen.height);
+            rt.anchorMin = anchor;
+            rt.anchorMax = anchor;
             rt.pivot = new Vector2(1f, 1f);
+            rt.anchoredPosition = new Vector2(-_layout.safeMargin, 0f);
             rt.sizeDelta = new Vector2(_layout.width, height);
             _panel = rt.gameObject;
             for (int i = 0; i < _rows.Length; i++)
@@ -114,7 +132,20 @@ namespace GS.Unity.UI
             }
 
             BuildLegend(rt);
-            _panel.SetActive(false);
+            SetOpen(false);
+        }
+
+        private void BuildBlocker(Transform root)
+        {
+            RectTransform rt = UiFactory.Panel(root, "MapModeBlocker", Color.clear);
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+            var image = rt.GetComponent<Image>();
+            image.raycastTarget = true;
+            rt.gameObject.AddComponent<Button>().onClick.AddListener(() => SetOpen(false));
+            _blocker = rt.gameObject;
         }
 
         private Button BuildRow(RectTransform panel, int index)
@@ -130,6 +161,7 @@ namespace GS.Unity.UI
                 null,
                 _layout.fontSize
             );
+            UiTouchSettings.Current.Widen(row.GetComponent<Image>());
             RectTransform rrt = row.GetComponent<RectTransform>();
             rrt.anchorMin = new Vector2(0f, 1f);
             rrt.anchorMax = new Vector2(1f, 1f);
