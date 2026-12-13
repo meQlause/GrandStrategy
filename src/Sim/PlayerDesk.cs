@@ -21,9 +21,12 @@ namespace GS.Sim
             _models = models;
             _actors = actors;
             _week = week;
+            Hud = new HudDesk(models, actors, this);
         }
 
         public string? PlayerCountryId { get; private set; }
+
+        public HudDesk Hud { get; }
 
         public bool IsAutomated(string countryId, AdvisorDomain domain) =>
             _actors.Automation.IsAutomated(countryId, domain);

@@ -46,6 +46,8 @@ namespace GS.Sim
                     return Reserves(models, country);
                 case "IKLIM":
                     return Climate(models, country.CountryId);
+                case "KEPUASAN":
+                    return Satisfaction(models, country.CountryId);
                 default:
                     return new CauseReport(country.CountryId, raw, 0.0, Array.Empty<CauseFactor>());
             }
@@ -69,6 +71,17 @@ namespace GS.Sim
 
             factors.Add(new CauseFactor("korupsi", society.Corruption, -society.Corruption, "pita: " + society.Band));
             return new CauseReport(country.CountryId, "stabilitas", society.Stability, factors);
+        }
+
+        private static CauseReport Satisfaction(ModelSet models, string countryId)
+        {
+            SocietyReading society = models.Society.Read(countryId);
+            int groups = Math.Max(1, society.Satisfaction.Count);
+            var factors = society
+                .Satisfaction.Select(item => new CauseFactor(item.Key, item.Value, item.Value / groups, "kelompok"))
+                .ToList();
+            double mean = HudMetricReader.MeanSatisfaction(society.Satisfaction.Values.ToList());
+            return new CauseReport(countryId, "kepuasan", mean, factors);
         }
 
         private static CauseReport Trust(ModelSet models, string countryId)

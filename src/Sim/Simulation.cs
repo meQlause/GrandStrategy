@@ -117,8 +117,7 @@ namespace GS.Sim
                 _hasPublishedStart = true;
             }
 
-            long endWeek = _week + weeks;
-            for (; _week < endWeek; _week++)
+            for (long endWeek = _week + weeks; _week < endWeek; _week++)
             {
                 TickInfo info = TickScheduler.Resolve(_week);
                 if (info.Fires(TickTier.Monthly))
@@ -130,6 +129,7 @@ namespace GS.Sim
                 CountryRun.StepAll(_runs, _models, info);
                 _models.War.Tick(info, 1.0);
                 _history.Record(_week);
+                _player.Hud.Record();
                 TickInfo next = TickScheduler.Resolve(_week + 1);
                 if (next.Fires(TickTier.Yearly))
                 {

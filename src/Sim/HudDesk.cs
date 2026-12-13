@@ -1,0 +1,83 @@
+using System;
+using System.Collections.Generic;
+using Steps = System.Collections.Generic.IReadOnlyDictionary<string, int>;
+
+namespace GS.Sim
+{
+    public sealed class HudDesk
+    {
+        private static readonly string[] Metrics =
+        {
+            HudMetricIds.Stability,
+            HudMetricIds.Satisfaction,
+            HudMetricIds.Output,
+            HudMetricIds.Budget,
+            HudMetricIds.Trust,
+            HudMetricIds.Capital,
+        };
+
+        private readonly ModelSet _models;
+        private readonly ActorStep _actors;
+        private readonly PlayerDesk _player;
+        private readonly Dictionary<string, List<double>> _series = new Dictionary<string, List<double>>();
+        private string? _seriesOwner;
+
+        internal HudDesk(ModelSet models, ActorStep actors, PlayerDesk player)
+        {
+            _models = models;
+            _actors = actors;
+            _player = player;
+        }
+
+        public IReadOnlyList<double> Series(string metric) =>
+            _series.TryGetValue(metric, out List<double>? found) ? found : Array.Empty<double>();
+
+        public double Value(string metric) =>
+            _player.PlayerCountryId == null
+                ? 0.0
+                : HudMetricReader.Read(_models, _actors, _player.PlayerCountryId, metric);
+
+        public PolicyProjection? Project(Steps changes)
+        {
+            string? id = _player.PlayerCountryId;
+            if (id == null || !_models.ById.ContainsKey(id))
+            {
+                return null;
+            }
+
+            int delay = _player.PreviewPolicy(id, changes).MaxDelayMonths;
+            return LeverProjector.Run(_models, _actors, id, (changes, delay));
+        }
+
+        internal void Record()
+        {
+            string? id = _player.PlayerCountryId;
+            if (id == null || !_models.IsLive(id))
+            {
+                return;
+            }
+
+            if (_seriesOwner != id)
+            {
+                _series.Clear();
+                _seriesOwner = id;
+            }
+
+            int keep = _models.Content.World.Politics.Actors.Scoring.Forecast.Scale.History.RecentWeeks;
+            foreach (string metric in Metrics)
+            {
+                if (!_series.TryGetValue(metric, out List<double>? list))
+                {
+                    list = new List<double>();
+                    _series[metric] = list;
+                }
+
+                list.Add(HudMetricReader.Read(_models, _actors, id, metric));
+                if (list.Count > keep)
+                {
+                    list.RemoveAt(0);
+                }
+            }
+        }
+    }
+}
