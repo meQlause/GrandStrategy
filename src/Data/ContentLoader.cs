@@ -57,7 +57,9 @@ namespace GS.Data
         private static TradeRules LoadTrade(string directory, ISet<string> stockIds, Countries countries)
         {
             var countryIds = new HashSet<string>(countries.Select(country => country.CountryId));
-            return TradeLoader.Load(ContentFiles.ReadOptional(directory, ContentFiles.Trade), stockIds, countryIds);
+            JToken? trade = ContentFiles.ReadOptional(directory, ContentFiles.Trade);
+            JToken? starts = ContentFiles.ReadOptional(directory, ContentFiles.Relations);
+            return TradeLoader.Load(trade, starts, stockIds, countryIds);
         }
 
         private static AiRules LoadAiRules(string directory, References references, Ranges ranges)

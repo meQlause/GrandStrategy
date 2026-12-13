@@ -21,6 +21,7 @@ namespace GS.Unity.Sim
             "province-focus.json",
             "rankings.json",
             "recipes.json",
+            "relations.json",
             "research.json",
             "stocks.json",
             "trade.json",

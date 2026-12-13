@@ -9,7 +9,7 @@ namespace GS.Data
 {
     internal static class RelationLoader
     {
-        public static RelationRules Load(JToken? section, ISet<string> countryIds)
+        public static RelationRules Load(JToken? section, JToken? starts, ISet<string> countryIds)
         {
             if (section == null)
             {
@@ -19,8 +19,8 @@ namespace GS.Data
             RelationImpacts amounts = Impacts(section);
             RelationTuning tuning = Tuning(section);
             JToken fallback = section["default"] ?? throw new InvalidDataException("relations needs 'default'");
-            var starts = new RelationStarts(Pairs(section, countryIds), Start(fallback));
-            return new RelationRules(amounts, tuning, Bands(section), starts);
+            var table = new RelationStarts(Pairs(section, starts, countryIds), Start(fallback));
+            return new RelationRules(amounts, tuning, Bands(section), table);
         }
 
         private static RelationImpacts Impacts(JToken section)
@@ -58,9 +58,10 @@ namespace GS.Data
             return bands;
         }
 
-        private static Dictionary<string, RelationStart> Pairs(JToken section, ISet<string> countryIds)
+        private static Dictionary<string, RelationStart> Pairs(JToken section, JToken? starts, ISet<string> countryIds)
         {
             var pairs = new Dictionary<string, RelationStart>();
+            AddSymmetric(pairs, starts, countryIds);
             foreach (JProperty property in (section["pairs"] ?? new JObject()).Children<JProperty>())
             {
                 string[] names = property.Name.Split('>');
@@ -74,6 +75,27 @@ namespace GS.Data
             }
 
             return pairs;
+        }
+
+        private static void AddSymmetric(Dictionary<string, RelationStart> pairs, JToken? starts, ISet<string> ids)
+        {
+            foreach (JProperty holder in (starts?["pairs"] ?? new JObject()).Children<JProperty>())
+            {
+                foreach (JProperty target in holder.Value.Children<JProperty>())
+                {
+                    bool isKnown = ids.Contains(holder.Name) && ids.Contains(target.Name);
+                    double value = target.Value.Value<double>();
+                    if (!isKnown || holder.Name == target.Name || Math.Abs(value) > 1.0)
+                    {
+                        string pair = holder.Name + ">" + target.Name;
+                        throw new InvalidDataException("start relation '" + pair + "' is invalid");
+                    }
+
+                    var start = new RelationStart(value, value);
+                    pairs[holder.Name + ">" + target.Name] = start;
+                    pairs[target.Name + ">" + holder.Name] = start;
+                }
+            }
         }
 
         private static RelationStart Start(JToken item)

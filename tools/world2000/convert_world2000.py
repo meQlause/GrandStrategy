@@ -352,13 +352,11 @@ def build_scenario(raw_countries, base_data_dir, out_dir):
     countries = []
     fin_countries = {}
     sea_by_iso = {}
-    mem_by_iso = {}
     for raw in raw_countries:
-        iso, c_obj, f_obj, sea, mem = convert_country(raw)
+        iso, c_obj, f_obj, sea, _ = convert_country(raw)
         countries.append(c_obj)
         fin_countries[iso] = f_obj
         sea_by_iso[iso] = sea
-        mem_by_iso[iso] = mem
 
     link_regional_neighbours(countries, sea_by_iso)
 
@@ -392,15 +390,9 @@ def build_scenario(raw_countries, base_data_dir, out_dir):
     (out_dir / "actors.json").write_text(json.dumps(act_base, indent=2), encoding="utf-8")
 
     trade_base = json.loads((base_data_dir / "trade.json").read_text(encoding="utf-8"))
-    pairs = {}
-    ids = [c["id"] for c in countries]
-    blocs = ("eu", "nato", "asean", "nafta", "mercosur")
-    for i, a in enumerate(ids):
-        for b in ids[i + 1:]:
-            if any(mem_by_iso[a].get(k) and mem_by_iso[b].get(k) for k in blocs):
-                pairs[f"{a}>{b}"] = {"initial": 0.25, "baseline": 0.25}
-                pairs[f"{b}>{a}"] = {"initial": 0.25, "baseline": 0.25}
-    trade_base["relations"]["pairs"] = pairs
+    ids = {c["id"] for c in countries}
+    write_relations(ids, out_dir)
+    trade_base["relations"]["pairs"] = {}
     (out_dir / "trade.json").write_text(json.dumps(trade_base, indent=2), encoding="utf-8")
 
     war_base = json.loads((base_data_dir / "war.json").read_text(encoding="utf-8"))
@@ -413,6 +405,19 @@ def build_scenario(raw_countries, base_data_dir, out_dir):
     for k, v in list(climate_base.get("emissions", {}).items()):
         climate_base["emissions"][k] = round(v * scale_factor, 7)
     (out_dir / "climate.json").write_text(json.dumps(climate_base, indent=2), encoding="utf-8")
+
+
+def write_relations(ids, out_dir):
+    source = json.loads(Path("sources/world2000/normalized/relations_2000.json").read_text(encoding="utf-8"))
+    pairs = {}
+    for holder, row in source["pairs"].items():
+        kept = {target: value for target, value in row.items() if holder in ids and target in ids}
+        if kept:
+            pairs[holder] = kept
+    note = "D-158 start relations: UN vote agreement + alliances/memberships - hostilities; built by sources/world2000/build_relations.py"
+    lines = [json.dumps(h) + ": " + json.dumps(r) for h, r in pairs.items()]
+    text = '{\n  "note": ' + json.dumps(note) + ',\n  "pairs": {\n    ' + ",\n    ".join(lines) + "\n  }\n}\n"
+    (out_dir / "relations.json").write_text(text, encoding="utf-8")
 
 
 def main():

@@ -109,7 +109,7 @@ namespace GS.Unity.UI
             {
                 float t = i / (float)(_gradient.Length - 1);
                 _gradient[i].gameObject.SetActive(def.hasLegend);
-                _gradient[i].color = Color.Lerp(def.lowColor, def.highColor, t);
+                _gradient[i].color = def.Ramp(t);
             }
         }
 

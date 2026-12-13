@@ -1,0 +1,32 @@
+{
+  "source": "CIA World Factbook 2000 (public domain), field international organization participation, plus public record of treaties in force in 2000",
+  "blocs": [
+    {"id": "nato", "bonus": 0.3, "flag": "nato"},
+    {"id": "eu", "bonus": 0.25, "flag": "eu"},
+    {"id": "nafta", "bonus": 0.2, "flag": "nafta"},
+    {"id": "asean", "bonus": 0.2, "flag": "asean"},
+    {"id": "mercosur", "bonus": 0.25, "flag": "mercosur"},
+    {"id": "arab_league", "bonus": 0.12, "flag": "arab_league"},
+    {"id": "opec", "bonus": 0.06, "flag": "opec"},
+    {"id": "african_union_oau", "bonus": 0.05, "flag": "african_union_oau"},
+    {"id": "commonwealth", "bonus": 0.05, "flag": "commonwealth"},
+    {"id": "cis", "bonus": 0.12, "flag": "cis"},
+    {"id": "gcc", "bonus": 0.3, "members": ["SAU", "ARE", "KWT", "QAT", "BHR", "OMN"]},
+    {"id": "csto_predecessor", "bonus": 0.2, "members": ["RUS", "ARM", "BLR", "KAZ", "KGZ", "TJK", "UZB"]},
+    {"id": "shanghai_five", "bonus": 0.2, "members": ["CHN", "RUS", "KAZ", "KGZ", "TJK"]},
+    {"id": "anzus", "bonus": 0.3, "members": ["USA", "AUS"]},
+    {"id": "anzus_nz", "bonus": 0.15, "members": ["AUS", "NZL"]},
+    {"id": "us_japan_treaty", "bonus": 0.3, "members": ["USA", "JPN"]},
+    {"id": "us_korea_treaty", "bonus": 0.3, "members": ["USA", "KOR"]},
+    {"id": "us_philippines_treaty", "bonus": 0.2, "members": ["USA", "PHL"]},
+    {"id": "us_thailand_treaty", "bonus": 0.15, "members": ["USA", "THA"]},
+    {"id": "rio_pact", "bonus": 0.1, "members": ["USA", "ARG", "BOL", "BRA", "CHL", "COL", "CRI", "CUB", "DOM", "ECU", "SLV", "GTM", "HTI", "HND", "MEX", "NIC", "PAN", "PRY", "PER", "URY", "VEN", "TTO", "BHS"]},
+    {"id": "russia_belarus_union", "bonus": 0.3, "members": ["RUS", "BLR"]},
+    {"id": "sino_north_korea_treaty", "bonus": 0.3, "members": ["CHN", "PRK"]},
+    {"id": "sino_pakistan_partnership", "bonus": 0.25, "members": ["CHN", "PAK"]},
+    {"id": "india_russia_partnership", "bonus": 0.2, "members": ["IND", "RUS"]},
+    {"id": "us_israel_partnership", "bonus": 0.3, "members": ["USA", "ISR"]},
+    {"id": "syria_iran_axis", "bonus": 0.2, "members": ["SYR", "IRN"]},
+    {"id": "francophone_africa_defence", "bonus": 0.1, "members": ["FRA", "SEN", "CIV", "GAB", "CMR", "TCD", "DJI", "TGO", "BEN", "CAF"]}
+  ]
+}

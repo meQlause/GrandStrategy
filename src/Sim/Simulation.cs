@@ -61,6 +61,7 @@ namespace GS.Sim
         public SocietyRules SocietyRules => _content.World.Politics.Society.Rules;
         public FinanceRules FinanceRules => _models.Finance.Rules;
         public TradeRules TradeRules => _content.World.Economy.Trade;
+        public RelationBook Relations => _models.Trade.Relations;
         public HistoryRules HistoryRules => _scoring.Forecast.Scale.History;
         public Ranges LeverRanges => _player.LeverRanges();
         public IReadOnlyList<Country> Countries => _models.Countries;

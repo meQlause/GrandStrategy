@@ -91,7 +91,12 @@ namespace GS.Unity.UI
             float value = Level(mode, snap);
             float position =
                 _percentiles != null ? _percentiles.Position(value) : Mathf.InverseLerp(_low, _high, value);
-            return Color.Lerp(def.lowColor, def.highColor, position);
+            if (def.hasSelf && id == _session.PlayerCountryId)
+            {
+                return def.selfColor;
+            }
+
+            return def.Ramp(position);
         }
 
         public float Value(MapOverlayMode mode, string id)
@@ -111,12 +116,17 @@ namespace GS.Unity.UI
                     return Mathf.Clamp01((float)snap.Society.Stability);
                 case MapOverlayMode.Ekonomi:
                     return PerCapitaOutput(snap);
+                case MapOverlayMode.Hubungan:
+                    return PlayerRelation(snap.CountryId);
                 case MapOverlayMode.Perang:
                     return snap.War.AtWar ? 1f : 0f;
                 default:
                     return 0f;
             }
         }
+
+        private float PlayerRelation(string id) =>
+            (float)(_session.Sim.Relations.Get(_session.PlayerCountryId, id) + 1.0) * 0.5f;
 
         private float PerCapitaOutput(CountrySnapshot snap)
         {

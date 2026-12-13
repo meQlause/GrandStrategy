@@ -1,0 +1,41 @@
+{
+  "name": "United Nations General Assembly voting: dyadic agreement scores and ideal points (1946-2025), 2000 slice",
+  "role": "base value for bilateral start relations in 2000 (how often two states voted alike in UNGA roll calls, plus ideal-point distance)",
+  "provider": "Erik Voeten (Georgetown University), with Anton Strezhnev and Michael A. Bailey; Harvard Dataverse",
+  "url": "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/LEJUQZ",
+  "doi": "10.7910/DVN/LEJUQZ",
+  "epoch": "UNGA session 55 = calendar year 2000; full source files cover 1946-2025",
+  "licence": {
+    "name": "CC0 1.0 Universal (Public Domain Dedication), as set in the Dataverse dataset metadata (license field, rightsIdentifier CC0-1.0, dataset version 39 released 2026-07-30)",
+    "url": "http://creativecommons.org/publicdomain/zero/1.0",
+    "sentence": "Dataverse API field license.name = \"CC0 1.0\"; termsOfUse empty. The codebook asks (request, not a licence condition): \"When using this dataset, please cite: Bailey, Michael A., Anton Strezhnev, and Erik Voeten. 'Estimating Dynamic State Preferences from United Nations Voting Data.' Journal of Conflict Resolution 61, no. 2 (2017): 430-456.\"",
+    "commercial_ok": true,
+    "attribution_required": false
+  },
+  "attribution": "Bailey, Strezhnev & Voeten (2017), J. Conflict Resolution 61(2):430-456; Voeten, UN General Assembly Ideal Point Estimates, Harvard Dataverse (courtesy credit, not required by CC0)",
+  "download_date": "2026-12-13",
+  "download_urls": {
+    "AgreementScores.csv (full, 145 MB, datafile 11837234)": "https://dataverse.harvard.edu/api/access/datafile/11837234",
+    "IdealpointestimatesFP_2026FP.csv (datafile 14098429)": "https://dataverse.harvard.edu/api/access/datafile/14098429",
+    "Codebook_IdealPointEstimates1946-2025.txt (datafile 13642024)": "https://dataverse.harvard.edu/api/access/datafile/13642024"
+  },
+  "files": [
+    {
+      "path": "sources/world2000/raw/relations/unga_voting/unga_agreement_scores_2000.csv",
+      "bytes": 2574258,
+      "sha256": "97db4f630a3d9aec4546a8fc270394a71e1361d56ad2e791c167180abd78c9dd",
+      "note": "Rows of AgreementScores.csv with year == 2000 (32818 ordered pairs incl. both directions). Columns: ccode1, ccode2 (Correlates of War numeric codes), agree (share of shared votes with same vote, 0..1), IdealPointFP.x/.y, NVotesFP.x/.y, IdealPointDistance. No other change."
+    },
+    {
+      "path": "sources/world2000/raw/relations/unga_voting/ideal_points_1946-2025_fp.csv",
+      "bytes": 1419867,
+      "sha256": "3ae821bbd19977d4229cde5ac648e4bc915d637ec0dcf93368838cf5bde2a956",
+      "note": "Full country-year ideal points 1946-2025 (iso3c included, handy for mapping COW code to ISO3)."
+    },
+    {
+      "path": "sources/world2000/raw/relations/unga_voting/ideal_points_codebook.txt",
+      "bytes": 5032,
+      "sha256": "9153023370184e364ebfcfbef41319ad5b18f7e7a508aa7056213f72a824f542"
+    }
+  ]
+}

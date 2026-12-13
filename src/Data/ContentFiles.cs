@@ -13,6 +13,7 @@ namespace GS.Data
         public const string Finance = "finance.json";
         public const string Actors = "actors.json";
         public const string Trade = "trade.json";
+        public const string Relations = "relations.json";
         public const string Migration = "migration.json";
         public const string War = "war.json";
         public const string Research = "research.json";

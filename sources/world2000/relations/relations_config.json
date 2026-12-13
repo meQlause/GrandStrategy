@@ -1,0 +1,17 @@
+{
+  "note": "Tuning for start relations of 2000 (D-158). Relation range is -1..1 as in RelationBook.",
+  "unga": {
+    "center": 0.8,
+    "gain": 1.8,
+    "floor": -0.8,
+    "ceiling": 0.4,
+    "minimumVotes": 20,
+    "outlierShare": 0.9,
+    "source": "sources/world2000/raw/relations/unga_voting (Voeten, Strezhnev, Bailey; CC0)"
+  },
+  "blocCap": 0.6,
+  "hostilityCap": 1.0,
+  "pairFloor": -1.0,
+  "pairCeiling": 0.9,
+  "dropBelow": 0.02
+}

@@ -8,7 +8,7 @@ namespace GS.Data
 {
     internal static class TradeLoader
     {
-        public static TradeRules Load(JToken? root, ISet<string> stockIds, ISet<string> countryIds)
+        public static TradeRules Load(JToken? root, JToken? starts, ISet<string> stockIds, ISet<string> countryIds)
         {
             if (root == null)
             {
@@ -27,7 +27,7 @@ namespace GS.Data
             JToken links = Section(root, "links");
             var costs = new LinkCosts(Cost(links, "neighbour"), Cost(links, "sea"));
             var rules = new TradeRules(tradable, costs, LoadReserve(root, stockIds), LoadPrices(root));
-            return rules.WithRelations(RelationLoader.Load(root["relations"], countryIds));
+            return rules.WithRelations(RelationLoader.Load(root["relations"], starts, countryIds));
         }
 
         private static JToken Section(JToken root, string key)

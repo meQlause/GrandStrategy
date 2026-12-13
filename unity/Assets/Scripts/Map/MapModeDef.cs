@@ -20,5 +20,21 @@ namespace GS.Unity.Map
         public string highLabel = string.Empty;
         public Color lowColor = Color.gray;
         public Color highColor = Color.gray;
+        public bool hasMid;
+        public Color midColor = Color.gray;
+        public bool hasSelf;
+        public Color selfColor = Color.white;
+
+        public Color Ramp(float position)
+        {
+            if (!hasMid)
+            {
+                return Color.Lerp(lowColor, highColor, position);
+            }
+
+            return position < 0.5f
+                ? Color.Lerp(lowColor, midColor, position * 2f)
+                : Color.Lerp(midColor, highColor, (position - 0.5f) * 2f);
+        }
     }
 }
