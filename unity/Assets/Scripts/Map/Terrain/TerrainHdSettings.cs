@@ -89,6 +89,7 @@ namespace GS.Unity.Map
         public float selectedTint;
         public float politicalFillFar;
         public float politicalFillNear;
+        public float politicalBorderDarken;
         public float politicalFadeNear;
         public float politicalFadeFar;
         public float politicalLumaMin;

@@ -13,7 +13,7 @@ ID_TABLE = REPO / "unity" / "Assets" / "Resources" / "Map" / "world_id_table.jso
 OUT_DATA = REPO / "data" / "world2000" / "country_colors.json"
 OUT_UNITY = REPO / "unity" / "Assets" / "Resources" / "Map" / "country_colors.json"
 
-HUES = [0, 14, 28, 42, 56, 78, 116, 160, 262, 282, 302, 322, 342, 200]
+HUES = [0, 14, 28, 42, 56, 160, 262, 282, 302, 322, 342, 200]
 TONES = [(0.50, 0.64), (0.42, 0.54), (0.56, 0.74), (0.34, 0.60)]
 NEAR_SHIFTS = [3, 6, 10]
 TOUCH_WEIGHT = 1.0

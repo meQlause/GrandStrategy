@@ -1,0 +1,75 @@
+{
+  "modes": [
+    {
+      "id": "Politik",
+      "label": "Politik",
+      "hint": "Tiap negara satu warna",
+      "countryFill": true,
+      "tintStrength": 0.0,
+      "hasLegend": false
+    },
+    {
+      "id": "Medan",
+      "label": "Medan",
+      "hint": "Medan alami, hanya garis batas",
+      "countryFill": false,
+      "tintStrength": 0.0,
+      "hasLegend": false
+    },
+    {
+      "id": "Stabilitas",
+      "label": "Stabilitas",
+      "hint": "Kestabilan sosial tiap negara",
+      "countryFill": false,
+      "tintStrength": 0.48,
+      "hasLegend": true,
+      "lowLabel": "Rapuh",
+      "highLabel": "Stabil",
+      "lowColor": { "r": 0.85, "g": 0.18, "b": 0.15, "a": 0.85 },
+      "highColor": { "r": 0.18, "g": 0.75, "b": 0.35, "a": 0.85 }
+    },
+    {
+      "id": "Ekonomi",
+      "label": "Ekonomi",
+      "hint": "Skor peringkat ekonomi",
+      "countryFill": false,
+      "tintStrength": 0.48,
+      "hasLegend": true,
+      "lowLabel": "Lemah",
+      "highLabel": "Kuat",
+      "lowColor": { "r": 0.45, "g": 0.35, "b": 0.25, "a": 0.5 },
+      "highColor": { "r": 0.15, "g": 0.65, "b": 0.9, "a": 0.85 }
+    },
+    {
+      "id": "Hubungan",
+      "label": "Hubungan",
+      "hint": "Hubungan diplomatik (belum ada data)",
+      "countryFill": false,
+      "tintStrength": 0.48,
+      "hasLegend": true,
+      "lowLabel": "Tanpa data",
+      "highLabel": "Tanpa data",
+      "lowColor": { "r": 0.35, "g": 0.65, "b": 0.55, "a": 0.55 },
+      "highColor": { "r": 0.35, "g": 0.65, "b": 0.55, "a": 0.55 }
+    },
+    {
+      "id": "Perang",
+      "label": "Perang",
+      "hint": "Negara yang sedang berperang",
+      "countryFill": false,
+      "tintStrength": 0.48,
+      "hasLegend": true,
+      "lowLabel": "Damai",
+      "highLabel": "Berperang",
+      "lowColor": { "r": 0.25, "g": 0.45, "b": 0.35, "a": 0.35 },
+      "highColor": { "r": 0.95, "g": 0.15, "b": 0.12, "a": 0.9 }
+    }
+  ],
+  "picker": {
+    "rowHeight": 64.0,
+    "width": 360.0,
+    "legendHeight": 130.0,
+    "fontSize": 22,
+    "legendFontSize": 17
+  }
+}

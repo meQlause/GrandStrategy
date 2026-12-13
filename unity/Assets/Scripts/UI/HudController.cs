@@ -38,7 +38,7 @@ namespace GS.Unity.UI
         private Text _outValText;
         private Text _debtValText;
         private Text _mpValText;
-        private Text _modeBtnText;
+        private MapModePicker _modePicker;
         private Button[] _navBtns;
         private Text _toastText;
         private GameObject _toastObj;
@@ -226,9 +226,9 @@ namespace GS.Unity.UI
             _debtValText = BuildIndicator(bar, "Utang", "kepercayaan", "utang_64");
             _mpValText = BuildIndicator(bar, "Modal Pol", "defisit", "modal_64");
 
-            Button modeBtn = UiFactory.ActionButton(bar, "MapMode", "Peta: Politik", CycleMapMode, null, null, 16);
-            modeBtn.gameObject.AddComponent<LayoutElement>().preferredWidth = 175f;
-            _modeBtnText = modeBtn.GetComponentInChildren<Text>();
+            var colors = new MapModeColors(_session, _map.Modes);
+            _modePicker = new MapModePicker(_map, colors, () => _theme?.PlayClick());
+            _modePicker.BuildButton(bar, root);
         }
 
         private Text BuildIndicator(Transform parent, string title, string explainTopic, string iconName)
@@ -686,43 +686,6 @@ namespace GS.Unity.UI
             }
         }
 
-        private void CycleMapMode()
-        {
-            _theme?.PlayClick();
-            int next = ((int)_map.Mode + 1) % 5;
-            var mode = (MapOverlayMode)next;
-            _modeBtnText.text = "Peta: " + mode;
-            _map.UpdatePalette(mode, id => ColorFor(mode, id));
-        }
-
-        private Color ColorFor(MapOverlayMode mode, string id)
-        {
-            CountrySnapshot snap = _session.ReadCountry(id);
-            if (snap == null)
-            {
-                return new Color(0.5f, 0.5f, 0.5f, 0.4f);
-            }
-
-            if (mode == MapOverlayMode.Stabilitas)
-            {
-                float s = Mathf.Clamp01((float)snap.Society.Stability);
-                return Color.Lerp(new Color(0.85f, 0.18f, 0.15f, 0.85f), new Color(0.18f, 0.75f, 0.35f, 0.85f), s);
-            }
-
-            if (mode == MapOverlayMode.Perang)
-            {
-                return snap.War.AtWar ? new Color(0.95f, 0.15f, 0.12f, 0.9f) : new Color(0.25f, 0.45f, 0.35f, 0.35f);
-            }
-
-            if (mode == MapOverlayMode.Ekonomi)
-            {
-                float score = Mathf.Clamp01((float)snap.Ranking.Score);
-                return Color.Lerp(new Color(0.45f, 0.35f, 0.25f, 0.5f), new Color(0.15f, 0.65f, 0.90f, 0.85f), score);
-            }
-
-            return new Color(0.35f, 0.65f, 0.55f, 0.55f);
-        }
-
         private void ToggleScreen(int index)
         {
             _theme?.PlayClick();
@@ -825,10 +788,7 @@ namespace GS.Unity.UI
                 RefreshScreenBody();
             }
 
-            if (_map.Mode != MapOverlayMode.Politik)
-            {
-                _map.UpdatePalette(_map.Mode, id => ColorFor(_map.Mode, id));
-            }
+            _modePicker.Refresh();
         }
 
         private void RefreshScreenBody()

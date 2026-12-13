@@ -59,6 +59,7 @@ namespace GS.Unity.Map
                 "_PolSoften",
                 new Vector4(s.borderSmoothTexels, s.weightSmoothTexels, s.weightWarpTexels, s.sideIdTexels)
             );
+            Shader.SetGlobalVector("_PolBorder", new Vector4(s.politicalBorderDarken, 0f, 0f, 0f));
             Vector4 line = ToLinear(s.politicalLineColor);
             Vector4 selected = ToLinear(s.politicalSelectedColor);
             Shader.SetGlobalVector("_PolLineColor", new Vector4(line.x, line.y, line.z, s.politicalLineAlpha));

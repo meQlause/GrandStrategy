@@ -7,6 +7,7 @@ float4 _PolShade;
 float4 _PolLineColor;
 float4 _PolSoften;
 float4 _PolSelected;
+float4 _PolBorder;
 
 float sampleId(float2 uv)
 {
@@ -97,7 +98,8 @@ float3 CountryBorder(float3 col, float3 pal, float2 signedAndRate, float selecte
     col = lerp(col, pal, band * band * _PolShade.w * _PolMode);
     float halfWidth = lerp(_TerrLines.x, _TerrLines.y, selected) * 0.5;
     float coverage = 1.0 - smoothstep(halfWidth - 0.5, halfWidth + 0.5, distPx);
-    float3 lineColor = lerp(_PolLineColor.rgb, _PolSelected.rgb, selected);
+    float3 baseLine = lerp(_PolLineColor.rgb, pal * _PolBorder.x, _PolMode);
+    float3 lineColor = lerp(baseLine, _PolSelected.rgb, selected);
     return lerp(col, lineColor, coverage * lerp(_PolLineColor.a, _PolSelected.a, selected));
 }
 

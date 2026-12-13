@@ -4,317 +4,317 @@
   {
    "id": "afg",
    "index": 1,
-   "color": "#9d58bb"
+   "color": "#589abb"
   },
   {
    "id": "alb",
    "index": 2,
-   "color": "#7d58bb"
+   "color": "#98e2c9"
   },
   {
    "id": "dza",
    "index": 3,
-   "color": "#589abb"
+   "color": "#98c9e2"
   },
   {
    "id": "and",
    "index": 4,
-   "color": "#bc8776"
+   "color": "#d175ce"
   },
   {
    "id": "ago",
    "index": 5,
-   "color": "#75b2d1"
+   "color": "#bb6f58"
   },
   {
    "id": "atg",
    "index": 6,
-   "color": "#d18b75"
+   "color": "#bb5858"
   },
   {
    "id": "arg",
    "index": 7,
-   "color": "#b675d1"
+   "color": "#9d58bb"
   },
   {
    "id": "arm",
    "index": 8,
-   "color": "#d18b75"
+   "color": "#58bb9a"
   },
   {
    "id": "aus",
    "index": 9,
-   "color": "#bb8658"
+   "color": "#75b2d1"
   },
   {
    "id": "aut",
    "index": 10,
-   "color": "#75b2d1"
+   "color": "#9775d1"
   },
   {
    "id": "aze",
    "index": 11,
-   "color": "#589abb"
+   "color": "#bb58b8"
   },
   {
    "id": "bhs",
    "index": 12,
-   "color": "#bb5858"
+   "color": "#98c9e2"
   },
   {
    "id": "bhr",
    "index": 13,
-   "color": "#d17591"
+   "color": "#58bb9a"
   },
   {
    "id": "bgd",
    "index": 14,
-   "color": "#bbb458"
+   "color": "#7d58bb"
   },
   {
    "id": "brb",
    "index": 15,
-   "color": "#7d58bb"
+   "color": "#75b2d1"
   },
   {
    "id": "blr",
    "index": 16,
-   "color": "#bb8658"
+   "color": "#58bb9a"
   },
   {
    "id": "bel",
    "index": 17,
-   "color": "#75b2d1"
+   "color": "#e298c7"
   },
   {
    "id": "blz",
    "index": 18,
-   "color": "#bb5876"
+   "color": "#589abb"
   },
   {
    "id": "ben",
    "index": 19,
-   "color": "#98c9e2"
+   "color": "#bc8776"
   },
   {
    "id": "btn",
    "index": 20,
-   "color": "#76a5bc"
+   "color": "#d18b75"
   },
   {
    "id": "bol",
    "index": 21,
-   "color": "#bb8658"
+   "color": "#d17575"
   },
   {
    "id": "bih",
    "index": 22,
-   "color": "#bb6f58"
+   "color": "#e2dd98"
   },
   {
    "id": "bwa",
    "index": 23,
-   "color": "#7d58bb"
+   "color": "#e29898"
   },
   {
    "id": "bra",
    "index": 24,
-   "color": "#5fbb58"
+   "color": "#bbb458"
   },
   {
    "id": "brn",
    "index": 25,
-   "color": "#7d58bb"
+   "color": "#bb5876"
   },
   {
    "id": "bgr",
    "index": 26,
-   "color": "#bb5858"
+   "color": "#58bb9a"
   },
   {
    "id": "bfa",
    "index": 27,
-   "color": "#d17575"
+   "color": "#98c9e2"
   },
   {
    "id": "bdi",
    "index": 28,
-   "color": "#9775d1"
+   "color": "#bc8776"
   },
   {
    "id": "khm",
    "index": 29,
-   "color": "#75d1b2"
+   "color": "#d175ce"
   },
   {
    "id": "cmr",
    "index": 30,
-   "color": "#58bb9a"
+   "color": "#bb5876"
   },
   {
    "id": "can",
    "index": 31,
-   "color": "#7bd175"
+   "color": "#d1b675"
   },
   {
    "id": "cpv",
    "index": 32,
-   "color": "#e298df"
+   "color": "#a776bc"
   },
   {
    "id": "caf",
    "index": 33,
-   "color": "#9775d1"
+   "color": "#e2a998"
   },
   {
    "id": "tcd",
    "index": 34,
-   "color": "#bb6f58"
+   "color": "#589abb"
   },
   {
    "id": "chl",
    "index": 35,
-   "color": "#7bd175"
+   "color": "#e2dd98"
   },
   {
    "id": "chn",
    "index": 36,
-   "color": "#5fbb58"
+   "color": "#bb58b8"
   },
   {
    "id": "col",
    "index": 37,
-   "color": "#bb58b8"
+   "color": "#e298df"
   },
   {
    "id": "com",
    "index": 38,
-   "color": "#5fbb58"
+   "color": "#bbb458"
   },
   {
    "id": "cog",
    "index": 39,
-   "color": "#bb9d58"
+   "color": "#75d1b2"
   },
   {
    "id": "cod",
    "index": 40,
-   "color": "#bc768b"
+   "color": "#bc76b9"
   },
   {
    "id": "cri",
    "index": 41,
-   "color": "#9775d1"
+   "color": "#7d58bb"
   },
   {
    "id": "civ",
    "index": 42,
-   "color": "#e2cc98"
+   "color": "#d17591"
   },
   {
    "id": "hrv",
    "index": 43,
-   "color": "#bb58b8"
+   "color": "#75b2d1"
   },
   {
    "id": "cub",
    "index": 44,
-   "color": "#98c9e2"
+   "color": "#bb5858"
   },
   {
    "id": "cyp",
    "index": 45,
-   "color": "#bbb458"
+   "color": "#d1cb75"
   },
   {
    "id": "cze",
    "index": 46,
-   "color": "#9775d1"
+   "color": "#e2cc98"
   },
   {
    "id": "dnk",
    "index": 47,
-   "color": "#9d58bb"
+   "color": "#589abb"
   },
   {
    "id": "dji",
    "index": 48,
-   "color": "#589abb"
+   "color": "#d17575"
   },
   {
    "id": "dma",
    "index": 49,
-   "color": "#5fbb58"
+   "color": "#bbb458"
   },
   {
    "id": "dom",
    "index": 50,
-   "color": "#5fbb58"
+   "color": "#bbb458"
   },
   {
    "id": "ecu",
    "index": 51,
-   "color": "#9dbb58"
+   "color": "#bb9d58"
   },
   {
    "id": "egy",
    "index": 52,
-   "color": "#bb6f58"
+   "color": "#bb5858"
   },
   {
    "id": "slv",
    "index": 53,
-   "color": "#d1cb75"
+   "color": "#75d1b2"
   },
   {
    "id": "gnq",
    "index": 54,
-   "color": "#d17575"
+   "color": "#75b2d1"
   },
   {
    "id": "eri",
    "index": 55,
-   "color": "#e2a998"
+   "color": "#76a5bc"
   },
   {
    "id": "est",
    "index": 56,
-   "color": "#98c9e2"
+   "color": "#9d58bb"
   },
   {
    "id": "eth",
    "index": 57,
-   "color": "#bb58b8"
+   "color": "#9d58bb"
   },
   {
    "id": "fji",
    "index": 58,
-   "color": "#98e2c9"
+   "color": "#bcb776"
   },
   {
    "id": "fin",
    "index": 59,
-   "color": "#5fbb58"
+   "color": "#bb5897"
   },
   {
    "id": "fra",
    "index": 60,
-   "color": "#9d58bb"
+   "color": "#589abb"
   },
   {
    "id": "gab",
    "index": 61,
-   "color": "#7d58bb"
+   "color": "#bb9d58"
   },
   {
    "id": "gmb",
    "index": 62,
-   "color": "#bb6f58"
+   "color": "#75b2d1"
   },
   {
    "id": "geo",
    "index": 63,
-   "color": "#9de298"
+   "color": "#bb6f58"
   },
   {
    "id": "deu",
@@ -324,32 +324,32 @@
   {
    "id": "gha",
    "index": 65,
-   "color": "#589abb"
+   "color": "#bb8658"
   },
   {
    "id": "grc",
    "index": 66,
-   "color": "#589abb"
+   "color": "#d18b75"
   },
   {
    "id": "grd",
    "index": 67,
-   "color": "#bb58b8"
+   "color": "#bbb458"
   },
   {
    "id": "gtm",
    "index": 68,
-   "color": "#75b2d1"
+   "color": "#bb5858"
   },
   {
    "id": "gin",
    "index": 69,
-   "color": "#7bd175"
+   "color": "#9d58bb"
   },
   {
    "id": "gnb",
    "index": 70,
-   "color": "#bb5897"
+   "color": "#98e2c9"
   },
   {
    "id": "guy",
@@ -359,12 +359,12 @@
   {
    "id": "hti",
    "index": 72,
-   "color": "#d175ce"
+   "color": "#9d58bb"
   },
   {
    "id": "hnd",
    "index": 73,
-   "color": "#bb58b8"
+   "color": "#7d58bb"
   },
   {
    "id": "hun",
@@ -374,32 +374,32 @@
   {
    "id": "isl",
    "index": 75,
-   "color": "#5fbb58"
+   "color": "#bbb458"
   },
   {
    "id": "ind",
    "index": 76,
-   "color": "#bb58b8"
+   "color": "#75d1b2"
   },
   {
    "id": "idn",
    "index": 77,
-   "color": "#5fbb58"
+   "color": "#bb58b8"
   },
   {
    "id": "irn",
    "index": 78,
-   "color": "#9dbb58"
+   "color": "#d1b675"
   },
   {
    "id": "irq",
    "index": 79,
-   "color": "#bb5858"
+   "color": "#d17591"
   },
   {
    "id": "irl",
    "index": 80,
-   "color": "#b675d1"
+   "color": "#9d58bb"
   },
   {
    "id": "isr",
@@ -409,47 +409,47 @@
   {
    "id": "ita",
    "index": 82,
-   "color": "#5fbb58"
+   "color": "#bbb458"
   },
   {
    "id": "jam",
    "index": 83,
-   "color": "#bb58b8"
+   "color": "#589abb"
   },
   {
    "id": "jpn",
    "index": 84,
-   "color": "#7bd175"
+   "color": "#d175ce"
   },
   {
    "id": "jor",
    "index": 85,
-   "color": "#d1cb75"
+   "color": "#d1b675"
   },
   {
    "id": "kaz",
    "index": 86,
-   "color": "#e2cc98"
+   "color": "#d1cb75"
   },
   {
    "id": "ken",
    "index": 87,
-   "color": "#e298ae"
+   "color": "#e298c7"
   },
   {
    "id": "kir",
    "index": 88,
-   "color": "#d175af"
+   "color": "#bcb776"
   },
   {
    "id": "prk",
    "index": 89,
-   "color": "#bca776"
+   "color": "#bb9d58"
   },
   {
    "id": "kor",
    "index": 90,
-   "color": "#9d58bb"
+   "color": "#9076bc"
   },
   {
    "id": "kwt",
@@ -459,17 +459,17 @@
   {
    "id": "kgz",
    "index": 92,
-   "color": "#e298df"
+   "color": "#98c9e2"
   },
   {
    "id": "lao",
    "index": 93,
-   "color": "#bb8658"
+   "color": "#75b2d1"
   },
   {
    "id": "lva",
    "index": 94,
-   "color": "#cce298"
+   "color": "#bb5858"
   },
   {
    "id": "lbn",
@@ -479,87 +479,87 @@
   {
    "id": "lso",
    "index": 96,
-   "color": "#d175ce"
+   "color": "#9d58bb"
   },
   {
    "id": "lbr",
    "index": 97,
-   "color": "#7d58bb"
+   "color": "#58bb9a"
   },
   {
    "id": "lby",
    "index": 98,
-   "color": "#d175ce"
+   "color": "#58bb9a"
   },
   {
    "id": "lie",
    "index": 99,
-   "color": "#bbb458"
+   "color": "#75d1b2"
   },
   {
    "id": "ltu",
    "index": 100,
-   "color": "#589abb"
+   "color": "#bbb458"
   },
   {
    "id": "lux",
    "index": 101,
-   "color": "#b6d175"
+   "color": "#e2dd98"
   },
   {
    "id": "mkd",
    "index": 102,
-   "color": "#9dbb58"
+   "color": "#7d58bb"
   },
   {
    "id": "mdg",
    "index": 103,
-   "color": "#76bca5"
+   "color": "#bc76a2"
   },
   {
    "id": "mwi",
    "index": 104,
-   "color": "#76a5bc"
+   "color": "#cc98e2"
   },
   {
    "id": "mys",
    "index": 105,
-   "color": "#e2a998"
+   "color": "#75b2d1"
   },
   {
    "id": "mdv",
    "index": 106,
-   "color": "#7bbc76"
+   "color": "#d175af"
   },
   {
    "id": "mli",
    "index": 107,
-   "color": "#9d58bb"
+   "color": "#d1cb75"
   },
   {
    "id": "mlt",
    "index": 108,
-   "color": "#9d58bb"
+   "color": "#7d58bb"
   },
   {
    "id": "mhl",
    "index": 109,
-   "color": "#7bbc76"
+   "color": "#d175af"
   },
   {
    "id": "mrt",
    "index": 110,
-   "color": "#b6d175"
+   "color": "#bb58b8"
   },
   {
    "id": "mus",
    "index": 111,
-   "color": "#bc76b9"
+   "color": "#bc9776"
   },
   {
    "id": "mex",
    "index": 112,
-   "color": "#5fbb58"
+   "color": "#d1cb75"
   },
   {
    "id": "fsm",
@@ -569,107 +569,107 @@
   {
    "id": "mda",
    "index": 114,
-   "color": "#9dbb58"
+   "color": "#e2dd98"
   },
   {
    "id": "mco",
    "index": 115,
-   "color": "#e298ae"
+   "color": "#bc76a2"
   },
   {
    "id": "mng",
    "index": 116,
-   "color": "#d1a075"
+   "color": "#bb8658"
   },
   {
    "id": "mar",
    "index": 117,
-   "color": "#bb5858"
+   "color": "#e298ae"
   },
   {
    "id": "moz",
    "index": 118,
-   "color": "#7d58bb"
+   "color": "#bb5876"
   },
   {
    "id": "mmr",
    "index": 119,
-   "color": "#98c9e2"
+   "color": "#d17575"
   },
   {
    "id": "nam",
    "index": 120,
-   "color": "#bb5858"
+   "color": "#d175ce"
   },
   {
    "id": "nru",
    "index": 121,
-   "color": "#e298c7"
+   "color": "#76bca5"
   },
   {
    "id": "npl",
    "index": 122,
-   "color": "#e2a998"
+   "color": "#bb9d58"
   },
   {
    "id": "nld",
    "index": 123,
-   "color": "#7bd175"
+   "color": "#7d58bb"
   },
   {
    "id": "nzl",
    "index": 124,
-   "color": "#cc98e2"
+   "color": "#d1a075"
   },
   {
    "id": "nic",
    "index": 125,
-   "color": "#bc7676"
+   "color": "#e29898"
   },
   {
    "id": "ner",
    "index": 126,
-   "color": "#cce298"
+   "color": "#b675d1"
   },
   {
    "id": "nga",
    "index": 127,
-   "color": "#9d58bb"
+   "color": "#bbb458"
   },
   {
    "id": "nor",
    "index": 128,
-   "color": "#d1b675"
+   "color": "#bc8776"
   },
   {
    "id": "omn",
    "index": 129,
-   "color": "#d18b75"
+   "color": "#bb5858"
   },
   {
    "id": "pak",
    "index": 130,
-   "color": "#76a5bc"
+   "color": "#e298ae"
   },
   {
    "id": "plw",
    "index": 131,
-   "color": "#bca776"
+   "color": "#d1a075"
   },
   {
    "id": "pan",
    "index": 132,
-   "color": "#7bd175"
+   "color": "#bbb458"
   },
   {
    "id": "png",
    "index": 133,
-   "color": "#d175ce"
+   "color": "#d1cb75"
   },
   {
    "id": "pry",
    "index": 134,
-   "color": "#98c9e2"
+   "color": "#589abb"
   },
   {
    "id": "per",
@@ -679,67 +679,67 @@
   {
    "id": "phl",
    "index": 136,
-   "color": "#589abb"
+   "color": "#bb6f58"
   },
   {
    "id": "pol",
    "index": 137,
-   "color": "#5fbb58"
+   "color": "#bb58b8"
   },
   {
    "id": "prt",
    "index": 138,
-   "color": "#b675d1"
+   "color": "#9d58bb"
   },
   {
    "id": "qat",
    "index": 139,
-   "color": "#e2cc98"
+   "color": "#e2a998"
   },
   {
    "id": "rou",
    "index": 140,
-   "color": "#7d58bb"
+   "color": "#b398e2"
   },
   {
    "id": "rus",
    "index": 141,
-   "color": "#bc76a2"
+   "color": "#76a5bc"
   },
   {
    "id": "rwa",
    "index": 142,
-   "color": "#9de298"
+   "color": "#e2dd98"
   },
   {
    "id": "kna",
    "index": 143,
-   "color": "#bb5876"
+   "color": "#d1cb75"
   },
   {
    "id": "lca",
    "index": 144,
-   "color": "#e2a998"
+   "color": "#bb58b8"
   },
   {
    "id": "vct",
    "index": 145,
-   "color": "#5fbb58"
+   "color": "#bbb458"
   },
   {
    "id": "wsm",
    "index": 146,
-   "color": "#bc76b9"
+   "color": "#cc98e2"
   },
   {
    "id": "smr",
    "index": 147,
-   "color": "#bcb776"
+   "color": "#a776bc"
   },
   {
    "id": "stp",
    "index": 148,
-   "color": "#5fbb58"
+   "color": "#7d58bb"
   },
   {
    "id": "sau",
@@ -749,27 +749,27 @@
   {
    "id": "sen",
    "index": 150,
-   "color": "#75b2d1"
+   "color": "#bc7676"
   },
   {
    "id": "syc",
    "index": 151,
-   "color": "#bb5897"
+   "color": "#bc768b"
   },
   {
    "id": "sle",
    "index": 152,
-   "color": "#bc8776"
+   "color": "#bb6f58"
   },
   {
    "id": "sgp",
    "index": 153,
-   "color": "#9d58bb"
+   "color": "#bb9d58"
   },
   {
    "id": "svk",
    "index": 154,
-   "color": "#bb5876"
+   "color": "#98e2c9"
   },
   {
    "id": "svn",
@@ -779,47 +779,47 @@
   {
    "id": "slb",
    "index": 156,
-   "color": "#7bd175"
+   "color": "#b675d1"
   },
   {
    "id": "som",
    "index": 157,
-   "color": "#b6d175"
+   "color": "#58bb9a"
   },
   {
    "id": "zaf",
    "index": 158,
-   "color": "#7bd175"
+   "color": "#75d1b2"
   },
   {
    "id": "esp",
    "index": 159,
-   "color": "#7bd175"
+   "color": "#bb9d58"
   },
   {
    "id": "lka",
    "index": 160,
-   "color": "#5fbb58"
+   "color": "#bb58b8"
   },
   {
    "id": "sdn",
    "index": 161,
-   "color": "#7bd175"
+   "color": "#d1cb75"
   },
   {
    "id": "sur",
    "index": 162,
-   "color": "#bc8776"
+   "color": "#bc7676"
   },
   {
    "id": "swz",
    "index": 163,
-   "color": "#bb6f58"
+   "color": "#e2ba98"
   },
   {
    "id": "swe",
    "index": 164,
-   "color": "#98c9e2"
+   "color": "#e2dd98"
   },
   {
    "id": "syr",
@@ -829,32 +829,32 @@
   {
    "id": "tjk",
    "index": 166,
-   "color": "#d18b75"
+   "color": "#bb8658"
   },
   {
    "id": "tha",
    "index": 167,
-   "color": "#bb58b8"
+   "color": "#bbb458"
   },
   {
    "id": "tgo",
    "index": 168,
-   "color": "#5fbb58"
+   "color": "#bb5897"
   },
   {
    "id": "ton",
    "index": 169,
-   "color": "#a776bc"
+   "color": "#e298df"
   },
   {
    "id": "tto",
    "index": 170,
-   "color": "#9dbb58"
+   "color": "#bb5897"
   },
   {
    "id": "tun",
    "index": 171,
-   "color": "#d1cb75"
+   "color": "#bb58b8"
   },
   {
    "id": "tur",
@@ -864,37 +864,37 @@
   {
    "id": "tkm",
    "index": 173,
-   "color": "#bb5858"
+   "color": "#bb5876"
   },
   {
    "id": "tuv",
    "index": 174,
-   "color": "#a7bc76"
+   "color": "#e2ba98"
   },
   {
    "id": "uga",
    "index": 175,
-   "color": "#75b2d1"
+   "color": "#bb6f58"
   },
   {
    "id": "ukr",
    "index": 176,
-   "color": "#98c9e2"
+   "color": "#bb5858"
   },
   {
    "id": "are",
    "index": 177,
-   "color": "#9de298"
+   "color": "#98e2c9"
   },
   {
    "id": "gbr",
    "index": 178,
-   "color": "#bbb458"
+   "color": "#d1cb75"
   },
   {
    "id": "tza",
    "index": 179,
-   "color": "#bb9d58"
+   "color": "#98c9e2"
   },
   {
    "id": "usa",
@@ -904,62 +904,62 @@
   {
    "id": "ury",
    "index": 181,
-   "color": "#e2ba98"
+   "color": "#76a5bc"
   },
   {
    "id": "uzb",
    "index": 182,
-   "color": "#589abb"
+   "color": "#9775d1"
   },
   {
    "id": "vut",
    "index": 183,
-   "color": "#9076bc"
+   "color": "#bca776"
   },
   {
    "id": "ven",
    "index": 184,
-   "color": "#76a5bc"
+   "color": "#75b2d1"
   },
   {
    "id": "vnm",
    "index": 185,
-   "color": "#b398e2"
+   "color": "#bb8658"
   },
   {
    "id": "yem",
    "index": 186,
-   "color": "#5fbb58"
+   "color": "#d1cb75"
   },
   {
    "id": "yug",
    "index": 187,
-   "color": "#98c9e2"
+   "color": "#bb5858"
   },
   {
    "id": "zmb",
    "index": 188,
-   "color": "#5fbb58"
+   "color": "#bbb458"
   },
   {
    "id": "zwe",
    "index": 189,
-   "color": "#d18b75"
+   "color": "#9775d1"
   },
   {
    "id": "che",
    "index": 190,
-   "color": "#75d1b2"
+   "color": "#e298c7"
   },
   {
    "id": "vat",
    "index": 191,
-   "color": "#e2dd98"
+   "color": "#bc768b"
   },
   {
    "id": "twn",
    "index": 192,
-   "color": "#9d58bb"
+   "color": "#75d1b2"
   }
  ]
 }

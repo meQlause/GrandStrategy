@@ -6,6 +6,7 @@ namespace GS.Unity.Map
     public enum MapOverlayMode
     {
         Politik,
+        Medan,
         Stabilitas,
         Ekonomi,
         Hubungan,
@@ -26,8 +27,7 @@ namespace GS.Unity.Map
         private Texture2D _coastSdfTex;
         private Texture2D _waterNormalTex;
         private Texture2D _foamNoiseTex;
-        private Texture2D _paletteTex;
-        private Color32[] _palettePixels;
+        private MapPalette _palette;
         private CountryColors _countryColors;
         private TerrainSurface _surface;
 
@@ -39,9 +39,9 @@ namespace GS.Unity.Map
         public Texture2D IdTexture => _idTex;
         public Texture2D WaterNormalTexture => _waterNormalTex;
         public Texture2D FoamNoiseTexture => _foamNoiseTex;
-        public Texture2D PaletteTexture => _paletteTex;
+        public Texture2D PaletteTexture => _palette.Texture;
+        public MapModeCatalog Modes { get; private set; }
         public float SelectedIndex { get; private set; }
-        public float OverlayTintStrength => Mode == MapOverlayMode.Politik ? 0.0f : 0.48f;
 
         public void Initialize()
         {
@@ -62,16 +62,10 @@ namespace GS.Unity.Map
             _countryColors = new CountryColors(colorAsset != null ? colorAsset.text : "{}");
             Land = new LandMask(coast, _idTex);
 
-            _paletteTex = new Texture2D(256, 1, TextureFormat.RGBA32, false, true)
-            {
-                filterMode = FilterMode.Point,
-                wrapMode = TextureWrapMode.Clamp,
-            };
-            _palettePixels = new Color32[256];
+            Modes = MapModeCatalog.Load();
+            _palette = new MapPalette();
             ApplyPoliticalPalette();
-
-            Shader.SetGlobalFloat("_TintStrength", 0.0f);
-            Shader.SetGlobalFloat("_PolMode", 1f);
+            ApplyModeGlobals(Mode);
         }
 
         public void BindTerrainGlobals()
@@ -79,7 +73,7 @@ namespace GS.Unity.Map
             Shader.SetGlobalTexture("_AtlasMacroTex", _macroTex);
             Shader.SetGlobalTexture("_IdTex", _idTex);
             Shader.SetGlobalVector("_IdTexelSize", new Vector4(1f / _idTex.width, 1f / _idTex.height, 0f, 0f));
-            Shader.SetGlobalTexture("_PaletteTex", _paletteTex);
+            Shader.SetGlobalTexture("_PaletteTex", _palette.Texture);
             Shader.SetGlobalTexture("_SeaDepthTex", _depthTex);
             Shader.SetGlobalTexture("_CoastSdfTex", _coastSdfTex);
             Shader.SetGlobalTexture("_ClimateTex", _climateTex);
@@ -103,32 +97,19 @@ namespace GS.Unity.Map
         public void UpdatePalette(MapOverlayMode mode, Func<string, Color> colorOf)
         {
             Mode = mode;
-            Shader.SetGlobalFloat("_TintStrength", OverlayTintStrength);
-            Shader.SetGlobalFloat("_PolMode", mode == MapOverlayMode.Politik ? 1f : 0f);
-
-            if (Table == null || _paletteTex == null)
+            ApplyModeGlobals(mode);
+            if (Table == null || _palette == null)
             {
                 return;
             }
 
-            if (mode == MapOverlayMode.Politik || colorOf == null)
+            if (Modes.Of(mode).hasLegend && colorOf != null)
             {
-                ApplyPoliticalPalette();
+                _palette.Fill(Table, colorOf, false);
                 return;
             }
 
-            _palettePixels[0] = new Color32(0, 0, 0, 0);
-            for (int i = 0; i < Table.All.Count; i++)
-            {
-                WorldCountryEntry entry = Table.All[i];
-                if (entry.index > 0 && entry.index < 256)
-                {
-                    _palettePixels[entry.index] = colorOf(entry.id);
-                }
-            }
-
-            _paletteTex.SetPixels32(_palettePixels);
-            _paletteTex.Apply(false);
+            ApplyPoliticalPalette();
         }
 
         public bool PickCountry(Ray ray, out WorldCountryEntry entry)
@@ -176,22 +157,16 @@ namespace GS.Unity.Map
             return new Vector3(wx, SurfaceHeight(wx, wz), wz);
         }
 
+        private void ApplyModeGlobals(MapOverlayMode mode)
+        {
+            MapModeDef def = Modes.Of(mode);
+            Shader.SetGlobalFloat("_TintStrength", def.tintStrength);
+            Shader.SetGlobalFloat("_PolMode", def.countryFill ? 1f : 0f);
+        }
+
         private void ApplyPoliticalPalette()
         {
-            _palettePixels[0] = new Color32(0, 0, 0, 0);
-            for (int i = 0; i < Table.All.Count; i++)
-            {
-                WorldCountryEntry entry = Table.All[i];
-                if (entry.index > 0 && entry.index < 256)
-                {
-                    Color linear = _countryColors.Of(entry.id).linear;
-                    linear.a = 1f;
-                    _palettePixels[entry.index] = linear;
-                }
-            }
-
-            _paletteTex.SetPixels32(_palettePixels);
-            _paletteTex.Apply(false);
+            _palette.Fill(Table, id => _countryColors.Of(id), true);
         }
     }
 }
