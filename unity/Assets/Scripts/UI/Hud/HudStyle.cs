@@ -55,7 +55,7 @@ namespace GS.Unity.UI
     {
         public string[] compactSuffixes;
         public double compactStep;
-        public int trendWeeks;
+        public int trendMonths;
         public int chainDepth;
         public double zeroEpsilon;
     }
@@ -83,7 +83,7 @@ namespace GS.Unity.UI
     public sealed class HudTexts
     {
         public string why;
-        public string perWeeks;
+        public string perMonths;
         public string parts;
         public string chain;
         public string because;

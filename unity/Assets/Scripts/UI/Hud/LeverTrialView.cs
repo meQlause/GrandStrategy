@@ -95,7 +95,7 @@ namespace GS.Unity.UI
             var text = new StringBuilder();
             if (projection != null)
             {
-                text.AppendLine(string.Format(style.texts.projection, projection.HorizonYears));
+                text.AppendLine(string.Format(style.texts.projection, projection.HorizonMonths));
                 foreach (HudIndicatorDef item in style.projection)
                 {
                     text.AppendLine(Line(item, projection));

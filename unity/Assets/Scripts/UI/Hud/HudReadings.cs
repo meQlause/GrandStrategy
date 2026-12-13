@@ -23,7 +23,7 @@ namespace GS.Unity.UI
         public HudTrend Trend(HudIndicatorDef def)
         {
             IReadOnlyList<double> series = IsReady ? _session.Sim.Player.Hud.Series(def.id) : new double[0];
-            return HudTrend.From(series, HudStyle.Current.format.trendWeeks);
+            return HudTrend.From(series, HudStyle.Current.format.trendMonths);
         }
 
         public IReadOnlyList<CauseRow> Rows(HudIndicatorDef def)

@@ -74,7 +74,7 @@ namespace GS.Unity.UI
                 + " "
                 + HudNumbers.Delta(def.format, trend.Delta)
                 + " "
-                + string.Format(style.texts.perWeeks, style.format.trendWeeks);
+                + string.Format(style.texts.perMonths, style.format.trendMonths);
             _delta.color = tone;
             _spark.SetValues(trend.Samples.ToArray(), style.sizes.sparkLine, tone);
             _root.SetActive(true);

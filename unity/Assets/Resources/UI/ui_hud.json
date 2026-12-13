@@ -42,7 +42,7 @@
   "format": {
     "compactSuffixes": ["", " rb", " jt", " M", " T"],
     "compactStep": 1000,
-    "trendWeeks": 12,
+    "trendMonths": 12,
     "chainDepth": 3,
     "zeroEpsilon": 0.00001
   },
@@ -68,18 +68,18 @@
   "leverTitle": "Coba tuas",
   "texts": {
     "why": "Kenapa {0} {1}?",
-    "perWeeks": "/ {0} mgg",
+    "perMonths": "/ {0} bln",
     "parts": "Penyusun angka  (ketuk baris untuk menelusuri)",
     "chain": "Rantai sebab",
     "because": "karena",
     "noParts": "Simulasi belum menyediakan rincian penyusun untuk angka ini.",
-    "projection": "Proyeksi rata-rata {0} tahun (simulasi bayangan, game asli tidak berubah)",
+    "projection": "Proyeksi {0} bulan (simulasi bayangan, game asli tidak berubah)",
     "current": "sekarang: {0}",
     "apply": "Terapkan",
     "applyHint": "Terapkan memakai Modal Politik dan berlaku setelah jeda kebijakan.",
     "lainnya": "Lainnya",
     "close": "Tutup",
     "week": "mgg {0}",
-    "summary": "{0}: {1}   {2} / {3} mgg"
+    "summary": "{0}: {1}   {2} / {3} bln"
   }
 }

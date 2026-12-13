@@ -67,10 +67,10 @@ namespace GS.Unity.UI
         public string Summary(HudReadings readings)
         {
             HudTrend trend = readings.Trend(_def);
-            string weeks = HudStyle.Current.format.trendWeeks.ToString();
+            string months = HudStyle.Current.format.trendMonths.ToString();
             string value = HudNumbers.Value(_def.format, readings.Value(_def));
             string delta = HudNumbers.Arrow(trend.Delta) + " " + HudNumbers.Delta(_def.format, trend.Delta);
-            return string.Format(HudStyle.Current.texts.summary, _def.label, value, delta, weeks);
+            return string.Format(HudStyle.Current.texts.summary, _def.label, value, delta, months);
         }
     }
 }
