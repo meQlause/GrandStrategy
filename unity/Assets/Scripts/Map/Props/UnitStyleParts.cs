@@ -59,4 +59,13 @@ namespace GS.Unity.Map
         public float length;
         public float yawOffset;
     }
+
+    [Serializable]
+    public sealed class UnitImportConfig
+    {
+        public int[] maxTextureSize = Array.Empty<int>();
+        public int astcBlock;
+        public int anisoLevel;
+        public int meshCompression;
+    }
 }

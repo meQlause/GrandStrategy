@@ -71,7 +71,7 @@ namespace GS.Unity.Map
             Vector3 heading = (isForward ? span : -span) / length;
             Vector3 right = new Vector3(heading.z, 0f, -heading.x);
             Vector3 position = mover.From + span * along + right * mover.Lateral;
-            position.y = Height(mover, along);
+            position.y = mover.Base + Height(mover, along);
             if (!_batch.IsSeen(position))
             {
                 return;

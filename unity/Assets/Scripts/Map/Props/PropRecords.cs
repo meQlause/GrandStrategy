@@ -12,6 +12,7 @@ namespace GS.Unity.Map
         public float Scale;
         public float Lateral;
         public float Altitude;
+        public float Base;
         public bool IsFree;
         public UnitLook Look;
     }

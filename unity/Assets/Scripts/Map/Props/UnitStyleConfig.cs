@@ -9,6 +9,7 @@ namespace GS.Unity.Map
         private const string ResourcePath = "Map/unit_style";
 
         public UnitLodConfig lod = new UnitLodConfig();
+        public UnitImportConfig import = new UnitImportConfig();
         public UnitEraConfig[] eras = Array.Empty<UnitEraConfig>();
         public UnitRimConfig rim = new UnitRimConfig();
         public UnitShadowConfig shadow = new UnitShadowConfig();

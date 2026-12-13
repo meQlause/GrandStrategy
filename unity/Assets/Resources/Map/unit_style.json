@@ -174,6 +174,166 @@
       "id": "mbt_gen3",
       "length": 0.08,
       "yawOffset": 180.0
+    },
+    {
+      "id": "ifv",
+      "length": 0.075,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "apc_wheeled",
+      "length": 0.07,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "spg",
+      "length": 0.095,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "mlrs",
+      "length": 0.085,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "sam_mobile",
+      "length": 0.09,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "truck_logistics",
+      "length": 0.08,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "recon_light",
+      "length": 0.05,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "infantry_squad",
+      "length": 0.04,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "fighter",
+      "length": 0.12,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "strike",
+      "length": 0.14,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "transport_air",
+      "length": 0.2,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "awacs",
+      "length": 0.2,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "heli_attack",
+      "length": 0.1,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "heli_transport",
+      "length": 0.11,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "uav_male",
+      "length": 0.1,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "frigate",
+      "length": 0.22,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "destroyer",
+      "length": 0.25,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "carrier",
+      "length": 0.4,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "submarine",
+      "length": 0.2,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "corvette_patrol",
+      "length": 0.16,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "amphibious_ship",
+      "length": 0.3,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "landing_craft",
+      "length": 0.08,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "army_base",
+      "length": 0.12,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "air_base",
+      "length": 0.28,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "naval_base",
+      "length": 0.2,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "missile_silo",
+      "length": 0.04,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "sam_site",
+      "length": 0.02,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "radar_station",
+      "length": 0.02,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "supply_depot",
+      "length": 0.1,
+      "yawOffset": 180.0
+    },
+    {
+      "id": "field_fort",
+      "length": 0.06,
+      "yawOffset": 180.0
     }
-  ]
+  ],
+  "import": {
+    "maxTextureSize": [
+      512,
+      256,
+      128
+    ],
+    "astcBlock": 6,
+    "anisoLevel": 4,
+    "meshCompression": 2
+  }
 }

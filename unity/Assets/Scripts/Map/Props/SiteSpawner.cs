@@ -4,6 +4,8 @@ namespace GS.Unity.Map
 {
     internal sealed class SiteSpawner
     {
+        private const float StationaryReach = 0.0001f;
+
         private readonly PlanContext _context;
         private readonly SiteExtras _extras;
         private readonly TurbineSpawner _turbines;
@@ -45,7 +47,8 @@ namespace GS.Unity.Map
 
         private bool SpawnModel(MapSite site, SitePlacement place, SpawnInfo info, float scale)
         {
-            PropMesh mesh = ResolveMesh(site, info);
+            UnitLook look = site.unit != "" ? _context.Units.Look(site.unit, info.Snap, info.CountryId) : null;
+            PropMesh mesh = look != null ? look.Model.Lod(0) : ResolveMesh(site, info);
             if (mesh == null)
             {
                 return false;
@@ -55,8 +58,7 @@ namespace GS.Unity.Map
             SitePlacement placed = site.padRelief > 0f && !isSea ? WithPad(site, place, scale) : place;
             float lift = isSea ? _context.Config.anim.waterLift : placed.PadHeight;
             Vector3 spot = new Vector3(place.Position.x, lift, place.Position.z);
-            Matrix4x4 world = Matrix4x4.TRS(spot, Quaternion.Euler(0f, place.Yaw, 0f), Vector3.one * scale);
-            _context.Statics.Add(mesh, SiteMaterial(isSea, placed.HasPad), world);
+            AddBody(look, mesh, SiteMaterial(isSea, placed.HasPad), new SpawnSpot(spot, place.Yaw, scale));
             if (site.decal > 0f)
             {
                 Matrix4x4 patch = Footprint(mesh, spot, place.Yaw, scale * site.decal);
@@ -66,6 +68,37 @@ namespace GS.Unity.Map
             _extras.Attach(site, mesh, placed, scale);
             _extras.Register(site, placed, info, scale);
             return true;
+        }
+
+        private void AddBody(UnitLook look, PropMesh mesh, Material material, SpawnSpot spot)
+        {
+            if (look != null)
+            {
+                _context.Registry.Movers.Add(Stationary(look, spot));
+                return;
+            }
+
+            Matrix4x4 world = Matrix4x4.TRS(
+                spot.Position,
+                Quaternion.Euler(0f, spot.Yaw, 0f),
+                Vector3.one * spot.Scale
+            );
+            _context.Statics.Add(mesh, material, world);
+        }
+
+        private static PropMover Stationary(UnitLook look, SpawnSpot spot)
+        {
+            float radians = spot.Yaw * Mathf.Deg2Rad;
+            Vector3 heading = new Vector3(Mathf.Cos(radians), 0f, -Mathf.Sin(radians));
+            return new PropMover
+            {
+                From = new Vector3(spot.Position.x, 0f, spot.Position.z),
+                End = new Vector3(spot.Position.x, 0f, spot.Position.z) + heading * StationaryReach,
+                Scale = spot.Scale,
+                Base = spot.Position.y,
+                Look = look,
+                Mesh = look.Model.Lod(0),
+            };
         }
 
         private SitePlacement WithPad(MapSite site, SitePlacement place, float scale)

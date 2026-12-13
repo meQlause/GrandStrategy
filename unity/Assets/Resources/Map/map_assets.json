@@ -1215,6 +1215,7 @@
       "id": "army_base",
       "kind": "land",
       "model": "mil_army_base",
+      "unit": "army_base",
       "requires": [
         {
           "source": "stock",
@@ -1254,6 +1255,7 @@
         },
         {
           "model": "mil_artillery",
+          "unit": "spg",
           "speed": 0.12,
           "perLength": 0.0,
           "scale": 1.0,
@@ -1269,6 +1271,7 @@
         },
         {
           "model": "mil_infantry",
+          "unit": "infantry_squad",
           "speed": 0.08,
           "perLength": 0.0,
           "scale": 1.0,
@@ -1289,6 +1292,7 @@
       "id": "air_base",
       "kind": "land",
       "model": "mil_air_base",
+      "unit": "air_base",
       "requires": [
         {
           "source": "stock",
@@ -1312,6 +1316,7 @@
       "units": [
         {
           "model": "mil_drone_swarm",
+          "unit": "uav_male",
           "speed": 0.3,
           "perLength": 0.0,
           "scale": 1.0,
@@ -1333,6 +1338,7 @@
       "id": "naval_base",
       "kind": "coast",
       "model": "mil_naval_base",
+      "unit": "naval_base",
       "requires": [
         {
           "source": "stock",
@@ -1358,6 +1364,7 @@
       "id": "silo",
       "kind": "land",
       "model": "mil_silo",
+      "unit": "missile_silo",
       "requires": [
         {
           "source": "stock",
@@ -1385,6 +1392,7 @@
       "id": "sam",
       "kind": "land",
       "model": "mil_sam",
+      "unit": "sam_site",
       "requires": [
         {
           "source": "stock",
@@ -1410,6 +1418,7 @@
       "id": "radar",
       "kind": "land",
       "model": "mil_radar",
+      "unit": "radar_station",
       "requires": [
         {
           "source": "stock",

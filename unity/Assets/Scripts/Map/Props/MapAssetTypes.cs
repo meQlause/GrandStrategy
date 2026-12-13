@@ -66,6 +66,7 @@ namespace GS.Unity.Map
         public string id = string.Empty;
         public string kind = string.Empty;
         public string model = string.Empty;
+        public string unit = string.Empty;
         public string rotor = string.Empty;
         public string plume = string.Empty;
         public string role = string.Empty;
