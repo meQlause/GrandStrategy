@@ -68,9 +68,9 @@
   "heightSeaDeepY": -0.22,
   "seaDepthRangeM": 6000.0,
   "seaShallow": {
-    "r": 0.361,
-    "g": 0.796,
-    "b": 0.91,
+    "r": 0.309,
+    "g": 0.805,
+    "b": 0.838,
     "a": 1.0
   },
   "seaMid": {
@@ -80,14 +80,14 @@
     "a": 1.0
   },
   "seaDeep": {
-    "r": 0.102,
-    "g": 0.4,
-    "b": 0.722,
+    "r": 0.082,
+    "g": 0.348,
+    "b": 0.658,
     "a": 1.0
   },
   "seaMidAt": 0.1,
   "seaDeepAt": 0.5,
-  "foamNoiseScale": 2.2,
+  "foamNoiseScale": 0.85,
   "seaFrameExtent": 400.0,
   "seaFrameFade": 1.0,
   "materials": [
@@ -345,8 +345,8 @@
   "beachWetStrength": 0.35,
   "sea": {
     "highQualityLevel": 3,
-    "shelfUnits": 0.04,
-    "shelfOpacity": 0.55,
+    "shelfUnits": 0.059,
+    "shelfOpacity": 0.74,
     "sandColor": {
       "r": 0.86,
       "g": 0.8,
@@ -354,13 +354,13 @@
       "a": 0.2
     },
     "sandNoiseScale": 9.0,
-    "waveScale": 0.2,
-    "waveSpeed": 1.0,
-    "waveStrength": 0.45,
-    "swellScale": 0.035,
-    "swellStrength": 0.35,
-    "glintPower": 260.0,
-    "glintStrength": 0.8,
+    "waveScale": 0.32,
+    "waveSpeed": 0.74,
+    "waveStrength": 1.32,
+    "swellScale": 0.077,
+    "swellStrength": 0.52,
+    "glintPower": 148.0,
+    "glintStrength": 0.15,
     "skyColor": {
       "r": 0.62,
       "g": 0.8,
@@ -368,10 +368,10 @@
       "a": 1.0
     },
     "fresnelStrength": 0.16,
-    "foamWidthUnits": 0.014,
-    "foamWobbleUnits": 0.008,
-    "foamSpeed": 0.55,
-    "foamStrength": 1.0,
+    "foamWidthUnits": 0.022,
+    "foamWobbleUnits": 0.016,
+    "foamSpeed": 1.28,
+    "foamStrength": 0.84,
     "foamColor": {
       "r": 0.949,
       "g": 0.984,
