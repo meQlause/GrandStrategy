@@ -2,6 +2,7 @@ import math
 
 import bpy
 from uk_anim_scene import CONFIG, MOTION, PREVIEW, Actor, arc, box, ease, solid
+from uk_anim_trails import wake
 
 
 def road():
@@ -74,32 +75,8 @@ def rail():
     return update
 
 
-def foam(ship):
-    length = ship.stats["size_m"][0]
-    white = solid("foam", (0.66, 0.84, 0.89))
-    bubbles = []
-    for side in (-1, 1):
-        for index in range(38):
-            bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1)
-            obj = bpy.context.object
-            obj.data.materials.append(white)
-            obj.parent = ship.body
-            bubbles.append((obj, side, index / 38))
-
-    def update(seconds):
-        for obj, side, offset in bubbles:
-            phase = (offset + seconds * ship.spec["speed_m_s"] / length) % 1
-            ripple = math.sin(phase * 86 + side * seconds * 4) * 0.006
-            obj.location = (side * length * (0.036 + phase * 0.17 + ripple), -length * (0.45 + phase), 0.15)
-            width = (1 - phase) * length * (0.017 + ripple)
-            obj.scale = (width, width * 1.85, 0.12)
-
-    return update
-
-
 def sea():
     ships = [Actor("ship_container"), Actor("ship_fishing")]
-    wakes = [foam(ship) for ship in ships]
 
     def update(seconds):
         for index, ship in enumerate(ships):
@@ -113,7 +90,7 @@ def sea():
             pos = east * math.cos(heading) - north * math.sin(heading)
             lat = east * math.sin(heading) + north * math.cos(heading)
             ship.place((pos + index * 53, lat + 24 - index * 114, 0), angle + heading, tilt)
-            wakes[index](seconds)
+            wake(ship, index, seconds)
 
     return update
 

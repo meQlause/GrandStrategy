@@ -98,7 +98,7 @@ def stage(category):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     uk_studio.stage(PREVIEW["resolution"], PREVIEW["samples"])
     span = PREVIEW["span_m"][category]
-    uk_studio.camera((-90, 55, span * 3), target=Vector((0, 0, 0)))
+    uk_studio.camera((-90, PREVIEW["view_deg"], span * 3), target=Vector((0, 0, 0)))
     scene = bpy.context.scene
     scene.cycles.max_bounces = 2
     scene.camera.data.type = "ORTHO"

@@ -323,12 +323,20 @@
     "contrail_altitude_m": 8000,
     "headway_s": 1.8,
     "smoke_s": 5,
+    "smoke_release_s": 0.86,
+    "smoke_rise_m_s": 1.9,
+    "wake_lengths": 1.24,
+    "wake_spread": 0.16,
+    "contrail_s": 1.55,
     "flash_s": 0.12,
     "recoil_s": 0.45,
     "formation_shift_m": 0.17
   },
   "preview": {
     "fps": 24,
+    "view_deg": 55,
+    "cruise_altitude_m": 10500,
+    "air_scroll_m_s": 24,
     "seconds": 6,
     "samples": 2,
     "resolution": [

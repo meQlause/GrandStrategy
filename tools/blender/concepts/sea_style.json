@@ -1,0 +1,32 @@
+{
+  "status": "USULAN",
+  "seed": 156,
+  "size": 512,
+  "wind_degrees": 83,
+  "bands": [
+    {"frequency": 5, "spread": 0.52, "slope": 0.042},
+    {"frequency": 15, "spread": 0.34, "slope": 0.076},
+    {"frequency": 38, "spread": 0.25, "slope": 0.053},
+    {"frequency": 76, "spread": 0.41, "slope": 0.024}
+  ],
+  "variants": {
+    "teduh": {"slope": 0.72, "sun": 0.052, "gloss": 150},
+    "pagi": {"slope": 1.0, "sun": 0.115, "gloss": 225},
+    "terik": {"slope": 1.16, "sun": 0.26, "gloss": 290}
+  },
+  "preview": {
+    "sun": [0.42, 0.82, -0.38],
+    "view": [-0.21, 0.87, 0.11],
+    "field": 1.12,
+    "strength": 1.45,
+    "swell": 0.28,
+    "sky_ripple": 0.12,
+    "tile_px": 315,
+    "fps": 24,
+    "duration": 6,
+    "movie": "pagi",
+    "seconds": [0, 1.5, 3],
+    "source": "sea_current.png",
+    "sha256": "b80dc1e9275a11875db79a7ed299bbb383d9c0e8820bc62f41d94298875c5bf7"
+  }
+}

@@ -2,29 +2,8 @@ import math
 
 import bpy
 from mathutils import Vector
-from uk_anim_scene import CONFIG, MOTION, PREVIEW, RANDOM, Actor, box, ease, solid
-
-
-def cloud(origin, duration, colour):
-    puffs = []
-    for index in range(13):
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2)
-        puff = bpy.context.object
-        puff.data.materials.append(colour)
-        puff.visible_shadow = False
-        puffs.append((puff, RANDOM.uniform(-1, 1), index * 0.044))
-
-    def update(seconds):
-        for puff, jitter, delay in puffs:
-            age = (seconds - delay) / duration
-            puff.hide_render = not 0 < age < 1
-            distance = age * duration * CONFIG["wind_m_s"]
-            heading = math.radians(CONFIG["wind_heading_deg"]) + jitter * 0.34
-            puff.location = origin + Vector((distance * math.cos(heading), distance * math.sin(heading), age * 7))
-            scale = max(0.001, math.sin(math.pi * age)) * (1 + jitter * 0.35)
-            puff.scale = (scale,) * 3
-
-    return update
+from uk_anim_scene import MOTION, PREVIEW, Actor, box, ease, solid
+from uk_anim_trails import contrail, plume
 
 
 def group_motion(squad, seconds):
@@ -40,7 +19,7 @@ def land():
     vehicles = [Actor("ifv"), Actor("ifv"), Actor("spg"), Actor("mlrs"), Actor("sam_mobile")]
     squad = Actor("infantry_squad")
     tracks = [Vector(), Vector()]
-    dust = [cloud(track, 2, solid("dust", (0.5, 0.37, 0.18))) for track in tracks]
+    dust = [plume(track, 2, True) for track in tracks]
     effects = [burst(unit, index) for index, unit in enumerate(vehicles[2:])]
     for index in range(3):
         Actor("forest_temperate_v0").place((index * 38 - 49, 44, 0), index + 1)
@@ -70,7 +49,7 @@ def burst(unit, index):
     flash = bpy.context.object
     flash.data.materials.append(solid("flare", (1, 0.56, 0.07)))
     origin = Vector()
-    smoke = cloud(origin, MOTION["smoke_s"], solid("smoke", (0.37, 0.36, 0.33)))
+    smoke = plume(origin, MOTION["smoke_s"])
 
     def update(seconds):
         elapsed = seconds - (1.6 + index * 1.06)
@@ -109,6 +88,7 @@ def helicopter(unit, seconds):
 
 def air():
     runway()
+    history = []
     plane = Actor("plane_narrow")
     heli = Actor("heli_transport")
     for index in range(4):
@@ -117,11 +97,12 @@ def air():
     def update(seconds):
         helicopter(heli, seconds)
         progress = seconds / PREVIEW["seconds"]
-        flight = ease((progress - 0.24) / 0.28) - ease((progress - 0.64) / 0.26)
+        flight = ease((progress - 0.18) / 0.24) - ease((progress - 0.68) / 0.24)
         bank = math.sin(math.tau * progress) * math.radians(plane.spec["bank_deg"]) * flight
         pitch = 0.19 * math.sin(math.tau * (progress - 0.07)) * flight + 0.07 * flight
         east = -54 + 108 * (0.4 * progress + 0.6 * ease(progress))
         plane.place((east, -12 + 7 * flight, 0.06 + 24 * flight), 0.1 * bank, (pitch, bank))
+        contrail(history, plane, progress, flight)
         plane.gear(ease((flight - 0.22) / 0.65))
 
     return update
