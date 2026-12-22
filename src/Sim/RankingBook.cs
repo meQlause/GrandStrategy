@@ -20,6 +20,11 @@ namespace GS.Sim
         public IReadOnlyDictionary<string, PowerRanking> Latest { get; private set; } =
             new Dictionary<string, PowerRanking>();
 
+        public static bool IsTopic(string topic) =>
+            string.Equals(topic, RankingCause.Topic, StringComparison.OrdinalIgnoreCase);
+
+        public CauseReport Explain(string id) => RankingCause.Build(_rules, Latest, id);
+
         public IReadOnlyList<DominanceEra> Eras() => _tracker?.Eras() ?? Array.Empty<DominanceEra>();
 
         public IReadOnlyList<LegacyScore> Legacy() => _tracker?.Legacy() ?? Array.Empty<LegacyScore>();

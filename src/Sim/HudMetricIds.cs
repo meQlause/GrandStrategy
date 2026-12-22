@@ -9,5 +9,7 @@ namespace GS.Sim
         public const string Trust = "kepercayaan";
         public const string Capital = "modal_politik";
         public const string DebtLoad = "beban_utang";
+        public const string Direction = "arah_negara";
+        public const string Rank = "peringkat";
     }
 }

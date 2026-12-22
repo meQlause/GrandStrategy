@@ -16,7 +16,6 @@ namespace GS.Economy
 
         public static (double Output, double Due) Sum(Country country, Recipes recipes, FinanceState state, Rules rules)
         {
-            MoneyBook money = state.Prices.Producer;
             Amounts rates = state.Policy.Taxes.Corporate;
             ClimateRules climate = rules.Climate;
             double carbonRate = CarbonRate(state, climate);
@@ -31,8 +30,7 @@ namespace GS.Economy
                     continue;
                 }
 
-                double added =
-                    Added(recipe, run.Rate, money) * QualityFactor(id, state.CivilQuality, rules.CivilQuality);
+                double added = Booked(recipe, run, state, rules);
                 output += added;
                 if (rates.TryGetValue(id, out double rate))
                 {
@@ -46,6 +44,14 @@ namespace GS.Economy
             }
 
             return (output, due);
+        }
+
+        private static double Booked(Recipe recipe, RecipeRun run, FinanceState state, Rules rules)
+        {
+            MoneyBook money = state.Prices.Producer;
+            double quality = QualityFactor(recipe.RecipeId, state.CivilQuality, rules.CivilQuality);
+            OutputBreakdown.Record(state.Month, run, Added(recipe, 1.0, money), quality);
+            return Added(recipe, run.Rate, money) * quality;
         }
 
         private static double QualityFactor(string recipeId, double quality, CivilQualityRules rules)

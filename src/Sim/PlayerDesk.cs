@@ -16,12 +16,12 @@ namespace GS.Sim
         private readonly Func<long> _week;
         private readonly List<PlayerCommand> _commands = new List<PlayerCommand>();
 
-        internal PlayerDesk(ModelSet models, ActorStep actors, Func<long> week)
+        internal PlayerDesk(ModelSet models, ActorStep actors, Func<long> week, RankingBook rankings)
         {
             _models = models;
             _actors = actors;
             _week = week;
-            Hud = new HudDesk(models, actors, this);
+            Hud = new HudDesk(models, actors, this, rankings);
         }
 
         public string? PlayerCountryId { get; private set; }
@@ -175,7 +175,7 @@ namespace GS.Sim
                 return false;
             }
 
-            if (!government!.TrySpend(preview.TotalCost))
+            if (!government!.TrySpend(preview.TotalCost, CapitalReasons.Policy))
             {
                 return false;
             }

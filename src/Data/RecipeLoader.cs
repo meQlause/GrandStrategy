@@ -20,7 +20,8 @@ namespace GS.Data
                 var outputs = ContentCheck.Amounts(item, "outputs", stockIds, true);
                 var needs = ContentCheck.Amounts(item, "requires", stockIds, true);
                 var flows = new RecipeFlows(inputs, outputs, needs);
-                recipes.Add(new Recipe(id, ParseTier(item, id), flows, item.Value<int?>("priority") ?? 0));
+                var recipe = new Recipe(id, ParseTier(item, id), flows, item.Value<int?>("priority") ?? 0);
+                recipes.Add(recipe.WithSector(item.Value<string?>("sector") ?? id));
             }
 
             return recipes;

@@ -33,6 +33,8 @@ namespace GS.Sim
             IReadOnlyList<AssetValue> assets = Models.Content.World.Politics.Actors.Scoring.Forecast.Assets;
             var inputs = new MetricInputs(Models, id, isNow);
             var metrics = OutlookReader.Metrics(Country, inputs, assets);
+            metrics[HudMetricIds.Output] = inputs.Finance.Output;
+            metrics[HudMetricIds.Budget] = -inputs.Finance.Deficit;
             return new Outlook(society.Satisfaction, metrics, metrics);
         }
 

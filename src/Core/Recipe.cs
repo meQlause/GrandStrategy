@@ -8,6 +8,7 @@ namespace GS.Core
             Tier = tier;
             Flows = flows;
             Priority = priority;
+            Sector = id;
         }
 
         public string RecipeId { get; }
@@ -17,5 +18,14 @@ namespace GS.Core
         public RecipeFlows Flows { get; }
 
         public int Priority { get; }
+
+        public string Sector { get; private set; }
+
+        public Recipe WithSector(string sector)
+        {
+            var copy = (Recipe)MemberwiseClone();
+            copy.Sector = sector;
+            return copy;
+        }
     }
 }

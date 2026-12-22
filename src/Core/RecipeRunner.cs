@@ -26,7 +26,7 @@ namespace GS.Core
             }
 
             Apply(flows, stocks, pools, new RecipeScale(rate, scale.StockId, scale.Factor));
-            return new RecipeRun(recipe.RecipeId, rate, limiting);
+            return new RecipeRun(recipe.RecipeId, rate, limiting, capacity);
         }
 
         private static Limits LimitInputs(RecipeFlows flows, StockLedger stocks, double rate)

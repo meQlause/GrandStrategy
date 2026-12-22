@@ -189,7 +189,7 @@ namespace GS.Sim
         private void Adopt(Government government, Verdict verdict, EventStamp stamp)
         {
             Candidate chosen = verdict.Chosen;
-            if (chosen.Label.Kind != CandidateKind.Keep && government.TrySpend(chosen.Cost))
+            if (chosen.Label.Kind != CandidateKind.Keep && government.TrySpend(chosen))
             {
                 government.Queue.Add(chosen.Edit, chosen.DelayMonths);
                 _events[stamp.CountryId].Add(ActorEvent.Adopted(stamp, verdict));

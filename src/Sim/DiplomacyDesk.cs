@@ -104,7 +104,7 @@ namespace GS.Sim
 
             double cost = DiplomacyMoveOps.MoveCost(diplomacy, checkedMove, Scale(countryId));
             Government government = _governments(countryId);
-            if (cost < 0.0 || !government.TrySpend(cost))
+            if (cost < 0.0 || !government.TrySpend(cost, CapitalReasons.Diplomacy))
             {
                 return false;
             }
@@ -112,7 +112,7 @@ namespace GS.Sim
             diplomacy.SetYear(year);
             if (!diplomacy.ApplyLive(checkedMove, countryId, _models))
             {
-                government.Grant(cost);
+                government.Grant(cost, CapitalReasons.Refund);
                 return false;
             }
 
@@ -150,7 +150,7 @@ namespace GS.Sim
         {
             Candidate chosen = verdict.Chosen;
             DiplomacyMove? move = chosen.Edit.Diplomacy;
-            if (move == null || !government.TrySpend(chosen.Cost))
+            if (move == null || !government.TrySpend(chosen.Cost, CapitalReasons.Diplomacy))
             {
                 return;
             }

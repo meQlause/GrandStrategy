@@ -14,17 +14,21 @@ namespace GS.Sim
             HudMetricIds.Output,
             HudMetricIds.Budget,
             HudMetricIds.Trust,
+            HudMetricIds.Direction,
+            HudMetricIds.Rank,
             HudMetricIds.Capital,
         };
 
         private readonly ModelSet _models;
         private readonly ActorStep _actors;
         private readonly PlayerDesk _player;
+        private readonly RankingBook _rankings;
         private readonly Dictionary<string, List<double>> _series = new Dictionary<string, List<double>>();
         private string? _seriesOwner;
 
-        internal HudDesk(ModelSet models, ActorStep actors, PlayerDesk player)
+        internal HudDesk(ModelSet models, ActorStep actors, PlayerDesk player, RankingBook rankings)
         {
+            _rankings = rankings;
             _models = models;
             _actors = actors;
             _player = player;
@@ -34,9 +38,7 @@ namespace GS.Sim
             _series.TryGetValue(metric, out List<double>? found) ? found : Array.Empty<double>();
 
         public double Value(string metric) =>
-            _player.PlayerCountryId == null
-                ? 0.0
-                : HudMetricReader.Read(_models, _actors, _player.PlayerCountryId, metric);
+            _player.PlayerCountryId == null ? 0.0 : Reading(_player.PlayerCountryId, metric);
 
         public PolicyProjection? Project(Steps changes)
         {
@@ -74,12 +76,17 @@ namespace GS.Sim
                     _series[metric] = list;
                 }
 
-                list.Add(HudMetricReader.Read(_models, _actors, id, metric));
+                list.Add(Reading(id, metric));
                 if (list.Count > keep)
                 {
                     list.RemoveAt(0);
                 }
             }
         }
+
+        private double Reading(string id, string metric) =>
+            metric == HudMetricIds.Rank
+                ? _rankings.Latest.GetValueOrDefault(id, PowerRanking.Empty).Rank
+                : HudMetricReader.Read(_models, _actors, id, metric);
     }
 }

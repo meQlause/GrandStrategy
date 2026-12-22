@@ -157,7 +157,7 @@ namespace GS.Sim
         {
             Candidate chosen = verdict.Chosen;
             WarMove? move = chosen.Edit.War;
-            if (move == null || !government.TrySpend(chosen.Cost))
+            if (move == null || !government.TrySpend(chosen.Cost, CapitalReasons.War))
             {
                 return;
             }

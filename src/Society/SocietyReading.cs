@@ -21,6 +21,7 @@ namespace GS.Society
             Trace = state.Trace.ToList();
             Parts = (isNow ? state.ShownParts : state.Parts).ToList();
             Power = new Dictionary<string, double>(state.Power);
+            Shares = new Dictionary<string, double>(state.Profile.Shares);
         }
 
         public double Stability { get; }
@@ -50,5 +51,7 @@ namespace GS.Society
         public IReadOnlyList<Contribution> Parts { get; }
 
         public IReadOnlyDictionary<string, double> Power { get; }
+
+        public IReadOnlyDictionary<string, double> Shares { get; }
     }
 }

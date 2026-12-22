@@ -39,6 +39,8 @@ namespace GS.Economy
 
         public Dictionary<string, double> Spending { get; set; } = new Dictionary<string, double>();
 
+        public Dictionary<string, double> OutputParts { get; set; } = new Dictionary<string, double>();
+
         public double Revenue => IncomeTax + Corporate + Consumption + Customs;
 
         public double Deficit => SpendingSum() + Interest + Bureaucracy + AiProgram + Ubi + AgingBurden - Revenue;
@@ -58,6 +60,7 @@ namespace GS.Economy
         {
             var copy = (FlowBooks)MemberwiseClone();
             copy.Spending = new Dictionary<string, double>(Spending);
+            copy.OutputParts = new Dictionary<string, double>(OutputParts);
             return copy;
         }
 
@@ -82,6 +85,12 @@ namespace GS.Economy
             foreach (KeyValuePair<string, double> item in other.Spending)
             {
                 Spending[item.Key] = (Spending.TryGetValue(item.Key, out double total) ? total : 0.0) + item.Value;
+            }
+
+            foreach (KeyValuePair<string, double> part in other.OutputParts)
+            {
+                double known = OutputParts.TryGetValue(part.Key, out double total) ? total : 0.0;
+                OutputParts[part.Key] = known + part.Value;
             }
         }
 

@@ -20,6 +20,8 @@ namespace GS.Sim
                     return -models.Finance.ReadNow(countryId).Deficit;
                 case HudMetricIds.Trust:
                     return models.Finance.ReadNow(countryId).Trust;
+                case HudMetricIds.Direction:
+                    return models.Society.ReadNow(countryId).Direction;
                 case HudMetricIds.Capital:
                     return actors.TryGovernment(countryId, out Government? government) ? government!.Capital : 0.0;
                 default:

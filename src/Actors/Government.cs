@@ -14,6 +14,7 @@ namespace GS.Actors
             _rules = rules ?? throw new ArgumentNullException(nameof(rules));
             Leader = leader;
             Capital = _rules.Initial;
+            Ledger.Record(CapitalReasons.Opening, Capital);
         }
 
         public double Capital { get; private set; }
@@ -26,28 +27,47 @@ namespace GS.Actors
 
         public PolicyDesk Queue { get; } = new PolicyDesk();
 
+        public CapitalLedger Ledger { get; } = new CapitalLedger();
+
         public void SetBureaucracy(double rateScale, double capBonus)
         {
             _rateScale = rateScale;
             _capBonus = capBonus;
+            double before = Capital;
             Capital = Math.Min(MaxCap, Capital);
+            Ledger.Record(CapitalReasons.Clipped, Capital - before);
         }
 
         public void Accrue(double stability, double upkeep = 0.0)
         {
-            double gain = Math.Max(0.0, (_rules.Accrual(stability) * _rateScale) - upkeep);
-            Grant(gain);
+            double income = _rules.Accrual(stability) * _rateScale;
+            double paid = Math.Min(income, upkeep);
+            double before = Capital;
+            Capital = Math.Min(MaxCap, Capital + income - paid);
+            Ledger.Record(CapitalReasons.Accrual, income);
+            Ledger.Record(CapitalReasons.Upkeep, -paid);
+            Ledger.Record(CapitalReasons.Clipped, Capital - before - (income - paid));
         }
 
-        public void Grant(double amount)
+        public void Grant(double amount, string reason = CapitalReasons.Refund)
         {
+            double before = Capital;
             Capital = Math.Min(MaxCap, Capital + amount);
+            double gained = Capital - before;
+            Ledger.Record(reason, gained);
         }
 
-        public bool TrySpend(double cost)
+        public bool TrySpend(Candidate chosen)
+        {
+            Candidate checkedChoice = chosen ?? throw new ArgumentNullException(nameof(chosen));
+            return TrySpend(checkedChoice.Cost, CapitalReasons.ForKind(checkedChoice.Label.Kind));
+        }
+
+        public bool TrySpend(double cost, string reason = CapitalReasons.Other)
         {
             bool isAffordable = cost <= Capital;
             Capital -= isAffordable ? cost : 0.0;
+            Ledger.Record(reason, isAffordable ? -cost : 0.0);
             return isAffordable;
         }
 

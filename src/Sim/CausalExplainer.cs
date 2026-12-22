@@ -5,12 +5,13 @@ using System.Linq;
 using GS.Core;
 using GS.Economy;
 using GS.Society;
+using Shares = System.Collections.Generic.IReadOnlyDictionary<string, double>;
 
 namespace GS.Sim
 {
     internal static class CausalExplainer
     {
-        public static CauseReport Explain(ModelSet models, string countryId, string topic)
+        public static CauseReport Explain(ModelSet models, ActorStep actors, string countryId, string topic)
         {
             string raw = (topic ?? string.Empty).Trim();
             string key = raw.ToUpperInvariant();
@@ -22,6 +23,12 @@ namespace GS.Sim
             if (key.StartsWith("HUBUNGAN:", StringComparison.Ordinal))
             {
                 return Relation(models, countryId, raw.Substring("hubungan:".Length));
+            }
+
+            CauseReport? player = PlayerCauses.Build(models, actors, country, key);
+            if (player != null)
+            {
+                return player;
             }
 
             if (key == "STABILITAS")
@@ -57,11 +64,18 @@ namespace GS.Sim
         {
             SocietyReading society = models.Society.ReadNow(countryId);
             int groups = Math.Max(1, society.Satisfaction.Count);
-            var factors = society
-                .Satisfaction.Select(item => new CauseFactor(item.Key, item.Value, item.Value / groups, "kelompok"))
-                .ToList();
+            var factors = society.Satisfaction.Select(item => GroupFactor(item, society.Shares, groups)).ToList();
             double mean = HudMetricReader.MeanSatisfaction(society.Satisfaction.Values.ToList());
             return new CauseReport(countryId, "kepuasan", mean, factors);
+        }
+
+        private static CauseFactor GroupFactor(KeyValuePair<string, double> item, Shares shares, int groups)
+        {
+            string name = item.Key.Replace('_', ' ');
+            string label = char.ToUpperInvariant(name[0]) + name.Substring(1);
+            double share = shares.GetValueOrDefault(item.Key);
+            string detail = "populasi " + (share * 100.0).ToString("0", CultureInfo.InvariantCulture) + "%";
+            return new CauseFactor(label, item.Value, item.Value / groups, detail);
         }
 
         private static CauseReport Trust(ModelSet models, string countryId)

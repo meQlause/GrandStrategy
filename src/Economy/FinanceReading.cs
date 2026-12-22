@@ -23,6 +23,7 @@ namespace GS.Economy
             CostOfLiving = year.Disposable > 0.0 ? Math.Min(1.0, year.PrimaryCost / year.Disposable) : 1.0;
             LivingStandard = year.Basket > 0.0 ? year.Consumed / year.Basket : 0.0;
             Spending = year.Spending.ToDictionary(item => item.Key, item => item.Value * scale);
+            OutputParts = year.OutputParts.ToDictionary(item => item.Key, item => item.Value * scale);
             Debt = state.Debt;
             NetDebt = state.Debt - state.Reserve;
             DebtToOutput = Output > 0.0 ? state.Debt / Output : 0.0;
@@ -85,5 +86,7 @@ namespace GS.Economy
         public double CivilQuality { get; }
 
         public IReadOnlyDictionary<string, double> Spending { get; }
+
+        public IReadOnlyDictionary<string, double> OutputParts { get; }
     }
 }

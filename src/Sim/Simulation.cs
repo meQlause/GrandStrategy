@@ -50,7 +50,7 @@ namespace GS.Sim
             _events = catalog == null ? null : new EventDesk(_models, _actors.Decisions, catalog, seed);
             _rankings = new RankingBook(_content.Rankings);
             _secession = new SecessionStep(_models, seed, RegisterCountry, _actors.ResetForRevival);
-            _player = new PlayerDesk(_models, _actors, () => _week);
+            _player = new PlayerDesk(_models, _actors, () => _week, _rankings);
         }
 
         public event EventHandler<YearSnapshotEventArgs>? YearCompleted;
@@ -77,8 +77,8 @@ namespace GS.Sim
         public string? PlayerCountryId => _player.PlayerCountryId;
         private ProvinceEconomy? Focus => _models.Focus;
 
-        public CauseReport Explain(string countryId, string topic) =>
-            CausalExplainer.Explain(_models, countryId, topic);
+        public CauseReport Explain(string id, string topic) =>
+            RankingBook.IsTopic(topic) ? _rankings.Explain(id) : CausalExplainer.Explain(_models, _actors, id, topic);
 
         public double ReadProvinceDamage(string id, string stockId) => _models.War.Damage.Read(id, stockId);
 

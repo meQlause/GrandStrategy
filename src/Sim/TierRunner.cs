@@ -86,7 +86,7 @@ namespace GS.Sim
                 double scaled = ScaledCapacity(recipe, country, capacity);
                 double rate = country.Modifiers.Resolve(id, scaled);
                 RecipeRun run = RunScaled(recipe, country, allocation, rate);
-                country.Record(run);
+                country.Record(run.WithBaseline(scaled));
             }
         }
 

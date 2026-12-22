@@ -36,6 +36,8 @@ namespace GS.Sim
                 { HudMetricIds.Stability, outlook.Metrics[SocietyKeys.Stability] },
                 { HudMetricIds.Trust, outlook.Metrics[ActorKeys.Trust] },
                 { HudMetricIds.DebtLoad, outlook.Metrics[ActorKeys.DebtToOutput] },
+                { HudMetricIds.Output, outlook.Metrics[HudMetricIds.Output] },
+                { HudMetricIds.Budget, outlook.Metrics[HudMetricIds.Budget] },
                 { HudMetricIds.Satisfaction, HudMetricReader.MeanSatisfaction(outlook.Satisfaction.Values.ToList()) },
             };
         }

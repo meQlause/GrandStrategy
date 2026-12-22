@@ -33,7 +33,7 @@ namespace GS.Sim
         {
             Leader old = government.Leader;
             bool isMet = old.IsAgendaMet(start.Metrics);
-            government.Grant(isMet ? _rules.AgendaBonus : 0.0);
+            government.Grant(isMet ? _rules.AgendaBonus : 0.0, CapitalReasons.Agenda);
             foreach (LeaderTrait trait in old.Traits)
             {
                 country.Modifiers.RemoveSource(trait.Source);

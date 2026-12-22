@@ -45,7 +45,7 @@ namespace GS.Sim
             }
 
             bool unchanged = life.Integration.ReadPolicy(move.ProvinceId) == move.PolicyId;
-            if (unchanged || !government.TrySpend(policy.CapitalCost))
+            if (unchanged || !government.TrySpend(policy.CapitalCost, CapitalReasons.Integration))
             {
                 return false;
             }
