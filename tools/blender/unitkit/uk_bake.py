@@ -88,7 +88,9 @@ def source_material(cfg):
     chips = noise(nodes, links, cfg["wear_noise_scale"], 8.0)
     edge = math_node(nodes, links, "MULTIPLY", math_node(nodes, links, "SUBTRACT", 1.0, dot.outputs["Value"]), 9.0, True)
     grit = math_node(nodes, links, "MULTIPLY", chips, 1.6)
-    wear = math_node(nodes, links, "MULTIPLY", math_node(nodes, links, "MULTIPLY", edge, grit, True), attrs["paint"])
+    solid = math_node(nodes, links, "LESS_THAN", attrs["matid"], 6 / 8)
+    cover = math_node(nodes, links, "MULTIPLY", attrs["paint"], solid)
+    wear = math_node(nodes, links, "MULTIPLY", math_node(nodes, links, "MULTIPLY", edge, grit, True), cover)
     ao = node(nodes, "ShaderNodeAmbientOcclusion", samples=cfg.get("ao_rays", 32), only_local=True)
     ao.inputs["Distance"].default_value = cfg["ao_distance"]
     coord = node(nodes, "ShaderNodeTexCoord")

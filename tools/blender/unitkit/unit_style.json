@@ -178,7 +178,7 @@
       "port_container": {"budget": "structure", "length": 320, "width": 180, "symbol": "M20 44V22H47V27H20M39 27V35M33 35H46V43H33Z"},
       "energy_nuclear": {"budget": "structure", "tower_height": 139, "tower_radius": 53, "symbol": "M17 43Q26 33 21 21H42Q37 33 46 43Z"},
       "rural_paddy": {"budget": "structure", "seed": 62, "width": 105, "depth": 81, "paint": "#B8CC53", "sensor": "#699844", "glass": "#68A5AD", "symbol": "M15 40L26 22H49L38 40ZM23 40L34 22M31 40L42 22"},
-      "forest_temperate_v0": {"budget": "structure", "seed": 269, "count": 18, "height": 19, "symbol": "M33 19L18 38H48ZM33 38V45"}
+      "forest_temperate_v0": {"budget": "structure", "seed": 269, "count": 18, "height": 19, "symbol": "M33 19L18 38H48ZM33 38V45", "canvas": "#6FA552"}
     },
     "hub": {
       "airport_hub": {"budget": "structure", "length": 3200, "width": 1100, "symbol": "M33 19V45M18 35L33 26L48 35M26 43L33 39L40 43"},
@@ -192,7 +192,7 @@
       "energy_coal": {"budget": "structure", "symbol": "M35 19L22 34H31L29 45L44 29H35Z"},
       "energy_gas": {"budget": "structure", "symbol": "M35 19L22 34H31L29 45L44 29H35Z"},
       "energy_fusion": {"budget": "structure", "symbol": "M35 19L22 34H31L29 45L44 29H35Z"},
-      "energy_dam": {"budget": "structure", "symbol": "M35 19L22 34H31L29 45L44 29H35Z"},
+      "energy_dam": {"budget": "structure", "symbol": "M35 19L22 34H31L29 45L44 29H35Z", "paint": "#D8E8EA"},
       "energy_solar": {"budget": "structure", "symbol": "M35 19L22 34H31L29 45L44 29H35Z"},
       "energy_geothermal": {"budget": "structure", "symbol": "M35 19L22 34H31L29 45L44 29H35Z"},
       "energy_wind_farm": {"budget": "structure", "symbol": "M35 19L22 34H31L29 45L44 29H35Z"},
@@ -290,12 +290,12 @@
       "forest_boreal_v0": {"budget": "structure", "symbol": "M33 19L18 38H48ZM33 38V45", "biome": "boreal", "height": 21, "seed": 269, "count": 18, "aspect": 0.894, "sensor": "#356857"},
       "forest_boreal_v1": {"budget": "structure", "symbol": "M33 19L18 38H48ZM33 38V45", "biome": "boreal", "height": 21, "seed": 386, "count": 17, "aspect": 0.708, "sensor": "#356857"},
       "forest_boreal_v2": {"budget": "structure", "symbol": "M33 19L18 38H48ZM33 38V45", "biome": "boreal", "height": 21, "seed": 503, "count": 16, "aspect": 1.11, "sensor": "#356857"},
-      "forest_temperate_v0": {"budget": "structure", "seed": 269, "count": 18, "height": 19, "symbol": "M33 19L18 38H48ZM33 38V45"},
-      "forest_temperate_v1": {"budget": "structure", "symbol": "M33 19L18 38H48ZM33 38V45", "biome": "temperate", "height": 19, "seed": 386, "count": 17, "aspect": 0.708, "sensor": "#4D854A"},
-      "forest_temperate_v2": {"budget": "structure", "symbol": "M33 19L18 38H48ZM33 38V45", "biome": "temperate", "height": 19, "seed": 503, "count": 16, "aspect": 1.11, "sensor": "#4D854A"},
-      "forest_tropical_v0": {"budget": "structure", "symbol": "M33 19L18 38H48ZM33 38V45", "biome": "tropical", "height": 23, "seed": 269, "count": 16, "aspect": 0.894, "sensor": "#377841"},
-      "forest_tropical_v1": {"budget": "structure", "symbol": "M33 19L18 38H48ZM33 38V45", "biome": "tropical", "height": 23, "seed": 386, "count": 15, "aspect": 0.708, "sensor": "#377841"},
-      "forest_tropical_v2": {"budget": "structure", "symbol": "M33 19L18 38H48ZM33 38V45", "biome": "tropical", "height": 23, "seed": 503, "count": 14, "aspect": 1.11, "sensor": "#377841"},
+      "forest_temperate_v0": {"budget": "structure", "seed": 269, "count": 18, "height": 19, "symbol": "M33 19L18 38H48ZM33 38V45", "canvas": "#6FA552"},
+      "forest_temperate_v1": {"budget": "structure", "symbol": "M33 19L18 38H48ZM33 38V45", "biome": "temperate", "height": 19, "seed": 386, "count": 17, "aspect": 0.708, "sensor": "#4D854A", "canvas": "#6FA552"},
+      "forest_temperate_v2": {"budget": "structure", "symbol": "M33 19L18 38H48ZM33 38V45", "biome": "temperate", "height": 19, "seed": 503, "count": 16, "aspect": 1.11, "sensor": "#4D854A", "canvas": "#6FA552"},
+      "forest_tropical_v0": {"budget": "structure", "symbol": "M33 19L18 38H48ZM33 38V45", "biome": "tropical", "height": 23, "seed": 269, "count": 16, "aspect": 0.894, "sensor": "#377841", "canvas": "#569B45"},
+      "forest_tropical_v1": {"budget": "structure", "symbol": "M33 19L18 38H48ZM33 38V45", "biome": "tropical", "height": 23, "seed": 386, "count": 15, "aspect": 0.708, "sensor": "#377841", "canvas": "#569B45"},
+      "forest_tropical_v2": {"budget": "structure", "symbol": "M33 19L18 38H48ZM33 38V45", "biome": "tropical", "height": 23, "seed": 503, "count": 14, "aspect": 1.11, "sensor": "#377841", "canvas": "#569B45"},
       "plantation_palm_v0": {"budget": "structure", "symbol": "M33 44V27M16 33Q33 17 50 33M21 22Q33 15 45 22", "biome": "palm", "height": 14, "seed": 269, "count": 10, "aspect": 0.894, "sensor": "#538A47"},
       "plantation_palm_v1": {"budget": "structure", "symbol": "M33 44V27M16 33Q33 17 50 33M21 22Q33 15 45 22", "biome": "palm", "height": 14, "seed": 386, "count": 9, "aspect": 0.708, "sensor": "#538A47"}
     }

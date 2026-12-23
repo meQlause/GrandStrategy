@@ -1,7 +1,7 @@
 import math
 import random
 
-from uk_geo import cyl, loft, prism_xy, prism_xz
+from uk_geo import cyl, prism_xy, prism_xz
 
 
 def forest(model):
@@ -18,52 +18,76 @@ def forest(model):
 
 def tree(model, placement, pine, rng):
     pos, lat, height = placement
-    base = (pos, lat, 0)
-    radius = height * (0.204 if pine else 0.305)
     segments = (3, 4, 6, 8)[model.level["detail"]]
-    model.add(cyl(base, (pos, lat, height * 0.61), height * 0.024, segments, height * 0.013), "rubber")
-    crown(model, placement, (radius, pine), rng)
-    for index in range(3):
-        angle = math.tau * index / 3 + rng.uniform(-0.62, 0.62)
-        offset = radius * rng.uniform(0.46, 0.68)
-        level = height * rng.uniform(0.687, 0.918)
-        if model.want(2) and not pine:
-            center = (pos + math.cos(angle) * offset, lat + math.sin(angle) * offset, level)
-            crown(model, center, (radius * 0.64, False), rng)
-        if model.want(2) and pine:
-            crown(model, (pos, lat, level), (radius * (1.16 - 0.17 * index), True), rng)
-        if model.want(3):
-            tip = (pos + math.cos(angle) * offset, lat + math.sin(angle) * offset, height * 0.488)
-            model.add(cyl((pos, lat, height * 0.196), tip, height * 0.016, 5, height * 0.009), "rubber")
-
-
-def crown(model, center, shape, rng):
-    pos, lat, height = center
-    radius, pine = shape
-    count = (4, 6, 8, 12)[model.level["detail"]]
-    profile = (
-        [(0.24, 0.94), (0.355, 1), (0.677, 0.63), (1, 0.026)]
-        if pine
-        else [(0.29, 0.54), (0.526, 1), (0.816, 0.887), (1, 0.31)]
-    )
-    if not model.want(2):
-        profile = (
-            [profile[0], profile[2], profile[3]] if model.want(1) else [(0.29, 0.88), (1, 0.075 if pine else 0.551)]
-        )
+    model.add(cyl((pos, lat, 0), (pos, lat, height * 0.61), height * 0.026, segments, height * 0.014), "rubber")
+    if pine:
+        conifer(model, placement, rng)
+        return
+    sunny = "canvas" if model.spec["category"] == "nature" else "sensor"
     phase = rng.random() * math.tau
-    variance = [rng.uniform(0.834, 1.15) for _ in range(12)]
-    rings = []
-    for level, span in profile:
-        row = []
+    leaves = [((pos, lat, height * 0.7), (height * 0.27, height * 0.3), sunny)]
+    count = (0, 2, 4, 6)[model.level["detail"]]
+    for index in range(count):
+        angle = phase + math.tau * index / count + rng.uniform(-0.3, 0.3)
+        reach = height * rng.uniform(0.15, 0.21)
+        center = (pos + math.cos(angle) * reach, lat + math.sin(angle) * reach, height * rng.uniform(0.48, 0.66))
+        size = height * rng.uniform(0.155, 0.205)
+        leaves.append((center, (size, size * 0.88), sunny if index % 4 == 3 else "sensor"))
+    for index, (center, size, material) in enumerate(leaves):
+        model.add(clump(center, size, crown_rings(model, index == 0), rng), material)
+
+
+def crown_rings(model, main):
+    detail = model.level["detail"]
+    if detail == 0:
+        return 4, [(-0.75, 0.72), (0.2, 1.02)]
+    if detail == 1:
+        return (6, [(-0.45, 0.86), (0.35, 0.94)]) if main else (5, [(-0.05, 1)])
+    return (9 if main else 7) + detail - 2, [(-0.6, 0.76), (0, 1), (0.6, 0.78)]
+
+
+def clump(center, size, shape, rng):
+    pos, lat, base = center
+    radius, rise = size
+    count, rings = shape
+    phase = rng.random() * math.tau
+    verts = [(pos, lat, base - rise * 0.92)]
+    for row, (level, span) in enumerate(rings):
         for index in range(count):
-            angle = phase + math.tau * index / count
-            scale = variance[round(index * 12 / count)]
-            reach = radius * span * scale
-            row.append(
-                (pos + reach * math.cos(angle), lat + reach * math.sin(angle), height * level * (0.883 + 0.117 * scale))
+            angle = phase + math.tau * (index + 0.5 * (row % 2)) / count
+            reach = radius * span * rng.uniform(0.87, 1.13)
+            height = base + rise * (level + rng.uniform(-0.09, 0.09))
+            verts.append((pos + reach * math.cos(angle), lat + reach * math.sin(angle), height))
+    verts.append((pos, lat, base + rise))
+    last = len(verts) - 1
+    faces = [] if count > 4 else [(4, 3, 2, 1)]
+    for index in range(count):
+        after = (index + 1) % count
+        if count > 4:
+            faces.append((0, 1 + after, 1 + index))
+        for row in range(len(rings) - 1):
+            low, high = 1 + row * count, 1 + (row + 1) * count
+            faces.append((low + index, low + after, high + after, high + index))
+        faces.append((last - count + index, last - count + after, last))
+    return verts, faces
+
+
+def conifer(model, placement, rng):
+    pos, lat, height = placement
+    tiers = (1, 2, 4, 5)[model.level["detail"]]
+    count = (5, 6, 8, 10)[model.level["detail"]]
+    for tier in range(tiers):
+        low = height * (0.17 + 0.62 * tier / tiers)
+        top = height * min(1, 0.17 + 0.62 * tier / tiers + 1.05 / tiers) if tier < tiers - 1 else height
+        reach = height * 0.21 * (1 - 0.68 * tier / tiers)
+        base = [
+            (pos + reach * scale * math.cos(angle), lat + reach * scale * math.sin(angle), low)
+            for angle, scale in (
+                (math.tau * (index + tier * 0.3) / count, rng.uniform(0.92, 1.08)) for index in range(count)
             )
-        rings.append(row)
-    model.add(loft(rings), "sensor")
+        ]
+        faces = [tuple(reversed(range(count))), *((index, (index + 1) % count, count) for index in range(count))]
+        model.add(([*base, (pos, lat, top)], faces), "sensor")
 
 
 def paddy(model):

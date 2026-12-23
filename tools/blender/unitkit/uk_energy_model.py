@@ -1,5 +1,6 @@
 import math
 
+import uk_dam_model
 import uk_energy_parts
 from uk_geo import lathe
 from uk_hub_regional import shed
@@ -92,23 +93,6 @@ def solar(model):
                     model.panel((east + offset, north, 3), (0.14, 9, 0.17), "steel_bare", rot=(0.32, 0, 0))
 
 
-def dam(model):
-    for index in range(-6, 7):
-        angle = index * 0.092
-        east, north = math.sin(angle) * 280, (math.cos(angle) - 0.9) * 280
-        model.panel((east, north, 43), (27, 22, 86), "steel_bare", rot=(0, 0, -angle))
-        model.panel((east, north, 86.5), (26, 12, 1), "metal_dark", rot=(0, 0, -angle))
-        if model.want(1):
-            center = (east - 18 * math.sin(angle), north - 18 * math.cos(angle), 40)
-            model.panel(center, (18, 4, 82), "glass", rot=(-0.21, 0, -angle))
-            model.panel((east, north, 90), (8, 15, 8), "paint", rot=(0, 0, -angle))
-        if model.want(2):
-            for step in range(8):
-                offset = 10 + step * 2.1
-                center = (east - offset * math.sin(angle), north - offset * math.cos(angle), 78 - step * 10)
-                model.panel(center, (19, 5, 2), "steel_bare", rot=(0, 0, -angle))
-
-
 def hvdc(model):
     for side in (-1, 1):
         model.panel((0, side * 3, 24), (2, 2, 49), "metal_dark", rot=(side * 0.08, 0, 0))
@@ -138,7 +122,7 @@ def build(model):
         "energy_gas": thermal,
         "energy_geothermal": geothermal,
         "energy_fusion": fusion,
-        "energy_dam": dam,
+        "energy_dam": uk_dam_model.build,
         "energy_solar": solar,
         "net_hvdc": hvdc,
     }

@@ -93,20 +93,34 @@ def entry(category, name, results):
     }
 
 
+def merge(path, entries):
+    known = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    fresh = {item["id"]: item for item in entries}
+    models = [
+        {**fresh.pop(item["id"], {}), "yawOffset": item["yawOffset"]} if item["id"] in fresh else item
+        for item in known.get("models", [])
+    ]
+    accent = CATALOG["sample_palette"]["accent"]
+    return {**PACK["look"], "accent": accent, **known, "models": [*models, *fresh.values()]}
+
+
 def main():
-    results, target = (Path(value) for value in sys.argv[-2:])
+    results, target, *names = sys.argv[1:]
+    results, target = Path(results), Path(target)
     target.mkdir(parents=True, exist_ok=True)
     entries = []
     with ThreadPoolExecutor() as pool:
         jobs = []
         for category in PACK["categories"]:
             for name in CATALOG[category]:
+                if names and name not in names:
+                    continue
                 jobs.extend(copy_asset(results / name, target, pool))
                 entries.append(entry(category, name, results))
         for job in jobs:
             job.result()
-    look = {**PACK["look"], "accent": CATALOG["sample_palette"]["accent"], "models": entries}
-    (target / "civil_kit.json").write_text(json.dumps(look, indent=2) + "\n", encoding="utf-8")
+    path = target / "civil_kit.json"
+    path.write_text(json.dumps(merge(path, entries), indent=2) + "\n", encoding="utf-8")
     print("PACK", len(entries), flush=True)
 
 

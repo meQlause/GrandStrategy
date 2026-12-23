@@ -4,6 +4,15 @@ from uk_geo import loft
 from uk_sample_green import tree
 from uk_sample_model import city
 
+RIDGES = {
+    "flat": (0.94, 0.94, 0.047),
+    "hip": (0.56, 0.054, 0.273),
+    "swept": (0.707, 0.047, 0.219),
+    "terrace": (0.982, 0.982, 0.046),
+    "steep": (0.413, 0.051, 0.56),
+    "parapet": (0.992, 0.992, 0.095),
+    "spire": (0.619, 0.612, 0.158),
+}
 
 def build(model):
     if model.name == "city_europe_medium":
@@ -84,10 +93,10 @@ def landmark(model, block):
             "glass",
         )
     else:
-        rise = 0.56 if model.spec["roof"] == "steep" else 0.273
+        along, _, rise = RIDGES[model.spec["roof"]]
         model.panel(
-            (pos, lat, height + edge * rise),
-            (width * 0.88, depth * 0.088, edge * 0.087),
+            (pos, lat, height + edge * (rise + 0.02)),
+            (width * (along - 0.02), depth * 0.074, edge * 0.06),
             "rubber",
         )
 
@@ -165,16 +174,7 @@ def building(model, block, tower):
 def roof(model, block, style):
     pos, lat, width, depth, height = block
     edge = min(width, depth)
-    ridge = {
-        "flat": (0.94, 0.94, 0.047),
-        "hip": (0.56, 0.054, 0.273),
-        "swept": (0.707, 0.047, 0.219),
-        "terrace": (0.982, 0.982, 0.046),
-        "steep": (0.413, 0.051, 0.56),
-        "parapet": (0.992, 0.992, 0.095),
-        "spire": (0.619, 0.612, 0.158),
-    }
-    along, across, rise = ridge[style]
+    along, across, rise = RIDGES[style]
     rings = [(1.064, 1.064, height - 0.069), (along, across, height + edge * rise)]
     if style == "swept" and model.want(1):
         rings.insert(1, (0.946, 0.562, height + 0.041 * edge))
@@ -252,9 +252,9 @@ def features(model, block, style):
             "metal_dark",
         )
     else:
-        rise = {"swept": 0.219, "steep": 0.56, "hip": 0.273}[style]
+        along, _, rise = RIDGES[style]
         model.panel(
             (pos, lat, height + edge * rise),
-            (width * 0.799, 0.051 * depth, 0.06 * edge),
+            (width * (along - 0.02), 0.051 * depth, 0.045 * edge),
             "rubber",
         )
