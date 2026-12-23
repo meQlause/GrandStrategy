@@ -6,8 +6,8 @@ namespace GS.Unity.UI
 {
     internal sealed class WindowTabs
     {
-        private const float TabPadding = 16f;
-        private const float TabSpacing = 2f;
+        private const float TabPadding = 24f;
+        private const float TabSpacing = 3f;
         private const float FontSize = 14f;
 
         private readonly RectTransform _strip;
@@ -58,7 +58,7 @@ namespace GS.Unity.UI
             RectTransform tab = UiFactory.Panel(_strip, "Tab", Color.white);
             UiSkin.Sliced(tab.GetComponent<Image>(), isChosen ? "tab_pilih" : "tab");
             tab.gameObject.AddComponent<Button>().onClick.AddListener(() => onClick());
-            Color color = isChosen ? UiPalette.BronzeLight : UiPalette.Text;
+            Color color = isChosen ? UiPalette.Text : UiPalette.Muted;
             Text label = UiFactory.Label(
                 tab,
                 "Label",

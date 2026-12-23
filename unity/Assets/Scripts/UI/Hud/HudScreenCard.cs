@@ -84,9 +84,9 @@ namespace GS.Unity.UI
         {
             string id = _session.SelectedCountryId;
             string name = _map.Table != null && _map.Table.TryById(id, out WorldCountryEntry entry) ? entry.name : id;
-            string owner = id == _session.PlayerCountryId ? "Negara Anda" : "Negara Asing";
-            string title = $"{ScreenCatalog.NameOf(Active)} - {name}";
-            _window.Head.Show(Active, title, $"{id.ToUpperInvariant()} · {owner}");
+            bool isForeign = id != _session.PlayerCountryId;
+            string screen = ScreenCatalog.NameOf(Active);
+            _window.Head.Show(Active, isForeign ? $"{screen} · {name}" : screen, isForeign);
             bool isAutomated =
                 _session.Sim != null && _session.Sim.Player.IsAutomated(_session.PlayerCountryId, Domains[Active]);
             _window.Head.ShowAutomation(isAutomated);

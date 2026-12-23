@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using GS.Core;
 using GS.Sim;
 using GS.Unity.Sim;
@@ -499,11 +500,21 @@ namespace GS.Unity.UI
             }
 
             PolicyPreview preview = _session.Sim.Player.PreviewPolicy(_session.PlayerCountryId, _staged);
-            string ok = preview.CanAfford ? "Siap" : "Modal politik kurang";
-            _window.ShowFoot(
-                $"{preview.ChangedCount} ubahan | Biaya {preview.TotalCost:F2} MP\nJeda {preview.MaxDelayMonths} bln ({ok})"
-            );
+            string cost = preview.TotalCost.ToString("0.0", CultureInfo.GetCultureInfo("id-ID"));
+            _window.ShowFoot($"{preview.ChangedCount} ubahan, {cost} MP", DelayNote(preview));
             _window.Foot.Apply.interactable = preview.CanAfford && preview.ChangedCount > 0;
+        }
+
+        private static string DelayNote(PolicyPreview preview)
+        {
+            if (!preview.CanAfford)
+            {
+                return "Modal politik kurang";
+            }
+
+            return preview.MaxDelayMonths > 0
+                ? $"Berlaku bertahap, paling lama {preview.MaxDelayMonths} bulan"
+                : "Berlaku langsung";
         }
 
         private void ApplyStaged()

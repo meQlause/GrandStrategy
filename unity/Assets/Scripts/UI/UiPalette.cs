@@ -9,6 +9,8 @@ namespace GS.Unity.UI
         public static Color Text => Parse(Colors.text);
         public static Color Muted => Parse(Colors.muted);
         public static Color Line => Parse(Colors.line);
+        public static Color Edge => Parse(Colors.edge);
+        public static Color BronzeFill => Parse(Colors.bronzeFill);
         public static Color Good => Parse(Colors.good);
         public static Color Bad => Parse(Colors.bad);
         public static Color Accent => Parse(Colors.accent);

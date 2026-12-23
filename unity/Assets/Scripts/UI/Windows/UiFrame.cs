@@ -31,6 +31,15 @@ namespace GS.Unity.UI
             gloss.rectTransform.offsetMin = new Vector2(0f, -UiMetrics.Units(GlossHeight));
         }
 
+        public static void AddFootGloss(RectTransform foot) => UiSkin.Simple(Layer(foot, "Gloss", 0f), "kilau_kaki");
+
+        public static void AddRule(RectTransform panel, Vector4 anchors, Vector4 box, Color color)
+        {
+            Image rule = Layer(panel, "Rule", 0f);
+            rule.color = color;
+            UiPlace.Set(rule.rectTransform, anchors, box);
+        }
+
         public static void AddBorder(RectTransform panel)
         {
             Image border = Layer(panel, "Border", BorderOutset);

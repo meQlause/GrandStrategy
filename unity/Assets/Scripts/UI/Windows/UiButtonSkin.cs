@@ -1,3 +1,4 @@
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace GS.Unity.UI
@@ -19,6 +20,14 @@ namespace GS.Unity.UI
                 pressedSprite = UiSkin.Load(name + "_tekan"),
                 disabledSprite = UiSkin.Load(name + "_mati"),
             };
+        }
+
+        public static void Bare(Button button)
+        {
+            var image = button.GetComponent<Image>();
+            image.sprite = null;
+            image.color = Color.clear;
+            button.transition = Selectable.Transition.None;
         }
 
         public static void SetChosen(Button button, bool isChosen)

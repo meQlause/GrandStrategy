@@ -19,6 +19,7 @@ namespace GS.Unity.UI
             UiFrame.AddGloss(Root);
             Head = new WindowHead(BuildBand("Head", 1f, new Vector4(0f, -HeadHeight, 0f, 0f)));
             BuildColumns();
+            AddRules();
             Foot = new WindowFoot(BuildBand("Foot", 0f, new Vector4(0f, 0f, 0f, FootHeight)));
             UiFrame.AddBorder(Root);
             HideFoot();
@@ -34,10 +35,10 @@ namespace GS.Unity.UI
 
         public RectTransform Right { get; private set; }
 
-        public void ShowFoot(string message)
+        public void ShowFoot(string message, string note = "")
         {
             Foot.Root.SetActive(true);
-            Foot.Say(message);
+            Foot.Say(message, note);
             UiPlace.Set(_body, new Vector4(0f, 0f, 1f, 1f), new Vector4(0f, FootHeight, 0f, -HeadHeight));
         }
 
@@ -53,6 +54,15 @@ namespace GS.Unity.UI
             _rightScroll.verticalNormalizedPosition = 1f;
         }
 
+        private void AddRules()
+        {
+            var head = new Vector4(6f, -HeadHeight, -6f, 2f - HeadHeight);
+            UiFrame.AddRule(Root, new Vector4(0f, 1f, 1f, 1f), head, UiPalette.BronzeFill);
+            var middle = new Vector4(0.5f, 0f, 0.5f, 1f);
+            UiFrame.AddRule(_body, middle, new Vector4(-1f, 0f, 0f, 0f), UiPalette.Edge);
+            UiFrame.AddRule(_body, middle, new Vector4(0f, 0f, 1f, 0f), UiPalette.Line);
+        }
+
         private RectTransform BuildBand(string name, float edge, Vector4 box)
         {
             RectTransform band = UiFactory.Panel(Root, name, Color.clear);
@@ -65,10 +75,10 @@ namespace GS.Unity.UI
             _body = UiFactory.Panel(Root, "Body", Color.clear);
             Left = UiFactory.ScrollBox(_body, "Left", Color.clear, out _leftScroll);
             var left = _leftScroll.GetComponent<RectTransform>();
-            UiPlace.Set(left, new Vector4(0f, 0f, 0.5f, 1f), new Vector4(18f, 12f, -14f, 0f));
+            UiPlace.Set(left, new Vector4(0f, 0f, 0.5f, 1f), new Vector4(18f, 12f, -14f, -6f));
             Right = UiFactory.ScrollBox(_body, "Right", Color.clear, out _rightScroll);
             var right = _rightScroll.GetComponent<RectTransform>();
-            UiPlace.Set(right, new Vector4(0.5f, 0f, 1f, 1f), new Vector4(14f, 12f, -18f, 0f));
+            UiPlace.Set(right, new Vector4(0.5f, 0f, 1f, 1f), new Vector4(14f, 12f, -18f, -6f));
         }
     }
 }

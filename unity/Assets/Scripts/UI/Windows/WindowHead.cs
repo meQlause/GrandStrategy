@@ -6,32 +6,31 @@ namespace GS.Unity.UI
 {
     internal sealed class WindowHead
     {
-        private const float TabsLeft = 236f;
-        private const float TabsRight = -250f;
+        private const float TitleLeft = 52f;
+        private const float TitleLimit = 220f;
+        private const float TitleGap = 11f;
+        private const float TabsTop = -4f;
+        private const float BeforeSwitch = -184f;
+        private const float BeforeWhy = -232f;
+        private const float BeforeClose = -56f;
 
         private readonly Image _medalIcon;
         private readonly Text _title;
-        private readonly Text _subtitle;
         private readonly Image _switch;
         private readonly Text _switchText;
 
         public WindowHead(RectTransform head)
         {
             _medalIcon = BuildMedal(head);
-            _title = BuildText(head, 16f, new Vector4(58f, 20f, 232f, -2f));
-            _title.font = UiFactory.FontOf(UiFontRole.Title);
-            _title.resizeTextMaxSize = _title.fontSize;
-            _title.resizeTextMinSize = UiMetrics.Font(12f);
-            _title.resizeTextForBestFit = true;
-            _subtitle = BuildText(head, 12f, new Vector4(58f, 3f, 232f, -26f));
-            _subtitle.color = UiPalette.Muted;
+            _title = BuildTitle(head);
             Tabs = new WindowTabs(head);
-            UiPlace.Set(Tabs.View, new Vector4(0f, 0f, 1f, 1f), new Vector4(TabsLeft, 0f, TabsRight, -4f));
-            Why = BuildButton(head, "?", new Vector4(-244f, 1f, -200f, -1f));
-            Automation = BuildButton(head, string.Empty, new Vector4(-196f, 5f, -60f, -5f));
-            _switchText = Automation.GetComponentInChildren<Text>();
+            Why = BuildButton(head, "?", new Vector4(-228f, 5f, -192f, -5f));
+            Automation = BuildButton(head, string.Empty, new Vector4(-178f, 1f, -56f, -1f));
+            UiButtonSkin.Bare(Automation);
+            _switchText = BuildSwitchText(Automation);
             _switch = BuildSwitch(Automation.transform);
-            Close = BuildButton(head, string.Empty, new Vector4(-56f, 1f, -12f, -1f));
+            Close = BuildButton(head, string.Empty, new Vector4(-50f, 1f, -6f, -1f));
+            UiButtonSkin.Bare(Close);
             AddIcon(Close.transform, "Ikon/tutup", 18f);
         }
 
@@ -43,13 +42,28 @@ namespace GS.Unity.UI
 
         public Button Close { get; }
 
-        public void Show(int screen, string title, string subtitle)
+        public void Show(int screen, string title, bool isForeign)
         {
             UiSkin.Simple(_medalIcon, ScreenCatalog.IconOf(screen));
             _medalIcon.color = UiPalette.Bronze;
             _title.text = title;
-            _subtitle.text = subtitle;
-            Automation.gameObject.SetActive(screen != ScreenCatalog.World);
+            bool hasSwitch = screen != ScreenCatalog.World;
+            Automation.gameObject.SetActive(hasSwitch);
+            Why.gameObject.SetActive(isForeign);
+            float right = hasSwitch ? (isForeign ? BeforeWhy : BeforeSwitch) : BeforeClose;
+            PlaceTitleAndTabs(right);
+        }
+
+        private void PlaceTitleAndTabs(float right)
+        {
+            float width = Mathf.Min(_title.preferredWidth / UiMetrics.Scale + 1f, TitleLimit);
+            UiPlace.Set(
+                _title.rectTransform,
+                new Vector4(0f, 0f, 0f, 1f),
+                new Vector4(TitleLeft, 0f, TitleLeft + width, 0f)
+            );
+            var box = new Vector4(TitleLeft + width + TitleGap, 0f, right, TabsTop);
+            UiPlace.Set(Tabs.View, new Vector4(0f, 0f, 1f, 1f), box);
         }
 
         public void ShowAutomation(bool isAutomated)
@@ -61,7 +75,7 @@ namespace GS.Unity.UI
         private static Image BuildMedal(RectTransform head)
         {
             Image medal = AddIcon(head, "medali", 36f);
-            UiPlace.Set(medal.rectTransform, new Vector4(0f, 0.5f, 0f, 0.5f), new Vector4(16f, -18f, 52f, 18f));
+            UiPlace.Set(medal.rectTransform, new Vector4(0f, 0.5f, 0f, 0.5f), new Vector4(10f, -18f, 46f, 18f));
             return AddIcon(medal.transform, ScreenCatalog.IconOf(0), 20f);
         }
 
@@ -77,17 +91,30 @@ namespace GS.Unity.UI
         private static Image BuildSwitch(Transform button)
         {
             Image image = AddIcon(button, "sakelar_mati", 0f);
-            UiPlace.Set(image.rectTransform, new Vector4(0f, 0.5f, 0f, 0.5f), new Vector4(6f, -8f, 39f, 8f));
-            Text label = button.GetComponentInChildren<Text>();
-            UiPlace.Set(label.rectTransform, new Vector4(0f, 0f, 1f, 1f), new Vector4(40f, 0f, -4f, 0f));
+            UiPlace.Set(image.rectTransform, new Vector4(0f, 0.5f, 0f, 0.5f), new Vector4(0f, -6.5f, 26f, 6.5f));
             return image;
         }
 
-        private static Text BuildText(RectTransform head, float size, Vector4 box)
+        private static Text BuildTitle(RectTransform head)
         {
-            Text text = UiFactory.Label(head, "Text", string.Empty, UiMetrics.Font(size));
-            UiPlace.Set(text.rectTransform, new Vector4(0f, 0f, 0f, 1f), box);
-            return text;
+            Text title = UiFactory.Label(head, "Title", string.Empty, UiMetrics.Font(16f));
+            title.font = UiFactory.FontOf(UiFontRole.Title);
+            title.resizeTextMaxSize = title.fontSize;
+            title.resizeTextMinSize = UiMetrics.Font(12f);
+            title.resizeTextForBestFit = true;
+            return title;
+        }
+
+        private static Text BuildSwitchText(Button button)
+        {
+            Text label = button.GetComponentInChildren<Text>();
+            label.alignment = TextAnchor.MiddleLeft;
+            label.color = UiPalette.Muted;
+            label.font = UiFactory.FontOf(UiFontRole.Body);
+            label.fontSize = UiMetrics.Font(13f);
+            label.horizontalOverflow = HorizontalWrapMode.Overflow;
+            UiPlace.Set(label.rectTransform, new Vector4(0f, 0f, 1f, 1f), new Vector4(34f, 0f, 0f, 0f));
+            return label;
         }
 
         private static Button BuildButton(RectTransform head, string caption, Vector4 box)
