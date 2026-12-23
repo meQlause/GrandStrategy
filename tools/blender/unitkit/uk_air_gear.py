@@ -2,6 +2,11 @@ from uk_geo import prism_xz
 
 
 def gear(model):
+    if model.name == "air_drone":
+        from uk_civil_future import skids
+
+        skids(model)
+        return
     spec = model.spec
     radius = spec["radius"]
     front, rear, half = spec["gear"]

@@ -119,14 +119,16 @@ def plot(model, corners, phase):
     inner = [mix(point, center, 0.073) for point in corners]
     model.add(prism_xy(corners, 0, 0.45), "rubber")
     model.add(prism_xy(inner, 0.43, 0.54), "glass" if phase < 2 else "sensor")
-    if model.want(1) and phase:
+    if phase:
+        model.painting = not model.want(1)
         count = 10 if model.want(2) else 4
         for index in range(count):
             start = (index + 0.23) / count
             end = (index + 0.71) / count
             left, right, upper, lower = inner
             band = [mix(left, right, start), mix(left, right, end), mix(lower, upper, end), mix(lower, upper, start)]
-            model.add(prism_xy(band, 0.53, 0.753), "sensor" if phase == 1 else "paint")
+            model.add(prism_xy(band, 0.53, 0.753 if model.want(1) else 0.61), "sensor" if phase == 1 else "paint")
+        model.painting = False
 
 
 def hut(model, center):

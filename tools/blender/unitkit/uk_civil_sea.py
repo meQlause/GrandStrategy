@@ -1,4 +1,5 @@
 from uk_sea_parts import block, deck_boxes, dimensions, hull
+from uk_shapes import solid
 
 
 def ship(model):
@@ -67,7 +68,7 @@ def containers(model):
     length, beam, deck = dimensions(model)
     cols, rows = (10, 8) if model.want(1) else (5, 3)
     run, span = 0.634 * length / cols, 0.867 * beam / rows
-    palette = ["paint", "canvas", "steel_bare", "metal_dark"]
+    palette = ["paint", "canvas", "glass", "sensor", "steel_bare"]
     for col in range(cols):
         for row in range(rows):
             pos = length * (-0.293 + 0.634 * (col + 0.5) / cols)
@@ -76,7 +77,7 @@ def containers(model):
             model.panel(
                 (pos, lat, deck + 0.5 * high),
                 (0.945 * run, 0.954 * span, high),
-                palette[(col + row * 3 + row // 2) % 4],
+                palette[(col * 2 + row * 3 + row // 2) % 5],
             )
             if model.want(2):
                 for level in range(1, 3):
@@ -87,7 +88,11 @@ def bulk(model):
     length, beam, deck = dimensions(model)
     for index in range(-2, 3):
         pos = (0.029 + index * 0.131) * length
-        deck_boxes(model, (pos, 0, deck), (0.114 * length, 0.682 * beam, 1.65))
+        solid(model, (pos, 0, deck - 0.2), (0.112 * length, 0.7 * beam, 2.4), "steel_bare")
+        solid(model, (pos, 0, deck + 2.2), (0.104 * length, 0.62 * beam, 1.1), "canvas", 0, 0.94)
+        if model.want(2):
+            for step in (-1, 0, 1):
+                solid(model, (pos + step * 0.03 * length, 0, deck + 3.2), (1.1, 0.6 * beam, 0.7), "steel_bare")
     for index in range(-2, 2):
         pos = (0.0945 + index * 0.131) * length
         model.rod((pos, 0, deck), (pos, 0, deck + 0.346 * beam), 0.039 * beam, "steel_bare")
@@ -106,13 +111,13 @@ def tanker(model):
         for index in range(count):
             pos = length * (-0.292 + 0.646 * (index + 0.5) / count)
             radius = min(0.152 * beam, 0.291 * length / count)
-            model.rod((pos, side * 0.264 * beam, deck), (pos, side * 0.264 * beam, deck + 1.31), radius, "canvas")
+            model.rod((pos, side * 0.264 * beam, deck), (pos, side * 0.264 * beam, deck + 1.31), radius, "steel_bare")
             if model.want(2):
                 model.rod(
                     (pos, side * 0.264 * beam, deck + 1.29),
                     (pos, side * 0.264 * beam, deck + 1.65),
                     radius * 0.44,
-                    "steel_bare",
+                    "metal_dark",
                 )
                 model.rod((pos, 0, deck + 2), (pos, side * 0.264 * beam, deck + 1.71), 0.51, "paint", True)
         model.rod(

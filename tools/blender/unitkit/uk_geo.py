@@ -10,6 +10,9 @@ MAT_IDS = {name: index for index, name in enumerate(MATERIALS)}
 
 
 class Kit:
+    clean = ()
+    authored = False
+
     def __init__(self, level):
         self.level = level
         self.verts, self.faces = [], []
@@ -32,23 +35,57 @@ class Kit:
         self.paint += [1.0 if mat == "paint" else 0.0] * count
 
     def build(self, name):
+        return self.assemble(name, (self.verts, self.faces), (self.mat, self.prim, self.paint))
+
+    def assemble(self, name, shape, tags, skin=False):
+        verts, faces = shape
+        mat, prim, paint = tags
         mesh = bpy.data.meshes.new(name)
-        mesh.from_pydata(self.verts, [], self.faces)
-        for key, values in (("matid", self.mat), ("prim", self.prim), ("paint", self.paint)):
+        mesh.from_pydata(verts, [], faces)
+        spotless = [(MAT_IDS[name] + 0.5) / 8.0 for name in self.clean]
+        shine = [float(material in spotless) for material in mat]
+        for key, values in (("matid", mat), ("prim", prim), ("paint", paint), ("clean", shine)):
             attr = mesh.attributes.new(key, "FLOAT", "FACE")
             attr.data.foreach_set("value", np.asarray(values, np.float32))
-        tidy(mesh)
+        tidy(mesh, self.authored or skin)
         obj = bpy.data.objects.new(name, mesh)
         bpy.context.scene.collection.objects.link(obj)
         return obj
 
 
-def tidy(mesh):
+def tidy(mesh, authored=False):
     bm = bmesh.new()
     bm.from_mesh(mesh)
+    lone = {}
+    if authored:
+        bm.normal_update()
+        lone = {face: face.normal.copy() for face in bm.faces if all(edge.is_boundary for edge in face.edges)}
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bmesh.ops.reverse_faces(bm, faces=[face for face, normal in lone.items() if face.normal.dot(normal) < 0])
+    if authored:
+        bmesh.ops.reverse_faces(bm, faces=inverted(bm))
     bm.to_mesh(mesh)
     bm.free()
+
+
+def inverted(bm):
+    found, seen = [], set()
+    for first in bm.faces:
+        if first in seen:
+            continue
+        seen.add(first)
+        island = [first]
+        for face in island:
+            near = {other for edge in face.edges for other in edge.link_faces} - seen
+            seen |= near
+            island.extend(near)
+        if any(edge.is_boundary for face in island for edge in face.edges):
+            continue
+        origin = first.verts[0].co
+        volume = sum((face.calc_center_median() - origin).dot(face.normal) * face.calc_area() for face in island)
+        if volume < 0:
+            found.extend(island)
+    return found
 
 
 def rotated(points, rot, pivot=(0.0, 0.0, 0.0)):

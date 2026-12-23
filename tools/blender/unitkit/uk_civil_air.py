@@ -18,14 +18,27 @@ def aircraft(model):
     ]
     fuselage(model, body)
     outline = [(-0.491, 1.33), (-0.466, 3.69), (-0.404, 3.69), (-0.299, 1.611)]
-    model.add(prism_xz([(pos * length, high * radius) for pos, high in outline], -0.117 * radius, 0.117 * radius))
+    wide = model.name == "plane_wide"
+    if wide:
+        outline = [(pos, high * 1.12) for pos, high in outline]
+        hump = [(0.08, 0.5, 1.6, 0.5), (0.16, 0.72, 1.62, 0.68), (0.33, 0.72, 1.62, 0.7), (0.41, 0.52, 1.4, 0.54)]
+        fuselage(model, [*hump, (0.45, 0.3, 1.15, 0.3)] if model.want(1) else hump[::3])
+        if model.want(1):
+            for side in (-1, 1):
+                model.panel(
+                    (0.25 * length, side * 0.69 * radius, 1.88 * radius), (0.17 * length, 0.1, 0.22 * radius), "glass"
+                )
+    model.add(
+        prism_xz([(pos * length, high * radius) for pos, high in outline], -0.117 * radius, 0.117 * radius), "canvas"
+    )
     model.panel(
         (0.447 * length, 0, 1.404 * radius), (0.027 * length, 1.22 * radius, 0.174 * radius), "glass", rot=(0, 0.513, 0)
     )
-    model.panel((-length * 0.433, 0, 3.37 * radius), (0.062 * length, 0.262 * radius, 0.312 * radius), "canvas", True)
+    model.panel((-length * 0.433, 0, 3.37 * radius), (0.062 * length, 0.262 * radius, 0.312 * radius), "paint")
     for side in (-1, 1):
         wing(model, side, turbo)
-        nacelle(model, side, turbo)
+        for index in range(2 if wide else 1):
+            nacelle(model, side, turbo, index)
         if model.want(1):
             windows(model, side)
     if turbo:
@@ -63,14 +76,14 @@ def wing(model, side, turbo):
             )
 
 
-def nacelle(model, side, turbo):
+def nacelle(model, side, turbo, index=0):
     length, radius = model.spec["length"], model.spec["radius"]
-    lat = side * model.spec["span"] * 0.178
+    lat = side * model.spec["span"] * (0.178 + index * 0.14)
     high = radius * (1.426 if turbo else 0.047)
-    start = length * (0.202 if turbo else 0.156)
+    start = length * (0.202 if turbo else 0.156 - index * 0.065)
     rear = start - length * 0.139
-    size = radius * (0.381 if turbo else 0.519)
-    model.rod((rear, lat, high), (start, lat, high), size, "steel_bare")
+    size = radius * (0.381 if turbo else 0.4 if model.name == "plane_wide" else 0.56)
+    model.rod((rear, lat, high), (start, lat, high), size, "steel_bare" if model.name == "plane_wide" else "canvas")
     if model.want(1):
         model.rod((start, lat, high), (start + 0.03, lat, high), size * 0.843, "rubber")
         model.rod((rear - 0.44 * size, lat, high), (rear, lat, high), size * 0.71, "metal_dark", tip=size * 0.923)
@@ -104,6 +117,9 @@ def propeller(model, side):
 
 def windows(model, side):
     length, radius = model.spec["length"], model.spec["radius"]
+    model.panel(
+        (0.024 * length, 0.955 * side * radius, 0.76 * radius), (0.6 * length, 0.12 * radius, 0.2 * radius), "canvas"
+    )
     if model.want(2):
         count = round(length * 0.821)
         for index in range(count):

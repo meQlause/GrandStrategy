@@ -1,10 +1,10 @@
-import math
 import random
 
-from uk_city_model import building
 from uk_geo import prism_xy, prism_xz
-from uk_nature_model import palm
+from uk_region_kit import bush
 from uk_sample_green import hut, paddy, tree
+from uk_shapes import solid
+from uk_village_model import village
 
 
 def build(model):
@@ -22,29 +22,6 @@ def build(model):
         "rural_plantation": plantation,
     }
     builders[model.name](model)
-
-
-def village(model):
-    rng = random.Random(model.spec["seed"])
-    spacing = 17.4 / model.spec["density"]
-    model.panel((0, 0, 0.096), (spacing * 4.2, 4, 0.192), "rubber")
-    model.panel((0, 0, 0.109), (3.6, spacing * 1.8, 0.218), "rubber")
-    for index in range(8):
-        pos = (index % 4 - 1.5) * spacing + rng.uniform(-1.36, 1.36)
-        lat = (index // 4 - 0.5) * spacing * 1.088 + rng.uniform(-1.57, 1.57)
-        width = rng.uniform(9.33, 12.73)
-        depth = rng.uniform(7.63, 10.26)
-        block = (pos, lat, width, depth, rng.choice([4.19, 4.67, 6.68]))
-        building(model, block, False)
-        if model.want(1):
-            model.panel((pos, lat * 0.5, 0.118), (1.58, abs(lat), 0.133), "rubber")
-    for index in (-1, 1):
-        for side in (-1, 1):
-            location = (side * spacing, index * spacing * 0.611, 10.18 + index)
-            if model.spec["region"] in ("mena", "nusantara", "south"):
-                palm(model, location, index * side)
-            else:
-                tree(model, location, False, random.Random(index + side))
 
 
 def terraces(model):
@@ -66,7 +43,10 @@ def terraces(model):
         ]
         model.add(prism_xy(shape, 0, base), "rubber")
         inner = [(pos * 0.947, (lat - front - depth / 12) * 0.842 + front + depth / 12) for pos, lat in shape]
-        model.add(prism_xy(inner, base - 0.074, base + 0.103), "glass" if index % 3 == 0 else "sensor")
+        model.add(
+            prism_xy(inner, base - 0.074, base + 0.103),
+            "glass" if index % 3 == 0 else "sensor" if model.want(1) else "paint",
+        )
         if model.want(1):
             bands(model, inner, base)
     tree(model, (width * 0.375, depth * 0.284, 13.54), False, random.Random(model.spec["seed"]))
@@ -78,7 +58,7 @@ def bands(model, outline, base):
         line = []
         for left, right in zip(outline[:4], reversed(outline[4:])):
             line.append(tuple(start + (end - start) * (index + 0.37) / count for start, end in zip(left, right)))
-        shape = line + [(pos, lat + 0.468) for pos, lat in reversed(line)]
+        shape = line + [(pos, lat + (0.468 if model.want(2) else 0.95)) for pos, lat in reversed(line)]
         model.add(prism_xy(shape, base + 0.094, base + 0.283), "paint")
 
 
@@ -92,8 +72,7 @@ def farmland(model):
             lat = depth * (row - 0.5) * 0.5
             material = "paint" if (row + col) % 3 else "sensor"
             model.panel((pos, lat, 0.414), (width / cols - 2, depth * 0.5 - 2, 0.164), material)
-            if model.want(1):
-                furrows(model, (pos, lat), (width / cols - 2, depth * 0.5 - 2), material)
+            furrows(model, (pos, lat), (width / cols - 2, depth * 0.5 - 2), material)
     hut(model, (0, 0))
     if model.want(1):
         for side in (-1, 1):
@@ -103,11 +82,16 @@ def farmland(model):
 def furrows(model, center, size, material):
     pos, lat = center
     run, span = size
-    count = 16 if model.want(2) else 5
+    field = model.spec["width"]
+    limits = (round(run / field / 0.06), round(run / field / 0.03), 16)
+    count = limits[min(model.level["detail"], 2)]
+    share = (0.3, 0.25, 0.2)[min(model.level["detail"], 2)]
+    model.painting = True
     for index in range(count):
         shift = (index + 0.5) / count - 0.5
         shade = "rubber" if material == "paint" else "paint"
-        model.panel((pos + shift * run, lat, 0.506), (run / count * 0.149, span, 0.079), shade)
+        model.panel((pos + shift * run, lat, 0.506), (run / count * share, span, 0.079), shade)
+    model.painting = False
 
 
 def greenhouses(model):
@@ -171,10 +155,17 @@ def ponds(model):
 
 def plantation(model):
     width, depth = model.spec["width"], model.spec["depth"]
-    model.panel((0, 0, 0.173), (width, depth, 0.346), "paint")
-    for index in range(12):
-        pos = (index % 4 - 1.5) * width * 0.239
-        lat = (index // 4 - 1) * depth * 0.306
-        tree(model, (pos, lat, 14.18 + math.sin(index)), False, random.Random(index))
-        if model.want(1):
-            model.panel((pos, lat, 0.366), (width * 0.216, depth * 0.209, 0.105), "sensor")
+    solid(model, (0, 0, 0), (width, depth, 0.35), "paint")
+    solid(model, (0, 0, 0.35), (4, depth, 0.1), "rubber")
+    solid(model, (0, -depth * 0.02, 0.35), (width, 4, 0.12), "rubber")
+    columns, rows = (10, 6) if model.want(2) else (8, 4) if model.want(1) else (6, 4)
+    for column in range(columns):
+        pos = width * ((column + 0.5) / columns - 0.5)
+        solid(model, (pos, 0, 0.35), (width / columns * 0.5, depth * 0.96, 0.2), "sensor")
+        for row in range(rows):
+            lat = depth * ((row + 0.5) / rows - 0.5)
+            if (row, column) == (rows - 1, columns - 1):
+                continue
+            high = 7.6 * (0.88 + 0.24 * ((column * 3 + row * 5) % 4) / 3)
+            bush(model, (pos, lat, 0.3), high, random.Random(column * 11 + row))
+    hut(model, (width * 0.5 - 6, depth * 0.5 - 5))

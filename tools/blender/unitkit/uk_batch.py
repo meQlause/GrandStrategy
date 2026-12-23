@@ -1,5 +1,6 @@
 import importlib
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -16,6 +17,7 @@ import uk_token
 
 STYLE = json.loads((HERE / "unit_style.json").read_text(encoding="utf-8"))
 OUT = HERE / "results"
+skins = {}
 
 
 def tokens(spec, folder):
@@ -34,20 +36,33 @@ def tokens(spec, folder):
 
 
 def models(spec, builder):
-    if spec["category"] == "city" and "roof" in spec:
-        spec = {**spec, "form": STYLE["catalog"]["city_forms"][spec["roof"]]}
     meshes = {}
     pivots = {}
+    skins.clear()
     for key, level in STYLE["tank"]["levels"].items():
-        model = uk_batch_mesh.Model(level, spec)
-        builder(model)
+        model = fitted(key, level, spec, builder)
         if "gear" in spec:
             from uk_air_gear import gear
 
             gear(model)
         meshes[key] = model.finish(key, STYLE)
         pivots[key] = model.pivots
+        cover = model.skin_mesh(key)
+        if cover:
+            cover.hide_render = True
+            skins[key] = cover
     return meshes, pivots
+
+
+def fitted(key, level, spec, builder):
+    limit = budget_for(spec)[key][1] if key != "src" else math.inf
+    for thrift in range(6 if spec["category"] in ("city", "rural") else 1):
+        model = uk_batch_mesh.Model(level, spec)
+        model.thrift = thrift
+        builder(model)
+        if model.tris() <= limit:
+            break
+    return model
 
 
 def bake_surface(spec, high, obj, size, config, folder, prefix):
@@ -65,6 +80,12 @@ def bake_surface(spec, high, obj, size, config, folder, prefix):
 
 def bake_config(spec, group):
     config = {**STYLE["bake"], **STYLE["catalog"]["bake"].get(group, {})}
+    if spec["category"] not in STYLE["budgets"]:
+        moving = spec["category"] == "civil"
+        config["engine_max"] = STYLE["engine_max"]
+        if moving:
+            config["wear_bevel_radius"] = min(config["wear_bevel_radius"], spec["length"] * 0.008)
+        config["ground_dust"] = (spec["length"] * 0.03, 0.0) if moving else (-1.0, -2.0)
     return {**config, **STYLE["bake_cpu"]} if spec["on_cpu"] else config
 
 
@@ -74,7 +95,7 @@ def bake(spec, folder, meshes, pivots):
     if spec["category"] not in STYLE["budgets"] and spec["category"] != "sample":
         from uk_batch_atlas import bake as bake_tiles
 
-        destination = {"name": spec["name"], "folder": folder, "pivots": pivots}
+        destination = {"name": spec["name"], "folder": folder, "pivots": pivots, "skins": skins}
         config = bake_config(spec, spec.get("budget", "structure"))
         paths = bake_tiles(meshes, budget_for(spec)["tex"], config, destination)
         if not spec["on_cpu"]:

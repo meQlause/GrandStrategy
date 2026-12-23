@@ -50,17 +50,22 @@ def roadside(model, center, size, material):
         model.panel((side * (model.spec["length"] - span) / 2, *center), (span, *size), material)
 
 
+def line_width(model):
+    return (0.55, 0.36, 0.24)[min(model.level["detail"], 2)]
+
+
 def road(model, width, top):
     beam(model, (0, top - 0.16), (width, 0.32), "metal_dark")
     if width > 10:
         roadside(model, (0, top + 0.28), (0.85, 0.56), "steel_bare")
-    if model.want(1):
-        for side in (-1, 1):
-            roadside(model, (side * (width / 2 - 0.5), top + 0.025), (0.22, 0.05), "paint")
-    if model.want(2):
-        for station in range(3, model.spec["length"], 6):
-            for lane in (-5, 5) if width > 10 else (0,):
-                marker(model, (station, lane, top + 0.035), (3, 0.2, 0.07), "steel_bare")
+    line = line_width(model)
+    model.painting = True
+    for side in (-1, 1):
+        roadside(model, (side * (width / 2 - 0.5), top + 0.025), (line, 0.05), "paint")
+    for station in range(3, model.spec["length"], 6):
+        for lane in (-5, 5) if width > 10 else (0,):
+            marker(model, (station, lane, top + 0.035), (3, line, 0.07), "paint")
+    model.painting = False
     if width > 10 and model.want(2):
         for side in (-1, 1):
             roadside(model, (side * (width / 2 - 0.1), top + 0.72), (0.16, 0.24), "steel_bare")
@@ -72,14 +77,18 @@ def road(model, width, top):
 
 def rails(model, width, top):
     beam(model, (0, top - 0.16), (width, 0.32), "rubber" if model.spec["mode"] == "rail" else "steel_bare")
-    if not model.want(1):
-        beam(model, (0, top + 0.12), (1.6, 0.24), "metal_dark")
-        return
     for side in (-1, 1):
         beam(model, (side * 0.74, top + 0.24), (0.18, 0.22), "metal_dark")
-    spacing = 0.75 if model.want(2) else 2
+    spacing = 0.75 if model.want(2) else 2 if model.want(1) else 3
+    model.painting = not model.want(1)
     for index in range(int(model.spec["length"] / spacing)):
-        marker(model, ((index + 0.5) * spacing, 0, top + 0.07), (0.29, 2.7, 0.14), "steel_bare")
+        marker(
+            model,
+            ((index + 0.5) * spacing, 0, top + 0.07),
+            (0.29 if model.want(1) else 1, 2.7, 0.14 if model.want(1) else 0.04),
+            "steel_bare",
+        )
+    model.painting = False
 
 
 def guide(model, width, top):

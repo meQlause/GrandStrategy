@@ -59,6 +59,8 @@ def base_name(name):
 def map_length(category, name, sizes):
     if category in PACK["unscaled"]:
         return 0
+    if name in PACK["fixed_length"]:
+        return PACK["fixed_length"][name]
     rules = PACK["by_height"]
     if name in rules or category in rules:
         base = rules.get(name) or name

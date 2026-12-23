@@ -15,7 +15,8 @@ def hull(model, stations, width, height):
     length = model.spec["length"]
     outline = [(pos * length, lat * width) for pos, lat in contour(stations)]
     rings = [(0, 0.78, 0.95), (0.17, 0.85, 0.96), (0.88, 0.99, 1), (1, 1, 1)]
-    for lower, upper, material in zip(rings, rings[1:], ["rubber", "paint", "metal_dark"]):
+    shades = model.spec.get("hull", ["rubber", "paint", "metal_dark"])
+    for lower, upper, material in zip(rings, rings[1:], shades):
         model.add(
             loft(
                 [[(pos * run, lat * span, high * height) for pos, lat in outline] for high, span, run in (lower, upper)]

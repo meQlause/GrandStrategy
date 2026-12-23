@@ -78,7 +78,7 @@ def source_material(cfg):
     out = node(nodes, "ShaderNodeOutputMaterial")
     emit = node(nodes, "ShaderNodeEmission")
     links.new(emit.outputs[0], out.inputs["Surface"])
-    attrs = {k: node(nodes, "ShaderNodeAttribute", attribute_name=k).outputs["Fac"] for k in ("matid", "prim", "paint")}
+    attrs = {k: node(nodes, "ShaderNodeAttribute", attribute_name=k).outputs["Fac"] for k in ("matid", "prim", "paint", "clean")}
     bevel = node(nodes, "ShaderNodeBevel", samples=16)
     bevel.inputs["Radius"].default_value = cfg["wear_bevel_radius"]
     geo = node(nodes, "ShaderNodeNewGeometry")
@@ -89,7 +89,8 @@ def source_material(cfg):
     edge = math_node(nodes, links, "MULTIPLY", math_node(nodes, links, "SUBTRACT", 1.0, dot.outputs["Value"]), 9.0, True)
     grit = math_node(nodes, links, "MULTIPLY", chips, 1.6)
     solid = math_node(nodes, links, "LESS_THAN", attrs["matid"], 6 / 8)
-    cover = math_node(nodes, links, "MULTIPLY", attrs["paint"], solid)
+    dusty = math_node(nodes, links, "SUBTRACT", 1.0, attrs["clean"])
+    cover = math_node(nodes, links, "MULTIPLY", math_node(nodes, links, "MULTIPLY", attrs["paint"], solid), dusty)
     wear = math_node(nodes, links, "MULTIPLY", math_node(nodes, links, "MULTIPLY", edge, grit, True), cover)
     ao = node(nodes, "ShaderNodeAmbientOcclusion", samples=cfg.get("ao_rays", 32), only_local=True)
     ao.inputs["Distance"].default_value = cfg["ao_distance"]
@@ -98,11 +99,12 @@ def source_material(cfg):
     links.new(coord.outputs["Object"], xyz.inputs[0])
     low = node(nodes, "ShaderNodeMapRange", interpolation_type="SMOOTHSTEP")
     links.new(xyz.outputs["Z"], low.inputs["Value"])
-    low.inputs["From Min"].default_value, low.inputs["From Max"].default_value = 1.4, 0.2
+    low.inputs["From Min"].default_value, low.inputs["From Max"].default_value = cfg.get("ground_dust", (1.4, 0.2))
     cavity = math_node(nodes, links, "MULTIPLY", math_node(nodes, links, "SUBTRACT", 1.0, ao.outputs["AO"]), 1.3)
     patch = noise(nodes, links, 1.0, 4.0)
     dirt = math_node(nodes, links, "MULTIPLY", math_node(nodes, links, "ADD", cavity, low.outputs["Result"]),
                      math_node(nodes, links, "ADD", patch, 0.3), True)
+    dirt = math_node(nodes, links, "MULTIPLY", dirt, dusty)
     combine = node(nodes, "ShaderNodeCombineColor")
     links.new(attrs["prim"], combine.inputs[0])
     links.new(attrs["paint"], combine.inputs[1])

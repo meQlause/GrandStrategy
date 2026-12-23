@@ -16,12 +16,42 @@ class Model(uk_geo.Kit):
         self.pivots = {"body": (0, 0, 0)}
         self.group_ids = []
         self.active = 0
+        self.thrift = 0
+        self.floor = 0.0
+        self.sparse = False
+        self.painting = False
+        self.grain = 1.0
+        self.skin_verts, self.skin_faces, self.skin_mat = [], [], []
+
+    def skin(self, part, mat):
+        verts, faces = part
+        offset = len(self.skin_verts)
+        self.skin_verts += [tuple(vert) for vert in verts]
+        self.skin_faces += [tuple(index + offset for index in face) for face in faces]
+        self.skin_mat += [(uk_geo.MAT_IDS[mat] + 0.5) / 8.0] * len(faces)
+
+    def skin_mesh(self, key):
+        if not self.skin_faces:
+            return None
+        blank = [0.0] * len(self.skin_faces)
+        solid = [float(value < 1 / 8 or value > 6 / 8) for value in self.skin_mat]
+        tags = (self.skin_mat, blank, solid)
+        return self.assemble(self.name + "_" + key + "_skin", (self.skin_verts, self.skin_faces), tags, True)
+
+    def seg(self, small=False):
+        return max(5, round(super().seg(small) * (1 - 0.13 * self.thrift))) if self.thrift else super().seg(small)
+
+    def tris(self):
+        return sum(len(face) - 2 for face in self.faces)
 
     def part(self, name, pivot):
         self.pivots[name] = pivot
         self.active = list(self.pivots).index(name)
 
     def add(self, part, mat="paint", prim=0.0):
+        if self.painting:
+            self.skin(part, mat)
+            return
         super().add(part, mat, prim)
         self.group_ids.extend([self.active] * len(part[1]))
 
@@ -33,6 +63,8 @@ class Model(uk_geo.Kit):
 
     def finish(self, key, style):
         if self.spec["category"] not in style["budgets"]:
+            self.authored = True
+            self.clean = ("sensor", "glass", "canvas") if self.spec["category"] == "nature" else ("sensor", "glass")
             foliage = (uk_geo.MAT_IDS["sensor"] + 0.5) / 8
             self.paint = [
                 float((base or material == foliage) and not accent)
