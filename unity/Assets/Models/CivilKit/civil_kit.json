@@ -1,0 +1,3374 @@
+{
+  "wear": 0.15,
+  "dirt": 0.15,
+  "macroVar": 0.16,
+  "teamTint": 0.0,
+  "roughness": [
+    0.79,
+    0.79,
+    0.79,
+    0.79,
+    0.48,
+    0.79,
+    0.79
+  ],
+  "metallic": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "accent": "#FFCD58",
+  "models": [
+    {
+      "id": "ship_container",
+      "category": "civil",
+      "replaces": "PropKit/ship_container",
+      "length": 0.09,
+      "yawOffset": 270,
+      "sizeMetres": [
+        242.0,
+        35.0,
+        44.912
+      ],
+      "triangles": [
+        3692,
+        1512,
+        452
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "ship_tanker",
+      "category": "civil",
+      "replaces": "PropKit/ship_tanker",
+      "length": 0.085,
+      "yawOffset": 270,
+      "sizeMetres": [
+        265.0,
+        44.0,
+        54.375
+      ],
+      "triangles": [
+        1932,
+        864,
+        376
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "ship_bulk",
+      "category": "civil",
+      "replaces": "PropKit/ship_bulk",
+      "length": 0.08,
+      "yawOffset": 270,
+      "sizeMetres": [
+        199.0,
+        32.0,
+        41.091
+      ],
+      "triangles": [
+        1704,
+        848,
+        460
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "ship_ferry",
+      "category": "civil",
+      "replaces": "PropKit/ship_ferry",
+      "length": 0.05,
+      "yawOffset": 270,
+      "sizeMetres": [
+        118.0,
+        22.0,
+        23.637
+      ],
+      "triangles": [
+        2212,
+        756,
+        388
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "ship_fishing",
+      "category": "civil",
+      "replaces": "PropKit/ship_fishing",
+      "length": 0.016,
+      "yawOffset": 270,
+      "sizeMetres": [
+        27.0,
+        7.502,
+        9.088
+      ],
+      "triangles": [
+        1436,
+        960,
+        304
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "plane_narrow",
+      "category": "civil",
+      "replaces": "PropKit/plane_narrow",
+      "length": 0.0312,
+      "yawOffset": 270,
+      "sizeMetres": [
+        38.0,
+        35.221,
+        8.872
+      ],
+      "triangles": [
+        2416,
+        740,
+        240
+      ],
+      "parts": [
+        "body",
+        "gear"
+      ],
+      "colors": [
+        "#E8E6D7",
+        "#35404A",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "plane_wide",
+      "category": "civil",
+      "replaces": "PropKit/plane_wide",
+      "length": 0.04368,
+      "yawOffset": 270,
+      "sizeMetres": [
+        66.0,
+        64.354,
+        14.196
+      ],
+      "triangles": [
+        2968,
+        740,
+        240
+      ],
+      "parts": [
+        "body",
+        "gear"
+      ],
+      "colors": [
+        "#E8E6D7",
+        "#35404A",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "plane_turboprop",
+      "category": "civil",
+      "replaces": "PropKit/plane_turboprop",
+      "length": 0.0208,
+      "yawOffset": 270,
+      "sizeMetres": [
+        26.0,
+        27.157,
+        6.279
+      ],
+      "triangles": [
+        2336,
+        868,
+        288
+      ],
+      "parts": [
+        "body",
+        "prop",
+        "prop_right",
+        "gear"
+      ],
+      "colors": [
+        "#E8E6D7",
+        "#35404A",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "train_freight",
+      "category": "civil",
+      "replaces": "PropKit/train_freight",
+      "length": 0.051,
+      "yawOffset": 270,
+      "sizeMetres": [
+        40.37,
+        3.137,
+        4.433
+      ],
+      "triangles": [
+        2004,
+        356,
+        144
+      ],
+      "parts": [
+        "body",
+        "head",
+        "wagon"
+      ],
+      "colors": [
+        "#E1E7E3",
+        "#363E41",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "train_electric",
+      "category": "civil",
+      "replaces": "PropKit/train_electric",
+      "length": 0.06765,
+      "yawOffset": 270,
+      "sizeMetres": [
+        75.86,
+        3.062,
+        4.71
+      ],
+      "triangles": [
+        2256,
+        640,
+        264
+      ],
+      "parts": [
+        "body",
+        "head",
+        "wagon",
+        "tail"
+      ],
+      "colors": [
+        "#E1E7E3",
+        "#363E41",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "veh_truck",
+      "category": "civil",
+      "replaces": "PropKit/veh_truck",
+      "length": 0.011,
+      "yawOffset": 270,
+      "sizeMetres": [
+        12.083,
+        2.97,
+        3.831
+      ],
+      "triangles": [
+        780,
+        372,
+        132
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#32353E",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "veh_bus",
+      "category": "civil",
+      "replaces": "PropKit/veh_bus",
+      "length": 0.012,
+      "yawOffset": 270,
+      "sizeMetres": [
+        11.914,
+        2.959,
+        3.321
+      ],
+      "triangles": [
+        768,
+        416,
+        96
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#32353E",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "veh_car",
+      "category": "civil",
+      "replaces": "PropKit/veh_car",
+      "length": 0.006,
+      "yawOffset": 270,
+      "sizeMetres": [
+        4.51,
+        2.096,
+        1.436
+      ],
+      "triangles": [
+        416,
+        244,
+        92
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#32353E",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "plane_supersonic",
+      "category": "civil",
+      "replaces": "PropKit/plane_supersonic",
+      "length": 0.03944,
+      "yawOffset": 270,
+      "sizeMetres": [
+        60.939,
+        26.0,
+        8.828
+      ],
+      "triangles": [
+        1676,
+        464,
+        172
+      ],
+      "parts": [
+        "body",
+        "gear"
+      ],
+      "colors": [
+        "#E8E6D7",
+        "#35404A",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "air_evtol",
+      "category": "civil",
+      "replaces": "PropKit/air_evtol",
+      "length": 0.0072,
+      "yawOffset": 270,
+      "sizeMetres": [
+        7.569,
+        9.26,
+        2.842
+      ],
+      "triangles": [
+        1396,
+        504,
+        236
+      ],
+      "parts": [
+        "body",
+        "prop",
+        "prop_2",
+        "prop_3",
+        "prop_4",
+        "gear"
+      ],
+      "colors": [
+        "#E8E6D7",
+        "#35404A",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "air_drone",
+      "category": "civil",
+      "replaces": "PropKit/air_drone",
+      "length": 0.00405,
+      "yawOffset": 270,
+      "sizeMetres": [
+        1.328,
+        1.68,
+        0.464
+      ],
+      "triangles": [
+        1396,
+        504,
+        236
+      ],
+      "parts": [
+        "body",
+        "prop",
+        "prop_2",
+        "prop_3",
+        "prop_4",
+        "gear"
+      ],
+      "colors": [
+        "#E8E6D7",
+        "#35404A",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "train_highspeed",
+      "category": "civil",
+      "replaces": "PropKit/train_highspeed",
+      "length": 0.086,
+      "yawOffset": 270,
+      "sizeMetres": [
+        77.672,
+        3.391,
+        3.793
+      ],
+      "triangles": [
+        2184,
+        568,
+        264
+      ],
+      "parts": [
+        "body",
+        "head",
+        "wagon",
+        "tail"
+      ],
+      "colors": [
+        "#E1E7E3",
+        "#363E41",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "train_maglev",
+      "category": "civil",
+      "replaces": "PropKit/train_maglev",
+      "length": 0.09296,
+      "yawOffset": 270,
+      "sizeMetres": [
+        81.9,
+        3.52,
+        3.7
+      ],
+      "triangles": [
+        1428,
+        340,
+        228
+      ],
+      "parts": [
+        "body",
+        "head",
+        "wagon",
+        "tail"
+      ],
+      "colors": [
+        "#E1E7E3",
+        "#363E41",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "pod_vactrain",
+      "category": "civil",
+      "replaces": "PropKit/pod_vactrain",
+      "length": 0.04912,
+      "yawOffset": 270,
+      "sizeMetres": [
+        39.62,
+        2.644,
+        2.904
+      ],
+      "triangles": [
+        1428,
+        340,
+        228
+      ],
+      "parts": [
+        "body",
+        "head",
+        "wagon",
+        "tail"
+      ],
+      "colors": [
+        "#E1E7E3",
+        "#363E41",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "airport_hub",
+      "category": "hub",
+      "replaces": "PropKit/hub_airport_hub",
+      "length": 0.36,
+      "yawOffset": 90,
+      "sizeMetres": [
+        3200.0,
+        1100.0,
+        86.0
+      ],
+      "triangles": [
+        3314,
+        918,
+        334
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "port_container",
+      "category": "hub",
+      "replaces": "PropKit/hub_port_container",
+      "length": 0.36,
+      "yawOffset": 90,
+      "sizeMetres": [
+        320.0,
+        226.0,
+        75.404
+      ],
+      "triangles": [
+        4332,
+        1176,
+        372
+      ],
+      "parts": [
+        "body",
+        "gantry_crane",
+        "trolley",
+        "spreader",
+        "gantry_crane_2",
+        "trolley_2",
+        "spreader_2"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "airport_regional",
+      "category": "hub",
+      "replaces": "PropKit/hub_airport_regional",
+      "length": 0.22,
+      "yawOffset": 90,
+      "sizeMetres": [
+        1600.0,
+        385.0,
+        86.0
+      ],
+      "triangles": [
+        1736,
+        552,
+        198
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "port_oil",
+      "category": "hub",
+      "replaces": "PropKit/hub_port_oil",
+      "length": 0.1925,
+      "yawOffset": 90,
+      "sizeMetres": [
+        280.0,
+        201.74,
+        27.0
+      ],
+      "triangles": [
+        2508,
+        668,
+        220
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "harbour_fishing",
+      "category": "hub",
+      "replaces": "PropKit/hub_harbour_fishing",
+      "length": 0.05354,
+      "yawOffset": 90,
+      "sizeMetres": [
+        122.0,
+        75.0,
+        9.555
+      ],
+      "triangles": [
+        3384,
+        552,
+        120
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "energy_nuclear",
+      "category": "energy",
+      "replaces": "PropKit/energy_nuclear",
+      "length": 0.18,
+      "yawOffset": 90,
+      "sizeMetres": [
+        317.0,
+        239.0,
+        139.66
+      ],
+      "triangles": [
+        2724,
+        956,
+        312
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "energy_coal",
+      "category": "energy",
+      "replaces": "PropKit/energy_coal",
+      "length": 0.16,
+      "yawOffset": 90,
+      "sizeMetres": [
+        224.0,
+        152.0,
+        95.5
+      ],
+      "triangles": [
+        2424,
+        544,
+        148
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "energy_gas",
+      "category": "energy",
+      "replaces": "PropKit/energy_gas",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        224.0,
+        152.0,
+        38.5
+      ],
+      "triangles": [
+        3112,
+        768,
+        188
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "energy_fusion",
+      "category": "energy",
+      "replaces": "PropKit/energy_fusion",
+      "length": 0.14,
+      "yawOffset": 90,
+      "sizeMetres": [
+        224.0,
+        152.0,
+        37.0
+      ],
+      "triangles": [
+        2824,
+        640,
+        292
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "energy_dam",
+      "category": "energy",
+      "replaces": "PropKit/energy_dam",
+      "length": 0.10417,
+      "yawOffset": 90,
+      "sizeMetres": [
+        328.186,
+        81.585,
+        94.516
+      ],
+      "triangles": [
+        1872,
+        624,
+        312
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "energy_solar",
+      "category": "energy",
+      "replaces": "PropKit/energy_solar",
+      "length": 0.14,
+      "yawOffset": 90,
+      "sizeMetres": [
+        180.0,
+        128.0,
+        4.496
+      ],
+      "triangles": [
+        5196,
+        984,
+        336
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "energy_geothermal",
+      "category": "energy",
+      "replaces": "PropKit/energy_geothermal",
+      "length": 0.08,
+      "yawOffset": 90,
+      "sizeMetres": [
+        224.0,
+        152.0,
+        30.555
+      ],
+      "triangles": [
+        2872,
+        720,
+        220
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "energy_wind_farm",
+      "category": "energy",
+      "replaces": "PropKit/energy_wind_farm",
+      "length": 0.02853,
+      "yawOffset": 0,
+      "sizeMetres": [
+        85.15,
+        15.0,
+        139.0
+      ],
+      "triangles": [
+        904,
+        216,
+        112
+      ],
+      "parts": [
+        "body",
+        "wind_rotor"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "energy_wind_offshore",
+      "category": "energy",
+      "replaces": "PropKit/energy_wind_offshore",
+      "length": 0.02853,
+      "yawOffset": 0,
+      "sizeMetres": [
+        85.15,
+        15.0,
+        139.0
+      ],
+      "triangles": [
+        992,
+        272,
+        152
+      ],
+      "parts": [
+        "body",
+        "wind_rotor"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_hvdc",
+      "category": "energy",
+      "replaces": "PropKit/net_hvdc",
+      "length": 0.1038,
+      "yawOffset": 90,
+      "sizeMetres": [
+        181.051,
+        28.0,
+        49.255
+      ],
+      "triangles": [
+        2208,
+        688,
+        240
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "part_wind_rotor",
+      "category": "energy",
+      "replaces": "PropKit/part_wind_rotor",
+      "length": 0.02853,
+      "yawOffset": 0,
+      "sizeMetres": [
+        85.15,
+        4.5,
+        75.301
+      ],
+      "triangles": [
+        248,
+        136,
+        80
+      ],
+      "parts": [
+        "body",
+        "wind_rotor"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "part_wind_tower",
+      "category": "energy",
+      "replaces": "PropKit/part_wind_tower",
+      "length": 0.00369,
+      "yawOffset": 0,
+      "sizeMetres": [
+        7.0,
+        11.0,
+        92.825
+      ],
+      "triangles": [
+        656,
+        80,
+        32
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "part_gantry_crane",
+      "category": "energy",
+      "replaces": "PropKit/part_gantry_crane",
+      "length": 0.05,
+      "yawOffset": 90,
+      "sizeMetres": [
+        31.0,
+        110.0,
+        72.404
+      ],
+      "triangles": [
+        840,
+        288,
+        108
+      ],
+      "parts": [
+        "body",
+        "trolley",
+        "spreader"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "ind_factory",
+      "category": "industry",
+      "replaces": "PropKit/ind_factory",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        190.0,
+        142.0,
+        52.0
+      ],
+      "triangles": [
+        2412,
+        396,
+        168
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "ind_chip_fab",
+      "category": "industry",
+      "replaces": "PropKit/ind_chip_fab",
+      "length": 0.12,
+      "yawOffset": 90,
+      "sizeMetres": [
+        190.0,
+        142.0,
+        32.2
+      ],
+      "triangles": [
+        3012,
+        372,
+        168
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "ind_refinery",
+      "category": "industry",
+      "replaces": "PropKit/ind_refinery",
+      "length": 0.16,
+      "yawOffset": 90,
+      "sizeMetres": [
+        190.0,
+        142.0,
+        77.0
+      ],
+      "triangles": [
+        4728,
+        900,
+        192
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "ind_steel_mill",
+      "category": "industry",
+      "replaces": "PropKit/ind_steel_mill",
+      "length": 0.16,
+      "yawOffset": 90,
+      "sizeMetres": [
+        190.0,
+        142.0,
+        87.0
+      ],
+      "triangles": [
+        3228,
+        708,
+        264
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "ind_open_pit",
+      "category": "industry",
+      "replaces": "PropKit/ind_open_pit",
+      "length": 0.169,
+      "yawOffset": 90,
+      "sizeMetres": [
+        201.485,
+        145.484,
+        26.0
+      ],
+      "triangles": [
+        1636,
+        636,
+        340
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "ind_mine_shaft",
+      "category": "industry",
+      "replaces": "PropKit/ind_mine_shaft",
+      "length": 0.07,
+      "yawOffset": 90,
+      "sizeMetres": [
+        190.0,
+        142.0,
+        72.0
+      ],
+      "triangles": [
+        1536,
+        480,
+        160
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_road",
+      "category": "network",
+      "replaces": "PropKit/net_road",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        9.0,
+        0.39
+      ],
+      "triangles": [
+        216,
+        24,
+        8
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_road_curve",
+      "category": "network",
+      "replaces": "",
+      "length": 0.10129,
+      "yawOffset": 90,
+      "sizeMetres": [
+        97.237,
+        15.094,
+        0.39
+      ],
+      "triangles": [
+        576,
+        192,
+        32
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_road_junction",
+      "category": "network",
+      "replaces": "",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        52.5,
+        0.39
+      ],
+      "triangles": [
+        352,
+        76,
+        20
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_road_bridge",
+      "category": "network",
+      "replaces": "",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        11.4,
+        25.032
+      ],
+      "triangles": [
+        888,
+        288,
+        128
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_highway",
+      "category": "network",
+      "replaces": "PropKit/net_highway",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        23.0,
+        1.16
+      ],
+      "triangles": [
+        1008,
+        32,
+        16
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_highway_curve",
+      "category": "network",
+      "replaces": "",
+      "length": 0.10506,
+      "yawOffset": 90,
+      "sizeMetres": [
+        100.86,
+        28.856,
+        1.16
+      ],
+      "triangles": [
+        1728,
+        256,
+        64
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_highway_junction",
+      "category": "network",
+      "replaces": "",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        59.5,
+        1.16
+      ],
+      "triangles": [
+        1176,
+        112,
+        56
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_highway_bridge",
+      "category": "network",
+      "replaces": "",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        25.4,
+        25.032
+      ],
+      "triangles": [
+        1680,
+        296,
+        136
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_rail",
+      "category": "network",
+      "replaces": "PropKit/net_rail",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        4.0,
+        0.67
+      ],
+      "triangles": [
+        1560,
+        600,
+        16
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_rail_curve",
+      "category": "network",
+      "replaces": "",
+      "length": 0.09994,
+      "yawOffset": 90,
+      "sizeMetres": [
+        95.942,
+        10.179,
+        0.67
+      ],
+      "triangles": [
+        1920,
+        768,
+        64
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_rail_junction",
+      "category": "network",
+      "replaces": "",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        50.0,
+        0.74
+      ],
+      "triangles": [
+        2376,
+        840,
+        52
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_rail_bridge",
+      "category": "network",
+      "replaces": "",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        6.4,
+        25.032
+      ],
+      "triangles": [
+        2232,
+        864,
+        136
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_rail_highspeed",
+      "category": "network",
+      "replaces": "PropKit/net_rail_highspeed",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        5.0,
+        7.35
+      ],
+      "triangles": [
+        1712,
+        752,
+        72
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_rail_highspeed_curve",
+      "category": "network",
+      "replaces": "",
+      "length": 0.10021,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.201,
+        11.162,
+        7.35
+      ],
+      "triangles": [
+        2192,
+        976,
+        144
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_rail_highspeed_junction",
+      "category": "network",
+      "replaces": "",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        50.5,
+        7.35
+      ],
+      "triangles": [
+        2552,
+        1016,
+        132
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_rail_highspeed_bridge",
+      "category": "network",
+      "replaces": "",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        7.4,
+        25.032
+      ],
+      "triangles": [
+        2232,
+        864,
+        136
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_maglev",
+      "category": "network",
+      "replaces": "PropKit/net_maglev",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        5.0,
+        8.325
+      ],
+      "triangles": [
+        176,
+        176,
+        80
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_maglev_curve",
+      "category": "network",
+      "replaces": "",
+      "length": 0.10021,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.201,
+        11.162,
+        8.325
+      ],
+      "triangles": [
+        656,
+        400,
+        176
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_maglev_junction",
+      "category": "network",
+      "replaces": "",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        55.5,
+        13.45
+      ],
+      "triangles": [
+        260,
+        260,
+        164
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_maglev_bridge",
+      "category": "network",
+      "replaces": "",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        7.4,
+        25.032
+      ],
+      "triangles": [
+        696,
+        288,
+        144
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_vactrain",
+      "category": "network",
+      "replaces": "PropKit/net_vactrain",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        6.0,
+        12.27
+      ],
+      "triangles": [
+        716,
+        176,
+        76
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_vactrain_curve",
+      "category": "network",
+      "replaces": "",
+      "length": 0.10048,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.46,
+        12.145,
+        12.27
+      ],
+      "triangles": [
+        1376,
+        400,
+        160
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_vactrain_junction",
+      "category": "network",
+      "replaces": "",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        55.5,
+        13.45
+      ],
+      "triangles": [
+        828,
+        264,
+        156
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_vactrain_bridge",
+      "category": "network",
+      "replaces": "",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        8.4,
+        25.032
+      ],
+      "triangles": [
+        1236,
+        288,
+        140
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "net_bridge",
+      "category": "network",
+      "replaces": "PropKit/net_bridge",
+      "length": 0.104,
+      "yawOffset": 90,
+      "sizeMetres": [
+        96.0,
+        10.6,
+        11.05
+      ],
+      "triangles": [
+        384,
+        192,
+        80
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "rural_village_americas",
+      "category": "rural",
+      "replaces": "PropKit/rural_village_americas",
+      "length": 0.13236,
+      "yawOffset": 90,
+      "sizeMetres": [
+        83.045,
+        35.591,
+        11.355
+      ],
+      "triangles": [
+        2264,
+        968,
+        296
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#EFCEA6",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#AC6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "rural_village_east_asia",
+      "category": "rural",
+      "replaces": "PropKit/rural_village_east_asia",
+      "length": 0.13082,
+      "yawOffset": 90,
+      "sizeMetres": [
+        74.571,
+        31.959,
+        11.355
+      ],
+      "triangles": [
+        2280,
+        1032,
+        296
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#EFD6AF",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#525D6D",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "rural_village_europe",
+      "category": "rural",
+      "replaces": "PropKit/rural_village_europe",
+      "length": 0.14103,
+      "yawOffset": 90,
+      "sizeMetres": [
+        81.2,
+        34.8,
+        11.355
+      ],
+      "triangles": [
+        2312,
+        968,
+        296
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CA6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "rural_village_mena",
+      "category": "rural",
+      "replaces": "PropKit/rural_village_mena",
+      "length": 0.13609,
+      "yawOffset": 90,
+      "sizeMetres": [
+        76.125,
+        32.625,
+        11.869
+      ],
+      "triangles": [
+        2568,
+        1336,
+        328
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F3DCB2",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#D99859",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "rural_village_nusantara",
+      "category": "rural",
+      "replaces": "PropKit/rural_village_nusantara",
+      "length": 0.1268,
+      "yawOffset": 90,
+      "sizeMetres": [
+        90.222,
+        38.667,
+        12.066
+      ],
+      "triangles": [
+        2552,
+        1336,
+        328
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F1C78C",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#AF5034",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "rural_village_south",
+      "category": "rural",
+      "replaces": "PropKit/rural_village_south",
+      "length": 0.13086,
+      "yawOffset": 90,
+      "sizeMetres": [
+        73.08,
+        31.32,
+        11.869
+      ],
+      "triangles": [
+        2456,
+        1336,
+        328
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4CB89",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#BA704F",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "rural_paddy",
+      "category": "rural",
+      "replaces": "PropKit/rural_paddy",
+      "length": 0.12074,
+      "yawOffset": 90,
+      "sizeMetres": [
+        107.408,
+        82.74,
+        9.146
+      ],
+      "triangles": [
+        1500,
+        636,
+        276
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#B8CC53",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#68A5AD",
+        "#CB6544",
+        "#699844"
+      ]
+    },
+    {
+      "id": "rural_paddy_terraced",
+      "category": "rural",
+      "replaces": "PropKit/rural_paddy_terraced",
+      "length": 0.12107,
+      "yawOffset": 90,
+      "sizeMetres": [
+        92.0,
+        79.0,
+        13.75
+      ],
+      "triangles": [
+        2108,
+        884,
+        356
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#B8CC53",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#619EAF",
+        "#CB6544",
+        "#699844"
+      ]
+    },
+    {
+      "id": "rural_farmland",
+      "category": "rural",
+      "replaces": "PropKit/rural_farmland",
+      "length": 0.1612,
+      "yawOffset": 90,
+      "sizeMetres": [
+        112.0,
+        85.0,
+        11.131
+      ],
+      "triangles": [
+        1800,
+        576,
+        104
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#DFC169",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#619EAF",
+        "#CB6544",
+        "#86A44C"
+      ]
+    },
+    {
+      "id": "rural_farmland_large",
+      "category": "rural",
+      "replaces": "PropKit/rural_farmland_large",
+      "length": 0.1975,
+      "yawOffset": 90,
+      "sizeMetres": [
+        238.0,
+        158.0,
+        11.131
+      ],
+      "triangles": [
+        2616,
+        864,
+        152
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#E2B456",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#619EAF",
+        "#CB6544",
+        "#8CA555"
+      ]
+    },
+    {
+      "id": "rural_greenhouses",
+      "category": "rural",
+      "replaces": "PropKit/rural_greenhouses",
+      "length": 0.12,
+      "yawOffset": 90,
+      "sizeMetres": [
+        85.0,
+        65.0,
+        7.403
+      ],
+      "triangles": [
+        1980,
+        828,
+        180
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#E8E4C8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#619EAF",
+        "#CB6544",
+        "#66A84C"
+      ]
+    },
+    {
+      "id": "rural_vertical_farm",
+      "category": "rural",
+      "replaces": "PropKit/rural_vertical_farm",
+      "length": 0.08488,
+      "yawOffset": 90,
+      "sizeMetres": [
+        76.0,
+        68.0,
+        44.767
+      ],
+      "triangles": [
+        1344,
+        372,
+        120
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#EDD59D",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#619EAF",
+        "#CB6544",
+        "#589647"
+      ]
+    },
+    {
+      "id": "rural_aquaculture",
+      "category": "rural",
+      "replaces": "PropKit/rural_aquaculture",
+      "length": 0.1,
+      "yawOffset": 90,
+      "sizeMetres": [
+        98.0,
+        74.0,
+        5.66
+      ],
+      "triangles": [
+        1952,
+        272,
+        104
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#D0C279",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#619EAF",
+        "#CB6544",
+        "#67996D"
+      ]
+    },
+    {
+      "id": "rural_plantation",
+      "category": "rural",
+      "replaces": "PropKit/rural_plantation",
+      "length": 0.10262,
+      "yawOffset": 90,
+      "sizeMetres": [
+        94.0,
+        66.0,
+        15.414
+      ],
+      "triangles": [
+        3276,
+        684,
+        252
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#AEC16A",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#619EAF",
+        "#CB6544",
+        "#517D38"
+      ]
+    },
+    {
+      "id": "city_americas_small",
+      "category": "city",
+      "replaces": "CityKit/city_americas_small",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        58.9,
+        38.0,
+        24.941
+      ],
+      "triangles": [
+        2224,
+        600,
+        204
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#EFCEA6",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#AC6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_americas_medium",
+      "category": "city",
+      "replaces": "CityKit/city_americas_medium",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        93.0,
+        90.0,
+        45.207
+      ],
+      "triangles": [
+        3320,
+        860,
+        264
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#EFCEA6",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#AC6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_americas_large",
+      "category": "city",
+      "replaces": "CityKit/city_americas_large",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        142.6,
+        184.0,
+        139.67
+      ],
+      "triangles": [
+        4620,
+        1132,
+        348
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#EFCEA6",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#AC6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_east_asia_small",
+      "category": "city",
+      "replaces": "CityKit/city_east_asia_small",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        58.9,
+        38.0,
+        20.447
+      ],
+      "triangles": [
+        2320,
+        648,
+        204
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#EFD6AF",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#525D6D",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_east_asia_medium",
+      "category": "city",
+      "replaces": "CityKit/city_east_asia_medium",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        93.0,
+        90.0,
+        35.705
+      ],
+      "triangles": [
+        3616,
+        924,
+        264
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#EFD6AF",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#525D6D",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_east_asia_large",
+      "category": "city",
+      "replaces": "CityKit/city_east_asia_large",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        142.6,
+        184.0,
+        121.207
+      ],
+      "triangles": [
+        4684,
+        1212,
+        348
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#EFD6AF",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#525D6D",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_europe_small",
+      "category": "city",
+      "replaces": "CityKit/city_europe_small",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        58.9,
+        38.0,
+        22.188
+      ],
+      "triangles": [
+        2080,
+        600,
+        204
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CA6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_europe_medium",
+      "category": "city",
+      "replaces": "CityKit/city_europe_medium",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        105.081,
+        93.0,
+        24.68
+      ],
+      "triangles": [
+        5652,
+        1108,
+        304
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_europe_large",
+      "category": "city",
+      "replaces": "CityKit/city_europe_large",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        142.6,
+        184.0,
+        89.644
+      ],
+      "triangles": [
+        4588,
+        1116,
+        348
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CA6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_mena_small",
+      "category": "city",
+      "replaces": "CityKit/city_mena_small",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        58.9,
+        38.0,
+        17.992
+      ],
+      "triangles": [
+        1968,
+        632,
+        236
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F3DCB2",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#D99859",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_mena_medium",
+      "category": "city",
+      "replaces": "CityKit/city_mena_medium",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        93.0,
+        90.0,
+        28.923
+      ],
+      "triangles": [
+        2968,
+        876,
+        288
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F3DCB2",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#D99859",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_mena_large",
+      "category": "city",
+      "replaces": "CityKit/city_mena_large",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        142.6,
+        184.0,
+        89.445
+      ],
+      "triangles": [
+        4716,
+        1148,
+        380
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F3DCB2",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#D99859",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_nusantara_small",
+      "category": "city",
+      "replaces": "CityKit/city_nusantara_small",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        58.9,
+        38.0,
+        29.937
+      ],
+      "triangles": [
+        2080,
+        600,
+        204
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F1C78C",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#AF5034",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_nusantara_medium",
+      "category": "city",
+      "replaces": "CityKit/city_nusantara_medium",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        93.0,
+        90.0,
+        50.387
+      ],
+      "triangles": [
+        3112,
+        852,
+        264
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F1C78C",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#AF5034",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_nusantara_large",
+      "category": "city",
+      "replaces": "CityKit/city_nusantara_large",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        142.6,
+        184.0,
+        160.912
+      ],
+      "triangles": [
+        4588,
+        1116,
+        348
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F1C78C",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#AF5034",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_south_small",
+      "category": "city",
+      "replaces": "CityKit/city_south_small",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        58.9,
+        38.0,
+        20.383
+      ],
+      "triangles": [
+        2080,
+        600,
+        204
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4CB89",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#BA704F",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_south_medium",
+      "category": "city",
+      "replaces": "CityKit/city_south_medium",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        93.0,
+        90.0,
+        56.432
+      ],
+      "triangles": [
+        3176,
+        860,
+        264
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4CB89",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#BA704F",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_south_large",
+      "category": "city",
+      "replaces": "CityKit/city_south_large",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        142.6,
+        184.0,
+        170.194
+      ],
+      "triangles": [
+        4620,
+        1132,
+        348
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4CB89",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#BA704F",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_future_small",
+      "category": "city",
+      "replaces": "CityKit/city_future_small",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        58.9,
+        38.0,
+        41.585
+      ],
+      "triangles": [
+        2496,
+        680,
+        236
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#ECE7D4",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#77B9C5",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_future_medium",
+      "category": "city",
+      "replaces": "CityKit/city_future_medium",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        93.0,
+        90.0,
+        66.102
+      ],
+      "triangles": [
+        3664,
+        948,
+        288
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#ECE7D4",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#77B9C5",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "city_future_large",
+      "category": "city",
+      "replaces": "CityKit/city_future_large",
+      "length": 0,
+      "yawOffset": 90,
+      "sizeMetres": [
+        142.6,
+        184.0,
+        207.55
+      ],
+      "triangles": [
+        4812,
+        1244,
+        380
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#ECE7D4",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#77B9C5",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "forest_boreal_v0",
+      "category": "nature",
+      "replaces": "CityKit/forest_boreal_v0",
+      "length": 0.09422,
+      "yawOffset": 90,
+      "sizeMetres": [
+        47.752,
+        44.783,
+        24.074
+      ],
+      "triangles": [
+        3672,
+        864,
+        360
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#356857"
+      ]
+    },
+    {
+      "id": "forest_boreal_v1",
+      "category": "nature",
+      "replaces": "CityKit/forest_boreal_v1",
+      "length": 0.10148,
+      "yawOffset": 90,
+      "sizeMetres": [
+        49.095,
+        35.844,
+        23.262
+      ],
+      "triangles": [
+        3468,
+        816,
+        340
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#356857"
+      ]
+    },
+    {
+      "id": "forest_boreal_v2",
+      "category": "nature",
+      "replaces": "CityKit/forest_boreal_v2",
+      "length": 0.10421,
+      "yawOffset": 90,
+      "sizeMetres": [
+        45.956,
+        50.391,
+        23.933
+      ],
+      "triangles": [
+        3264,
+        768,
+        320
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#356857"
+      ]
+    },
+    {
+      "id": "forest_temperate_v0",
+      "category": "nature",
+      "replaces": "CityKit/forest_temperate_v0",
+      "length": 0.10603,
+      "yawOffset": 90,
+      "sizeMetres": [
+        52.834,
+        44.631,
+        22.678
+      ],
+      "triangles": [
+        4680,
+        792,
+        360
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "forest_temperate_v1",
+      "category": "nature",
+      "replaces": "CityKit/forest_temperate_v1",
+      "length": 0.1041,
+      "yawOffset": 90,
+      "sizeMetres": [
+        53.348,
+        42.199,
+        21.77
+      ],
+      "triangles": [
+        4420,
+        748,
+        340
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "forest_temperate_v2",
+      "category": "nature",
+      "replaces": "CityKit/forest_temperate_v2",
+      "length": 0.09604,
+      "yawOffset": 90,
+      "sizeMetres": [
+        51.073,
+        41.344,
+        22.516
+      ],
+      "triangles": [
+        4160,
+        704,
+        320
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#4D854A"
+      ]
+    },
+    {
+      "id": "forest_tropical_v0",
+      "category": "nature",
+      "replaces": "CityKit/forest_tropical_v0",
+      "length": 0.09481,
+      "yawOffset": 90,
+      "sizeMetres": [
+        55.116,
+        50.834,
+        26.876
+      ],
+      "triangles": [
+        4448,
+        1072,
+        352
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#377841"
+      ]
+    },
+    {
+      "id": "forest_tropical_v1",
+      "category": "nature",
+      "replaces": "CityKit/forest_tropical_v1",
+      "length": 0.10247,
+      "yawOffset": 90,
+      "sizeMetres": [
+        60.005,
+        40.566,
+        25.976
+      ],
+      "triangles": [
+        4188,
+        1028,
+        332
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#377841"
+      ]
+    },
+    {
+      "id": "forest_tropical_v2",
+      "category": "nature",
+      "replaces": "CityKit/forest_tropical_v2",
+      "length": 0.10543,
+      "yawOffset": 90,
+      "sizeMetres": [
+        59.178,
+        49.503,
+        27.828
+      ],
+      "triangles": [
+        3928,
+        984,
+        312
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#377841"
+      ]
+    },
+    {
+      "id": "plantation_palm_v0",
+      "category": "nature",
+      "replaces": "CityKit/plantation_palm_v0",
+      "length": 0.09349,
+      "yawOffset": 90,
+      "sizeMetres": [
+        43.719,
+        36.383,
+        17.038
+      ],
+      "triangles": [
+        3320,
+        1360,
+        280
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#538A47"
+      ]
+    },
+    {
+      "id": "plantation_palm_v1",
+      "category": "nature",
+      "replaces": "CityKit/plantation_palm_v1",
+      "length": 0.08486,
+      "yawOffset": 90,
+      "sizeMetres": [
+        38.889,
+        28.185,
+        16.463
+      ],
+      "triangles": [
+        2988,
+        1224,
+        252
+      ],
+      "parts": [
+        "body"
+      ],
+      "colors": [
+        "#F4D7A8",
+        "#8E6947",
+        "#606876",
+        "#D9D0B7",
+        "#3F7997",
+        "#CB6544",
+        "#538A47"
+      ]
+    }
+  ]
+}
