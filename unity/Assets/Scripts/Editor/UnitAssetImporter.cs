@@ -9,6 +9,7 @@ namespace GS.Unity.Editor
     public sealed class UnitAssetImporter : AssetPostprocessor
     {
         private const string UnitFolder = "/Resources/Models/Units/";
+        private const string CivilFolder = "/Resources/Models/CivilKit/";
         private const string StylePath = "Assets/Resources/Map/unit_style.json";
         private const string AndroidPlatform = "Android";
         private const string LodMarker = "_lod";
@@ -16,7 +17,7 @@ namespace GS.Unity.Editor
 
         public override uint GetVersion()
         {
-            return 3;
+            return 4;
         }
 
         private static UnitImportConfig Settings()
@@ -24,16 +25,23 @@ namespace GS.Unity.Editor
             return JsonUtility.FromJson<UnitStyleConfig>(File.ReadAllText(StylePath)).import;
         }
 
+        private bool IsKitAsset()
+        {
+            return assetPath.Contains(UnitFolder) || assetPath.Contains(CivilFolder);
+        }
+
         private void OnPreprocessModel()
         {
-            if (!assetPath.Contains(UnitFolder))
+            if (!IsKitAsset())
             {
                 return;
             }
 
             var importer = (ModelImporter)assetImporter;
             importer.materialImportMode = ModelImporterMaterialImportMode.None;
-            importer.importTangents = ModelImporterTangents.CalculateMikk;
+            importer.importTangents = assetPath.Contains(CivilFolder)
+                ? ModelImporterTangents.Import
+                : ModelImporterTangents.CalculateMikk;
             importer.importNormals = ModelImporterNormals.Import;
             importer.isReadable = true;
             importer.importBlendShapes = false;
@@ -44,7 +52,7 @@ namespace GS.Unity.Editor
 
         private void OnPreprocessTexture()
         {
-            if (!assetPath.Contains(UnitFolder))
+            if (!IsKitAsset())
             {
                 return;
             }

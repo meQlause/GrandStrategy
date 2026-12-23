@@ -17,7 +17,8 @@ namespace GS.Unity.Map
         {
             AttachPlumes(site, mesh, place, scale);
             MapCrane crane = site.crane;
-            PropMesh craneMesh = crane.count > 0 ? _context.Meshes.Get(crane.model) : null;
+            bool isBuiltIn = mesh.Skin != null && mesh.Skin.HasCranes;
+            PropMesh craneMesh = crane.count > 0 && !isBuiltIn ? _context.Meshes.Get(crane.model) : null;
             for (int index = 0; craneMesh != null && index < crane.count; index++)
             {
                 Quaternion turn = Quaternion.Euler(0f, place.Yaw, 0f);

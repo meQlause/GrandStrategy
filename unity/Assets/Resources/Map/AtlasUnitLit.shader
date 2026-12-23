@@ -13,6 +13,7 @@ Shader "GrandStrategy/AtlasUnitLit"
         _Look ("Team Primary, Team Tint, AO, Edge Highlight", Vector) = (1, 0.05, 0.85, 0.22)
         _Wear ("Wear, Dirt, Macro Variation, Rim Power", Vector) = (0.45, 0.5, 0.16, 3)
         _RimStrength ("Rim Strength", Float) = 0.18
+        _Ground ("Ground: Origin, Fixed, Drape", Float) = 0
     }
     SubShader
     {
@@ -47,6 +48,7 @@ Shader "GrandStrategy/AtlasUnitLit"
                 float4 _Look;
                 float4 _Wear;
                 float _RimStrength;
+                float _Ground;
             CBUFFER_END
 
             struct Attributes
@@ -67,11 +69,24 @@ Shader "GrandStrategy/AtlasUnitLit"
                 float3 positionWS : TEXCOORD3;
             };
 
+            float3 PlaceOnGround(float3 ws)
+            {
+                if (_Ground < 0.5)
+                {
+                    return SnapToGround(ws);
+                }
+                if (_Ground > 1.5)
+                {
+                    ws.y += PropGroundHeight(ws.xz) - GetObjectToWorldMatrix()._m13;
+                }
+                return ws;
+            }
+
             Varyings vert(Attributes input)
             {
                 UNITY_SETUP_INSTANCE_ID(input);
                 Varyings output = (Varyings)0;
-                float3 ws = SnapToGround(TransformObjectToWorld(input.positionOS.xyz));
+                float3 ws = PlaceOnGround(TransformObjectToWorld(input.positionOS.xyz));
                 output.positionWS = ws;
                 output.positionCS = TransformWorldToHClip(ws);
                 output.uv = input.uv;

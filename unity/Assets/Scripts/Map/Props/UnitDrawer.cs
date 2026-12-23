@@ -22,8 +22,8 @@ namespace GS.Unity.Map
             UnitLook look = mover.Look;
             UnitLodConfig lod = _library.Style.lod;
             float length = look.Model.Length * mover.Scale;
-            float pixelWorld = WorldPerPixel(position);
-            int index = LodIndex(length / pixelWorld, lod);
+            float pixelWorld = new LodView(_camera).WorldPerPixel(lod, position);
+            int index = lod.IndexFor(length / pixelWorld);
             Quaternion turn = Quaternion.Euler(0f, yaw, 0f);
             if (index >= UnitModel.LodCount)
             {
@@ -34,30 +34,6 @@ namespace GS.Unity.Map
             Material material = _library.Materials.Unit(look.Model, index, look);
             _batch.Add(look.Model.Lod(index), material, Matrix4x4.TRS(position, turn, Vector3.one * mover.Scale));
             DrawShadow(position, turn, length);
-        }
-
-        private float WorldPerPixel(Vector3 position)
-        {
-            float half = _camera.orthographic
-                ? _camera.orthographicSize
-                : Vector3.Distance(_camera.transform.position, position)
-                    * Mathf.Tan(_camera.fieldOfView * Mathf.Deg2Rad * 0.5f);
-            return 2f * half / _library.Style.lod.referenceHeight;
-        }
-
-        private static int LodIndex(float pixels, UnitLodConfig lod)
-        {
-            if (pixels >= lod.lod0Pixels)
-            {
-                return 0;
-            }
-
-            if (pixels >= lod.lod1Pixels)
-            {
-                return 1;
-            }
-
-            return pixels >= lod.lod2Pixels ? 2 : UnitModel.LodCount;
         }
 
         private void DrawToken(UnitLook look, Vector3 position, float width)

@@ -9,6 +9,13 @@ namespace GS.Unity.Map
 
         private readonly Dictionary<string, PropMesh> _cache = new Dictionary<string, PropMesh>();
 
+        private readonly CivilLibrary _civil;
+
+        public PropMeshes(CivilLibrary civil)
+        {
+            _civil = civil;
+        }
+
         public PropMesh Get(string model)
         {
             if (string.IsNullOrEmpty(model))
@@ -18,7 +25,7 @@ namespace GS.Unity.Map
 
             if (!_cache.TryGetValue(model, out PropMesh found))
             {
-                found = Load(model);
+                found = _civil.Load(model) ?? Load(model);
                 _cache[model] = found;
             }
 

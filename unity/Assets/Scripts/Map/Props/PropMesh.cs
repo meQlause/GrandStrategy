@@ -4,8 +4,9 @@ namespace GS.Unity.Map
 {
     internal sealed class PropMesh
     {
-        public PropMesh(Mesh mesh, Matrix4x4 pre)
+        public PropMesh(Mesh mesh, Matrix4x4 pre, CivilSkin skin = null)
         {
+            Skin = skin;
             Mesh = mesh;
             Pre = pre;
             Triangles = mesh != null ? (int)(mesh.GetIndexCount(0) / 3) : 0;
@@ -14,6 +15,7 @@ namespace GS.Unity.Map
 
         public Mesh Mesh { get; }
         public Matrix4x4 Pre { get; }
+        public CivilSkin Skin { get; }
         public int Triangles { get; }
         public Bounds Bounds { get; }
         public float Radius => Mathf.Max(Bounds.extents.x, Bounds.extents.z);

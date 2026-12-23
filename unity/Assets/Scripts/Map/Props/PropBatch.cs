@@ -12,6 +12,8 @@ namespace GS.Unity.Map
             new Dictionary<(PropMesh, Material), List<Matrix4x4>>();
         private readonly Matrix4x4[] _chunk = new Matrix4x4[ChunkSize];
         private readonly ViewCull _cull;
+        private readonly List<Matrix4x4>[] _buckets = { new(), new(), new() };
+        private Camera _camera;
 
         public PropBatch(ViewCull cull)
         {
@@ -48,7 +50,7 @@ namespace GS.Unity.Map
                 _lists[key] = list;
             }
 
-            list.Add(world * mesh.Pre);
+            list.Add(mesh.Skin == null ? world * mesh.Pre : world);
             Count++;
             Triangles += mesh.Triangles;
         }
@@ -58,7 +60,47 @@ namespace GS.Unity.Map
             DrawnTriangles = 0;
             foreach (KeyValuePair<(PropMesh, Material), List<Matrix4x4>> item in _lists)
             {
-                DrawList(item.Key.Item1, item.Key.Item2, item.Value);
+                if (item.Key.Item1.Skin == null)
+                {
+                    DrawList(item.Key.Item1, item.Key.Item2, item.Value);
+                }
+                else
+                {
+                    DrawSkinned(item.Key.Item1.Skin, item.Key.Item2, item.Value);
+                }
+            }
+        }
+
+        private void DrawSkinned(CivilSkin skin, Material kit, List<Matrix4x4> list)
+        {
+            if (list.Count == 0)
+            {
+                return;
+            }
+
+            SortByLod(skin, list);
+            for (int lod = 0; lod < _buckets.Length; lod++)
+            {
+                if (_buckets[lod].Count > 0)
+                {
+                    DrawList(skin.Lod(lod), skin.Material(lod, kit), _buckets[lod]);
+                }
+            }
+        }
+
+        private void SortByLod(CivilSkin skin, List<Matrix4x4> list)
+        {
+            _camera = _camera != null ? _camera : Camera.main;
+            var view = new LodView(_camera);
+            foreach (List<Matrix4x4> bucket in _buckets)
+            {
+                bucket.Clear();
+            }
+
+            foreach (Matrix4x4 world in list)
+            {
+                int lod = skin.LodAt(world, view);
+                _buckets[lod].Add(world * skin.Lod(lod).Pre);
             }
         }
 

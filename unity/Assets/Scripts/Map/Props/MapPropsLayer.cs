@@ -31,7 +31,7 @@ namespace GS.Unity.Map
                 Profile = config.Profile(ProfileMode.IsMobile),
                 State = context.State,
                 Terrain = new PropTerrain(context.Map, context.Grounding, context.Settings),
-                Meshes = new PropMeshes(),
+                Meshes = new PropMeshes(new CivilLibrary(units.Style, materials)),
                 Units = units,
                 Materials = materials,
                 Statics = new PropBatch(context.Cull),
