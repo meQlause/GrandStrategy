@@ -117,7 +117,7 @@ namespace GS.Unity.UI
         {
             float height = _layout.rowHeight * _rows.Length + _layout.legendHeight + 16f;
             BuildBlocker(root);
-            RectTransform rt = UiFactory.BorderedPanel(root, "MapModePanel", UiFactory.PaperPanel);
+            RectTransform rt = UiFactory.BorderedPanel(root, "MapModePanel", UiPalette.Panel);
             Rect safe = Screen.safeArea;
             var anchor = new Vector2(safe.xMax / Screen.width, 0.9f * safe.yMax / Screen.height);
             rt.anchorMin = anchor;
@@ -174,7 +174,7 @@ namespace GS.Unity.UI
         private void BuildLegend(RectTransform panel)
         {
             float area = _layout.legendHeight;
-            _hintText = NewLegendLabel(panel, "Hint", TextAnchor.UpperCenter, UiFactory.TextMuted);
+            _hintText = NewLegendLabel(panel, "Hint", TextAnchor.UpperCenter, UiPalette.Muted);
             _lowText = NewLegendLabel(panel, "Low", TextAnchor.UpperLeft, null);
             _highText = NewLegendLabel(panel, "High", TextAnchor.UpperRight, null);
             Place(_hintText.rectTransform, 0f, area * 0.6f, 1f, area);

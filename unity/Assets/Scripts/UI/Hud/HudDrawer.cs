@@ -24,7 +24,7 @@ namespace GS.Unity.UI
 
         public void Build(Transform root)
         {
-            RectTransform drawer = UiFactory.BorderedPanel(root, "Drawer", UiFactory.PaperPanel);
+            RectTransform drawer = UiFactory.BorderedPanel(root, "Drawer", UiPalette.Panel);
             HudUi.Anchor(drawer, 0.76f, 0.115f, 0.996f, 0.9f);
             HudUi.Column(drawer.gameObject, 8f, 12).childForceExpandHeight = true;
             Add(drawer, "Search", "Cari Negara (192)", () => _panels.World.OpenSearch());
@@ -36,7 +36,7 @@ namespace GS.Unity.UI
             Add(drawer, "PauseMenu", "Menu Jeda & Setelan", () => _panels.Campaign.OpenPauseMenu());
             UiFactory.ActionButton(drawer, "Save", "Simpan Cepat", () => _session.QuickSave());
             UiFactory.ActionButton(drawer, "Load", "Muat Cepat", () => _session.QuickLoad());
-            UiFactory.ActionButton(drawer, "CloseDrawer", "Tutup", Hide, UiFactory.AccentGold);
+            UiFactory.ActionButton(drawer, "CloseDrawer", "Tutup", Hide);
             _panel = drawer.gameObject;
             _panel.SetActive(false);
         }

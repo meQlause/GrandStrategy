@@ -130,25 +130,19 @@ namespace GS.Unity.UI
 
         private void BuildStatsPanel(Transform root)
         {
-            RectTransform panel = UiFactory.BorderedPanel(root, "StatsPanel", UiFactory.PaperPanel);
+            RectTransform panel = UiFactory.BorderedPanel(root, "StatsPanel", UiPalette.Panel);
             panel.anchorMin = new Vector2(0.14f, 0.13f);
             panel.anchorMax = new Vector2(0.96f, 0.89f);
             panel.offsetMin = Vector2.zero;
             panel.offsetMax = Vector2.zero;
 
-            Text title = UiFactory.Label(panel, "Title", "Statistik & Perbandingan Negara", 24);
+            Text title = UiFactory.Heading(panel, "Title", "Statistik & Perbandingan Negara", 24);
             title.rectTransform.anchorMin = new Vector2(0.03f, 0.90f);
             title.rectTransform.anchorMax = new Vector2(0.80f, 0.98f);
             title.rectTransform.offsetMin = Vector2.zero;
             title.rectTransform.offsetMax = Vector2.zero;
 
-            Button close = UiFactory.CloseButton(
-                panel,
-                "CloseStats",
-                "Tutup",
-                () => _statsPanel.SetActive(false),
-                UiFactory.AccentGold
-            );
+            Button close = UiFactory.CloseButton(panel, "CloseStats", "Tutup", () => _statsPanel.SetActive(false));
             RectTransform crt = close.GetComponent<RectTransform>();
             crt.anchorMin = new Vector2(0.82f, 0.90f);
             crt.anchorMax = new Vector2(0.97f, 0.98f);
@@ -167,7 +161,7 @@ namespace GS.Unity.UI
 
         private void BuildPausePanel(Transform root)
         {
-            RectTransform panel = UiFactory.BorderedPanel(root, "PauseMenu", UiFactory.PaperPanel);
+            RectTransform panel = UiFactory.BorderedPanel(root, "PauseMenu", UiPalette.Panel);
             panel.anchorMin = new Vector2(0.34f, 0.22f);
             panel.anchorMax = new Vector2(0.66f, 0.80f);
             panel.offsetMin = Vector2.zero;
@@ -181,14 +175,8 @@ namespace GS.Unity.UI
             v.childForceExpandWidth = true;
             v.childForceExpandHeight = true;
 
-            UiFactory.Label(panel, "Title", "MENU JEDA & PENGATURAN", 24, TextAnchor.MiddleCenter);
-            UiFactory.ActionButton(
-                panel,
-                "Resume",
-                "Lanjutkan",
-                () => _pausePanel.SetActive(false),
-                UiFactory.AccentGold
-            );
+            UiFactory.Heading(panel, "Title", "MENU JEDA & PENGATURAN", 24).alignment = TextAnchor.MiddleCenter;
+            UiFactory.ActionButton(panel, "Resume", "Lanjutkan", () => _pausePanel.SetActive(false));
             Button snd = UiFactory.ActionButton(panel, "Sound", "Suara: ON", ToggleSound);
             _soundBtnText = snd.GetComponentInChildren<Text>();
             Button gfx = UiFactory.ActionButton(panel, "Gfx", "Grafis: Tinggi (3D+Malam)", ToggleGfx);
@@ -221,37 +209,26 @@ namespace GS.Unity.UI
 
         private void BuildGalleryPanel(Transform root)
         {
-            RectTransform panel = UiFactory.BorderedPanel(root, "GalleryPanel", UiFactory.PaperPanel);
+            RectTransform panel = UiFactory.BorderedPanel(root, "GalleryPanel", UiPalette.Panel);
             panel.anchorMin = new Vector2(0.24f, 0.13f);
             panel.anchorMax = new Vector2(0.86f, 0.89f);
             panel.offsetMin = Vector2.zero;
             panel.offsetMax = Vector2.zero;
 
-            Text title = UiFactory.Label(panel, "Title", "GALERI ANIMASI KEJADIAN HD (43 KLIP)", 22);
+            Text title = UiFactory.Heading(panel, "Title", "GALERI ANIMASI KEJADIAN HD (43 KLIP)", 22);
             title.rectTransform.anchorMin = new Vector2(0.03f, 0.90f);
             title.rectTransform.anchorMax = new Vector2(0.80f, 0.98f);
             title.rectTransform.offsetMin = Vector2.zero;
             title.rectTransform.offsetMax = Vector2.zero;
 
-            Button close = UiFactory.CloseButton(
-                panel,
-                "CloseGallery",
-                "Tutup",
-                () => _galleryPanel.SetActive(false),
-                UiFactory.AccentGold
-            );
+            Button close = UiFactory.CloseButton(panel, "CloseGallery", "Tutup", () => _galleryPanel.SetActive(false));
             RectTransform crt = close.GetComponent<RectTransform>();
             crt.anchorMin = new Vector2(0.82f, 0.90f);
             crt.anchorMax = new Vector2(0.97f, 0.98f);
             crt.offsetMin = Vector2.zero;
             crt.offsetMax = Vector2.zero;
 
-            RectTransform content = UiFactory.ScrollBox(
-                panel,
-                "GalleryScroll",
-                UiFactory.PaperDark,
-                out ScrollRect scroll
-            );
+            RectTransform content = UiFactory.ScrollBox(panel, "GalleryScroll", UiPalette.Well, out ScrollRect scroll);
             RectTransform srt = scroll.GetComponent<RectTransform>();
             srt.anchorMin = new Vector2(0.03f, 0.03f);
             srt.anchorMax = new Vector2(0.97f, 0.88f);
@@ -288,13 +265,14 @@ namespace GS.Unity.UI
 
         private void BuildModalPanel(Transform root)
         {
-            RectTransform panel = UiFactory.BorderedPanel(root, "EventModal", UiFactory.PaperPanel);
+            RectTransform panel = UiFactory.BorderedPanel(root, "EventModal", UiPalette.Panel);
             panel.anchorMin = new Vector2(0.18f, 0.14f);
             panel.anchorMax = new Vector2(0.82f, 0.88f);
             panel.offsetMin = Vector2.zero;
             panel.offsetMax = Vector2.zero;
 
-            _modalTitle = UiFactory.Label(panel, "Title", "KEJADIAN PENTING", 24, TextAnchor.MiddleCenter);
+            _modalTitle = UiFactory.Heading(panel, "Title", "KEJADIAN PENTING", 24);
+            _modalTitle.alignment = TextAnchor.MiddleCenter;
             _modalTitle.rectTransform.anchorMin = new Vector2(0.04f, 0.86f);
             _modalTitle.rectTransform.anchorMax = new Vector2(0.96f, 0.97f);
             _modalTitle.rectTransform.offsetMin = Vector2.zero;
@@ -331,8 +309,7 @@ namespace GS.Unity.UI
                 {
                     _videoPlayer.Stop();
                     _modalPanel.SetActive(false);
-                },
-                UiFactory.AccentGold
+                }
             );
             RectTransform ort = ok.GetComponent<RectTransform>();
             ort.anchorMin = new Vector2(0.10f, 0.04f);

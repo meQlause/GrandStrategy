@@ -6,44 +6,34 @@ namespace GS.Unity.UI
 {
     public static class UiFactory
     {
-        public static readonly Color PaperDark = new Color(0.91f, 0.85f, 0.72f, 0.96f);
-        public static readonly Color PaperPanel = new Color(0.965f, 0.925f, 0.824f, 0.96f);
-        public static readonly Color BorderInk = new Color(0.227f, 0.176f, 0.122f, 0.88f);
-        public static readonly Color AccentGold = new Color(0.647f, 0.125f, 0.110f, 1f);
-        public static readonly Color AccentGood = new Color(0.231f, 0.420f, 0.227f, 1f);
-        public static readonly Color ButtonBg = new Color(0.953f, 0.902f, 0.776f, 0.98f);
-        public static readonly Color ButtonActive = new Color(0.227f, 0.176f, 0.122f, 1f);
-        public static readonly Color TextLight = new Color(0.165f, 0.125f, 0.086f, 1f);
-        public static readonly Color TextOnDark = new Color(0.965f, 0.925f, 0.824f, 1f);
-        public static readonly Color TextMuted = new Color(0.420f, 0.353f, 0.267f, 1f);
+        private const string FontFolder = "UI/Baja/Huruf/";
 
-        private static Font _font;
-
-        public static Font DefaultFont()
-        {
-            if (_font == null)
-            {
-                _font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            }
-
-            return _font;
-        }
+        public static Font FontOf(UiFontRole role) => Resources.Load<Font>(FontFolder + FontName(role));
 
         public static RectTransform Panel(Transform parent, string name, Color color)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(Image));
             go.transform.SetParent(parent, false);
-            go.GetComponent<Image>().color = color;
+            UiSkin.Fill(go.GetComponent<Image>(), color);
             return go.GetComponent<RectTransform>();
         }
 
-        public static RectTransform BorderedPanel(Transform parent, string name, Color color, Color? border = null)
+        public static RectTransform BorderedPanel(Transform parent, string name, Color color)
         {
             RectTransform rt = Panel(parent, name, color);
-            Outline outline = rt.gameObject.AddComponent<Outline>();
-            outline.effectColor = border ?? BorderInk;
-            outline.effectDistance = new Vector2(2f, -2f);
+            if (color == UiPalette.Panel)
+            {
+                UiFrame.Add(rt);
+            }
+
             return rt;
+        }
+
+        public static Text Heading(Transform parent, string name, string text, int size)
+        {
+            Text heading = Label(parent, name, text, size, TextAnchor.MiddleLeft, UiPalette.BronzeLight);
+            heading.font = FontOf(UiFontRole.Heading);
+            return heading;
         }
 
         public static Text Label(
@@ -58,10 +48,10 @@ namespace GS.Unity.UI
             var go = new GameObject(name, typeof(RectTransform), typeof(Text));
             go.transform.SetParent(parent, false);
             var ui = go.GetComponent<Text>();
-            ui.font = DefaultFont();
+            ui.font = FontOf(UiFontRole.Body);
             ui.text = text;
             ui.fontSize = size;
-            ui.color = color ?? TextLight;
+            ui.color = color ?? UiPalette.Text;
             ui.alignment = align;
             ui.horizontalOverflow = HorizontalWrapMode.Wrap;
             ui.verticalOverflow = VerticalWrapMode.Truncate;
@@ -75,57 +65,16 @@ namespace GS.Unity.UI
             Action onClick,
             Color? bg = null,
             Color? fg = null,
-            int fontSize = 18,
-            string iconName = null
+            int fontSize = 18
         )
         {
-            Color fill = bg ?? ButtonBg;
-            bool isDarkFill = fill.r * 0.299f + fill.g * 0.587f + fill.b * 0.114f < 0.45f;
-            RectTransform rt = BorderedPanel(parent, name, fill, BorderInk);
+            RectTransform rt = Panel(parent, name, Color.white);
             var btn = rt.gameObject.AddComponent<Button>();
             btn.onClick.AddListener(() => onClick?.Invoke());
-            Sprite sp = !string.IsNullOrEmpty(iconName) ? Resources.Load<Sprite>("UI/" + iconName) : null;
-            if (sp != null)
-            {
-                var h = rt.gameObject.AddComponent<HorizontalLayoutGroup>();
-                h.padding = new RectOffset(8, 8, 4, 4);
-                h.spacing = 6f;
-                h.childAlignment = TextAnchor.MiddleCenter;
-                h.childControlWidth = true;
-                h.childControlHeight = true;
-                h.childForceExpandWidth = false;
-                h.childForceExpandHeight = false;
-
-                var icGo = new GameObject("Icon", typeof(RectTransform), typeof(Image));
-                icGo.transform.SetParent(rt, false);
-                var img = icGo.GetComponent<Image>();
-                img.sprite = sp;
-                img.preserveAspect = true;
-                var ile = icGo.AddComponent<LayoutElement>();
-                ile.preferredWidth = 34f;
-                ile.preferredHeight = 34f;
-
-                Text lbl = Label(
-                    rt,
-                    "Label",
-                    caption,
-                    fontSize,
-                    TextAnchor.MiddleLeft,
-                    fg ?? (isDarkFill ? TextOnDark : TextLight)
-                );
-                lbl.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
-                return btn;
-            }
-
-            Text plainLbl = Label(
-                rt,
-                "Label",
-                caption,
-                fontSize,
-                TextAnchor.MiddleCenter,
-                fg ?? (isDarkFill ? TextOnDark : TextLight)
-            );
-            Stretch(plainLbl.rectTransform, 6f, 3f);
+            UiButtonSkin.Apply(btn, bg == UiPalette.Accent);
+            Text label = Label(rt, "Label", caption, fontSize, TextAnchor.MiddleCenter, fg ?? UiPalette.Text);
+            label.font = FontOf(UiFontRole.Strong);
+            Stretch(label.rectTransform, 6f, 3f);
             return btn;
         }
 
@@ -198,16 +147,11 @@ namespace GS.Unity.UI
                 return;
             }
 
-            Image img = btn.GetComponent<Image>();
-            if (img != null)
-            {
-                img.color = active ? ButtonActive : ButtonBg;
-            }
-
+            UiButtonSkin.SetChosen(btn, active);
             Text txt = btn.GetComponentInChildren<Text>();
             if (txt != null)
             {
-                txt.color = active ? TextOnDark : TextLight;
+                txt.color = active ? UiPalette.BronzeLight : UiPalette.Text;
             }
         }
 
@@ -217,6 +161,23 @@ namespace GS.Unity.UI
             rt.anchorMax = Vector2.one;
             rt.offsetMin = new Vector2(padX, padY);
             rt.offsetMax = new Vector2(-padX, -padY);
+        }
+
+        private static string FontName(UiFontRole role)
+        {
+            switch (role)
+            {
+                case UiFontRole.Title:
+                    return "Archivo-Judul";
+                case UiFontRole.Heading:
+                    return "Archivo-Subjudul";
+                case UiFontRole.Label:
+                    return "ArchivoNarrow-600";
+                case UiFontRole.Strong:
+                    return "ArchivoNarrow-700";
+                default:
+                    return "ArchivoNarrow-500";
+            }
         }
     }
 }

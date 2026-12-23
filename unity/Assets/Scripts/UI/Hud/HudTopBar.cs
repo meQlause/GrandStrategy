@@ -33,7 +33,7 @@ namespace GS.Unity.UI
         public void Build(Transform root, HudTopBarEvents events, EraThemeAndAudio theme)
         {
             HudStyle style = HudStyle.Current;
-            RectTransform bar = HudUi.Block(root, "TopBar", style.colors.paper, style.colors.ink);
+            RectTransform bar = HudUi.Block(root, "TopBar", style.colors.panel);
             HudUi.Anchor(bar, 0.004f, style.sizes.topBarMinY, 0.996f, style.sizes.topBarMaxY);
             HudUi.Row(bar.gameObject, 8f, 8).childAlignment = TextAnchor.MiddleCenter;
             BuildNation(bar);
@@ -112,7 +112,7 @@ namespace GS.Unity.UI
                     "Turn" + weeks,
                     TurnNames[index],
                     () => advance(weeks),
-                    style.Of(style.colors.ink),
+                    null,
                     style.Of(style.colors.turnText),
                     style.sizes.labelFont + 1
                 );
@@ -128,7 +128,7 @@ namespace GS.Unity.UI
                 "More",
                 style.texts.lainnya,
                 openMore,
-                style.Of(style.colors.paperDark),
+                null,
                 style.Of(style.colors.text),
                 style.sizes.bodyFont
             );

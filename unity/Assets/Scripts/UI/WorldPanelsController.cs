@@ -70,32 +70,26 @@ namespace GS.Unity.UI
 
         private void BuildSearchPanel(Transform root)
         {
-            RectTransform panel = UiFactory.Panel(root, "SearchPanel", UiFactory.PaperPanel);
+            RectTransform panel = UiFactory.BorderedPanel(root, "SearchPanel", UiPalette.Panel);
             panel.anchorMin = new Vector2(0.50f, 0.14f);
             panel.anchorMax = new Vector2(0.96f, 0.88f);
             panel.offsetMin = Vector2.zero;
             panel.offsetMax = Vector2.zero;
 
-            Text title = UiFactory.Label(panel, "Title", "Cari Negara (192)", 24);
+            Text title = UiFactory.Heading(panel, "Title", "Cari Negara (192)", 24);
             title.rectTransform.anchorMin = new Vector2(0.03f, 0.90f);
             title.rectTransform.anchorMax = new Vector2(0.75f, 0.98f);
             title.rectTransform.offsetMin = Vector2.zero;
             title.rectTransform.offsetMax = Vector2.zero;
 
-            Button close = UiFactory.CloseButton(
-                panel,
-                "CloseSearch",
-                "Tutup",
-                () => _searchPanel.SetActive(false),
-                UiFactory.AccentGold
-            );
+            Button close = UiFactory.CloseButton(panel, "CloseSearch", "Tutup", () => _searchPanel.SetActive(false));
             RectTransform crt = close.GetComponent<RectTransform>();
             crt.anchorMin = new Vector2(0.77f, 0.90f);
             crt.anchorMax = new Vector2(0.97f, 0.98f);
             crt.offsetMin = Vector2.zero;
             crt.offsetMax = Vector2.zero;
 
-            RectTransform inputBg = UiFactory.Panel(panel, "InputBg", UiFactory.PaperDark);
+            RectTransform inputBg = UiFactory.Panel(panel, "InputBg", UiPalette.Well);
             inputBg.anchorMin = new Vector2(0.03f, 0.80f);
             inputBg.anchorMax = new Vector2(0.97f, 0.88f);
             inputBg.offsetMin = Vector2.zero;
@@ -106,7 +100,7 @@ namespace GS.Unity.UI
             _searchInput.textComponent = textComp;
             _searchInput.onValueChanged.AddListener(RefreshSearch);
 
-            _searchList = UiFactory.Panel(panel, "List", new Color(0f, 0f, 0f, 0.14f));
+            _searchList = UiFactory.Panel(panel, "List", UiPalette.Well);
             _searchList.anchorMin = new Vector2(0.03f, 0.03f);
             _searchList.anchorMax = new Vector2(0.97f, 0.78f);
             _searchList.offsetMin = Vector2.zero;
@@ -123,25 +117,19 @@ namespace GS.Unity.UI
 
         private void BuildLogPanel(Transform root)
         {
-            RectTransform panel = UiFactory.Panel(root, "LogPanel", UiFactory.PaperPanel);
+            RectTransform panel = UiFactory.BorderedPanel(root, "LogPanel", UiPalette.Panel);
             panel.anchorMin = new Vector2(0.50f, 0.14f);
             panel.anchorMax = new Vector2(0.96f, 0.88f);
             panel.offsetMin = Vector2.zero;
             panel.offsetMax = Vector2.zero;
 
-            Text title = UiFactory.Label(panel, "Title", "Log Kejadian Dunia", 24);
+            Text title = UiFactory.Heading(panel, "Title", "Log Kejadian Dunia", 24);
             title.rectTransform.anchorMin = new Vector2(0.03f, 0.90f);
             title.rectTransform.anchorMax = new Vector2(0.75f, 0.98f);
             title.rectTransform.offsetMin = Vector2.zero;
             title.rectTransform.offsetMax = Vector2.zero;
 
-            Button close = UiFactory.CloseButton(
-                panel,
-                "CloseLog",
-                "Tutup",
-                () => _logPanel.SetActive(false),
-                UiFactory.AccentGold
-            );
+            Button close = UiFactory.CloseButton(panel, "CloseLog", "Tutup", () => _logPanel.SetActive(false));
             RectTransform crt = close.GetComponent<RectTransform>();
             crt.anchorMin = new Vector2(0.77f, 0.90f);
             crt.anchorMax = new Vector2(0.97f, 0.98f);

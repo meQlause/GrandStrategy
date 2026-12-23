@@ -10,10 +10,11 @@ namespace GS.Unity.UI
 
         public void Build(Transform root, System.Action onTap)
         {
-            RectTransform toast = UiFactory.BorderedPanel(root, "ChronicleToast", UiFactory.PaperDark);
+            RectTransform toast = UiFactory.Panel(root, "ChronicleToast", Color.white);
+            UiSkin.Sliced(toast.GetComponent<Image>(), "kartu_kabar");
             HudUi.Anchor(toast, 0.004f, 0.8f, 0.28f, 0.895f);
             toast.gameObject.AddComponent<Button>().onClick.AddListener(() => onTap());
-            Text header = UiFactory.Label(toast, "Hdr", "KRONIK", 12, TextAnchor.MiddleLeft, UiFactory.TextMuted);
+            Text header = UiFactory.Label(toast, "Hdr", "KRONIK", 12, TextAnchor.MiddleLeft, UiPalette.Muted);
             HudUi.Anchor(header.rectTransform, 0.04f, 0.66f, 0.96f, 0.96f);
             _text = UiFactory.Label(toast, "Txt", "Tahun 2000 - Era baru dunia dimulai.", 16, TextAnchor.UpperLeft);
             HudUi.Anchor(_text.rectTransform, 0.04f, 0.06f, 0.96f, 0.66f);

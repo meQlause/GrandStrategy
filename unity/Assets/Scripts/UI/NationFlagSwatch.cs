@@ -14,7 +14,7 @@ namespace GS.Unity.UI
 
         public NationFlagSwatch(Transform parent)
         {
-            RectTransform flag = UiFactory.BorderedPanel(parent, "Flag", UiFactory.AccentGold);
+            RectTransform flag = UiFactory.Panel(parent, "Flag", UiPalette.Bronze);
             flag.anchorMin = new Vector2(0f, MinY);
             flag.anchorMax = new Vector2(MaxX, MaxY);
             flag.offsetMin = Vector2.zero;

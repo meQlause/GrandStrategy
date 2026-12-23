@@ -15,6 +15,7 @@ namespace GS.Unity.UI
         private GameObject _root;
         private Text _title;
         private Text _delta;
+        private Image _arrow;
         private SparklineGraphic _spark;
         private RectTransform _rows;
         private LeverTrialView _lever;
@@ -35,9 +36,9 @@ namespace GS.Unity.UI
         public void Build(Transform parent)
         {
             HudStyle style = HudStyle.Current;
-            RectTransform panel = HudUi.Block(parent, "KenapaPanel", style.colors.paper, style.colors.ink);
+            RectTransform panel = UiFactory.BorderedPanel(parent, "KenapaPanel", UiPalette.Panel);
             HudUi.Anchor(panel, style.sizes.panelMinX, style.sizes.panelMinY, 0.996f, style.sizes.panelMaxY);
-            HudUi.Column(panel.gameObject, 10f, 14);
+            HudUi.Column(panel.gameObject, 10f, 20);
             BuildHeader(panel);
             _spark = new GameObject(
                 "BigSpark",
@@ -70,12 +71,11 @@ namespace GS.Unity.UI
             _title.text = string.Format(style.texts.why, def.label, value);
             Color tone = HudNumbers.Tone(trend.Delta, def.inverse);
             _delta.text =
-                HudNumbers.Arrow(trend.Delta)
-                + " "
-                + HudNumbers.Delta(def.format, trend.Delta)
+                HudNumbers.Delta(def.format, trend.Delta)
                 + " "
                 + string.Format(style.texts.perMonths, style.format.trendMonths);
             _delta.color = tone;
+            HudNumbers.ShowArrow(_arrow, trend.Delta, tone);
             _spark.SetValues(trend.Samples.ToArray(), style.sizes.sparkLine, tone);
             _root.SetActive(true);
             _picked = null;
@@ -97,18 +97,13 @@ namespace GS.Unity.UI
             HudUi.Row(header.gameObject, 8f, 0);
             _title = HudUi.Txt(header, string.Empty, style.sizes.titleFont, style.colors.text, true);
             HudUi.Size(_title.gameObject, 0f, 0f, 1f);
+            _arrow = UiFactory.Panel(header, "Arrow", Color.white).GetComponent<Image>();
+            _arrow.preserveAspect = true;
+            HudUi.Size(_arrow.gameObject, style.sizes.deltaFont, 0f);
             _delta = HudUi.Txt(header, string.Empty, style.sizes.deltaFont, style.colors.muted, true);
             _delta.alignment = TextAnchor.MiddleRight;
             HudUi.Size(_delta.gameObject, 190f, 0f);
-            Button close = UiFactory.CloseButton(
-                header,
-                "Close",
-                "X",
-                Hide,
-                style.Of(style.colors.accent),
-                style.Of(style.colors.turnText),
-                22
-            );
+            Button close = UiFactory.CloseButton(header, "Close", "X", Hide, null, style.Of(style.colors.turnText), 22);
             HudUi.Size(close.gameObject, 52f, 0f);
         }
 
@@ -143,7 +138,7 @@ namespace GS.Unity.UI
                 return;
             }
 
-            RectTransform box = HudUi.Block(_rows, "Chain", style.colors.paperDark, style.colors.line);
+            RectTransform box = HudUi.Block(_rows, "Chain", style.colors.well);
             string text = ChainText();
             Text body = HudUi.Txt(box, text, style.sizes.bodyFont - 2, style.colors.text);
             body.horizontalOverflow = HorizontalWrapMode.Wrap;

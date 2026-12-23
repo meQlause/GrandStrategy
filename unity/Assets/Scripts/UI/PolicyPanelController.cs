@@ -10,15 +10,6 @@ namespace GS.Unity.UI
 {
     public sealed class PolicyPanelController
     {
-        private static readonly string[][] TabNamesByScreen =
-        {
-            new[] { "Ikhtisar", "Kesejahteraan", "Kebijakan" },
-            new[] { "Anggaran & Pajak", "Cadangan", "Dagang & Tarif" },
-            new[] { "Pasukan & Mutu", "Front & Stok" },
-            new[] { "Riset & AI", "Status AI" },
-            new[] { "Diplomasi", "Organisasi & Iklim" },
-        };
-
         private static readonly string[][][] LeversByScreenTab =
         {
             new[]
@@ -33,6 +24,7 @@ namespace GS.Unity.UI
                     "migration:immigration",
                 },
                 new[] { "governance:civil_liberty", "governance:bureaucracy", "climate:carbon_tax" },
+                Array.Empty<string>(),
             },
             new[]
             {
@@ -64,9 +56,22 @@ namespace GS.Unity.UI
                     "ban:cip",
                 },
             },
-            new[] { new[] { "budget:militer", "military:mobilization", "military:quality" }, Array.Empty<string>() },
-            new[] { new[] { "research:budget", "ai:program" }, Array.Empty<string>() },
-            new[] { Array.Empty<string>(), Array.Empty<string>() },
+            new[]
+            {
+                new[] { "budget:militer", "military:mobilization", "military:quality" },
+                new[] { "military:quality", "budget:militer", "reserve:barang_industri", "reserve:energi" },
+                Array.Empty<string>(),
+                Array.Empty<string>(),
+            },
+            new[] { new[] { "research:budget" }, new[] { "research:budget", "ai:program" } },
+            new[]
+            {
+                Array.Empty<string>(),
+                Array.Empty<string>(),
+                Array.Empty<string>(),
+                new[] { "climate:carbon_tax" },
+                Array.Empty<string>(),
+            },
         };
 
         private static readonly Dictionary<string, string> LeverLabels = new Dictionary<string, string>
@@ -105,89 +110,55 @@ namespace GS.Unity.UI
         };
 
         private readonly GameSession _session;
-        private readonly RectTransform _tabsBar;
-        private readonly RectTransform _container;
-        private readonly Text _previewLabel;
-        private readonly Button _applyButton;
+        private readonly ScreenWindow _window;
         private readonly Action _onApplied;
         private readonly Dictionary<string, int> _staged = new Dictionary<string, int>();
         private int _screenIndex = -1;
         private int _tabIndex;
         private string _warConfirmTarget = string.Empty;
 
-        public PolicyPanelController(
-            GameSession session,
-            RectTransform tabsBar,
-            RectTransform container,
-            Text previewLabel,
-            Button applyButton,
-            Action onApplied
-        )
+        internal PolicyPanelController(GameSession session, ScreenWindow window, Action onApplied)
         {
             _session = session;
-            _tabsBar = tabsBar;
-            _container = container;
-            _previewLabel = previewLabel;
-            _applyButton = applyButton;
+            _window = window;
             _onApplied = onApplied;
-            _applyButton.onClick.AddListener(ApplyStaged);
+            _window.Foot.Apply.onClick.AddListener(ApplyStaged);
+            _window.Foot.Cancel.onClick.AddListener(CancelStaged);
         }
 
-        public void ShowScreen(int screenIndex)
+        public void Show(int screenIndex, int tabIndex)
         {
-            if (_screenIndex != screenIndex)
-            {
-                _staged.Clear();
-                _screenIndex = screenIndex;
-                _tabIndex = 0;
-            }
+            _screenIndex = screenIndex;
+            _tabIndex = tabIndex;
+            UpdatePreview();
+            RebuildRows();
+        }
 
-            RebuildTabs();
+        public void Discard()
+        {
+            _staged.Clear();
+            _warConfirmTarget = string.Empty;
+        }
+
+        private void CancelStaged()
+        {
+            Discard();
             RebuildRows();
             UpdatePreview();
         }
 
-        private void RebuildTabs()
-        {
-            ClearChildren(_tabsBar);
-            if (_screenIndex < 0 || _screenIndex >= TabNamesByScreen.Length)
-            {
-                return;
-            }
-
-            string[] tabs = TabNamesByScreen[_screenIndex];
-            for (int i = 0; i < tabs.Length; i++)
-            {
-                int idx = i;
-                Button btn = UiFactory.ActionButton(
-                    _tabsBar,
-                    "Tab_" + i,
-                    tabs[i],
-                    () =>
-                    {
-                        _tabIndex = idx;
-                        RebuildTabs();
-                        RebuildRows();
-                        UpdatePreview();
-                    },
-                    null,
-                    null,
-                    16
-                );
-                UiFactory.SetButtonActive(btn, i == _tabIndex);
-            }
-        }
-
         private void RebuildRows()
         {
-            ClearChildren(_container);
-            if (_screenIndex < 0 || _screenIndex >= LeversByScreenTab.Length || _session.Sim == null)
+            ClearChildren(_window.Left);
+            ClearChildren(_window.Right);
+            if (_screenIndex < 0 || _session.Sim == null)
             {
                 return;
             }
 
-            CountrySnapshot snap = _session.ReadCountry(_session.SelectedCountryId);
-            BuildSummaryCard(snap);
+            BuildSummaryCard(_session.ReadCountry(_session.SelectedCountryId));
+            SectionCatalog.Build(new SectionSlot(_screenIndex, _tabIndex, ColumnSide.Left), _window.Left);
+            SectionCatalog.Build(new SectionSlot(_screenIndex, _tabIndex, ColumnSide.Right), _window.Right);
 
             if (_session.SelectedCountryId != _session.PlayerCountryId)
             {
@@ -196,14 +167,14 @@ namespace GS.Unity.UI
             }
 
             BuildIncomingOffers();
+            BuildLevers();
+        }
 
+        private void BuildLevers()
+        {
             IReadOnlyDictionary<string, LeverRange> ranges = _session.Sim.LeverRanges;
-            string[][] screenTabs = LeversByScreenTab[_screenIndex];
-            int safeTab = Mathf.Clamp(_tabIndex, 0, screenTabs.Length - 1);
-            string[] levers = screenTabs[safeTab];
-            for (int i = 0; i < levers.Length; i++)
+            foreach (string target in LeversByScreenTab[_screenIndex][_tabIndex])
             {
-                string target = levers[i];
                 if (ranges.TryGetValue(target, out LeverRange range) && range.Levels.Count > 0)
                 {
                     BuildSegmentedLever(target, range);
@@ -213,9 +184,9 @@ namespace GS.Unity.UI
 
         private void BuildSummaryCard(CountrySnapshot snap)
         {
-            RectTransform card = UiFactory.BorderedPanel(_container, "SummaryCard", UiFactory.PaperDark);
+            RectTransform card = UiFactory.BorderedPanel(_window.Left, "SummaryCard", UiPalette.Well);
             var layout = card.gameObject.AddComponent<VerticalLayoutGroup>();
-            layout.padding = new RectOffset(10, 10, 8, 8);
+            layout.padding = new RectOffset(14, 14, 12, 12);
             layout.spacing = 6f;
             layout.childControlWidth = true;
             layout.childControlHeight = true;
@@ -232,10 +203,8 @@ namespace GS.Unity.UI
             }
 
             string text = DeepSystemsFormatter.FormatScreen(_screenIndex, snap, _session);
-            Text body = UiFactory.Label(card, "SummaryText", text, 17, TextAnchor.UpperLeft);
+            Text body = UiFactory.Label(card, "SummaryText", text, UiMetrics.Font(14f), TextAnchor.UpperLeft);
             body.verticalOverflow = VerticalWrapMode.Overflow;
-            var bodyFitter = body.gameObject.AddComponent<ContentSizeFitter>();
-            bodyFitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         }
 
         private static void BuildMilitaryIconsStrip(RectTransform parent)
@@ -258,11 +227,13 @@ namespace GS.Unity.UI
 
         private static void BuildStabilityMeter(RectTransform parent, CountrySnapshot snap)
         {
-            RectTransform track = UiFactory.Panel(parent, "StabTrack", new Color(0.227f, 0.176f, 0.122f, 0.18f));
-            track.gameObject.AddComponent<LayoutElement>().preferredHeight = 14f;
+            RectTransform track = UiFactory.Panel(parent, "StabTrack", Color.white);
+            UiSkin.Sliced(track.GetComponent<Image>(), "batang_alur");
+            track.gameObject.AddComponent<LayoutElement>().preferredHeight = UiMetrics.Units(9f);
             float ratio = Mathf.Clamp01((float)snap.Society.Stability);
-            Color barCol = ratio >= 0.55f ? UiFactory.AccentGood : UiFactory.AccentGold;
-            RectTransform fill = UiFactory.Panel(track, "StabFill", barCol);
+            RectTransform fill = UiFactory.Panel(track, "StabFill", Color.white);
+            UiSkin.Sliced(fill.GetComponent<Image>(), "batang_isi");
+            fill.GetComponent<Image>().color = ratio >= 0.55f ? UiPalette.Good : UiPalette.Bad;
             fill.anchorMin = Vector2.zero;
             fill.anchorMax = new Vector2(ratio, 1f);
             fill.offsetMin = Vector2.zero;
@@ -272,12 +243,12 @@ namespace GS.Unity.UI
         private void BuildForeignActions(string target)
         {
             Text hdr = UiFactory.Label(
-                _container,
+                _window.Right,
                 "ForeignHdr",
                 $"Aksi Diplomasi & Perang ({target.ToUpperInvariant()}):",
-                18
+                UiMetrics.Font(14.5f)
             );
-            hdr.gameObject.AddComponent<LayoutElement>().preferredHeight = 28f;
+            hdr.gameObject.AddComponent<LayoutElement>().preferredHeight = UiMetrics.Units(28f);
 
             string sanctionKey = "sanction:" + target;
             if (_session.Sim.LeverRanges.TryGetValue(sanctionKey, out LeverRange sanctionRange))
@@ -294,7 +265,7 @@ namespace GS.Unity.UI
                         _session.PlayerCountryId,
                         new DiplomacyMove(DiplomacyMoveKind.ProposeAlliance, target, null)
                     );
-                    _previewLabel.text = ok ? "Tawaran aliansi dikirim." : "Belum memenuhi syarat aliansi.";
+                    _window.ShowFoot(ok ? "Tawaran aliansi dikirim." : "Belum memenuhi syarat aliansi.");
                 }
             );
 
@@ -307,7 +278,7 @@ namespace GS.Unity.UI
                         _session.PlayerCountryId,
                         new DiplomacyMove(DiplomacyMoveKind.ProposeTradePact, target, null)
                     );
-                    _previewLabel.text = ok ? "Tawaran pakta dagang dikirim." : "Belum memenuhi syarat pakta dagang.";
+                    _window.ShowFoot(ok ? "Tawaran pakta dagang dikirim." : "Belum memenuhi syarat pakta dagang.");
                 }
             );
 
@@ -320,7 +291,7 @@ namespace GS.Unity.UI
                         _session.PlayerCountryId,
                         new DiplomacyMove(DiplomacyMoveKind.RunEspionage, target, "curi_teknologi")
                     );
-                    _previewLabel.text = ok ? "Operasi spionase diluncurkan." : "Spionase belum tersedia/dana kurang.";
+                    _window.ShowFoot(ok ? "Operasi spionase diluncurkan." : "Spionase belum tersedia/dana kurang.");
                 }
             );
 
@@ -334,17 +305,15 @@ namespace GS.Unity.UI
                     () =>
                     {
                         bool ok = _session.Sim.Player.OfferPeace(_session.PlayerCountryId, target);
-                        _previewLabel.text = ok ? "Tawaran damai dikirim." : "Gagal mengirim tawaran damai.";
-                    },
-                    UiFactory.AccentGood
+                        _window.ShowFoot(ok ? "Tawaran damai dikirim." : "Gagal mengirim tawaran damai.");
+                    }
                 );
             }
             else
             {
                 bool armed = _warConfirmTarget == target;
                 string caption = armed ? "KONFIRMASI NYATAKAN PERANG?" : "Nyatakan Perang";
-                Color col = armed ? UiFactory.AccentGold : new Color(0.50f, 0.16f, 0.14f, 1f);
-                AddForeignButton(
+                Button war = AddForeignButton(
                     "DeclareWar",
                     caption,
                     () =>
@@ -352,25 +321,34 @@ namespace GS.Unity.UI
                         if (_warConfirmTarget != target)
                         {
                             _warConfirmTarget = target;
-                            _previewLabel.text = "Ketuk sekali lagi untuk mengonfirmasi deklarasi perang.";
+                            _window.ShowFoot("Ketuk sekali lagi untuk mengonfirmasi deklarasi perang.");
                             RebuildRows();
                             return;
                         }
 
                         _warConfirmTarget = string.Empty;
                         bool ok = _session.Sim.Player.DeclareWar(_session.PlayerCountryId, target);
-                        _previewLabel.text = ok ? "Perang dinyatakan!" : "Tidak bisa menyatakan perang saat ini.";
+                        _window.ShowFoot(ok ? "Perang dinyatakan!" : "Tidak bisa menyatakan perang saat ini.");
                         RebuildRows();
-                    },
-                    col
+                    }
                 );
+                war.GetComponentInChildren<Text>().color = UiPalette.Bad;
             }
         }
 
-        private void AddForeignButton(string name, string caption, Action onClick, Color? bg = null)
+        private Button AddForeignButton(string name, string caption, Action onClick)
         {
-            Button btn = UiFactory.ActionButton(_container, name, caption, onClick, bg, null, 17);
-            btn.gameObject.AddComponent<LayoutElement>().preferredHeight = 46f;
+            Button btn = UiFactory.ActionButton(
+                _window.Right,
+                name,
+                caption,
+                onClick,
+                null,
+                null,
+                UiMetrics.Font(14.5f)
+            );
+            btn.gameObject.AddComponent<LayoutElement>().preferredHeight = UiMetrics.Units(44f);
+            return btn;
         }
 
         private void BuildIncomingOffers()
@@ -382,8 +360,8 @@ namespace GS.Unity.UI
             }
 
             PactOffer first = offers[0];
-            RectTransform row = UiFactory.BorderedPanel(_container, "OfferRow", UiFactory.PaperDark);
-            row.gameObject.AddComponent<LayoutElement>().preferredHeight = 52f;
+            RectTransform row = UiFactory.BorderedPanel(_window.Right, "OfferRow", UiPalette.Well);
+            row.gameObject.AddComponent<LayoutElement>().preferredHeight = UiMetrics.Units(48f);
             var h = row.gameObject.AddComponent<HorizontalLayoutGroup>();
             h.padding = new RectOffset(8, 8, 4, 4);
             h.spacing = 6f;
@@ -396,7 +374,7 @@ namespace GS.Unity.UI
                 row,
                 "OfferText",
                 $"Tawaran {first.Kind} dari {first.ProposerId.ToUpperInvariant()}",
-                16
+                UiMetrics.Font(12.5f)
             );
             lbl.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
@@ -409,11 +387,11 @@ namespace GS.Unity.UI
                     _session.Sim.RespondDiplomacyOffer(first.OfferId, true);
                     RebuildRows();
                 },
-                UiFactory.AccentGood,
+                UiPalette.Accent,
                 null,
-                16
+                UiMetrics.Font(14.5f)
             );
-            yes.gameObject.AddComponent<LayoutElement>().preferredWidth = 88f;
+            yes.gameObject.AddComponent<LayoutElement>().preferredWidth = UiMetrics.Units(72f);
 
             Button no = UiFactory.ActionButton(
                 row,
@@ -424,18 +402,18 @@ namespace GS.Unity.UI
                     _session.Sim.RespondDiplomacyOffer(first.OfferId, false);
                     RebuildRows();
                 },
-                UiFactory.AccentGold,
                 null,
-                16
+                null,
+                UiMetrics.Font(14.5f)
             );
-            no.gameObject.AddComponent<LayoutElement>().preferredWidth = 76f;
+            no.gameObject.AddComponent<LayoutElement>().preferredWidth = UiMetrics.Units(64f);
         }
 
         private void BuildSegmentedLever(string target, LeverRange range, string overrideLabel = null)
         {
-            RectTransform card = UiFactory.BorderedPanel(_container, "Lever_" + target, UiFactory.PaperPanel);
+            RectTransform card = UiFactory.BorderedPanel(_window.Right, "Lever_" + target, UiPalette.Well);
             var v = card.gameObject.AddComponent<VerticalLayoutGroup>();
-            v.padding = new RectOffset(8, 8, 6, 6);
+            v.padding = new RectOffset(10, 10, 8, 8);
             v.spacing = 5f;
             v.childControlWidth = true;
             v.childControlHeight = true;
@@ -448,12 +426,14 @@ namespace GS.Unity.UI
             string marker = _staged.ContainsKey(target) ? " *" : string.Empty;
             string title = overrideLabel ?? DisplayLabel(target);
 
-            Text header = UiFactory.Label(card, "Hdr", $"{title}: {currentName}{marker}", 16);
-            header.gameObject.AddComponent<LayoutElement>().preferredHeight = 24f;
+            string caption = $"{title}: {currentName}{marker}";
+            Text header = UiFactory.Label(card, "Hdr", caption, UiMetrics.Font(14f));
+            header.font = UiFactory.FontOf(UiFontRole.Label);
+            header.gameObject.AddComponent<LayoutElement>().preferredHeight = UiMetrics.Units(22f);
 
             var optsGo = new GameObject("Opts", typeof(RectTransform));
             optsGo.transform.SetParent(card, false);
-            optsGo.AddComponent<LayoutElement>().preferredHeight = 40f;
+            optsGo.AddComponent<LayoutElement>().preferredHeight = UiMetrics.Units(44f);
             var h = optsGo.AddComponent<HorizontalLayoutGroup>();
             h.spacing = 4f;
             h.childControlWidth = true;
@@ -472,7 +452,7 @@ namespace GS.Unity.UI
                     () => SelectStep(target, cur, stepIdx),
                     null,
                     null,
-                    14
+                    UiMetrics.Font(12.5f)
                 );
                 UiFactory.SetButtonActive(seg, i == val);
             }
@@ -514,16 +494,17 @@ namespace GS.Unity.UI
         {
             if (_session.Sim == null || _staged.Count == 0)
             {
-                _previewLabel.text = "Pilih tingkat kebijakan di atas lalu tekan Terapkan.";
-                _applyButton.interactable = false;
+                _window.HideFoot();
+                _window.Foot.Apply.interactable = false;
                 return;
             }
 
             PolicyPreview preview = _session.Sim.Player.PreviewPolicy(_session.PlayerCountryId, _staged);
             string ok = preview.CanAfford ? "Siap" : "Modal politik kurang";
-            _previewLabel.text =
-                $"{preview.ChangedCount} ubahan | Biaya {preview.TotalCost:F2} MP\nJeda {preview.MaxDelayMonths} bln ({ok})";
-            _applyButton.interactable = preview.CanAfford && preview.ChangedCount > 0;
+            _window.ShowFoot(
+                $"{preview.ChangedCount} ubahan | Biaya {preview.TotalCost:F2} MP\nJeda {preview.MaxDelayMonths} bln ({ok})"
+            );
+            _window.Foot.Apply.interactable = preview.CanAfford && preview.ChangedCount > 0;
         }
 
         private void ApplyStaged()

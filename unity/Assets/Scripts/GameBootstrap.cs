@@ -120,7 +120,7 @@ namespace GS.Unity
             var scaler = go.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
-            RectTransform bg = UiFactory.Panel(go.transform, "Bg", UiFactory.PaperDark);
+            RectTransform bg = UiFactory.BorderedPanel(go.transform, "Bg", UiPalette.Well);
             bg.anchorMin = new Vector2(0.18f, 0.36f);
             bg.anchorMax = new Vector2(0.82f, 0.64f);
             bg.offsetMin = Vector2.zero;

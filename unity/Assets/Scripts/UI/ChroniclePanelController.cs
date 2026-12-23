@@ -34,25 +34,19 @@ namespace GS.Unity.UI
 
         private void BuildUi(Transform root)
         {
-            RectTransform panel = UiFactory.Panel(root, "ChroniclePanel", UiFactory.PaperPanel);
+            RectTransform panel = UiFactory.BorderedPanel(root, "ChroniclePanel", UiPalette.Panel);
             panel.anchorMin = new Vector2(0.14f, 0.12f);
             panel.anchorMax = new Vector2(0.96f, 0.88f);
             panel.offsetMin = Vector2.zero;
             panel.offsetMax = Vector2.zero;
 
-            Text title = UiFactory.Label(panel, "Title", "KRONIK DUNIA (2000 — 2500)", 26);
+            Text title = UiFactory.Heading(panel, "Title", "KRONIK DUNIA (2000 — 2500)", 26);
             title.rectTransform.anchorMin = new Vector2(0.03f, 0.90f);
             title.rectTransform.anchorMax = new Vector2(0.80f, 0.98f);
             title.rectTransform.offsetMin = Vector2.zero;
             title.rectTransform.offsetMax = Vector2.zero;
 
-            Button close = UiFactory.CloseButton(
-                panel,
-                "CloseChronicle",
-                "Tutup",
-                () => _panel.SetActive(false),
-                UiFactory.AccentGold
-            );
+            Button close = UiFactory.CloseButton(panel, "CloseChronicle", "Tutup", () => _panel.SetActive(false));
             RectTransform crt = close.GetComponent<RectTransform>();
             crt.anchorMin = new Vector2(0.82f, 0.90f);
             crt.anchorMax = new Vector2(0.97f, 0.98f);

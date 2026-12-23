@@ -10,7 +10,7 @@ namespace GS.Unity.UI
         public static Text Txt(Transform parent, string text, int size, string colorHex, bool isBold = false)
         {
             Text label = UiFactory.Label(parent, "Txt", text, size, TextAnchor.MiddleLeft, Col(colorHex));
-            label.fontStyle = isBold ? FontStyle.Bold : FontStyle.Normal;
+            label.font = UiFactory.FontOf(isBold ? UiFontRole.Strong : UiFontRole.Body);
             label.raycastTarget = false;
             return label;
         }
@@ -49,13 +49,8 @@ namespace GS.Unity.UI
             return group;
         }
 
-        public static RectTransform Block(Transform parent, string name, string fillHex, string borderHex = null)
-        {
-            Color fill = Col(fillHex);
-            return borderHex == null
-                ? UiFactory.Panel(parent, name, fill)
-                : UiFactory.BorderedPanel(parent, name, fill, Col(borderHex));
-        }
+        public static RectTransform Block(Transform parent, string name, string fillHex) =>
+            UiFactory.Panel(parent, name, Col(fillHex));
 
         public static void Anchor(RectTransform rect, float minX, float minY, float maxX, float maxY)
         {

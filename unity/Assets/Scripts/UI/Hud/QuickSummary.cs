@@ -14,7 +14,8 @@ namespace GS.Unity.UI
             RectTransform blocker = UiFactory.Panel(parent, "SummaryBlocker", new Color(0f, 0f, 0f, 0.01f));
             UiFactory.Stretch(blocker);
             HudUi.Tap(blocker).onClick.AddListener(Hide);
-            RectTransform card = HudUi.Block(blocker, "SummaryCard", style.colors.paperSelected, style.colors.ink);
+            RectTransform card = HudUi.Block(blocker, "SummaryCard", style.colors.selected);
+            UiSkin.Sliced(card.GetComponent<Image>(), "keterangan");
             card.anchorMin = new Vector2(0.5f, 0.5f);
             card.anchorMax = new Vector2(0.5f, 0.5f);
             card.sizeDelta = new Vector2(style.sizes.summaryWidth, style.sizes.summaryHeight);

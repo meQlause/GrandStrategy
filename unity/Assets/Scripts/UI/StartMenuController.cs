@@ -69,22 +69,17 @@ namespace GS.Unity.UI
             scaler.matchWidthOrHeight = 0.5f;
             _root = canvasGo;
 
-            RectTransform bg = UiFactory.Panel(canvasGo.transform, "Bg", new Color(0.10f, 0.09f, 0.07f, 0.92f));
+            RectTransform bg = UiFactory.Panel(canvasGo.transform, "Bg", UiPalette.Well);
             UiFactory.Stretch(bg);
 
-            RectTransform card = UiFactory.Panel(bg, "Card", UiFactory.PaperPanel);
+            RectTransform card = UiFactory.BorderedPanel(bg, "Card", UiPalette.Panel);
             card.anchorMin = new Vector2(0.14f, 0.08f);
             card.anchorMax = new Vector2(0.86f, 0.92f);
             card.offsetMin = Vector2.zero;
             card.offsetMax = Vector2.zero;
 
-            Text title = UiFactory.Label(
-                card,
-                "Title",
-                "GRAND STRATEGY — DUNIA TAHUN 2000",
-                34,
-                TextAnchor.MiddleCenter
-            );
+            Text title = UiFactory.Heading(card, "Title", "GRAND STRATEGY — DUNIA TAHUN 2000", 34);
+            title.alignment = TextAnchor.MiddleCenter;
             title.rectTransform.anchorMin = new Vector2(0.04f, 0.88f);
             title.rectTransform.anchorMax = new Vector2(0.96f, 0.97f);
             title.rectTransform.offsetMin = Vector2.zero;
@@ -118,7 +113,7 @@ namespace GS.Unity.UI
             scrt.offsetMax = Vector2.zero;
             _scaleLabel = scaleBtn.GetComponentInChildren<Text>();
 
-            RectTransform inputBg = UiFactory.Panel(card, "SearchBg", UiFactory.PaperDark);
+            RectTransform inputBg = UiFactory.Panel(card, "SearchBg", UiPalette.Well);
             inputBg.anchorMin = new Vector2(0.04f, 0.70f);
             inputBg.anchorMax = new Vector2(0.96f, 0.77f);
             inputBg.offsetMin = Vector2.zero;
@@ -129,7 +124,7 @@ namespace GS.Unity.UI
             _search.textComponent = st;
             _search.onValueChanged.AddListener(RefreshList);
 
-            _listBox = UiFactory.Panel(card, "CountryList", new Color(0f, 0f, 0f, 0.16f));
+            _listBox = UiFactory.Panel(card, "CountryList", UiPalette.Well);
             _listBox.anchorMin = new Vector2(0.04f, 0.18f);
             _listBox.anchorMax = new Vector2(0.96f, 0.68f);
             _listBox.offsetMin = Vector2.zero;
@@ -139,13 +134,7 @@ namespace GS.Unity.UI
             grid.spacing = new Vector2(10f, 10f);
             grid.padding = new RectOffset(10, 10, 10, 10);
 
-            Button startBtn = UiFactory.ActionButton(
-                card,
-                "StartBtn",
-                "Mulai Kampanye",
-                () => Launch(false),
-                UiFactory.AccentGold
-            );
+            Button startBtn = UiFactory.ActionButton(card, "StartBtn", "Mulai Kampanye", () => Launch(false));
             RectTransform b1 = startBtn.GetComponent<RectTransform>();
             b1.anchorMin = new Vector2(0.04f, 0.04f);
             b1.anchorMax = new Vector2(0.56f, 0.14f);
@@ -215,8 +204,7 @@ namespace GS.Unity.UI
         private void AddCountryButton(WorldCountryEntry entry)
         {
             WorldCountryEntry captured = entry;
-            Color bg = captured.id == _selectedCountry ? UiFactory.AccentGold : UiFactory.ButtonBg;
-            UiFactory.ActionButton(
+            Button pick = UiFactory.ActionButton(
                 _listBox,
                 "Pick_" + captured.id,
                 $"{captured.name} ({captured.id.ToUpperInvariant()})",
@@ -225,9 +213,9 @@ namespace GS.Unity.UI
                     _selectedCountry = captured.id;
                     _pickedLabel.text = $"Negara Terpilih: {captured.name} ({captured.id.ToUpperInvariant()})";
                     RefreshList(_search.text);
-                },
-                bg
+                }
             );
+            UiFactory.SetButtonActive(pick, captured.id == _selectedCountry);
         }
 
         private void Launch(bool loadSave)

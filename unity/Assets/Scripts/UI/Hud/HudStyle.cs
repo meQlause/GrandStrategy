@@ -7,10 +7,10 @@ namespace GS.Unity.UI
     [Serializable]
     public sealed class HudColors
     {
-        public string paper;
-        public string paperDark;
-        public string paperSelected;
-        public string ink;
+        public string panel;
+        public string well;
+        public string selected;
+        public string edge;
         public string text;
         public string muted;
         public string line;
@@ -20,6 +20,9 @@ namespace GS.Unity.UI
         public string badge;
         public string navActive;
         public string turnText;
+        public string bronze;
+        public string bronzeLight;
+        public string bronzeFill;
     }
 
     [Serializable]

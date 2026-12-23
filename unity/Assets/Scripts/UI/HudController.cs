@@ -45,7 +45,6 @@ namespace GS.Unity.UI
             _theme = gameObject.AddComponent<EraThemeAndAudio>();
             _theme.Initialize();
             BuildCanvas();
-            _theme.RegisterSurfaces(transform);
             _session.StateChanged += Refresh;
             Refresh();
         }
@@ -232,8 +231,7 @@ namespace GS.Unity.UI
             string subtitle = "Anda";
             if (player != null)
             {
-                _theme?.ApplyEraForAiTier(player.AiState.AiLevel);
-                subtitle = $"Anda · {(_theme != null ? _theme.EraName : "Atlas")} · #{player.Ranking.Rank}";
+                subtitle = $"Anda · #{player.Ranking.Rank}";
                 _advisor.Show(player);
                 _toast.Show(_session.LatestYear, player);
             }

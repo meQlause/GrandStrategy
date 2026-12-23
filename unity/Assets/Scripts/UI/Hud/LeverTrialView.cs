@@ -16,7 +16,7 @@ namespace GS.Unity.UI
 
         public LeverTrialView(Transform parent, HudReadings readings, Action onApplied)
         {
-            _root = HudUi.Block(parent, "LeverTrial", HudStyle.Current.colors.paper);
+            _root = HudUi.Block(parent, "LeverTrial", HudStyle.Current.colors.panel);
             HudUi.Column(_root.gameObject, 6f, 0);
             _readings = readings;
             _onApplied = onApplied;
@@ -80,10 +80,11 @@ namespace GS.Unity.UI
                         _selected = index;
                         Rebuild(def);
                     },
-                    style.Of(isOn ? style.colors.ink : style.colors.paperDark),
-                    style.Of(isOn ? style.colors.turnText : style.colors.text),
+                    null,
+                    null,
                     style.sizes.labelFont
                 );
+                UiFactory.SetButtonActive(tier, isOn);
                 HudUi.Size(tier.gameObject, 0f, style.sizes.tierHeight, 1f);
             }
         }
@@ -113,7 +114,7 @@ namespace GS.Unity.UI
             double moved = projection.Changed[item.id];
             double delta = moved - baseline;
             string hex = ColorUtility.ToHtmlStringRGB(HudNumbers.Tone(delta, item.inverse));
-            string change = HudNumbers.Arrow(delta) + " " + HudNumbers.Delta(item.format, delta);
+            string change = HudNumbers.Delta(item.format, delta);
             return $"{item.label}: {HudNumbers.Value(item.format, moved)}  <color=#{hex}>{change}</color>";
         }
 

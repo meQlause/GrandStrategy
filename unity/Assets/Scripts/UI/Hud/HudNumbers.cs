@@ -1,5 +1,6 @@
 using GS.Sim;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace GS.Unity.UI
 {
@@ -42,10 +43,12 @@ namespace GS.Unity.UI
             }
         }
 
-        public static string Arrow(double delta) =>
-            System.Math.Abs(delta) < HudStyle.Current.format.zeroEpsilon ? "▬"
-            : delta > 0.0 ? "▲"
-            : "▼";
+        public static void ShowArrow(Image arrow, double delta, Color tone)
+        {
+            arrow.enabled = System.Math.Abs(delta) >= HudStyle.Current.format.zeroEpsilon;
+            UiSkin.Simple(arrow, delta > 0.0 ? "panah_naik" : "panah_turun");
+            arrow.color = tone;
+        }
 
         public static Color Tone(double delta, bool inverse)
         {

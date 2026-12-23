@@ -18,8 +18,8 @@ namespace GS.Unity.UI
         {
             HudStyle style = HudStyle.Current;
             HudSizes sizes = style.sizes;
-            string fill = isSelected ? style.colors.paperSelected : style.colors.paper;
-            RectTransform block = HudUi.Block(parent, "Row", fill, isSelected ? style.colors.ink : null);
+            string fill = isSelected ? style.colors.selected : style.colors.panel;
+            RectTransform block = HudUi.Block(parent, "Row", fill);
             HudUi.Size(block.gameObject, 0f, sizes.rowHeight, 1f);
             block
                 .gameObject.AddComponent<LongPressButton>()

@@ -33,9 +33,9 @@ namespace GS.Unity.UI
 
         public void Build(Transform root)
         {
-            RectTransform tip = UiFactory.BorderedPanel(root, "Tooltip", UiFactory.PaperPanel);
+            RectTransform tip = UiFactory.BorderedPanel(root, "Tooltip", UiPalette.Panel);
             HudUi.Anchor(tip, 0.04f, 0.24f, 0.53f, 0.86f);
-            RectTransform tabs = UiFactory.Panel(tip, "TopicTabs", UiFactory.PaperDark);
+            RectTransform tabs = UiFactory.Panel(tip, "TopicTabs", UiPalette.Well);
             HudUi.Anchor(tabs, 0.02f, 0.86f, 0.98f, 0.98f);
             HudUi.Row(tabs.gameObject, 4f, 4).childForceExpandWidth = true;
             for (int index = 0; index < Topics.Length; index++)
@@ -54,7 +54,7 @@ namespace GS.Unity.UI
 
             _body = UiFactory.Label(tip, "Text", string.Empty, 18, TextAnchor.UpperLeft);
             HudUi.Anchor(_body.rectTransform, 0.03f, 0.16f, 0.97f, 0.84f);
-            Button ok = UiFactory.CloseButton(tip, "CloseTip", "Tutup", Hide, UiFactory.AccentGold);
+            Button ok = UiFactory.CloseButton(tip, "CloseTip", "Tutup", Hide);
             HudUi.Anchor(ok.GetComponent<RectTransform>(), 0.32f, 0.03f, 0.68f, 0.14f);
             _panel = tip.gameObject;
             _panel.SetActive(false);
