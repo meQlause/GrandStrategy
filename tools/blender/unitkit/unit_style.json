@@ -85,6 +85,7 @@
     "grain_scale": 11.0, "grain": 0.25, "nonskid": 0.25,
     "wear_bevel_radius": 0.035, "wear_noise_scale": 22.0
   },
+  "bake_cpu": {"note": "dipakai mode make-cpu (tanpa GPU CUDA)", "ao_samples": 16, "ao_rays": 16},
   "token": {
     "style": "D-116: kotak isi warna negara, tepi gelap, simbol NATO putih, angka kekuatan, lencana jumlah",
     "stroke": "#16222E", "symbol": "#FFFFFF", "badge_fill": "#FFFFFF"
@@ -165,6 +166,7 @@
       "train_maglev": {"length": 27, "width": 3.46, "height": 3.57, "sweep": 0.32, "budget": "land", "symbol": "M16 27H38Q47 27 50 36H16ZM18 43H49", "paint": "#E1E7E3", "rubber": "#363E41"},
       "pod_vactrain": {"length": 13, "width": 2.58, "height": 2.72, "sweep": 0.291, "budget": "land", "symbol": "M16 27H38Q47 27 50 36H16ZM18 43H49", "paint": "#E1E7E3", "rubber": "#363E41"}
     },
+    "pack": {"categories": ["civil", "hub", "energy", "industry", "network", "rural", "city", "nature"], "unscaled": ["city"], "by_height": {"nature": "", "train_freight": "", "train_electric": "", "train_highspeed": "", "train_maglev": "", "pod_vactrain": "", "rural_vertical_farm": "", "energy_dam": "", "energy_wind_farm": "part_wind_tower", "energy_wind_offshore": "part_wind_tower", "part_wind_rotor": "part_wind_tower", "part_wind_tower": "part_wind_tower"}, "variants": ["_curve", "_junction", "_bridge"], "yaw": {"civil": 270, "part_wind_rotor": 0, "part_wind_tower": 0, "energy_wind_farm": 0, "energy_wind_offshore": 0, "other": 90}, "look": {"wear": 0.15, "dirt": 0.15, "macroVar": 0.16, "teamTint": 0.0, "roughness": [0.79, 0.79, 0.79, 0.79, 0.48, 0.79, 0.79], "metallic": [0, 0, 0, 0, 0, 0, 0]}},
     "sample_palette": {
       "paint":"#F4D7A8", "canvas":"#CB6544", "metal_dark":"#606876", "steel_bare":"#D9D0B7",
       "glass":"#3F7997", "rubber":"#8E6947", "sensor":"#4D854A", "accent":"#FFCD58",

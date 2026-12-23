@@ -63,6 +63,11 @@ def bake_surface(spec, high, obj, size, config, folder, prefix):
         bpy.data.objects.remove(source, do_unlink=True)
 
 
+def bake_config(spec, group):
+    config = {**STYLE["bake"], **STYLE["catalog"]["bake"].get(group, {})}
+    return {**config, **STYLE["bake_cpu"]} if spec["on_cpu"] else config
+
+
 def bake(spec, folder, meshes, pivots):
     from uk_batch_preview import shots
 
@@ -70,9 +75,10 @@ def bake(spec, folder, meshes, pivots):
         from uk_batch_atlas import bake as bake_tiles
 
         destination = {"name": spec["name"], "folder": folder, "pivots": pivots}
-        config = {**STYLE["bake"], **STYLE["catalog"]["bake"].get(spec.get("budget", "structure"), {})}
+        config = bake_config(spec, spec.get("budget", "structure"))
         paths = bake_tiles(meshes, budget_for(spec)["tex"], config, destination)
-        shots(OUT, STYLE, spec, (meshes, paths))
+        if not spec["on_cpu"]:
+            shots(OUT, STYLE, spec, (meshes, paths))
         return
     paths = {}
     high = meshes["src"]
@@ -83,12 +89,13 @@ def bake(spec, folder, meshes, pivots):
         for other in meshes.values():
             other.hide_render = other not in (high, obj)
         uk_bake.unwrap(obj)
-        config = {**STYLE["bake"], **STYLE["catalog"]["bake"].get(spec.get("budget", spec["category"]), {})}
+        config = bake_config(spec, spec.get("budget", spec["category"]))
         paths[key] = bake_surface(spec, high, obj, size, config, folder, prefix)
         obj.data.materials.clear()
         uk_batch_mesh.export(obj, pivots[key], folder / (prefix + ".fbx"))
         print("baked", prefix, flush=True)
-    shots(OUT, STYLE, spec, (meshes, paths))
+    if not spec["on_cpu"]:
+        shots(OUT, STYLE, spec, (meshes, paths))
 
 
 def budget_for(spec):
@@ -130,7 +137,8 @@ def run(spec, builder, mode):
             raise ValueError(name)
     if mode == "check":
         return
-    if uk_bake.use_gpu() != "GPU":
+    spec = {**spec, "on_cpu": mode == "make-cpu"}
+    if uk_bake.use_gpu() != "GPU" and not spec["on_cpu"]:
         raise RuntimeError("CUDA")
     folder = OUT / name
     folder.mkdir(exist_ok=True, parents=True)

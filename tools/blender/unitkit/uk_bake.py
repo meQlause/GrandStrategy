@@ -89,7 +89,7 @@ def source_material(cfg):
     edge = math_node(nodes, links, "MULTIPLY", math_node(nodes, links, "SUBTRACT", 1.0, dot.outputs["Value"]), 9.0, True)
     grit = math_node(nodes, links, "MULTIPLY", chips, 1.6)
     wear = math_node(nodes, links, "MULTIPLY", math_node(nodes, links, "MULTIPLY", edge, grit, True), attrs["paint"])
-    ao = node(nodes, "ShaderNodeAmbientOcclusion", samples=32, only_local=True)
+    ao = node(nodes, "ShaderNodeAmbientOcclusion", samples=cfg.get("ao_rays", 32), only_local=True)
     ao.inputs["Distance"].default_value = cfg["ao_distance"]
     coord = node(nodes, "ShaderNodeTexCoord")
     xyz = node(nodes, "ShaderNodeSeparateXYZ")
