@@ -14,7 +14,7 @@ Grand strategy geopolitik real-time-with-pause, dunia nyata tahun 2000 sampai 25
 2. [docs/design/00-vision.md](docs/design/00-vision.md)
 3. [docs/design/01-decisions.md](docs/design/01-decisions.md)
 4. [docs/design/02-building-blocks.md](docs/design/02-building-blocks.md)
-5. Dokumen sistem yang relevan dengan tugas (03–12). Contoh: tugas ekonomi → [05](docs/design/05-economy-resources.md); tugas perang → [08](docs/design/08-war.md); tugas UI → [docs/ui/01-menus.md](docs/ui/01-menus.md) dan [docs/ui/02-tombol.md](docs/ui/02-tombol.md).
+5. Dokumen sistem yang relevan dengan tugas (03–12). Contoh: tugas ekonomi → [05](docs/design/05-economy-resources.md); tugas perang → [08](docs/design/08-war.md); tugas UI → [docs/ui/01-menus.md](docs/ui/01-menus.md), [docs/ui/02-tombol.md](docs/ui/02-tombol.md), dan [docs/ui/03-gaya-ui.md](docs/ui/03-gaya-ui.md) (gaya dan panduan pengerjaan, D-160).
 6. Jika tugasnya prototipe/kode: [13-prototype-plan](docs/design/13-prototype-plan.md) dan [14-roadmap](docs/design/14-roadmap.md).
 7. [glossary](docs/design/glossary.md) bila ada istilah yang belum jelas.
 
@@ -53,7 +53,7 @@ Lebih baik data + building block daripada aturan tulisan tangan. Sebelum menamba
 
 Standar koding ada di [CODING_STANDARDS.md](CODING_STANDARDS.md) (D-93): tanpa komentar di kode, batas ukuran fungsi/file, panjang nama minimum, zero dead code, linter + formatter, modul = proyek/assembly terpisah tanpa siklus.
 
-KODING DIIZINKAN sejak 2026-12-06 (D-111); patuhi standar itu tanpa pengecualian. Angka penyetelan ditaruh di `data/*/*.json`, bukan di kode dan bukan di dokumen desain. Jangan mengedit CODING_STANDARDS.md kecuali tugasnya memang itu. Urutan: prototipe konsol dulu, lalu uji visual Unity/Android; aset HUD (ikon UI, simbol unit) dibuat sebagai SVG di `tools/svg` (D-116); peta = 2.5D Blender geografi nyata di `tools/blender` (D-125).
+KODING DIIZINKAN sejak 2026-12-06 (D-111); patuhi standar itu tanpa pengecualian. Angka penyetelan ditaruh di `data/*/*.json`, bukan di kode dan bukan di dokumen desain. Jangan mengedit CODING_STANDARDS.md kecuali tugasnya memang itu. Urutan: prototipe konsol dulu, lalu uji visual Unity/Android; simbol unit dibuat sebagai SVG di `tools/svg` (D-116), gambar dan ikon UI ada di `unity/Assets/Resources/UI/Baja` (D-160); peta = 2.5D Blender geografi nyata di `tools/blender` (D-125).
 
 ## Commit git
 

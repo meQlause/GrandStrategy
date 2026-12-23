@@ -53,7 +53,7 @@ Katalog ratusan event dibagi dua jenis, keduanya data (bukan kode) dan keduanya 
 - `pilihan` (2–3): `nama`; `efek` = daftar modifier (sasaran, arah, durasi kelas) dan/atau perubahan stok; `biaya`; `syarat`; opsional event lanjutan.
 - `rantai lanjutan`: event yang bisa menyusul setelah pilihan tertentu atau bila tak ditangani.
 - `penyebaran` (regional/global): jaringan penjalaran (perdagangan, tetangga, jalur laut, sebaran penyakit; blok 7).
-- `ilustrasi`: motif SVG beranimasi ringan untuk pop-up, dibangkitkan dari data dengan gaya HUD per era (D-119).
+- `ilustrasi`: motif SVG beranimasi ringan untuk pop-up, dibangkitkan dari data dengan gaya UI Baja & perunggu (D-160).
 - `animasi peta terkait`: bila relevan (D-120, D-130); peta hanya membaca stok.
 - `teks template kronik`: kalimat entri kronik (3.13).
 

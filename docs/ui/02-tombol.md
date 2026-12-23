@@ -4,7 +4,7 @@ Tujuan: satu file yang mendata SEMUA tombol, sub-tombol (tab), pilihan tingkat, 
 Status: Draft — **[USULAN]** mengikuti D-95. Tata letak layar dan jenis kontrol adalah usulan; tiap kontrol diturunkan dari keputusan yang ada (ID di kolom terakhir). Kontrol yang tidak tercakup keputusan mana pun ditandai **[USULAN]** di barisnya. Struktur (5 tombol, Intelijen di dalam Dunia, satu "Terapkan" per layar dengan pratinjau total biaya modal politik) sudah **[DISEPAKATI]** pengguna (2026-12-06, D-95); butir individual bertanda USULAN tetap USULAN. Fitur UI tambahan (mode peta, statistik, perbandingan negara, log kejadian, ensiklopedia, tutorial, autosave/slot save, notifikasi dan jeda otomatis, pencarian negara, peringatan separatisme, perang proksi, seksi koloni antariksa, layar akhir dan game over) sudah **[DISEPAKATI]** ADA (D-105, D-106, 2026-12-06); penempatan dan detail persisnya tetap USULAN. Platform: ANDROID SAJA, UI sentuh sejak awal **[DISEPAKATI]** (D-107); pintasan keyboard dihapus; aturan sentuh rinci **[USULAN]** (D-108, bagian 1.1). Tidak ada rumus atau angka penyetelan.
 Terkait: [01-menus](01-menus.md) (daftar menu, tab, HUD, pop-up yang sama; dokumen ini adalah inventaris kontrolnya) · [README](../../README.md) · [Keputusan](../design/01-decisions.md) · [AGENTS](../../AGENTS.md)
 
-Catatan lingkup: UI ini untuk FASE UNITY di ANDROID (D-107); prototipe konsol tanpa UI (D-94). Struktur 5 layar, 20 tab, HUD (dengan tombol Penasihat), dan 5 jenis pop-up persis sama dengan 01-menus. Bila dua dokumen berbeda, 01-menus yang menang dan dokumen ini diperbaiki.
+Catatan lingkup: UI ini untuk FASE UNITY di ANDROID (D-107); prototipe konsol tanpa UI (D-94). Struktur 5 layar, 20 tab, HUD (dengan tombol Penasihat), dan 5 jenis pop-up persis sama dengan 01-menus. Bila dua dokumen berbeda, 01-menus yang menang dan dokumen ini diperbaiki. Susunan layar terbaru (18 tab, jendela bertumpuk, Semua tuas, Bandingkan; D-160) ada di [03-gaya-ui](03-gaya-ui.md).
 
 ## 1. Jenis kontrol (legenda)
 
@@ -39,7 +39,9 @@ Target: Android saja, touch-first sejak awal. Di seluruh dokumen ini, "klik" ber
 - TIDAK ADA pintasan keyboard (dihapus, D-107). Penggantinya: tombol cepat (HUD, bilah bawah, laci "Lainnya") dan gestur (geser, cubit, tekan-lama, tutup panel dengan geser atau tombol kembali Android). Gestur tidak dihitung sebagai kontrol.
 - Kepadatan HUD: hanya yang esensial selalu tampak (tanggal, pause/kecepatan, lompat, beberapa indikator kunci, notifikasi); sisanya masuk laci "Lainnya" (bagian 3) **[USULAN]**.
 
-## 2. Tata letak layar **[USULAN]**
+## 2. Tata letak layar **[DIGANTI, lihat [03-gaya-ui](03-gaya-ui.md) bagian 6; D-160]**
+
+Gambar di bawah dipertahankan untuk sejarah. Isi laci "Lainnya" tetap berlaku sampai tempat barunya ditentukan.
 
 ```
 LANDSCAPE PONSEL (esensial saja di HUD)

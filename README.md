@@ -73,7 +73,7 @@ Momen yang dituju: "ah, jadi karena itu!" — konflik di satu kawasan, harga min
 - Beberapa jam bermain sudah memberi alur cerita menarik; kampanye penuh puluhan jam itu wajar, maka ada lompat waktu dan tujuan per era. **[USULAN]**
 - Dunia tidak meledak dan tidak membeku: ada pasang-surut, resesi, perang, reformasi, tetapi tidak ada satu pemenang abadi.
 - Rasa mengelola, bukan mengontrol: pemain bisa menyerahkan anggaran, perdagangan, atau perang ke otomatisasi; penasihat memberi saran dan makin pintar seiring teknologi AI negara pemain. **[USULAN]**
-- Rasa visual: atlas dan kronik yang hidup; UI berevolusi per era teknologi dan peta hidup mengikuti simulasi (D-119 sampai D-121); peta berkualitas grand strategy modern dengan dua wajah menurut zoom (medan 3D realistis yang sedikit dilukis di zoom dekat, ikhtisar atlas hijau di zoom jauh; D-154, melengkapi D-128/D-129), isinya mengikuti state simulasi, bukan kalender (D-130). **[DISEPAKATI]**
+- Rasa visual: atlas dan kronik yang hidup; UI ala game strategi PC berbahan baja dan perunggu (D-160) dan peta hidup mengikuti simulasi (D-120, D-121); peta berkualitas grand strategy modern dengan dua wajah menurut zoom (medan 3D realistis yang sedikit dilukis di zoom dekat, ikhtisar atlas hijau di zoom jauh; D-154, melengkapi D-128/D-129), isinya mengikuti state simulasi, bukan kalender (D-130). **[DISEPAKATI]**
 ### Risiko utama visi dan mitigasinya
 
 | Risiko | Mitigasi |
@@ -172,7 +172,7 @@ Platform target: ANDROID SAJA, UI touch-first sejak awal **[DISEPAKATI, D-107]**
 | D-116 | Aset placeholder uji visual simbol unit dan ikon UI (HUD) = SVG 2D; bagian peta DIGANTI oleh D-125; skrip di tools/svg; bukan seni final (2026-12-06) |
 | D-117 | Kualitas produksi militer: tuas per kategori (Massal / Standar / Unggul), murah-cepat-lemah vs mahal-lambat-kuat; di atas varian riset D-76; terkait hukum rekrutmen; ganti tingkat butuh transisi (2026-12-06) |
 | D-118 | Kualitas produksi sipil otomatis oleh pasar (bukan tuas per sektor; opsi B ditolak, D-66); tuas tidak langsung lewat pendidikan/subsidi/pajak + satu tuas "Standar mutu nasional"; mekanisme sama dengan D-117 (2026-12-06) |
-| D-119 | Arah seni UI = UI berevolusi per era (dasar "Atlas & Kronik": atlas cetak, digital kaca, hologram), digerakkan tingkat teknologi simulasi; "Ruang Situasi" murni dan Atlas tanpa evolusi ditolak (2026-12-06) |
+| D-160 | Gaya UI = Baja & perunggu: antarmuka ala game strategi PC, jendela bertumpuk di atas peta, 18 tab, dua alat bantu (Semua tuas, Bandingkan), satu gaya sepanjang permainan; menggantikan D-119 (2026-12-23) |
 | D-120 | Peta hidup beranimasi digerakkan state simulasi: kota, hutan, landmark (nyata 2000, procedural kemudian, bisa rusak), siang-malam, musim, asap/api front; performa Android lewat batching/LOD dan setelan kualitas grafis (2026-12-06) |
 | D-121 | Sentuhan jiwa: penasihat berkepribadian sesuai pemimpin, halaman kronik sinematik untuk momen besar, warna negara konsisten, musik ambient per era dan bunyi segel pada Terapkan (detail audio USULAN) (2026-12-06) |
 | D-122 | Trade-off pajak penghasilan vs konsumsi, emergen: penghasilan/korporasi menekan tabungan, modal, lapangan kerja dan sulit dipungut di ekonomi informal; konsumsi sulit dihindari, stabil saat resesi, kena impor, tetapi regresif (2026-12-06) |
@@ -181,7 +181,7 @@ Platform target: ANDROID SAJA, UI touch-first sejak awal **[DISEPAKATI, D-107]**
 | D-125 | PETA 2.5D geografi bumi nyata dari Blender (kamera miring menurut zoom, medan dari data elevasi/DEM, render berat di mesin terpisah); SVG hanya HUD/ikon/simbol unit; gaya relief atlas kini DISEPAKATI sebagai atlas kertas (D-128); bagian digaya ulang per era DIGANTI D-128; baked + LOD untuk Android (2026-12-06) |
 | D-126 | Sanksi, embargo, larangan ekspor, tarif tinggi SAH untuk memanipulasi harga/menekan negara lain, tetapi selalu menurunkan hubungan bilateral sasaran (pulih pelan, dagang menaikkan sedikit); hubungan buruk menaikkan ongkos dagang, memicu pembalasan lewat mesin keputusan biasa, dan pada tingkat bermusuhan + kebutuhan sumber daya menjadi motif perang merebut sumber daya; reputasi turun bila sering memakai sanksi [USULAN]; kronik mencatat pita hubungan dan sebabnya (2026-12-06) |
 | D-127 | Migrasi antarnegara: emigran pindah ke negara tujuan (dorong: miskin/tidak stabil/minim kerja; tarik: taraf hidup, stabilitas, pekerjaan, jarak, hubungan) tanpa gelombang berskrip; penerima dapat tenaga kerja dan tekanan sosial bila arus besar, asal kehilangan pekerja dan terdidik (brain drain); makin multietnis (D-86); tuas Kebijakan imigrasi tiga tingkat Tertutup/Selektif/Terbuka, dipakai AI juga; pengungsi memakai mekanisme sama [DISEPAKATI, pengguna 2026-12-06] (2026-12-06) |
-| D-128 | Peta = satu gaya tetap atlas kertas sepanjang 500 tahun (tidak digaya ulang per era); yang berubah isi peta mengikuti state simulasi: kota menjalar/menyatu jadi megapolitan, arsitektur bangunan mengikuti teknologi negara, hutan menyusut/tumbuh, infrastruktur muncul, kerusakan perang lalu pembangunan ulang; HUD/UI tetap berevolusi per era (D-119); menggantikan bagian gaya ulang per era di D-119, D-120, D-125 [DISEPAKATI, pengguna 2026-12-06] (2026-12-06) |
+| D-128 | Peta = satu gaya tetap atlas kertas sepanjang 500 tahun (tidak digaya ulang per era); yang berubah isi peta mengikuti state simulasi: kota menjalar/menyatu jadi megapolitan, arsitektur bangunan mengikuti teknologi negara, hutan menyusut/tumbuh, infrastruktur muncul, kerusakan perang lalu pembangunan ulang; gaya HUD/UI kini D-160; menggantikan bagian gaya ulang per era di D-119, D-120, D-125 [DISEPAKATI, pengguna 2026-12-06] (2026-12-06) |
 | D-129 | Palet peta = Atlas Hijau (sage/zamrud, hutan hijau tua, laut teal, tinta hijau tua, sorotan krem); menggantikan hanya warna krem/sepia D-128 (2026-12-06) |
 | D-130 | Isi peta mengikuti state simulasi, bukan kalender: elemen muncul hanya bila teknologi diriset dan infrastruktur terbangun (tanpa riset rel, tak ada rel meski 2500); per negara (2026-12-06) |
 | D-131 | Landmark procedural dari kit bagian (budaya, teknologi, seed); saat selesai pemain pilih 1 dari 3 rancangan (pola D-76), AI via mesin keputusan; landmark nyata 2000 tetap buatan tangan; penempatan UI USULAN (2026-12-06) |
@@ -200,7 +200,7 @@ Platform target: ANDROID SAJA, UI touch-first sejak awal **[DISEPAKATI, D-107]**
 
 ### Sudah [DIGANTI] (kept for history; lihat 01-decisions)
 
-D-25 (sembilan kelompok → D-71), D-26 (tangga eskalasi → D-70), D-27 (jenis pemerintahan, pemilu/kudeta/revolusi → D-70 dan D-72), D-28 (proses hukum per pemerintahan → D-67), D-82 (amunisi habis bertahan lemah → D-87), D-83 (etnis/agama hanya atribut separatisme → D-86), D-21 (sumber daya per provinsi → D-90), D-89 (peta negara saja → D-96), D-91 (wilayah tanpa provinsi, pangsa abstrak → D-100), D-92 (pengepungan tingkat front → D-98).
+D-25 (sembilan kelompok → D-71), D-26 (tangga eskalasi → D-70), D-27 (jenis pemerintahan, pemilu/kudeta/revolusi → D-70 dan D-72), D-28 (proses hukum per pemerintahan → D-67), D-82 (amunisi habis bertahan lemah → D-87), D-83 (etnis/agama hanya atribut separatisme → D-86), D-21 (sumber daya per provinsi → D-90), D-89 (peta negara saja → D-96), D-91 (wilayah tanpa provinsi, pangsa abstrak → D-100), D-92 (pengepungan tingkat front → D-98), D-119 (UI kertas atlas yang berevolusi per era → D-160).
 
 ### Usulan utama yang masih [USULAN]
 
@@ -674,9 +674,9 @@ Layar akhir: akhir 2500 (boleh lanjut) · game over (negara pemain dianeksasi/ru
 - Fitur genre standar: mode peta (politik, hubungan, ekonomi, stabilitas, front perang, iklim, etnis/agama, pendudukan, risiko separatisme); panel statistik dan grafik; perbandingan negara berdampingan; log kejadian; ensiklopedia/glosarium dan tutorial (sederhana dulu); autosave dan beberapa slot save; pengaturan notifikasi dan jeda otomatis; pencarian negara (pintasan keyboard dihapus, D-107).
 - Tingkat kesulitan tetap pertanyaan terbuka (bagian 17).
 
-**Arah seni [DISEPAKATI, D-119 sampai D-121]:** UI berevolusi per era teknologi (atlas cetak, lalu digital kaca, lalu hologram/organik; "Terapkan" awalnya segel lilin); peta hidup (kota tumbuh dan menyala, hutan bergoyang dan bermusim, landmark nyata lalu procedural yang bisa rusak, siang-malam, asap/api front) dengan batching/LOD untuk Android; peta = geografi bumi nyata 2.5D dari Blender, SVG hanya HUD, satu arah visual tetap sepanjang 500 tahun, dua wajah menurut zoom: medan 3D realistis yang sedikit dilukis di zoom dekat dan atlas hijau (D-129) di zoom jauh (D-154) dengan isi (kota menjalar, arsitektur, hutan, infrastruktur, kerusakan perang) mengikuti state simulasi, bukan kalender (D-125, D-128, D-130); landmark masa depan procedural, pemain pilih 1 dari 3 saat selesai (D-131); penasihat berkepribadian, halaman kronik sinematik, warna negara konsisten, musik ambient per era (detail audio USULAN). Tanpa kontrol baru. Rinci: [ui/01-menus](docs/ui/01-menus.md) bagian 10.
+**Arah seni [DISEPAKATI, D-160, D-120, D-121]:** UI ala game strategi PC, jendela bertumpuk berbahan baja dan perunggu, satu gaya sepanjang permainan (D-160, menggantikan UI per era D-119); peta hidup (kota tumbuh dan menyala, hutan bergoyang dan bermusim, landmark nyata lalu procedural yang bisa rusak, siang-malam, asap/api front) dengan batching/LOD untuk Android; peta = geografi bumi nyata 2.5D dari Blender, SVG hanya HUD, satu arah visual tetap sepanjang 500 tahun, dua wajah menurut zoom: medan 3D realistis yang sedikit dilukis di zoom dekat dan atlas hijau (D-129) di zoom jauh (D-154) dengan isi (kota menjalar, arsitektur, hutan, infrastruktur, kerusakan perang) mengikuti state simulasi, bukan kalender (D-125, D-128, D-130); landmark masa depan procedural, pemain pilih 1 dari 3 saat selesai (D-131); penasihat berkepribadian, halaman kronik sinematik, warna negara konsisten, musik ambient per era (detail audio USULAN). Tanpa kontrol baru. Rinci: [ui/01-menus](docs/ui/01-menus.md) bagian 10.
 
-Detail: [ui/01-menus](docs/ui/01-menus.md) · tombol dan kontrol: [ui/02-tombol](docs/ui/02-tombol.md)
+Detail: [ui/01-menus](docs/ui/01-menus.md) · tombol dan kontrol: [ui/02-tombol](docs/ui/02-tombol.md) · gaya dan panduan pengerjaan: [ui/03-gaya-ui](docs/ui/03-gaya-ui.md)
 
 ---
 
@@ -801,6 +801,7 @@ Untuk agen AI: baca [AGENTS.md](AGENTS.md) lebih dulu. Intinya — jangan mulai 
 | [14-roadmap](docs/design/14-roadmap.md) | Fase 0 sampai 7 |
 | [ui/01-menus](docs/ui/01-menus.md) | Menu dan submenu UI: apa yang dilihat dan diatur pemain (D-95 DISEPAKATI) |
 | [ui/02-tombol](docs/ui/02-tombol.md) | Inventaris tombol, pilihan tingkat, pilihan, dan toggle per menu, HUD, peta, pop-up (D-95 DISEPAKATI; butir individual USULAN) |
+| [ui/03-gaya-ui](docs/ui/03-gaya-ui.md) | Gaya UI Baja & perunggu: warna, huruf, gambar, jendela, isi 18 tab, dan pembagian kerja (D-160 DISEPAKATI) |
 | [glossary](docs/design/glossary.md) | Istilah penting Indonesia/Inggris |
 
 Struktur folder: `README.md` (file ini), `AGENTS.md`, `CLAUDE.md` (hanya mengimpor AGENTS.md), dan `docs/`. `CODING_STANDARDS.md` (standar koding, D-93). Belum ada folder kode; ia dibuat setelah pengguna meminta mulai koding.

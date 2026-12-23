@@ -4,7 +4,7 @@ Tujuan: satu file yang menjelaskan SEMUA menu dan submenu game, apa yang dilihat
 Status: Draft — STRUKTUR menu (pengelompokan, jumlah menu) adalah **[USULAN]**; tuas di dalamnya diturunkan dari keputusan yang ada dan diberi ID-nya. Hal yang tidak tercakup keputusan mana pun ditandai **[USULAN]** di barisnya. Bahwa bilah tombol utama DIKELOMPOKKAN (dari 12 menjadi 5 tombol) dan isinya (5 tombol; Intelijen di dalam Dunia; satu tombol "Terapkan" per layar dengan pratinjau total biaya modal politik) sudah **[DISEPAKATI]** pengguna (2026-12-06, D-95). Butir individual di dalam layar yang ditandai **[USULAN]** tetap USULAN, kecuali provinsi (D-97 sampai D-104) yang kini [DISEPAKATI]; tidak ada layar atau kontrol manajemen provinsi (D-104). Fitur UI tambahan (mode peta, statistik, perbandingan negara, log kejadian, ensiklopedia, tutorial, autosave dan slot save, pengaturan notifikasi/jeda otomatis, pencarian negara, peringatan separatisme, perang proksi, seksi koloni antariksa, layar akhir dan game over) sudah **[DISEPAKATI]** ADA (D-105, D-106, 2026-12-06); tata letak dan detail persisnya tetap **[USULAN]**. Semuanya hanya UI/kenyamanan atau menampilkan mekanik yang sudah ada, tanpa mekanik simulasi baru.
 Terkait: [README](../../README.md) · [Keputusan](../design/01-decisions.md) · [AGENTS](../../AGENTS.md) · [Waktu](../design/03-time.md) · [Ekonomi](../design/05-economy-resources.md) · [Masyarakat](../design/06-population-society.md) · [Politik](../design/07-politics-law.md) · [Perang](../design/08-war.md) · [Riset](../design/09-research-tech.md) · [AI](../design/10-ai-technology.md) · [Aktor](../design/11-actors-decisions.md) · [Masa depan](../design/12-procedural-future.md) · [Prototipe](../design/13-prototype-plan.md) · [Tombol](02-tombol.md)
 
-Arah seni (UI berevolusi per era, peta hidup, sentuhan jiwa; D-119 sampai D-121 DISEPAKATI): bagian 10.
+Arah seni (gaya UI "Baja & perunggu" D-160, peta hidup D-120, sentuhan jiwa D-121; DISEPAKATI): bagian 10. **Tampilan, ukuran, susunan jendela, isi 18 tab, dan pembagian kerja UI: [03-gaya-ui](03-gaya-ui.md).** Untuk tampilan dan susunan layar, 03 yang menang; untuk arti tuas dan aturan main, dokumen ini yang menang.
 
 Catatan lingkup: UI ini untuk FASE UNITY di ANDROID, touch-first (D-107 DISEPAKATI; rincian sentuh D-108 USULAN, prinsip 10). Prototipe konsol TIDAK punya UI (D-94), tetapi daftar tuas di dokumen ini sekaligus menjadi daftar masukan (input) yang perlu ada di prototipe (lihat bagian 8). Tidak ada rumus atau angka penyetelan di sini.
 
@@ -16,10 +16,10 @@ Catatan lingkup: UI ini untuk FASE UNITY di ANDROID, touch-first (D-107 DISEPAKA
 4. **Kebijakan = pilih, bayar modal politik, tunggu masa transisi (D-67).** Anggaran = pilihan tingkat (D-124) yang berlaku langsung setelah Terapkan. Layar kebijakan menunjukkan status "berlaku / transisi".
 5. **Penasihat dan otomasi (D-46, D-73).** Tiap layar domain punya satu toggle "Serahkan ke penasihat"; panel Penasihat (tombol di HUD) menampung daftar saran dan mode per domain.
 6. **Event = pop-up 2–3 pilihan (D-73, D-77)** sebagai sumber cerita utama; bukan menu terpisah.
-7. **Panel ringkas (D-78).** Perdagangan, cadangan, dan peringkat tampil sebagai panel ringkas, bukan tabel mentah.
+7. **Panel ringkas (D-78).** Perdagangan, cadangan, dan peringkat tampil sebagai panel ringkas, bukan tabel mentah. Tabel negara yang bisa diurutkan dan tabel Semua tuas boleh dipakai (D-160).
 8. **Peta negara dengan provinsi (D-96); perang di front (D-32).** Peta dipakai untuk memilih negara dan provinsi (pemilik, pengendali, atribut) dan melihat front sebagai himpunan provinsi perbatasan **[DISEPAKATI, D-102]**; hanya untuk melihat, bukan mengelola: provinsi tidak punya bangunan/kebijakan/pajak (D-104). Pasukan tidak digerakkan antarprovinsi; front maju otomatis. Peta punya mode warna (bagian 4.5).
 9. **Bilah utama = 5 tombol (permintaan pengguna 2026-12-06).** Dua belas menu lama terlalu banyak; kini dikelompokkan menjadi 5 layar bertab. Satu tombol "Terapkan" per layar, bukan per tab.
-10. **Android saja, touch-first (D-107 DISEPAKATI).** Aturan sentuh rinci **[USULAN, D-108]**: landscape; 5 tombol utama di BILAH BAWAH; panel layar terbuka layar penuh atau setengah layar; TEKAN-LAMA menampilkan tooltip "kenapa" (tak ada hover; "klik" di dokumen ini berarti ketuk); target sentuh besar untuk tombol dan pilihan tingkat; peta: satu jari menggeser, dua jari cubit untuk zoom; tabel padat menjadi kartu atau daftar gulir; tanpa pintasan keyboard (diganti tombol cepat dan gestur). HUD di ponsel hanya menampilkan yang esensial; sisanya di laci "Lainnya" (bagian 4).
+10. **Android saja, touch-first (D-107 DISEPAKATI).** Aturan sentuh rinci **[USULAN, D-108]**: landscape; 5 tombol utama di BILAH BAWAH; panel layar terbuka layar penuh atau setengah layar; TEKAN-LAMA menampilkan tooltip "kenapa" (tak ada hover; "klik" di dokumen ini berarti ketuk); target sentuh besar untuk tombol dan pilihan tingkat; peta: satu jari menggeser, dua jari cubit untuk zoom; tabel padat tetap tabel dengan baris lebih tinggi di ponsel (D-160); tanpa pintasan keyboard (diganti tombol cepat dan gestur). HUD di ponsel hanya menampilkan yang esensial; sisanya di laci "Lainnya" (bagian 4).
 
 ## 2. Ringkasan
 
@@ -50,6 +50,8 @@ DALAM PERMAINAN
 ├─ Pop-up & notifikasi        event 2–3 pilihan · krisis utang · riset selesai · event global
 └─ Layar akhir                akhir 2500 (lanjut boleh) · game over (negara pemain dianeksasi/runtuh)
 ```
+
+**Yang tampil sekarang 18 tab (D-160 DISEPAKATI):** Kelompok & Stabilitas masuk ke Ikhtisar, dan Subsidi & Stimulus disembunyikan sampai simulasinya ada. Bilah bawah juga mendapat dua alat bantu, Semua tuas dan Bandingkan. Pohon di atas tetap menjadi daftar lengkap isinya.
 
 Keterangan tambahan: seksi Koloni Antariksa (di Negara > Ikhtisar) dan peringatan separatisme (di Negara > Kelompok & Stabilitas) bukan layar baru; yang pertama baru muncul setelah teknologinya terbuka.
 
@@ -458,21 +460,22 @@ Bila pengguna menginginkan pemain manusia di prototipe, tuas yang masuk dipilih 
 9. (Terjawab 2026-12-06, D-106 DISEPAKATI: peta punya mode peta, bagian 4.5.)
 10. Pengaturan sensitivitas lompat per kategori (no. 7): sebagian terjawab oleh pengaturan notifikasi dan jeda otomatis per jenis kejadian (D-106); daftar jenis dan bawaannya belum diperinci.
 11. Isi tutorial dan ensiklopedia (sederhana dulu): urutan langkah dan cakupan istilah belum diperinci.
+12. Apakah gaya UI berganti lagi di era jauh (dulu D-119: digital, lalu hologram)? Selama belum dijawab, UI tetap Baja & perunggu (D-160).
 
-## 10. Arah seni dan peta hidup (D-119, D-120, D-121, D-125, D-128 sampai D-131, D-136, D-149, D-150, D-154 DISEPAKATI; detail USULAN; gaya atlas D-128/D-129 = wajah zoom jauh menurut D-154)
+## 10. Arah seni dan peta hidup (D-160, D-120, D-121, D-125, D-128 sampai D-131, D-136, D-149, D-150, D-154 DISEPAKATI; detail USULAN; gaya atlas D-128/D-129 = wajah zoom jauh menurut D-154)
 
 Murni presentasi: membaca state simulasi, tanpa mekanik baru dan tanpa kontrol baru (tidak ada perubahan di [02-tombol](02-tombol.md)).
 
-### 10.1 UI berevolusi per era (D-119)
+### 10.1 Gaya UI: Baja & perunggu (D-160) **[DISEPAKATI]**
 
-- Dasar "Atlas & Kronik". Era awal (2000-an): atlas cetak, kertas krem bertekstur, garis tinta, bingkai kesan gambar tangan, nama tempat serif miring, panel seperti buku sejarah, "Terapkan" sebagai segel lilin, kronik seperti kliping koran/buku sejarah.
-- Era menengah (sekitar 2100-an): digital bersih, layar kaca. Era jauh (2300+): hologram padat/organik. Ini berlaku untuk HUD/UI saja; PETA tetap satu gaya sepanjang 500 tahun, yaitu satu arah visual dua wajah menurut zoom (10.2, D-128, D-154).
-- Era UI mengikuti TINGKAT TEKNOLOGI hasil simulasi, bukan kalender tetap; peralihan bertahap. Palet, tekstur, font, dan gaya bingkai ditukar per era (ringan untuk Android, D-110). Ambang dan nilai persis = USULAN.
-- Ditolak: "Ruang Situasi" murni (terlalu dingin dan umum) dan Atlas murni tanpa evolusi.
+- Antarmuka ala game strategi PC: jendela bertumpuk di atas peta, data di kiri, tuas di kanan, dengan grafik dan tabel. Bahannya baja sikat gelap dan perunggu; merah tua hanya untuk tombol yang menjalankan sesuatu.
+- Satu gaya sepanjang permainan. Apakah UI berganti gaya lagi di era jauh = pertanyaan terbuka (bagian 9).
+- Rincian warna, huruf, gambar, jendela, dan isi tab: [03-gaya-ui](03-gaya-ui.md).
+- Riwayat: D-119 (DIGANTI) memakai kertas atlas di era awal, lalu digital sekitar 2100, lalu hologram 2300+, mengikuti tingkat teknologi simulasi.
 
 ### 10.2 Peta hidup (D-120) dan peta 2.5D (D-125)
 
-- Peta = geografi bumi nyata, 2.5D (kamera miring: miring lebih saat zoom dekat, hampir tegak saat zoom jauh), dibuat dengan Blender; medan dari data elevasi (DEM) domain publik. SVG hanya untuk HUD, ikon UI, dan simbol unit. Gaya **[DISEPAKATI, D-154]** = peta berkualitas grand strategy modern (tolok ukur minimal Victoria 3; inspirasi genre, bukan salinan), SATU ARAH TETAP sepanjang 500 tahun dengan dua wajah menurut zoom dan transisi halus: zoom dekat-menengah = medan 3D realistis yang sedikit dilukis (bukan foto satelit; mesh dari DEM, material per kelompok tutupan lahan, colormap NASA Blue Marble sebagai tint regional), zoom jauh = ikhtisar bergaya ilustrasi atlas hijau (D-128/D-129); peta hidup penuh (kota khas wilayah dan era, sawah/tambang/pelabuhan/hutan dari data, kapal dan kereta di jalur dagang, asap dan polusi, efek perang dan pembangunan), atmosfer (cuaca, awan, cahaya hangat, AO, color grading; siang penuh D-148), perbatasan halus distance field dengan tint negara kuat di zoom jauh dan memudar saat dekat, tingkat kualitas Tinggi/Sedang/Rendah untuk Android; low-poly hanya LOD zoom jauh. Peta TIDAK digaya ulang per era (menggantikan bagian itu di D-119/D-120/D-125); yang berubah adalah isinya, digerakkan state simulasi, dan HUD tetap berevolusi per era (10.1).
+- Peta = geografi bumi nyata, 2.5D (kamera miring: miring lebih saat zoom dekat, hampir tegak saat zoom jauh), dibuat dengan Blender; medan dari data elevasi (DEM) domain publik. SVG hanya untuk simbol unit (ikon UI dan HUD: D-160). Gaya **[DISEPAKATI, D-154]** = peta berkualitas grand strategy modern (tolok ukur minimal Victoria 3; inspirasi genre, bukan salinan), SATU ARAH TETAP sepanjang 500 tahun dengan dua wajah menurut zoom dan transisi halus: zoom dekat-menengah = medan 3D realistis yang sedikit dilukis (bukan foto satelit; mesh dari DEM, material per kelompok tutupan lahan, colormap NASA Blue Marble sebagai tint regional), zoom jauh = ikhtisar bergaya ilustrasi atlas hijau (D-128/D-129); peta hidup penuh (kota khas wilayah dan era, sawah/tambang/pelabuhan/hutan dari data, kapal dan kereta di jalur dagang, asap dan polusi, efek perang dan pembangunan), atmosfer (cuaca, awan, cahaya hangat, AO, color grading; siang penuh D-148), perbatasan halus distance field dengan tint negara kuat di zoom jauh dan memudar saat dekat, tingkat kualitas Tinggi/Sedang/Rendah untuk Android; low-poly hanya LOD zoom jauh. Peta TIDAK digaya ulang per era (menggantikan bagian itu di D-119/D-120/D-125); yang berubah adalah isinya, digerakkan state simulasi, dan HUD memakai satu gaya (10.1).
 
 - Kota menjalar/menyusut mengikuti populasi dan urbanisasi (pinggiran merambat, kota bisa menyatu jadi megapolitan), menyala di malam hari, berasap/aktif bila industri aktif.
 - Arsitektur bangunan berganti mengikuti tingkat teknologi negara (bangunan biasa, gedung tinggi, futuristik/menara raksasa), tetap digambar dalam arah visual yang sama menurut zoom (D-154).
@@ -484,7 +487,7 @@ Murni presentasi: membaca state simulasi, tanpa mekanik baru dan tanpa kontrol b
 
 #### 10.2.1 Palet Atlas Hijau (D-129) **[DISEPAKATI; wajah zoom jauh menurut D-154]**
 
-- Berlaku untuk wajah zoom jauh (peta ikhtisar bergaya ilustrasi, D-154): gaya atlas/tinta, palet hijau: daratan hijau sage/zamrud, hutan hijau tua, laut cetak teal, garis tinta hijau tua, sorotan krem kertas terang; bangunan krem terang bertepi tinta hijau. Menggantikan hanya warna krem/sepia pada D-128 (ditandai DIGANTI di sana). Zoom dekat-menengah memakai medan 3D realistis yang sedikit dilukis (D-154). HUD/UI per era (10.1) tidak berubah.
+- Berlaku untuk wajah zoom jauh (peta ikhtisar bergaya ilustrasi, D-154): gaya atlas/tinta, palet hijau: daratan hijau sage/zamrud, hutan hijau tua, laut cetak teal, garis tinta hijau tua, sorotan krem kertas terang; bangunan krem terang bertepi tinta hijau. Menggantikan hanya warna krem/sepia pada D-128 (ditandai DIGANTI di sana). Zoom dekat-menengah memakai medan 3D realistis yang sedikit dilukis (D-154). Gaya HUD/UI diatur terpisah (10.1).
 
 #### 10.2.2 Isi peta mengikuti state simulasi, bukan kalender (D-130) **[DISEPAKATI]**
 
@@ -511,4 +514,4 @@ Murni presentasi: membaca state simulasi, tanpa mekanik baru dan tanpa kontrol b
 - Penasihat berkepribadian sesuai sifat pemimpin saat ini.
 - Momen besar (krisis utang, pergantian adidaya, keruntuhan) = halaman kronik sinematik dengan ilustrasi.
 - Warna negara konsisten di peta, grafik, dan bendera.
-- Audio: musik ambient berevolusi per era; bunyi segel halus pada "Terapkan". **[USULAN]** untuk detail audio persisnya.
+- Audio: musik ambient berevolusi per era; bunyi khas pada "Terapkan" (dulu bunyi segel; disesuaikan dengan D-160). **[USULAN]** untuk detail audio persisnya.

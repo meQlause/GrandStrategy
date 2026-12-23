@@ -36,7 +36,7 @@ Urut abjad berdasarkan istilah Indonesia (atau istilah utama).
 | Ekspektasi | Expectation | Standar yang dibandingkan dengan kenyataan untuk kepuasan; naik pelan bersama kondisi |
 | Emergent | Emergent | Perilaku besar yang muncul dari interaksi aturan sederhana, bukan ditulis tangan |
 | Era | Era | Fase besar permainan yang mengubah aturan (globalisasi, krisis iklim, pasca-nasional, antarplanet) |
-| Era UI | UI era | Gaya visual UI (palet, tekstur, font, bingkai) yang berevolusi mengikuti tingkat teknologi simulasi: atlas cetak, digital kaca, hologram/organik; bukan kalender tetap (D-119) |
+| Baja & perunggu | Steel and bronze UI | Gaya visual UI yang berlaku: antarmuka ala game strategi PC berbahan baja sikat dan perunggu, satu gaya sepanjang permainan (D-160; menggantikan "Era UI" dari D-119) |
 | Eskalasi nuklir | Nuclear escalation ladder | Konvensional → ancaman nuklir → nuklir taktis → nuklir strategis |
 | Event global | Global event | Kejadian yang menimpa banyak negara sekaligus dengan dampak berbeda per negara; sebagian besar emergent dari ambang angka dunia (D-77) |
 | Event procedural / keluarga event | Procedural event family | Satu keluarga event yang membangkitkan banyak event konkret (nama, aktor, tempat, besaran, varian) dari state + seed (D-138) |
