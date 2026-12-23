@@ -97,12 +97,10 @@ namespace GS.Unity.UI
             HudUi.Row(header.gameObject, 8f, 0);
             _title = HudUi.Txt(header, string.Empty, style.sizes.titleFont, style.colors.text, true);
             HudUi.Size(_title.gameObject, 0f, 0f, 1f);
-            _arrow = UiFactory.Panel(header, "Arrow", Color.white).GetComponent<Image>();
-            _arrow.preserveAspect = true;
-            HudUi.Size(_arrow.gameObject, style.sizes.deltaFont, 0f);
             _delta = HudUi.Txt(header, string.Empty, style.sizes.deltaFont, style.colors.muted, true);
             _delta.alignment = TextAnchor.MiddleRight;
             HudUi.Size(_delta.gameObject, 190f, 0f);
+            _arrow = HudNumbers.AttachArrow(_delta);
             Button close = UiFactory.CloseButton(header, "Close", "X", Hide, null, style.Of(style.colors.turnText), 22);
             HudUi.Size(close.gameObject, 52f, 0f);
         }

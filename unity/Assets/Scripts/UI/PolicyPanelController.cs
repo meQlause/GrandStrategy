@@ -321,7 +321,6 @@ namespace GS.Unity.UI
                         if (_warConfirmTarget != target)
                         {
                             _warConfirmTarget = target;
-                            _window.ShowFoot("Ketuk sekali lagi untuk mengonfirmasi deklarasi perang.");
                             RebuildRows();
                             return;
                         }

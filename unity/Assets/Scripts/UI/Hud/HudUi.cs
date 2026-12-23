@@ -12,6 +12,7 @@ namespace GS.Unity.UI
             Text label = UiFactory.Label(parent, "Txt", text, size, TextAnchor.MiddleLeft, Col(colorHex));
             label.font = UiFactory.FontOf(isBold ? UiFontRole.Strong : UiFontRole.Body);
             label.raycastTarget = false;
+            label.verticalOverflow = VerticalWrapMode.Overflow;
             return label;
         }
 

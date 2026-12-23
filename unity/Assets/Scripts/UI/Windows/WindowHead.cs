@@ -6,7 +6,7 @@ namespace GS.Unity.UI
 {
     internal sealed class WindowHead
     {
-        private const float TabsLeft = 214f;
+        private const float TabsLeft = 236f;
         private const float TabsRight = -250f;
 
         private readonly Image _medalIcon;
@@ -18,9 +18,12 @@ namespace GS.Unity.UI
         public WindowHead(RectTransform head)
         {
             _medalIcon = BuildMedal(head);
-            _title = BuildText(head, 16f, new Vector4(58f, 20f, 210f, -2f));
+            _title = BuildText(head, 16f, new Vector4(58f, 20f, 232f, -2f));
             _title.font = UiFactory.FontOf(UiFontRole.Title);
-            _subtitle = BuildText(head, 12f, new Vector4(58f, 3f, 210f, -26f));
+            _title.resizeTextMaxSize = _title.fontSize;
+            _title.resizeTextMinSize = UiMetrics.Font(12f);
+            _title.resizeTextForBestFit = true;
+            _subtitle = BuildText(head, 12f, new Vector4(58f, 3f, 232f, -26f));
             _subtitle.color = UiPalette.Muted;
             Tabs = new WindowTabs(head);
             UiPlace.Set(Tabs.View, new Vector4(0f, 0f, 1f, 1f), new Vector4(TabsLeft, 0f, TabsRight, -4f));

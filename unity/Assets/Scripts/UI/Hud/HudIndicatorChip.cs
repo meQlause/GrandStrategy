@@ -30,10 +30,7 @@ namespace GS.Unity.UI
             _delta = HudUi.Txt(block, string.Empty, sizes.deltaFont, style.colors.muted, true);
             _delta.alignment = TextAnchor.MiddleRight;
             HudUi.Anchor(_delta.rectTransform, 0.45f, 0.58f, 0.96f, 0.98f);
-            _arrow = UiFactory.Panel(block, "Arrow", Color.white).GetComponent<Image>();
-            _arrow.raycastTarget = false;
-            _arrow.preserveAspect = true;
-            HudUi.Anchor(_arrow.rectTransform, 0.6f, 0.66f, 0.7f, 0.9f);
+            _arrow = HudNumbers.AttachArrow(_delta);
             _value = HudUi.Txt(block, "-", sizes.valueFont, style.colors.text, true);
             HudUi.Anchor(_value.rectTransform, 0.05f, 0.02f, 0.62f, 0.6f);
             _spark = new GameObject(

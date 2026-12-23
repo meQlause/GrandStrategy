@@ -6,7 +6,7 @@ namespace GS.Unity.UI
 {
     internal sealed class WindowTabs
     {
-        private const float TabPadding = 24f;
+        private const float TabPadding = 16f;
         private const float TabSpacing = 2f;
         private const float FontSize = 14f;
 

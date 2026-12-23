@@ -13,7 +13,7 @@ namespace GS.Unity.UI
         {
             RectTransform card = UiFactory.Panel(root, "AdvisorCard", Color.white);
             UiSkin.Sliced(card.GetComponent<Image>(), "kartu_kabar_penting");
-            HudUi.Anchor(card, 0.01f, 0.125f, 0.26f, 0.235f);
+            HudUi.Anchor(card, 0.01f, 0.138f, 0.26f, 0.248f);
             card.gameObject.AddComponent<Button>().onClick.AddListener(() => onTap());
             _line = UiFactory.Label(
                 card,

@@ -8,6 +8,8 @@ namespace GS.Unity.UI
     {
         private const string Percent = "percent";
         private const string Compact = "compact";
+        private const float ArrowRatio = 0.7f;
+        private const float ArrowGap = 4f;
 
         public static string Value(string format, double value)
         {
@@ -43,8 +45,21 @@ namespace GS.Unity.UI
             }
         }
 
+        public static Image AttachArrow(Text value)
+        {
+            Image arrow = UiFactory.Panel(value.transform, "Arrow", Color.white).GetComponent<Image>();
+            arrow.raycastTarget = false;
+            arrow.preserveAspect = true;
+            HudUi.Anchor(arrow.rectTransform, 1f, 0.5f, 1f, 0.5f);
+            arrow.rectTransform.pivot = new Vector2(1f, 0.5f);
+            arrow.rectTransform.sizeDelta = Vector2.one * value.fontSize * ArrowRatio;
+            return arrow;
+        }
+
         public static void ShowArrow(Image arrow, double delta, Color tone)
         {
+            float textWidth = arrow.transform.parent.GetComponent<Text>().preferredWidth;
+            arrow.rectTransform.anchoredPosition = new Vector2(-textWidth - ArrowGap, 0f);
             arrow.enabled = System.Math.Abs(delta) >= HudStyle.Current.format.zeroEpsilon;
             UiSkin.Simple(arrow, delta > 0.0 ? "panah_naik" : "panah_turun");
             arrow.color = tone;
