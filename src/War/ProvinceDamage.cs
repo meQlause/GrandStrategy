@@ -13,7 +13,7 @@ namespace GS.War
     {
         private const string ModifierSource = "province_damage";
         private readonly IReadOnlyList<DamageKind> _kinds;
-        private readonly Dictionary<string, StockLedger> _damage = new Dictionary<string, StockLedger>();
+        private readonly SlotTable<string, StockLedger> _damage = new SlotTable<string, StockLedger>();
         private readonly HashSet<string> _affected = new HashSet<string>();
 
         public ProvinceDamage(IReadOnlyList<DamageKind> kinds)
@@ -38,7 +38,7 @@ namespace GS.War
             {
                 if (_damage.TryGetValue(id, out StockLedger? ledger))
                 {
-                    copy._damage.Add(id, ledger.Clone());
+                    copy._damage[id] = ledger.Clone();
                 }
             }
 
@@ -119,7 +119,7 @@ namespace GS.War
             if (!_damage.TryGetValue(provinceId, out StockLedger? ledger))
             {
                 ledger = new StockLedger();
-                _damage.Add(provinceId, ledger);
+                _damage[provinceId] = ledger;
             }
 
             double remaining = 1.0 - ledger.Get(stockId);

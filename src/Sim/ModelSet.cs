@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using GS.Core;
 using GS.Data;
 using GS.Economy;
@@ -76,6 +78,8 @@ namespace GS.Sim
         }
 
         public ContentSet Content { get; }
+
+        public ParallelOptions Threads { get; private set; } = SpareThreads();
 
         public IReadOnlyList<Country> Countries => _countries;
 
@@ -172,6 +176,9 @@ namespace GS.Sim
         {
             return _countries.Where(item => IsLive(item.CountryId)).ToList();
         }
+
+        private static ParallelOptions SpareThreads() =>
+            new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount - 1) };
 
         private void SyncInitialDiplomacy()
         {

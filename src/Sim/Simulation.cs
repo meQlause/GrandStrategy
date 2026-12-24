@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using GS.Actors;
 using GS.Core;
 using GS.Data;
@@ -74,6 +75,8 @@ namespace GS.Sim
         public bool ChooseResearchDirection(string id, string branch, int tier, string dir) =>
             _player.ChooseResearch(id, branch, tier, dir);
 
+        public void StopWhen(CancellationToken token) => _models.Threads.CancellationToken = token;
+
         public void Run(int years) => RunWeeks((long)years * TickScheduler.WeeksPerYear);
 
         public void RunWeeks(long weeks)
@@ -86,6 +89,7 @@ namespace GS.Sim
 
             for (long endWeek = _week + weeks; _week < endWeek; _week++)
             {
+                _models.Threads.CancellationToken.ThrowIfCancellationRequested();
                 TickInfo info = TickScheduler.Resolve(_week);
                 if (info.Fires(TickTier.Monthly))
                 {

@@ -44,14 +44,15 @@ namespace GS.Sim
         public IReadOnlyList<Outlook> Forecast(IReadOnlyList<Candidate> candidates)
         {
             var outlooks = new Outlook[candidates.Count];
-            Parallel.For(0, candidates.Count, index => outlooks[index] = Project(candidates[index]));
+            Parallel.For(0, candidates.Count, _models.Threads, index => outlooks[index] = Project(candidates[index]));
             return outlooks;
         }
 
         public IReadOnlyList<Outlook> ForecastMonthly(IReadOnlyList<Candidate> candidates)
         {
             var outlooks = new Outlook[candidates.Count];
-            Parallel.For(0, candidates.Count, index => outlooks[index] = Months(Open(candidates[index])));
+            void Forecast(int index) => outlooks[index] = Months(Open(candidates[index]));
+            Parallel.For(0, candidates.Count, _models.Threads, Forecast);
             return outlooks;
         }
 

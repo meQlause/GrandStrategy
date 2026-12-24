@@ -10,7 +10,7 @@ namespace GS.Core
         private readonly List<Front> _fronts = new List<Front>();
         private readonly List<PeaceOffer> _offers = new List<PeaceOffer>();
         private readonly Dictionary<Pair, int> _truces = new Dictionary<Pair, int>();
-        private readonly Dictionary<Pair, int> _victories = new Dictionary<Pair, int>();
+        private SlotTable<Pair, int> _victories = new SlotTable<Pair, int>();
         private readonly Dictionary<Pair, int> _defeats = new Dictionary<Pair, int>();
 
         public PostwarBook Postwar { get; private set; } = new PostwarBook();
@@ -21,17 +21,12 @@ namespace GS.Core
 
         public WarBook Clone()
         {
-            var copy = new WarBook { Postwar = Postwar.Clone() };
+            var copy = new WarBook { Postwar = Postwar.Clone(), _victories = _victories.Packed() };
             copy._fronts.AddRange(_fronts.Select(front => front.Clone()));
             copy._offers.AddRange(_offers);
             foreach (KeyValuePair<Pair, int> truce in _truces)
             {
                 copy._truces[truce.Key] = truce.Value;
-            }
-
-            foreach (KeyValuePair<Pair, int> victory in _victories)
-            {
-                copy._victories[victory.Key] = victory.Value;
             }
 
             foreach (KeyValuePair<Pair, int> defeat in _defeats)

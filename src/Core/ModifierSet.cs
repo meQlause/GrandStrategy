@@ -5,18 +5,18 @@ namespace GS.Core
 {
     public sealed class ModifierSet
     {
-        private readonly Dictionary<(string Source, string Target), Modifier> _modifiers;
+        private readonly SlotTable<(string Source, string Target), Modifier> _modifiers;
         private readonly Dictionary<string, (double Addend, double Multiplier)> _resolved;
 
         public ModifierSet()
         {
-            _modifiers = new Dictionary<(string Source, string Target), Modifier>();
+            _modifiers = new SlotTable<(string Source, string Target), Modifier>();
             _resolved = new Dictionary<string, (double Addend, double Multiplier)>();
         }
 
         private ModifierSet(ModifierSet source)
         {
-            _modifiers = new Dictionary<(string Source, string Target), Modifier>(source._modifiers);
+            _modifiers = source._modifiers.Packed();
             _resolved = new Dictionary<string, (double Addend, double Multiplier)>(source._resolved);
         }
 

@@ -78,6 +78,7 @@ namespace GS.Sim
             double meanPopulation = ForecastPlans.MeanPopulation(_models);
             for (int index = 0; index < _models.Countries.Count; index++)
             {
+                _models.Threads.CancellationToken.ThrowIfCancellationRequested();
                 Country country = _models.Countries[index];
                 _events[country.CountryId] = new List<ActorEvent>();
                 if (_models.IsLive(country.CountryId))
