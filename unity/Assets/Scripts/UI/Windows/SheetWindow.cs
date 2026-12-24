@@ -65,6 +65,11 @@ namespace GS.Unity.UI
 
         public void Open(string icon, string title)
         {
+            if (!IsOpen)
+            {
+                UiSound.Cue("jendela:buka");
+            }
+
             UiSkin.Simple(_icon, "Ikon/" + icon);
             _icon.color = UiPalette.Bronze;
             _title.text = title;
@@ -83,6 +88,7 @@ namespace GS.Unity.UI
                 return;
             }
 
+            UiSound.Cue("jendela:tutup");
             _root.gameObject.SetActive(false);
             Closed?.Invoke();
         }

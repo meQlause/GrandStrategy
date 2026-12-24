@@ -1,0 +1,42 @@
+{
+ "crossfadeSeconds": 2.5,
+ "holdSeconds": 20,
+ "silenceMinSeconds": 30,
+ "silenceMaxSeconds": 60,
+ "tracksBeforeSilence": 3,
+ "duckLevel": 0.25,
+ "sameVoices": 4,
+ "effectsPerStep": 3,
+ "pitchMin": 0.95,
+ "pitchMax": 1.05,
+ "farZoom": 0.55,
+ "cityRadius": 2.0,
+ "losingTerritory": 0.85,
+ "crisisInflation": 0.15,
+ "crisisGrowth": -0.01,
+ "boomGrowth": 0.05,
+ "eraYear": 2040,
+ "eventMoodWeeks": 26,
+ "moments": [
+  "WarEventKind.NuclearStrategic", "WarEventKind.NuclearTactical", "WarEventKind.SecondStrike",
+  "WarEventKind.CivilWar", "WarEventKind.Conquest (pemain kalah)", "WarEventKind.Conquest (pemain menang)",
+  "WarEventKind.Declared", "WarEventKind.Peace", "event:terobosan_riset",
+  "ActorEventKind.CrisisOptionAdopted", "ActorEventKind.LeaderStarted"
+ ],
+ "eventMoods": [
+  { "event": "resesi", "mood": "suasana:ekonomi_krisis" },
+  { "event": "gelembung_utang", "mood": "suasana:ekonomi_krisis" },
+  { "event": "lonjakan_inflasi", "mood": "suasana:ekonomi_krisis" },
+  { "event": "insiden_perbatasan", "mood": "suasana:tegang" }
+ ],
+ "diplomacy": [
+  { "record": "aliansi", "cue": "PactKind.Alliance (jadi)" },
+  { "record": "pakta_dagang", "cue": "DiplomacyMoveKind.ProposeTradePact (diterima)" },
+  { "record": "putus_aliansi", "cue": "DiplomacyMoveKind.BreakAlliance" },
+  { "record": "putus_pakta_dagang", "cue": "DiplomacyMoveKind.BreakTradePact" },
+  { "record": "organisasi_baru", "cue": "DiplomacyMoveKind.CreateOrganization" },
+  { "record": "organisasi_gabung", "cue": "DiplomacyMoveKind.JoinOrganization" },
+  { "record": "organisasi_keluar", "cue": "DiplomacyMoveKind.LeaveOrganization" },
+  { "record": "spionase", "cue": "DiplomacyMoveKind.RunEspionage" }
+ ]
+}

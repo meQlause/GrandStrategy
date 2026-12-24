@@ -36,6 +36,10 @@ namespace GS.Sim
 
         public CauseReport Explain(string id, string topic) => _player.Hud.Explain(id, topic);
 
+        public CountryWar ReadWarNow(string countryId) => _models.War.Read(countryId);
+
+        public IReadOnlyList<WarEvent> PendingWarEvents() => _models.War.PeekEvents();
+
         public double ReadProvinceDamage(string id, string stockId) => _models.War.Damage.Read(id, stockId);
 
         public string? ReadProvinceFocus(string provinceId) => Focus?.Read(provinceId);

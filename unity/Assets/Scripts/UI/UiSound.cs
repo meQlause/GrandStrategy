@@ -4,8 +4,10 @@ namespace GS.Unity.UI
 {
     internal static class UiSound
     {
-        public static Action Pressed { get; set; }
+        public static Action<string> Played { get; set; }
 
-        public static void Click() => Pressed?.Invoke();
+        public static void Click() => Cue("EraThemeAndAudio.PlayClick");
+
+        public static void Cue(string hook) => Played?.Invoke(hook);
     }
 }

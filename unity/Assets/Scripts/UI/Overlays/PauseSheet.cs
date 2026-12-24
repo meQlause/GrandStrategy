@@ -1,4 +1,5 @@
 using System;
+using GS.Unity.Audio;
 using UnityEngine;
 
 namespace GS.Unity.UI
@@ -30,10 +31,12 @@ namespace GS.Unity.UI
             _window.Clear();
             EraThemeAndAudio theme = _context.Theme;
             Row(("Resume", "buka_tutup", "Lanjutkan"), Hide);
-            Row(("Sound", "propaganda", theme.SoundEnabled ? "Suara: nyala" : "Suara: mati"), ToggleSound);
+            Row(("Music", "propaganda", SoundSettings.IsMusicOn ? "Musik: nyala" : "Musik: mati"), ToggleMusic);
+            string effects = SoundSettings.IsEffectsOn ? "Efek suara: nyala" : "Efek suara: mati";
+            Row(("Sound", "propaganda", effects), ToggleEffects);
             string graphics = theme.LowGraphicsMode ? "Grafis: rendah (hemat)" : "Grafis: tinggi";
             Row(("Gfx", "grafik", graphics), ToggleGraphics);
-            Row(("Save", "kargo", "Simpan cepat"), () => _context.Session.QuickSave());
+            Row(("Save", "kargo", "Simpan cepat"), Save);
             Row(("Load", "daftar", "Muat cepat"), Load);
             Row(("Menu", "negara", "Menu utama"), Leave);
         }
@@ -41,9 +44,21 @@ namespace GS.Unity.UI
         private void Row((string Name, string Icon, string Title) row, Action run) =>
             SheetList.Action(_window, row, run);
 
-        private void ToggleSound()
+        private void Save()
         {
-            _context.Theme.SoundEnabled = !_context.Theme.SoundEnabled;
+            UiSound.Cue("menu:simpan");
+            _context.Session.QuickSave();
+        }
+
+        private void ToggleMusic()
+        {
+            SoundSettings.IsMusicOn = !SoundSettings.IsMusicOn;
+            Draw();
+        }
+
+        private void ToggleEffects()
+        {
+            SoundSettings.IsEffectsOn = !SoundSettings.IsEffectsOn;
             Draw();
         }
 

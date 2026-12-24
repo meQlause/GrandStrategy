@@ -92,6 +92,7 @@ namespace GS.Unity.UI
 
         private void Play(string clip)
         {
+            UiSound.Cue("video:" + System.IO.Path.GetFileNameWithoutExtension(clip));
             string url = Path.Combine(Application.streamingAssetsPath, "events", clip);
             bool isThere = url.Contains("://") || File.Exists(url);
             _picture.gameObject.SetActive(isThere);

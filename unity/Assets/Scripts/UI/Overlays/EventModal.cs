@@ -63,6 +63,7 @@ namespace GS.Unity.UI
             _player.isLooping = true;
             _player.renderMode = VideoRenderMode.RenderTexture;
             _player.targetTexture = target;
+            UiSound.Cue("video:" + Path.GetFileNameWithoutExtension(clipFile));
             _player.url = url;
             _player.Play();
         }

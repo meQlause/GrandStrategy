@@ -50,3 +50,13 @@ Status: berkas suara ada di `unity/Assets/Resources/Audio` sejak 2026-12-24 atas
 
 - Belum pernah diputar di Unity atau ponsel.
 - Mutu dicek dengan pengukuran dan model pengenal bunyi, bukan didengar manusia. Yang paling lemah menurut model: massa protes, barisan pasukan, dan pabrik.
+
+## Status pemasangan (2026-12-24)
+
+Sudah dipasang dan diuji lewat log di build Windows: 85 klip termuat, lagu berganti menurut menu, damai, ekonomi, tegang, dan perang, lalu kembali ke lagu menu. Belum didengar manusia dan belum dicoba di ponsel.
+
+- Kode: `unity/Assets/Scripts/Audio`. Aturan impor: `Scripts/Editor/AudioImportRules.cs`. Angka aturan: `Resources/Audio/audio_rules.json`.
+- Menu jeda punya sakelar terpisah untuk musik dan efek suara, dan pilihannya disimpan.
+- Simulasi mendapat dua bacaan baru tanpa mengubah hasil: `ReadWarNow` dan `PendingWarEvents`.
+- Kejadian tahunan (pemimpin baru, agenda, diplomasi) baru berbunyi saat tahun ditutup, karena simulasi baru melaporkannya di situ.
+- Belum terpasang karena game belum punya kejadiannya atau menunggu animasi perang: `unit:*`, `peta:ledakan`, `peta:rudal_kena`, `peta:zoom_industri`, `peta:zoom_pelabuhan`, `ekonomi:*`, `pemberitahuan:info`, `layar:game_over`.

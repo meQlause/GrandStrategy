@@ -47,6 +47,8 @@ namespace GS.Unity.UI
 
         public void Pick(string target, int step)
         {
+            bool isSanction = step > 0 && target.StartsWith("sanction:", StringComparison.Ordinal);
+            UiSound.Cue(isSanction ? "tuas:sanksi" : "tuas:takik");
             if (step == Current(target))
             {
                 _staged.Remove(target);
@@ -67,6 +69,11 @@ namespace GS.Unity.UI
 
         public void Discard()
         {
+            if (_staged.Count > 0)
+            {
+                UiSound.Cue("tombol:batal");
+            }
+
             _staged.Clear();
             Opened = string.Empty;
         }

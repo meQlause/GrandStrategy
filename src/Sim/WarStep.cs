@@ -140,8 +140,7 @@ namespace GS.Sim
 
         public void Apply(WarMove move, string actorId, IReadOnlyList<ScoreTerm> motives)
         {
-            WarMove action = move ?? throw new ArgumentNullException(nameof(move));
-            WarResolution.Apply(_field, action, actorId, motives);
+            WarResolution.Apply(_field, move ?? throw new ArgumentNullException(nameof(move)), actorId, motives);
         }
 
         public void Offer(WarMove move, string actorId)
@@ -157,9 +156,11 @@ namespace GS.Sim
             _field.Events.Add(WarEvent.CivilWar(year, parentId, rebelId));
         }
 
+        public IReadOnlyList<WarEvent> PeekEvents() => _field.Events.ToList();
+
         public IReadOnlyList<WarEvent> DrainEvents()
         {
-            var events = _field.Events.ToList();
+            var events = PeekEvents();
             _field.Events.Clear();
             return events;
         }

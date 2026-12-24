@@ -1,4 +1,5 @@
 using System;
+using GS.Unity.Audio;
 using GS.Unity.Map;
 using GS.Unity.Sim;
 using GS.Unity.UI;
@@ -52,6 +53,7 @@ namespace GS.Unity
             _cameraRig.Initialize(_map, cam);
 
             _session = new GameSession();
+            SoundBoard.Create(gameObject);
             BuildStatusOverlay();
             BuildMenu(sun);
         }

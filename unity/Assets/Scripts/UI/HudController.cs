@@ -1,4 +1,5 @@
 using GS.Sim;
+using GS.Unity.Audio;
 using GS.Unity.Map;
 using GS.Unity.Sim;
 using UnityEngine;
@@ -8,6 +9,8 @@ namespace GS.Unity.UI
 {
     public sealed partial class HudController : MonoBehaviour
     {
+        private const int EconomyScreen = 1;
+
         private GameSession _session;
         private WorldMap25D _map;
         private MapCamera25D _camera;
@@ -42,14 +45,17 @@ namespace GS.Unity.UI
             _livingWorld = livingWorld;
             _onReturnToMenu = onReturnToMenu;
             _theme = gameObject.AddComponent<EraThemeAndAudio>();
-            _theme.Initialize();
             BuildCanvas();
+            gameObject
+                .AddComponent<SoundWatcher>()
+                .Watch(_session, (_map, _camera), () => _screens.IsOpen && _screens.Active == EconomyScreen);
             _session.StateChanged += Refresh;
             Refresh();
         }
 
         public void ShowCountryCard(WorldCountryEntry entry)
         {
+            UiSound.Cue("peta:pilih");
             _session.SelectedCountryId = entry.id;
             _map.SetSelected(entry.id);
             if (entry.id == _session.PlayerCountryId)
@@ -98,6 +104,7 @@ namespace GS.Unity.UI
 
         private void Advance(int weeks)
         {
+            UiSound.Cue("HudTopBarEvents.Advance");
             _session.AdvanceWeeks(weeks);
         }
 

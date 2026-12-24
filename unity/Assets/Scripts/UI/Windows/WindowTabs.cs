@@ -58,7 +58,7 @@ namespace GS.Unity.UI
             RectTransform tab = UiFactory.Panel(_strip, "Tab", Color.white);
             UiSkin.Sliced(tab.GetComponent<Image>(), isChosen ? "tab_pilih" : "tab");
             Button button = tab.gameObject.AddComponent<Button>();
-            button.onClick.AddListener(UiSound.Click);
+            button.onClick.AddListener(() => UiSound.Cue("jendela:tab"));
             button.onClick.AddListener(() => onClick());
             Color color = isChosen ? UiPalette.Text : UiPalette.Muted;
             Text label = UiFactory.Label(
