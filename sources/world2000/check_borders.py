@@ -3,6 +3,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
+FAR_APART = [("ben", "lva"), ("syr", "alb"), ("kwt", "syc"), ("tha", "fsm"), ("dnk", "kna"), ("prk", "mhl")]
 DATA = ROOT.parents[1] / "data" / "world2000" / "countries.json"
 
 
@@ -22,13 +23,19 @@ def check_sources(borders, listed):
     return [f"only on the map: {pair}" for pair in sorted(mapped - known)] + [f"missing on the map: {pair}" for pair in sorted(known - mapped - expected)]
 
 
+def zones_of(provinces, country):
+    return [zone for name, row in provinces.items() if name[:3] == country for zone in row.get("seaZones", [])]
+
+
 def check_data(borders, countries):
     provinces = {row["id"]: row for country in countries for row in country["provinces"]}
     wanted = {frozenset(edge[:2]) for edge in borders["land"] + borders["ferries"]}
     found = {frozenset((name, other)) for name, row in provinces.items() for other in row["neighbours"]}
     faults = [f"neighbours differ: {sorted(edge)}" for edge in sorted(wanted ^ found, key=sorted)]
     faults += [f"one-way link: {name} {other}" for name, row in provinces.items() for other in row["neighbours"] if name not in provinces[other]["neighbours"]]
-    return faults + [f"sea zone differs: {name}" for name, row in provinces.items() if row.get("seaZone") != borders["provinces"][name]["seaZone"]]
+    faults += [f"sea zones differ: {name}" for name, row in provinces.items() if row.get("seaZones", []) != borders["provinces"][name]["seaZones"]]
+    crossed = [f"{first} {second}" for first, second in FAR_APART if set(zones_of(provinces, first)) & set(zones_of(provinces, second))]
+    return faults + [f"far apart, but on one sea: {pair}" for pair in crossed]
 
 
 def main():

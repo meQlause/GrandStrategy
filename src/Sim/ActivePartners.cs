@@ -40,10 +40,7 @@ namespace GS.Sim
                     ids.Add(map.Controller(neighbourId));
                 }
 
-                if (province.Traits.SeaZone != null && zones.Contains(province.Traits.SeaZone))
-                {
-                    heldZones.Add(province.Traits.SeaZone);
-                }
+                heldZones.UnionWith(province.Traits.SeaZones.Where(zones.Contains));
             }
 
             return heldZones;

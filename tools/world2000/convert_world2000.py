@@ -13,8 +13,6 @@ SUBSET_ISO3 = [
     "NGA", "SAU", "ZAF", "GBR", "FRA", "KOR", "AUS", "TUR",
 ]
 
-SEA_ZONES = ["atlantik", "pasifik", "hindia", "mediterania"]
-
 SHARED_FILES = [
     "ai.json", "diplomacy.json", "events.json",
     "identity.json", "migration.json", "province-focus.json",
@@ -314,9 +312,9 @@ def link_provinces(countries, borders):
             places[second]["neighbours"].append(first)
     for pid, province in places.items():
         province["neighbours"].sort(key=lambda other: (other[:3] != pid[:3], other))
-        zone = borders["provinces"][pid]["seaZone"]
-        if zone:
-            province["seaZone"] = zone
+        zones = borders["provinces"][pid]["seaZones"]
+        if zones:
+            province["seaZones"] = zones
 
 
 def build_scenario(raw_countries, base_data_dir, out_dir):
@@ -345,7 +343,8 @@ def build_scenario(raw_countries, base_data_dir, out_dir):
         countries.append(c_obj)
         fin_countries[iso] = f_obj
 
-    link_provinces(countries, json.loads(BORDERS.read_text(encoding="utf-8")))
+    borders = json.loads(BORDERS.read_text(encoding="utf-8"))
+    link_provinces(countries, borders)
     shared = [json.loads((base_data_dir / name).read_text(encoding="utf-8")) for name in ("actors.json", "ai.json")]
     tuning.update(level_table(*shared))
     recipes = json.loads((base_data_dir / "recipes.json").read_text(encoding="utf-8"))
@@ -401,7 +400,7 @@ def build_scenario(raw_countries, base_data_dir, out_dir):
     (out_dir / "trade.json").write_text(json.dumps(trade_base, indent=2), encoding="utf-8")
 
     war_base = json.loads((base_data_dir / "war.json").read_text(encoding="utf-8"))
-    war_base["naval"]["zones"] = SEA_ZONES
+    war_base["naval"]["zones"] = borders["zones"]
     for item in war_base["upkeep"]["items"]:
         item["moneyPerUnit"] = round(item["moneyPerUnit"] * tuning["upkeep"], 4)
         item["energyPerUnit"] = round(item["energyPerUnit"] * tuning["upkeep"], 4)

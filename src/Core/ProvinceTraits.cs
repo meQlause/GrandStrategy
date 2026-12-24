@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 namespace GS.Core
 {
     public sealed class ProvinceTraits
@@ -7,7 +10,7 @@ namespace GS.Core
             Terrain = terrain;
             PopulationShare = populationShare;
             ResourceShare = resourceShare;
-            SeaZone = seaZone;
+            SeaZones = seaZone == null ? Array.Empty<string>() : new[] { seaZone };
             Identity = IdentityProfile.Empty;
         }
 
@@ -17,7 +20,9 @@ namespace GS.Core
 
         public double ResourceShare { get; }
 
-        public string? SeaZone { get; }
+        public string? SeaZone => SeaZones.Count > 0 ? SeaZones[0] : null;
+
+        public IReadOnlyList<string> SeaZones { get; private set; }
 
         public IdentityProfile Identity { get; private set; }
 
@@ -25,20 +30,25 @@ namespace GS.Core
 
         public ProvinceTraits WithLatitude(string? latitude)
         {
-            return new ProvinceTraits(Terrain, PopulationShare, ResourceShare, SeaZone)
-            {
-                Latitude = string.IsNullOrWhiteSpace(latitude) ? ClimateKeys.DefaultBand : latitude,
-                Identity = Identity,
-            };
+            ProvinceTraits copy = Copy();
+            copy.Latitude = string.IsNullOrWhiteSpace(latitude) ? ClimateKeys.DefaultBand : latitude;
+            return copy;
         }
 
         public ProvinceTraits WithIdentity(IdentityProfile? identity)
         {
-            return new ProvinceTraits(Terrain, PopulationShare, ResourceShare, SeaZone)
-            {
-                Latitude = Latitude,
-                Identity = identity ?? IdentityProfile.Empty,
-            };
+            ProvinceTraits copy = Copy();
+            copy.Identity = identity ?? IdentityProfile.Empty;
+            return copy;
         }
+
+        public ProvinceTraits WithSeaZones(IReadOnlyList<string> zones)
+        {
+            ProvinceTraits copy = Copy();
+            copy.SeaZones = zones ?? throw new ArgumentNullException(nameof(zones));
+            return copy;
+        }
+
+        private ProvinceTraits Copy() => (ProvinceTraits)MemberwiseClone();
     }
 }

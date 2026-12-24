@@ -93,26 +93,37 @@ def edge_index(units):
 
 
 def sea_index(rules):
-    names = {name: zone for zone, group in rules["zones"].items() for name in group}
-    names.update({name: None for name in rules["noZone"]})
-    areas, zones, seen = [], [], set()
+    listed = {name for group in rules["zones"].values() for part in group for name in part["seas"]}
+    known = listed | set(rules["noZone"])
+    areas, names = [], []
     for feature in read_layer(SEAS):
         name = feature["properties"]["name_en"]
-        if name in names:
-            seen.add(name)
+        if name in known:
             for part in shapely.get_parts(shapely.simplify(shape(feature["geometry"]).buffer(0), 0.01)):
                 areas.append(part)
-                zones.append(names[name])
-    missing = set(names) - seen
+                names.append(name)
+    missing = known - set(names)
     if missing:
         raise ValueError(f"unknown seas: {sorted(missing)}")
-    return shapely.STRtree(areas), zones
+    return shapely.STRtree(areas), names
+
+
+def zones_at(sea, point, rules):
+    lon, lat = point
+    found = []
+    for zone, group in rules["zones"].items():
+        for part in group:
+            south, north, west, east = part.get("box", (-90, 90, -180, 180))
+            if sea in part["seas"] and south <= lat <= north and west <= lon <= east:
+                found.append(zone)
+                break
+    return found
 
 
 def measure(units, rules):
     tree, owners = edge_index(units)
-    seas, zones = sea_index(rules)
-    borders, coasts = {}, {}
+    seas, names = sea_index(rules)
+    borders, coasts, stray = {}, {}, {}
     for index, unit in enumerate(units):
         if unit["province"] is None:
             continue
@@ -133,7 +144,15 @@ def measure(units, rules):
             order, near = seas.query_nearest(dots[shore], max_distance=1.0, all_matches=False)
             for row, hit in zip(shore[order].tolist(), near.tolist()):
                 coast = coasts.setdefault(unit["province"], {})
-                coast[zones[hit]] = coast.get(zones[hit], 0.0) + lengths[row]
+                sea = names[hit]
+                found = zones_at(sea, middle[row], rules)
+                for zone in found or [None]:
+                    coast[zone] = coast.get(zone, 0.0) + lengths[row]
+                if not found and sea not in rules["noZone"]:
+                    key = (unit["province"], sea)
+                    stray[key] = stray.get(key, 0.0) + lengths[row]
+    for (province, sea), length in sorted(stray.items()):
+        print(f"coast outside every zone: {province} {sea} {length:.0f} km")
     return borders, coasts
 
 
@@ -161,20 +180,11 @@ def natural(name):
     return [int(part) if part.isdigit() else part for part in re.split(r"(\d+)", name)]
 
 
-def rank_zones(coast, rules):
-    open_sea = {zone: length for zone, length in coast.items() if zone and length >= rules["minimumCoastKm"]}
-    return sorted(open_sea, key=lambda zone: (-open_sea[zone], zone)), open_sea
-
-
-def pick_zones(ids, coasts, rules):
-    ranked = {name: rank_zones(coasts.get(name, {}), rules) for name in ids}
-    chosen = {name: order[0] if order else None for name, (order, _) in ranked.items()}
-    for name, (order, reach) in ranked.items():
-        shared = [other for other in ids if other != name and chosen[other] == chosen[name]]
-        fresh = [zone for zone in order[1:] if zone not in chosen.values()]
-        if order and shared and fresh and reach[fresh[0]] >= rules["secondSeaShare"] * sum(reach.values()):
-            chosen[name] = fresh[0]
-    return chosen
+def pick_zones(coast, rules):
+    seas = {zone: length for zone, length in coast.items() if zone}
+    order = sorted(seas, key=lambda zone: (-seas[zone], zone))
+    floor = min(rules["minimumCoastKm"], rules["minimumCoastShare"] * sum(seas.values()))
+    return [zone for zone in order if seas[zone] >= floor]
 
 
 def build():
@@ -190,10 +200,6 @@ def build():
     lone = {iso.lower() + "_p1" for iso in known} - set(owned)
     if lone:
         raise ValueError(f"no land found for {sorted(lone)}")
-    zones = {}
-    for iso in {name.split("_p")[0] for name in owned}:
-        ids = sorted((name for name in owned if name.split("_p")[0] == iso), key=natural)
-        zones.update(pick_zones(ids, coasts, rules))
     provinces, centres = {}, {}
     for name in sorted(owned, key=natural):
         iso, slot = name.split("_p")
@@ -204,7 +210,7 @@ def build():
         coast = coasts.get(name, {})
         record = {"name": parts[iso.upper()][int(slot) - 1][0]} if iso.upper() in parts else {}
         record["centre"] = [round(centre.y, 2), round(centre.x, 2)]
-        record["seaZone"] = zones[name]
+        record["seaZones"] = pick_zones(coast, rules)
         record["coastKm"] = {zone or "tanpa_zona": round(length) for zone, length in sorted(coast.items(), key=lambda item: -item[1]) if length >= 1.0}
         if iso.upper() in parts:
             record["units"] = sorted(unit["code"] for unit in owned[name])
@@ -229,6 +235,7 @@ def main():
         "as_of": rules["asOf"],
         "note": "Built by sources/world2000/build_borders.py from Natural Earth 1:10m admin-1 units, corrected to 1 January 2000 by borders/rules_2000.json. land = [province, province, km]; ferries keep the islands of one country connected.",
         "unclaimed": rules["unclaimed"],
+        "zones": list(rules["zones"]),
     }
     lines = [f"  {json.dumps(key)}: {json.dumps(value, ensure_ascii=False)}," for key, value in head.items()]
     body = ",\n".join(f"    {json.dumps(name)}: {json.dumps(row, ensure_ascii=False)}" for name, row in provinces.items())

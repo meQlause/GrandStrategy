@@ -1,9 +1,9 @@
 {
  "asOf": "2000-01-01",
  "minimumBorderKm": 0.3,
- "minimumCoastKm": 5.0,
+ "minimumCoastKm": 20.0,
+ "minimumCoastShare": 0.1,
  "touchDegrees": 0.004,
- "secondSeaShare": 0.4,
  "owners": {
   "SRB": "YUG",
   "MNE": "YUG",
@@ -65,150 +65,640 @@
   "BRT": "Bir Tawil: claimed by nobody."
  },
  "zones": {
-  "atlantik": [
-   "Atlantic Ocean",
-   "Sargasso Sea",
-   "North Sea",
-   "Baltic Sea",
-   "Gulf of Bothnia",
-   "Gulf of Finland",
-   "Gulf of Riga",
-   "Kattegat",
-   "Skagerrak",
-   "Øresund",
-   "Bay of Mecklenburg",
-   "Norwegian Sea",
-   "Barents Sea",
-   "White Sea",
-   "Greenland Sea",
-   "Denmark Strait",
-   "Irish Sea",
-   "Sea of the Hebrides",
-   "English Channel",
-   "Bristol Channel",
-   "Bay of Biscay",
-   "Caribbean Sea",
-   "Gulf of Honduras",
-   "Yucatán Channel",
-   "Florida Strait",
-   "Gulf of Mexico",
-   "Bay of Campeche",
-   "Gulf of Maine",
-   "Bay of Fundy",
-   "Gulf of Saint Lawrence",
-   "Saint Lawrence River",
-   "Labrador Sea",
-   "Gulf of Guinea",
-   "Bight of Benin",
-   "Bight of Biafra",
-   "Río de la Plata",
-   "San Matías Gulf",
-   "San Jorge Gulf",
-   "Bahía Grande"
+  "atlantik_utara": [
+   {
+    "seas": [
+     "Atlantic Ocean"
+    ],
+    "box": [
+     26,
+     72,
+     -82,
+     0
+    ]
+   },
+   {
+    "seas": [
+     "Sargasso Sea"
+    ],
+    "box": [
+     26,
+     72,
+     -82,
+     0
+    ]
+   },
+   {
+    "seas": [
+     "Labrador Sea",
+     "Gulf of Saint Lawrence",
+     "Saint Lawrence River",
+     "Strait of Belle Isle",
+     "Gulf of Maine",
+     "Bay of Fundy",
+     "Long Island Sound",
+     "Delaware Bay",
+     "Chesapeake Bay",
+     "Denmark Strait",
+     "Greenland Sea",
+     "Norwegian Sea",
+     "Sea of the Hebrides",
+     "Irish Sea",
+     "Bristol Channel",
+     "English Channel",
+     "Bay of Biscay"
+    ]
+   }
   ],
-  "mediterania": [
-   "Mediterranean Sea",
-   "Alboran Sea",
-   "Balearic Sea",
-   "Gulf of Lion",
-   "Ligurian Sea",
-   "Tyrrhenian Sea",
-   "Ionian Sea",
-   "Adriatic Sea",
-   "Aegean Sea",
-   "Sea of Crete",
-   "Gulf of Sidra",
-   "Gulf of Gabès",
-   "Dardanelles",
-   "Sea of Marmara",
-   "Bosporus",
-   "Black Sea",
-   "Sea of Azov"
+  "laut_utara": [
+   {
+    "seas": [
+     "North Sea",
+     "Wadden Sea",
+     "English Channel",
+     "Skagerrak",
+     "Kattegat"
+    ]
+   }
   ],
-  "hindia": [
-   "Indian Ocean",
-   "Great Australian Bight",
-   "Geographe Bay",
-   "Shark Bay",
-   "Joseph Bonaparte Gulf",
-   "Timor Sea",
-   "Arafura Sea",
-   "Gulf of Carpentaria",
-   "Savu Sea",
-   "Strait of Malacca",
-   "Andaman Sea",
-   "Gulf of Martaban",
-   "Bay of Bengal",
-   "Palk Strait",
-   "Gulf of Mannar",
-   "Laccadive Sea",
-   "Gulf of Khambhat",
-   "Gulf of Kutch",
-   "Arabian Sea",
-   "Gulf of Masirah",
-   "Gulf of Oman",
-   "Persian Gulf",
-   "Gulf of Aden",
-   "Bab-el-Mandeb",
-   "Red Sea",
-   "Gulf of Suez",
-   "Gulf of Aqaba",
-   "Mozambique Channel",
-   "Antongil Bay",
-   "Maputo Bay"
+  "laut_baltik": [
+   {
+    "seas": [
+     "Baltic Sea",
+     "Bay of Mecklenburg",
+     "Øresund",
+     "Kattegat",
+     "Gulf of Bothnia",
+     "Gulf of Finland",
+     "Gulf of Riga",
+     "Szczecin Lagoon",
+     "Kaliningrad"
+    ]
+   }
   ],
-  "pasifik": [
-   "Pacific Ocean",
-   "Bering Sea",
-   "Bristol Bay",
-   "Gulf of Alaska",
-   "Salish Sea",
-   "Hecate Strait",
-   "Gulf of California",
-   "Gulf of Tehuantepec",
-   "Gulf of Panama",
-   "Gulf of Guayaquil",
-   "Gulf of Corcovado",
-   "Strait of Magellan",
-   "Sea of Okhotsk",
-   "Shelikhov Gulf",
-   "Strait of Tartary",
-   "Sea of Japan",
-   "Korea Strait",
-   "Yellow Sea",
-   "Bohai Sea",
-   "East China Sea",
-   "Taiwan Strait",
-   "Luzon Strait",
-   "Philippine Sea",
-   "South China Sea",
-   "Gulf of Tonkin",
-   "Gulf of Thailand",
-   "Singapore Strait",
-   "Java Sea",
-   "Bali Sea",
-   "Flores Sea",
-   "Banda Sea",
-   "Ceram Sea",
-   "Halmahera Sea",
-   "Molucca Sea",
-   "Celebes Sea",
-   "Makassar Strait",
-   "Gulf of Tomini",
-   "Sulu Sea",
-   "Bohol Sea",
-   "Visayan Sea",
-   "Sibuyan Sea",
-   "Samar Sea",
-   "Bismarck Sea",
-   "Solomon Sea",
-   "Gulf of Papua",
-   "Torres Strait",
-   "Great Barrier Reef",
-   "Coral Sea",
-   "Tasman Sea",
-   "Bass Strait",
-   "Cook Strait"
+  "laut_barents": [
+   {
+    "seas": [
+     "Barents Sea",
+     "White Sea"
+    ]
+   },
+   {
+    "seas": [
+     "Norwegian Sea"
+    ],
+    "box": [
+     66,
+     90,
+     0,
+     40
+    ]
+   }
+  ],
+  "laut_tengah_barat": [
+   {
+    "seas": [
+     "Alboran Sea",
+     "Strait of Gibraltar",
+     "Balearic Sea",
+     "Gulf of Lion",
+     "Ligurian Sea",
+     "Tyrrhenian Sea"
+    ]
+   },
+   {
+    "seas": [
+     "Mediterranean Sea"
+    ],
+    "box": [
+     30,
+     46,
+     -6,
+     12
+    ]
+   }
+  ],
+  "laut_adriatik_ionia": [
+   {
+    "seas": [
+     "Adriatic Sea",
+     "Ionian Sea",
+     "Gulf of Gabès",
+     "Gulf of Sidra"
+    ]
+   },
+   {
+    "seas": [
+     "Mediterranean Sea"
+    ],
+    "box": [
+     30,
+     46,
+     11,
+     20
+    ]
+   }
+  ],
+  "laut_tengah_timur": [
+   {
+    "seas": [
+     "Aegean Sea",
+     "Sea of Crete",
+     "Dardanelles",
+     "Gulf of Sidra"
+    ]
+   },
+   {
+    "seas": [
+     "Mediterranean Sea"
+    ],
+    "box": [
+     30,
+     46,
+     20,
+     37
+    ]
+   }
+  ],
+  "laut_hitam": [
+   {
+    "seas": [
+     "Black Sea",
+     "Sea of Azov",
+     "Sea of Marmara",
+     "Bosporus",
+     "Dardanelles"
+    ]
+   }
+  ],
+  "karibia": [
+   {
+    "seas": [
+     "Caribbean Sea",
+     "Gulf of Honduras",
+     "Yucatán Channel",
+     "Florida Strait",
+     "Gulf of Mexico",
+     "Bay of Campeche",
+     "Lake Pontchartrain",
+     "Lake Maracaibo",
+     "Gulf of Urabá",
+     "Boca Grande"
+    ]
+   },
+   {
+    "seas": [
+     "Atlantic Ocean",
+     "Sargasso Sea"
+    ],
+    "box": [
+     8,
+     28,
+     -82,
+     -58
+    ]
+   }
+  ],
+  "atlantik_amerika_selatan": [
+   {
+    "seas": [
+     "Atlantic Ocean"
+    ],
+    "box": [
+     -60,
+     9,
+     -70,
+     -30
+    ]
+   },
+   {
+    "seas": [
+     "Boca Grande",
+     "Amazon",
+     "Marajó Bay",
+     "Baía de São Marcos",
+     "Patos Lagoon",
+     "Río de la Plata",
+     "Bahía Blanca",
+     "San Matías Gulf",
+     "San Jorge Gulf",
+     "Bahía Grande"
+    ]
+   }
+  ],
+  "atlantik_afrika_barat": [
+   {
+    "seas": [
+     "Atlantic Ocean"
+    ],
+    "box": [
+     4,
+     30,
+     -30,
+     0
+    ]
+   }
+  ],
+  "teluk_guinea": [
+   {
+    "seas": [
+     "Gulf of Guinea",
+     "Bight of Benin",
+     "Bight of Biafra"
+    ]
+   },
+   {
+    "seas": [
+     "Atlantic Ocean"
+    ],
+    "box": [
+     -7,
+     6,
+     -9,
+     14
+    ]
+   }
+  ],
+  "atlantik_afrika_selatan": [
+   {
+    "seas": [
+     "Atlantic Ocean",
+     "St. Helena Bay"
+    ],
+    "box": [
+     -40,
+     -4,
+     5,
+     21
+    ]
+   }
+  ],
+  "hindia_barat": [
+   {
+    "seas": [
+     "Mozambique Channel",
+     "Antongil Bay",
+     "Maputo Bay"
+    ]
+   },
+   {
+    "seas": [
+     "Indian Ocean"
+    ],
+    "box": [
+     -40,
+     12,
+     17,
+     70
+    ]
+   }
+  ],
+  "laut_merah": [
+   {
+    "seas": [
+     "Red Sea",
+     "Gulf of Suez",
+     "Gulf of Aqaba",
+     "Bab-el-Mandeb",
+     "Gulf of Aden"
+    ]
+   }
+  ],
+  "teluk_persia": [
+   {
+    "seas": [
+     "Persian Gulf",
+     "Gulf of Oman"
+    ]
+   }
+  ],
+  "laut_arab": [
+   {
+    "seas": [
+     "Arabian Sea",
+     "Gulf of Masirah",
+     "Gulf of Oman",
+     "Gulf of Kutch",
+     "Gulf of Khambhat",
+     "Laccadive Sea",
+     "Gulf of Mannar"
+    ]
+   },
+   {
+    "seas": [
+     "Indian Ocean"
+    ],
+    "box": [
+     -10,
+     12,
+     45,
+     82
+    ]
+   }
+  ],
+  "teluk_benggala": [
+   {
+    "seas": [
+     "Bay of Bengal",
+     "Palk Strait",
+     "Andaman Sea",
+     "Gulf of Martaban",
+     "Strait of Malacca"
+    ]
+   },
+   {
+    "seas": [
+     "Indian Ocean"
+    ],
+    "box": [
+     0,
+     20,
+     79,
+     100
+    ]
+   }
+  ],
+  "hindia_timur": [
+   {
+    "seas": [
+     "Indian Ocean",
+     "Shark Bay",
+     "Geographe Bay",
+     "Great Australian Bight",
+     "Joseph Bonaparte Gulf",
+     "Timor Sea",
+     "Savu Sea",
+     "Arafura Sea",
+     "Gulf of Carpentaria",
+     "Torres Strait",
+     "Gulf St Vincent"
+    ],
+    "box": [
+     -45,
+     6,
+     90,
+     146
+    ]
+   }
+  ],
+  "laut_cina_selatan": [
+   {
+    "seas": [
+     "South China Sea",
+     "Gulf of Tonkin",
+     "Qiongzhou Strait",
+     "Gulf of Thailand",
+     "Singapore Strait",
+     "Taiwan Strait",
+     "Luzon Strait"
+    ]
+   }
+  ],
+  "laut_nusantara": [
+   {
+    "seas": [
+     "Java Sea",
+     "Bali Strait",
+     "Bali Sea",
+     "Flores Sea",
+     "Banda Sea",
+     "Ceram Sea",
+     "Dampier Strait",
+     "Halmahera Sea",
+     "Buli Bay",
+     "Kao Bay",
+     "Molucca Sea",
+     "Gulf of Tomini",
+     "Celebes Sea",
+     "Davao Gulf",
+     "Makassar Strait",
+     "Sulu Sea",
+     "Bohol Sea",
+     "Singapore Strait"
+    ]
+   },
+   {
+    "seas": [
+     "Pacific Ocean"
+    ],
+    "box": [
+     -4,
+     3,
+     128,
+     142
+    ]
+   },
+   {
+    "seas": [
+     "Bismarck Sea"
+    ],
+    "box": [
+     -4,
+     3,
+     128,
+     146
+    ]
+   }
+  ],
+  "laut_cina_timur": [
+   {
+    "seas": [
+     "East China Sea",
+     "Hangzhouwan",
+     "Yangtze",
+     "Yellow Sea",
+     "Bohai Sea",
+     "Korea Strait",
+     "Taiwan Strait"
+    ]
+   }
+  ],
+  "laut_jepang": [
+   {
+    "seas": [
+     "Sea of Japan",
+     "East Korea Bay",
+     "Korea Strait",
+     "Tsugaru Strait",
+     "Strait of Tartary",
+     "La Pérouse Strait"
+    ]
+   },
+   {
+    "seas": [
+     "Sea of Okhotsk"
+    ]
+   }
+  ],
+  "pasifik_utara": [
+   {
+    "seas": [
+     "Pacific Ocean"
+    ],
+    "box": [
+     28,
+     66,
+     130,
+     180
+    ]
+   },
+   {
+    "seas": [
+     "Pacific Ocean"
+    ],
+    "box": [
+     26,
+     66,
+     -180,
+     -110
+    ]
+   },
+   {
+    "seas": [
+     "Bering Sea",
+     "Bristol Bay",
+     "Norton Sound",
+     "Gulf of Anadyr",
+     "Gulf of Alaska",
+     "Prince William Sound",
+     "Tikahtnu Inlet",
+     "Hecate Strait",
+     "Dixon Entrance",
+     "Queen Charlotte Sound",
+     "Queen Charlotte Strait",
+     "Smith Sound",
+     "Salish Sea",
+     "Columbia River",
+     "San Francisco Bay",
+     "Monterey Bay",
+     "Uchiura Bay",
+     "Kronotsky Gulf",
+     "Kamchatka Gulf",
+     "Karaginsky Gulf"
+    ]
+   },
+   {
+    "seas": [
+     "Pacific Ocean"
+    ],
+    "box": [
+     17,
+     30,
+     -180,
+     -140
+    ]
+   }
+  ],
+  "pasifik_barat": [
+   {
+    "seas": [
+     "Philippine Sea",
+     "Leyte Gulf",
+     "Luzon Strait"
+    ]
+   },
+   {
+    "seas": [
+     "Pacific Ocean"
+    ],
+    "box": [
+     -5,
+     24,
+     128,
+     180
+    ]
+   },
+   {
+    "seas": [
+     "Bismarck Sea"
+    ],
+    "box": [
+     -4,
+     3,
+     140,
+     155
+    ]
+   }
+  ],
+  "pasifik_selatan": [
+   {
+    "seas": [
+     "Bismarck Sea",
+     "Solomon Sea",
+     "Gulf of Papua",
+     "Torres Strait",
+     "Coral Sea",
+     "Great Barrier Reef",
+     "Tasman Sea",
+     "Bass Strait",
+     "Cook Strait",
+     "Bay of Plenty"
+    ]
+   },
+   {
+    "seas": [
+     "Pacific Ocean"
+    ],
+    "box": [
+     -50,
+     4,
+     150,
+     180
+    ]
+   },
+   {
+    "seas": [
+     "Pacific Ocean"
+    ],
+    "box": [
+     -30,
+     6,
+     -180,
+     -140
+    ]
+   }
+  ],
+  "pasifik_amerika_tengah": [
+   {
+    "seas": [
+     "Gulf of California",
+     "Gulf of Tehuantepec",
+     "Gulf of Panama",
+     "Gulf of Guayaquil"
+    ]
+   },
+   {
+    "seas": [
+     "Pacific Ocean"
+    ],
+    "box": [
+     -6,
+     33,
+     -122,
+     -77
+    ]
+   }
+  ],
+  "pasifik_amerika_selatan": [
+   {
+    "seas": [
+     "Gulf of Guayaquil",
+     "Gulf of Corcovado",
+     "Gulf of Penas",
+     "Strait of Magellan"
+    ]
+   },
+   {
+    "seas": [
+     "Pacific Ocean"
+    ],
+    "box": [
+     -60,
+     2,
+     -85,
+     -65
+    ]
+   }
   ]
  },
  "noZone": [

@@ -86,10 +86,11 @@ namespace GS.Data
                 throw new InvalidDataException(owner + " needs non-negative shares");
             }
 
-            string? zone = province.Value<string>("seaZone");
             string terrain = province.Value<string>("terrain") ?? "dataran";
-            var traits = new ProvinceTraits(terrain, people, resources, zone);
-            ProvinceTraits withIdentity = traits.WithIdentity(LoadIdentity(province, owner));
+            var traits = new ProvinceTraits(terrain, people, resources, province.Value<string>("seaZone"));
+            JToken? zones = province["seaZones"];
+            ProvinceTraits placed = zones == null ? traits : traits.WithSeaZones(zones.Values<string>().ToList()!);
+            ProvinceTraits withIdentity = placed.WithIdentity(LoadIdentity(province, owner));
             return withIdentity.WithLatitude(province.Value<string>("latitude"));
         }
 

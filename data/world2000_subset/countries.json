@@ -69,7 +69,10 @@
         "neighbours": [
           "aus_p2"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "pasifik_selatan",
+          "hindia_timur"
+        ]
       },
       {
         "id": "aus_p2",
@@ -89,7 +92,9 @@
         "neighbours": [
           "aus_p1"
         ],
-        "seaZone": "hindia"
+        "seaZones": [
+          "hindia_timur"
+        ]
       }
     ]
   },
@@ -164,7 +169,9 @@
           "bra_p2",
           "bra_p3"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "atlantik_amerika_selatan"
+        ]
       },
       {
         "id": "bra_p2",
@@ -185,7 +192,9 @@
           "bra_p1",
           "bra_p3"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "atlantik_amerika_selatan"
+        ]
       },
       {
         "id": "bra_p3",
@@ -206,7 +215,9 @@
           "bra_p1",
           "bra_p2"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "atlantik_amerika_selatan"
+        ]
       }
     ]
   },
@@ -284,7 +295,9 @@
           "chn_p3",
           "rus_p3"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "laut_cina_timur"
+        ]
       },
       {
         "id": "chn_p2",
@@ -305,7 +318,10 @@
           "chn_p1",
           "chn_p3"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "laut_cina_selatan",
+          "laut_cina_timur"
+        ]
       },
       {
         "id": "chn_p3",
@@ -405,7 +421,10 @@
           "fra_p2",
           "deu_p2"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "atlantik_utara",
+          "laut_utara"
+        ]
       },
       {
         "id": "fra_p2",
@@ -425,7 +444,10 @@
         "neighbours": [
           "fra_p1"
         ],
-        "seaZone": "mediterania"
+        "seaZones": [
+          "laut_tengah_barat",
+          "atlantik_utara"
+        ]
       }
     ]
   },
@@ -499,7 +521,10 @@
         "neighbours": [
           "deu_p2"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "laut_baltik",
+          "laut_utara"
+        ]
       },
       {
         "id": "deu_p2",
@@ -597,7 +622,9 @@
           "ind_p3",
           "chn_p3"
         ],
-        "seaZone": "hindia"
+        "seaZones": [
+          "laut_arab"
+        ]
       },
       {
         "id": "ind_p2",
@@ -618,7 +645,10 @@
           "ind_p1",
           "ind_p3"
         ],
-        "seaZone": "hindia"
+        "seaZones": [
+          "laut_arab",
+          "teluk_benggala"
+        ]
       },
       {
         "id": "ind_p3",
@@ -640,7 +670,9 @@
           "ind_p2",
           "chn_p3"
         ],
-        "seaZone": "hindia"
+        "seaZones": [
+          "teluk_benggala"
+        ]
       }
     ]
   },
@@ -715,7 +747,11 @@
           "idn_p2",
           "idn_p3"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "laut_nusantara",
+          "hindia_timur",
+          "laut_cina_selatan"
+        ]
       },
       {
         "id": "idn_p2",
@@ -735,7 +771,12 @@
         "neighbours": [
           "idn_p1"
         ],
-        "seaZone": "hindia"
+        "seaZones": [
+          "teluk_benggala",
+          "hindia_timur",
+          "laut_cina_selatan",
+          "laut_nusantara"
+        ]
       },
       {
         "id": "idn_p3",
@@ -755,7 +796,12 @@
         "neighbours": [
           "idn_p1"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "laut_nusantara",
+          "hindia_timur",
+          "pasifik_barat",
+          "laut_cina_selatan"
+        ]
       }
     ]
   },
@@ -830,7 +876,11 @@
           "jpn_p2",
           "jpn_p3"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "laut_jepang",
+          "pasifik_barat",
+          "pasifik_utara"
+        ]
       },
       {
         "id": "jpn_p2",
@@ -850,7 +900,11 @@
         "neighbours": [
           "jpn_p1"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "laut_cina_timur",
+          "pasifik_barat",
+          "laut_jepang"
+        ]
       },
       {
         "id": "jpn_p3",
@@ -870,7 +924,10 @@
         "neighbours": [
           "jpn_p1"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "laut_jepang",
+          "pasifik_utara"
+        ]
       }
     ]
   },
@@ -944,7 +1001,10 @@
         "neighbours": [
           "kor_p2"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "laut_cina_timur",
+          "laut_jepang"
+        ]
       },
       {
         "id": "kor_p2",
@@ -964,7 +1024,10 @@
         "neighbours": [
           "kor_p1"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "laut_cina_timur",
+          "laut_jepang"
+        ]
       }
     ]
   },
@@ -1059,7 +1122,9 @@
           "nga_p1",
           "nga_p3"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "teluk_guinea"
+        ]
       },
       {
         "id": "nga_p3",
@@ -1080,7 +1145,9 @@
           "nga_p1",
           "nga_p2"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "teluk_guinea"
+        ]
       }
     ]
   },
@@ -1156,7 +1223,11 @@
         "neighbours": [
           "rus_p2"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "laut_barents",
+          "laut_hitam",
+          "laut_baltik"
+        ]
       },
       {
         "id": "rus_p2",
@@ -1178,7 +1249,9 @@
           "rus_p3",
           "chn_p3"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "laut_barents"
+        ]
       },
       {
         "id": "rus_p3",
@@ -1199,7 +1272,10 @@
           "rus_p2",
           "chn_p1"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "laut_jepang",
+          "pasifik_utara"
+        ]
       }
     ]
   },
@@ -1271,7 +1347,10 @@
           }
         },
         "neighbours": [],
-        "seaZone": "hindia"
+        "seaZones": [
+          "laut_merah",
+          "teluk_persia"
+        ]
       }
     ]
   },
@@ -1345,7 +1424,9 @@
         "neighbours": [
           "zaf_p2"
         ],
-        "seaZone": "hindia"
+        "seaZones": [
+          "hindia_barat"
+        ]
       },
       {
         "id": "zaf_p2",
@@ -1365,7 +1446,10 @@
         "neighbours": [
           "zaf_p1"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "hindia_barat",
+          "atlantik_afrika_selatan"
+        ]
       }
     ]
   },
@@ -1439,7 +1523,10 @@
         "neighbours": [
           "tur_p2"
         ],
-        "seaZone": "mediterania"
+        "seaZones": [
+          "laut_tengah_timur",
+          "laut_hitam"
+        ]
       },
       {
         "id": "tur_p2",
@@ -1459,7 +1546,10 @@
         "neighbours": [
           "tur_p1"
         ],
-        "seaZone": "mediterania"
+        "seaZones": [
+          "laut_hitam",
+          "laut_tengah_timur"
+        ]
       }
     ]
   },
@@ -1535,7 +1625,10 @@
         "neighbours": [
           "gbr_p2"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "atlantik_utara",
+          "laut_utara"
+        ]
       },
       {
         "id": "gbr_p2",
@@ -1555,7 +1648,10 @@
         "neighbours": [
           "gbr_p1"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "atlantik_utara",
+          "laut_utara"
+        ]
       }
     ]
   },
@@ -1631,7 +1727,10 @@
         "neighbours": [
           "usa_p2"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "atlantik_utara",
+          "karibia"
+        ]
       },
       {
         "id": "usa_p2",
@@ -1652,7 +1751,9 @@
           "usa_p1",
           "usa_p3"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "karibia"
+        ]
       },
       {
         "id": "usa_p3",
@@ -1672,7 +1773,10 @@
         "neighbours": [
           "usa_p2"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "pasifik_utara",
+          "pasifik_amerika_tengah"
+        ]
       }
     ]
   }
