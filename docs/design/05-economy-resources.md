@@ -170,6 +170,15 @@ Rantai sebab contoh (emergen, bukan aturan; tanpa angka):
 - Penyelamatan (bailout) bank dan perusahaan: mencegah penularan krisis (3.6) tetapi bisa memarahkan rakyat.
 - BUMN dan nasionalisasi.
 
+**Cara kerjanya di simulasi [USULAN, D-167]:**
+- Subsidi konsumen menurunkan harga yang dibayar warga; selisihnya dibayar anggaran. Kontrol harga menurunkan harga yang sama, tetapi selisihnya ditanggung penjual, jadi laba dan investasi turun dan produksi makin berat.
+- Warga terbiasa dengan harga murah pelan-pelan. Saat subsidi dicabut, kebiasaan itu hilang lebih lambat daripada tumbuhnya, sehingga standar hidup terasa lebih rendah untuk sementara.
+- Subsidi sektor mengurangi pekerja yang dibutuhkan per barang dan menambah hasil sektor itu, dibayar anggaran. Untuk energi bersih yang turun adalah emisi, sedangkan pembangkit butuh pekerja lebih banyak.
+- Dorongan stimulus dibagi oleh kelesuan ekonomi (pengangguran di atas kebiasaan dan output di bawah tren). Bagian yang bertemu kelesuan menambah produksi, sisanya menaikkan harga.
+- Kredit murah menambah modal, menggerus tabungan warga, dan lama-lama menurunkan efisiensi pabrik.
+- Kepemilikan negara menyetor laba ke anggaran dan membuat kerja lebih aman, tetapi efisiensi turun, investasi swasta turun, dan kebocoran naik.
+- Semua efek dihitung dari tingkat awal negara itu di tahun 2000, bukan dari nol.
+
 Rantai contoh: stimulus saat resesi → ekonomi pulih, pengangguran turun → tetapi utang naik → bila berlebihan, kelak inflasi atau krisis utang (3.11). Semua tetap aksi aktor yang dievaluasi mesin keputusan; tidak ada event "stimulus".
 
 ### 3.11 Mekanik utang **[DISEPAKATI, D-63, direvisi D-68]**
