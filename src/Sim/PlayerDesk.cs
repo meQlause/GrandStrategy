@@ -99,7 +99,11 @@ namespace GS.Sim
         internal IReadOnlyDictionary<string, LeverRange> LeverRanges() =>
             _models.Content.World.Politics.Actors.Policy.Levers.ToDictionary(item => item.Target, item => item.Range);
 
-        internal void Replay(PlayerCommand command) => PlayerCommandReplay.Apply(this, command);
+        internal void Replay(PlayerCommand command)
+        {
+            PlayerCommandReplay.Apply(this, command);
+            _commands.Add(command);
+        }
 
         internal void SetPlayer(string? id)
         {
