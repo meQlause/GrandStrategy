@@ -319,6 +319,14 @@ def link_provinces(countries, borders):
             province["seaZones"] = zones
 
 
+def overlay(target, changes):
+    for key, value in changes.items():
+        if isinstance(value, dict) and isinstance(target.get(key), dict):
+            overlay(target[key], value)
+        else:
+            target[key] = value
+
+
 def build_scenario(raw_countries, base_data_dir, out_dir):
     out_dir.mkdir(parents=True, exist_ok=True)
     tuning = json.loads(TUNING.read_text(encoding="utf-8"))
@@ -336,6 +344,7 @@ def build_scenario(raw_countries, base_data_dir, out_dir):
     world = json.loads((base_data_dir / "world.json").read_text(encoding="utf-8"))
     world["capitalScaling"]["natural"] = ["pertanian", "tambang", "pembangkit"]
     world["capitalScaling"]["elasticity"] = tuning["capitalElasticity"]
+    overlay(world["population"], tuning["population"])
     (out_dir / "world.json").write_text(json.dumps(world, indent=2), encoding="utf-8")
 
     countries = []
@@ -385,6 +394,7 @@ def build_scenario(raw_countries, base_data_dir, out_dir):
     levers.extend(added["levers"])
     act_base["policy"]["levers"] = levers
     act_base["policy"]["emergency"] = added["emergency"]
+    overlay(act_base, tuning["actors"])
     if len(countries) > 30:
         spot = next(i for i, lv in enumerate(levers) if lv["id"] == "pajak_konsumsi") + 1
         levers[spot:spot] = tuning["levers"]

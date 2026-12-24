@@ -6,7 +6,7 @@
     "militaryHalf": 0.015,
     "sanctionHalf": 1.0,
     "debtRatioHalf": 0.5,
-    "debtOutputReference": 40000.0,
+    "debtOutputReference": 500.0,
     "scale": {
       "activeTrade": 2,
       "activeCoastal": 2,
@@ -2749,7 +2749,8 @@
       "tekanan_sanksi": 2.6,
       "kapasitas_negara": 0.18,
       "emisi_bersih": 0.25,
-      "keamanan_aliansi": 0.8
+      "keamanan_aliansi": 0.8,
+      "utang_terhadap_output": -3.0
     },
     "risks": {
       "utang_terhadap_output": -2.0,

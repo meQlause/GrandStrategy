@@ -7,7 +7,7 @@
   "population": {
     "populationStock": "pekerja",
     "foodStock": "pangan",
-    "birthRate": 0.027,
+    "birthRate": 0.034,
     "deathRate": 0.012,
     "starvationRate": 0.6,
     "needs": [
@@ -28,7 +28,7 @@
     ],
     "transition": {
       "schoolingStock": "pendidikan",
-      "floor": 0.25,
+      "floor": 0.33,
       "costOfLiving": {
         "half": 0.6,
         "steepness": 4
@@ -45,16 +45,27 @@
     "ageStructure": {
       "youthYears": 15,
       "workingYears": 50,
-      "elderlyDeathMultiplier": 3.5,
+      "elderlyDeathMultiplier": 6.0,
       "referenceWorking": 0.62,
       "laborElasticity": 1.0,
       "minFertilityScale": 0.3,
       "pensionPerElderlyOutput": 0.12,
       "healthAgingScale": 0.08,
       "defaultShares": {
-        "young": 0.16,
+        "young": 0.26,
         "working": 0.62,
-        "elderly": 0.22
+        "elderly": 0.12
+      },
+      "youngerDeathMultiplier": 0.38,
+      "seniors": {
+        "years": 25,
+        "startShare": 0.56,
+        "startPerYoung": -0.83
+      },
+      "homes": {
+        "yearlyLoss": 0.003,
+        "elasticity": 1.0,
+        "maxFactor": 2.0
       }
     }
   },

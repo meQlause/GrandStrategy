@@ -1,15 +1,15 @@
 {
   "frontier": {
     "incomePerCapita": 36330,
-    "yearlyGrowth": 0.014
+    "yearlyGrowth": 0.012
   },
   "catchUp": {
-    "rate": 0.006,
+    "rate": 0.007,
     "fadeYears": 30
   },
   "policy": {
-    "gain": 0.12,
-    "reference": 0.5,
+    "gain": 0.08,
+    "reference": 0.56,
     "drivers": [
       {
         "id": "pendidikan",
@@ -86,22 +86,22 @@
       "usa": 36330.0
     },
     "momentum": {
-      "aus": 0.0072,
-      "bra": -0.0086,
-      "chn": 0.0438,
-      "fra": 0.0006,
-      "deu": -0.0031,
-      "ind": 0.0006,
-      "idn": -0.0131,
-      "jpn": -0.0027,
-      "kor": 0.0218,
-      "nga": -0.0051,
-      "rus": 0.0213,
-      "sau": -0.0155,
-      "zaf": -0.0039,
-      "tur": -0.0155,
-      "gbr": 0.0098,
-      "usa": 0.008
+      "aus": 0.0087,
+      "bra": -0.0088,
+      "chn": 0.0421,
+      "fra": 0.0021,
+      "deu": -0.0023,
+      "ind": -0.0009,
+      "idn": -0.014,
+      "jpn": -0.0016,
+      "kor": 0.0228,
+      "nga": -0.0062,
+      "rus": 0.0203,
+      "sau": -0.0151,
+      "zaf": -0.0041,
+      "tur": -0.0156,
+      "gbr": 0.0115,
+      "usa": 0.01
     }
   }
 }

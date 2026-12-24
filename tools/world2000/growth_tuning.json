@@ -1,15 +1,15 @@
 {
   "frontier": {
     "incomePerCapita": 36330,
-    "yearlyGrowth": 0.014
+    "yearlyGrowth": 0.012
   },
   "catchUp": {
-    "rate": 0.006,
+    "rate": 0.007,
     "fadeYears": 30
   },
   "policy": {
-    "gain": 0.12,
-    "reference": 0.5,
+    "gain": 0.08,
+    "reference": 0.56,
     "drivers": [
       {
         "id": "pendidikan",

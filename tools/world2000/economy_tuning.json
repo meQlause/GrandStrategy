@@ -59,5 +59,39 @@
       "role": "revenue"
     }
   ],
-  "upkeep": 0.25
+  "upkeep": 0.25,
+  "actors": {
+    "forecast": {
+      "debtOutputReference": 500.0
+    },
+    "scoring": {
+      "objectives": {
+        "utang_terhadap_output": -3.0
+      }
+    }
+  },
+  "population": {
+    "birthRate": 0.034,
+    "transition": {
+      "floor": 0.33
+    },
+    "ageStructure": {
+      "elderlyDeathMultiplier": 6.0,
+      "youngerDeathMultiplier": 0.38,
+      "defaultShares": {
+        "young": 0.26,
+        "elderly": 0.12
+      },
+      "seniors": {
+        "years": 25,
+        "startShare": 0.56,
+        "startPerYoung": -0.83
+      },
+      "homes": {
+        "yearlyLoss": 0.003,
+        "elasticity": 1.0,
+        "maxFactor": 2.0
+      }
+    }
+  }
 }
