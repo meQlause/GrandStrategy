@@ -10,26 +10,11 @@ namespace GS.Tests.Trading
 
         private static readonly Dictionary<string, double> Hold = new Dictionary<string, double>();
 
-        public static TradeWorld World(double cheapBelow = 1.0, RelationRules? relations = null)
-        {
-            var needs = new List<Need> { new Need(Food, 0.1, true) };
-            var flat = new DeclineCurve(1.0, 1.0);
-            var curve = new TransitionCurve(new TransitionCurves(flat, flat, flat), 1.0, "edu");
-            var people = new PopulationRules("pekerja", Food, new DemographyRates(0, 0, 0, curve), needs);
-            var reserve = new ReserveRules(new List<double> { 1.0, 3.0, 6.0 }, 0.5, cheapBelow, Hold);
-            var local = new ScarcityRule(0.3, 1.0, 3.0);
-            var prices = new PriceRules(new WorldPriceRule(0.8, 0.5, 0.4, 3.0), local, 0.25);
-            var rules = new TradeRules(new List<string> { Food }, new LinkCosts(0.05, 0.25), reserve, prices);
-            rules = rules.WithRelations(relations ?? RelationRules.None);
-            var money = new MoneyBook("uang", new Dictionary<string, double> { { Food, 1.0 } });
-            var countries = new List<Country>
-            {
-                Country("alpha", "p1", "p2"),
-                Country("beta", "p2", "p1"),
-                Country("gamma", "p3", "p3"),
-            };
-            return new TradeWorld(new TradeSetup(rules, people, new List<Recipe>(), money), countries);
-        }
+        public static TradeWorld World(double cheapBelow = 1.0, RelationRules? relations = null) =>
+            Open(Rules(cheapBelow, relations ?? RelationRules.None));
+
+        public static TradeWorld Supplied(ResponseRules response, ExchangeRules exchange) =>
+            Open(Rules(1.0, RelationRules.None).WithSupply(response, exchange));
 
         public static RelationRules Relations(double cost)
         {
@@ -50,6 +35,31 @@ namespace GS.Tests.Trading
         public static Participant Dear(string id, double food, double level)
         {
             return Build(id, new[] { food, 0.0 }, new Dictionary<string, double>(), level);
+        }
+
+        private static TradeRules Rules(double cheapBelow, RelationRules relations)
+        {
+            var reserve = new ReserveRules(new List<double> { 1.0, 3.0, 6.0 }, 0.5, cheapBelow, Hold);
+            var local = new ScarcityRule(0.3, 1.0, 3.0);
+            var prices = new PriceRules(new WorldPriceRule(0.8, 0.5, 0.4, 3.0), local, 0.25);
+            var rules = new TradeRules(new List<string> { Food }, new LinkCosts(0.05, 0.25), reserve, prices);
+            return rules.WithRelations(relations);
+        }
+
+        private static TradeWorld Open(TradeRules rules)
+        {
+            var flat = new DeclineCurve(1.0, 1.0);
+            var curve = new TransitionCurve(new TransitionCurves(flat, flat, flat), 1.0, "edu");
+            var needs = new List<Need> { new Need(Food, 0.1, true) };
+            var people = new PopulationRules("pekerja", Food, new DemographyRates(0, 0, 0, curve), needs);
+            var money = new MoneyBook("uang", new Dictionary<string, double> { { Food, 1.0 } });
+            var countries = new List<Country>
+            {
+                Country("alpha", "p1", "p2"),
+                Country("beta", "p2", "p1"),
+                Country("gamma", "p3", "p3"),
+            };
+            return new TradeWorld(new TradeSetup(rules, people, new List<Recipe>(), money), countries);
         }
 
         private static Participant Build(string id, double[] amounts, Dictionary<string, double> stance, double level)
