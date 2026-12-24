@@ -17,6 +17,7 @@ namespace GS.Data
         public const string Migration = "migration.json";
         public const string War = "war.json";
         public const string Research = "research.json";
+        public const string Technologies = "technologies.json";
         public const string ProvinceFocus = "province-focus.json";
         public const string Rankings = "rankings.json";
         public const string Climate = "climate.json";

@@ -46,8 +46,8 @@ namespace GS.Sim
                 .Select(portId => FocusWeight(portId, focus))
                 .DefaultIfEmpty(0.0)
                 .Max();
-            double strength = FleetRule.Readiness(attacker.Ledger, _rules);
-            double resistance = FleetRule.Readiness(_countries[countryId].Ledger, _rules);
+            double strength = FleetPower.Read(attacker, _rules);
+            double resistance = FleetPower.Read(_countries[countryId], _rules);
             double advantage = FleetRule.Advantage(strength, resistance);
             return _rules.Combat.Field.Naval.MaxAccessLoss * exposure * advantage;
         }

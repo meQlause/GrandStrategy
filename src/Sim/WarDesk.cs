@@ -88,6 +88,7 @@ namespace GS.Sim
                 .WithAid(AidTargets(war, country))
                 .WithProxy(ProxyTargets(war, country))
                 .WithIdentity(country.Identity)
+                .WithDeterrence(target => TechScale.Read(_models.ById[target], TechTargets.Deterrence))
                 .WithYear(year);
             Steps steps = _models.Finance.Policy(id).Steps;
             return WarCandidates.Build(context, steps, Scale(id));

@@ -118,7 +118,10 @@ namespace GS.Sim
             var models = new ModelSet(content, society, finance, new TierRunner(content));
             models.SeedDiplomacy(seed);
             var ids = models.Countries.Select(item => item.CountryId);
-            models.Research = content.Research == null ? null : new ResearchStep(content.Research, ids, seed);
+            models.Research =
+                content.Research == null
+                    ? null
+                    : new ResearchStep(content.Research, ids, seed, content.Growth.Income);
             models.War.SetResearch(models.Research);
             models.Growth.Begin(models.Countries, models);
             models.Land.CloseYear(models.Countries, models);

@@ -22,6 +22,8 @@ namespace GS.Research
 
         public ResearchLinks Links { get; }
 
+        public TechContent? Tech { get; set; }
+
         public ResearchBranch? Branch(string branchId)
         {
             return _byId.GetValueOrDefault(branchId);
@@ -43,6 +45,11 @@ namespace GS.Research
         public double Progress(ResearchState state)
         {
             ResearchState checkedState = state ?? throw new ArgumentNullException(nameof(state));
+            if (checkedState.Tech != null)
+            {
+                return checkedState.Tech.KnownCount / (double)checkedState.Tech.Size;
+            }
+
             double sum = 0.0;
             for (int index = 0; index < Branches.Count; index++)
             {
@@ -55,6 +62,11 @@ namespace GS.Research
         public double Knowledge(ResearchState state)
         {
             ResearchState checkedState = state ?? throw new ArgumentNullException(nameof(state));
+            if (checkedState.Tech != null)
+            {
+                return checkedState.Tech.Total;
+            }
+
             double sum = 0.0;
             for (int index = 0; index < Branches.Count; index++)
             {

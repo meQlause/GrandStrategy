@@ -128,6 +128,7 @@ namespace GS.Sim
             _models.Land.CloseYear(live, _models);
             _models.Depletion.CloseYear(live);
             _models.Diplomacy.CloseYear(year, _models, _rankings.Latest);
+            TechFocusStep.Review(live, _models, year);
             _actors.Run(year);
             Publish(year, secessions, live);
         }

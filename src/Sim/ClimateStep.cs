@@ -94,7 +94,7 @@ namespace GS.Sim
                 }
             }
 
-            return gross * (1.0 - cut);
+            return gross * (1.0 - cut) * TechScale.Read(country, TechTargets.Emission);
         }
 
         private void AdvanceAtmosphere(double emissions)

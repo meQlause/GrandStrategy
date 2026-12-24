@@ -129,6 +129,7 @@ namespace GS.Sim
         {
             PlayerCountryId = countryId;
             _models.Diplomacy.SetPlayerCountry(countryId);
+            _models.Research?.SetPlayer(countryId);
         }
 
         internal bool SetFocusDirect(string id, string prov, string focus) =>

@@ -107,6 +107,11 @@
     "decayRate": 0.05
   },
   {
+    "id": "drone",
+    "name": "Drone",
+    "decayRate": 0.08
+  },
+  {
     "id": "hulu_ledak",
     "name": "Hulu ledak nuklir",
     "decayRate": 0.02

@@ -8,13 +8,14 @@ namespace GS.Sim
 {
     internal static class StrikeMath
     {
-        public static double Defend(WarField field, StockLedger defender, MissileDefense defense, StrikeSalvo salvo)
+        public static double Defend(WarField field, Country target, MissileDefense defense, StrikeSalvo salvo)
         {
             if (!defense.IsActive)
             {
                 return salvo.Count;
             }
 
+            StockLedger defender = target.Ledger;
             double stock = defender.Get(defense.StockId);
             double ready = stock * Supply.Ratio(defender, field.Rules, stock * salvo.Weeks);
             if (ready <= 0.0)
@@ -23,7 +24,8 @@ namespace GS.Sim
             }
 
             double speedFactor = 1.0 + (salvo.Speed * defense.SpeedScale);
-            double effectiveDefense = ready * defense.Intercept / speedFactor;
+            double skill = TechScale.Read(target, TechTargets.Intercept);
+            double effectiveDefense = ready * defense.Intercept * skill / speedFactor;
             if (effectiveDefense <= 0.0)
             {
                 return salvo.Count;

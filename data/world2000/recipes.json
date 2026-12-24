@@ -182,6 +182,24 @@
     "priority": 6
   },
   {
+    "id": "drone",
+    "sector": "pertahanan",
+    "tier": "monthly",
+    "inputs": {
+      "cip": 0.05,
+      "energi": 0.3,
+      "barang_industri": 0.1
+    },
+    "outputs": {
+      "drone": 1
+    },
+    "requires": {
+      "pekerja": 0.6,
+      "modal": 0.03
+    },
+    "priority": 6
+  },
+  {
     "id": "hulu_ledak",
     "sector": "pertahanan",
     "tier": "monthly",

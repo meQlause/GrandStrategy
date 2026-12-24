@@ -58,6 +58,7 @@ namespace GS.Sim
             snapshot.ResearcherBrainDrain = readers.Research?.BrainDrain(country.CountryId) ?? 0.0;
             snapshot.Capacities = country.Capacities;
             snapshot.TechTiers = readers.Research?.Tiers(country.CountryId) ?? snapshot.TechTiers;
+            snapshot.Techs = readers.Research?.Techs(country.CountryId) ?? snapshot.Techs;
             return snapshot;
         }
 

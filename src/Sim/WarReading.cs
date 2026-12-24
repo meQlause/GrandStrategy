@@ -18,7 +18,8 @@ namespace GS.Sim
             StockLedger ledger = country.Ledger;
             double cover = Supply.Ratio(ledger, rules, ledger.Get(rules.Stocks.TroopsId));
             double ratio = country.Modifiers.Resolve(MilitaryKeys.SupplyAccess, cover);
-            double factor = Supply.Factor(ratio, rules) * field.TechOf(countryId);
+            double tech = field.TechOf(countryId) * TechScale.Read(country, TechTargets.Land);
+            double factor = Supply.Factor(ratio, rules) * tech;
             double power = ForceRule.Strength(ledger, rules, field.Quality(countryId), factor);
             string enemy = field.Book.FrontOf(countryId)?.Other(countryId) ?? string.Empty;
             return new CountryWar(enemy, power, ratio)

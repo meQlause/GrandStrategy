@@ -9,7 +9,7 @@ namespace GS.Sim
         public IReadOnlyList<DirectionChoice> Directions(string countryId)
         {
             var found = new List<DirectionChoice>();
-            if (!_states.TryGetValue(countryId, out ResearchState? state))
+            if (Tech != null || !_states.TryGetValue(countryId, out ResearchState? state))
             {
                 return found;
             }
@@ -36,6 +36,7 @@ namespace GS.Sim
             ResearchBranch? branch = _catalog.Branch(branchId);
             bool picked =
                 branch != null
+                && Tech == null
                 && _states.TryGetValue(countryId, out ResearchState? state)
                 && ResearchVariantChooser.Choose(branch, state, tier, direction);
             if (picked)

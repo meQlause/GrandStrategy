@@ -110,6 +110,11 @@ namespace GS.Sim
                 case PlayerCommandKind.ResearchDirection:
                     player.ChooseResearchDirect(command.CountryId, command.TargetId, command.Tier, command.ExtraId);
                     break;
+                case PlayerCommandKind.ResearchFocus:
+                case PlayerCommandKind.ResearchGoal:
+                case PlayerCommandKind.ResearchDesign:
+                    player.ApplyResearch(command);
+                    break;
                 case PlayerCommandKind.SetAutomation:
                     player.ApplyAutomationInternal(command.CountryId, (AdvisorDomain)command.Tier, command.Flag);
                     break;
@@ -117,9 +122,7 @@ namespace GS.Sim
                     player.RespondDiplomacyDirect(command.TargetId, command.Flag);
                     break;
                 case PlayerCommandKind.ProposeDiplomacy:
-                    string? extra = string.IsNullOrEmpty(command.ExtraId) ? null : command.ExtraId;
-                    var move = new DiplomacyMove((DiplomacyMoveKind)command.Tier, command.TargetId, extra);
-                    player.ProposeDiplomacyDirect(command.CountryId, move);
+                    player.ProposeDiplomacyDirect(command.CountryId, MoveOf(command));
                     break;
                 case PlayerCommandKind.DeclareWar:
                     player.DeclareWarDirect(command.CountryId, command.TargetId);
@@ -131,6 +134,12 @@ namespace GS.Sim
                     player.Choices.Replay(command);
                     break;
             }
+        }
+
+        private static DiplomacyMove MoveOf(PlayerCommand command)
+        {
+            string? extra = string.IsNullOrEmpty(command.ExtraId) ? null : command.ExtraId;
+            return new DiplomacyMove((DiplomacyMoveKind)command.Tier, command.TargetId, extra);
         }
     }
 }

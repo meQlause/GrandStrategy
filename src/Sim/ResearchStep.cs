@@ -4,6 +4,7 @@ using System.Linq;
 using GS.Core;
 using GS.Economy;
 using GS.Research;
+using Incomes = System.Collections.Generic.IReadOnlyDictionary<string, double>;
 
 namespace GS.Sim
 {
@@ -18,13 +19,19 @@ namespace GS.Sim
         private Dictionary<string, double> _powers = new Dictionary<string, double>();
         private bool _powersShared;
 
-        public ResearchStep(ResearchCatalog catalog, IEnumerable<string> countryIds, long seed)
+        public ResearchStep(ResearchCatalog catalog, IEnumerable<string> ids, long seed, Incomes? incomes = null)
         {
             _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
             _seed = seed;
-            foreach (string id in countryIds)
+            Tech =
+                catalog.Tech == null
+                    ? null
+                    : new TechDesk(catalog, catalog.Tech, seed, incomes ?? new Dictionary<string, double>());
+            Board = Tech == null ? null : new TechBoard(Tech, this);
+            foreach (string id in ids)
             {
                 ResearchState state = ResearchState.ForCountry(seed, id);
+                Tech?.Begin(state, id);
                 _states[id] = state;
                 _powers[id] = _catalog.Power(state);
             }
@@ -37,11 +44,14 @@ namespace GS.Sim
             _fallback = source._fallback ?? source;
             _powers = source._powers;
             _powersShared = true;
+            Tech = source.Tech?.Fork();
             foreach (string id in activeIds.Where(source._states.ContainsKey))
             {
                 _states[id] = source._states[id].Clone();
             }
         }
+
+        public TechDesk? Tech { get; }
 
         public void PrepareParallel() => _powersShared = true;
 
@@ -56,7 +66,7 @@ namespace GS.Sim
                 ResearchState state = ResearchState.ForCountry(_seed, countryId);
                 if (_states.TryGetValue(parentId, out ResearchState? parent))
                 {
-                    _catalog.Inherit(state, parent, inherit);
+                    Inherit(state, parent, inherit);
                 }
 
                 _states[countryId] = state;
@@ -73,7 +83,7 @@ namespace GS.Sim
         {
             _breakthroughs.Clear();
             ResearchLinks links = _catalog.Links;
-            Dictionary<string, int> leaders = Leaders(countries);
+            Dictionary<string, int> leaders = OpenMonth(countries);
             double periodShare = 1.0 / TickScheduler.MonthsPerYear;
             foreach (Country country in countries)
             {
@@ -86,15 +96,7 @@ namespace GS.Sim
                 ResearchState state = _states[country.CountryId];
                 double boost = AiStep.ResearchBoost(country, state, _catalog, aiRules);
                 var input = new ResearchInput(educated, spent, state.Abroad, periodShare).WithCompute(boost);
-                int previous = state.UnlockedTiers;
-                _catalog.Step(state, input, leaders);
-                if (state.UnlockedTiers > previous)
-                {
-                    bool heavy = country.Capacities.GetValueOrDefault("amunisi") > 12.0;
-                    ResearchVariantChooser.ChooseMissing(state, _catalog, 0.5, heavy);
-                    _breakthroughs.Add(country.CountryId);
-                    SetPower(country.CountryId, _catalog.Power(state));
-                }
+                Discover(country, state, input, leaders);
             }
         }
 
@@ -104,6 +106,12 @@ namespace GS.Sim
         {
             if (fraction <= 0.0 || !TryState(thiefId, out var thief) || !TryState(targetId, out var target))
             {
+                return;
+            }
+
+            if (Tech != null)
+            {
+                Tech.Engine.Steal(thief!, target!, fraction);
                 return;
             }
 
@@ -168,28 +176,5 @@ namespace GS.Sim
 
         private bool TryState(string id, out ResearchState? state) =>
             _states.TryGetValue(id, out state) || (_fallback != null && _fallback.TryState(id, out state));
-
-        private Dictionary<string, int> Leaders(IReadOnlyList<Country> countries)
-        {
-            for (int index = 0; index < _catalog.Branches.Count; index++)
-            {
-                ResearchBranch branch = _catalog.Branches[index];
-                _leaders[branch.BranchId] = HighestTier(branch, countries);
-            }
-
-            return _leaders;
-        }
-
-        private int HighestTier(ResearchBranch branch, IReadOnlyList<Country> countries)
-        {
-            int highest = 0;
-            for (int index = 0; index < countries.Count; index++)
-            {
-                int tier = branch.Tier(_states[countries[index].CountryId]);
-                highest = index == 0 ? tier : Math.Max(highest, tier);
-            }
-
-            return highest;
-        }
     }
 }

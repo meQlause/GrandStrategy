@@ -20,7 +20,10 @@ namespace GS.Sim
             _country = field.Countries[countryId];
             _quality = field.Quality(countryId);
             Border = FrontLine.Border(field.Map, countryId, enemyId);
-            _troopWeeks = _country.Ledger.Get(field.Rules.Stocks.TroopsId) * weeks;
+            _troopWeeks =
+                _country.Ledger.Get(field.Rules.Stocks.TroopsId)
+                * weeks
+                * TechScale.Read(_country, TechTargets.SupplyNeed);
             double supply = Supply.Ratio(_country.Ledger, field.Rules, _troopWeeks);
             _split = 1.0 / Math.Max(1, field.Book.CountFronts(countryId));
             Ratio = _country.Modifiers.Resolve(MilitaryKeys.SupplyAccess, supply);
@@ -51,7 +54,8 @@ namespace GS.Sim
             WarRules rules = _field.Rules;
             Supply.Consume(_country.Ledger, rules, _troopWeeks * _split);
             ForceRule.Wear(_country.Ledger, rules, _quality, weeks * _split);
-            double fallen = _country.Ledger.Remove(rules.Stocks.TroopsId, losses);
+            double hurt = losses * TechScale.Read(_country, TechTargets.Losses);
+            double fallen = _country.Ledger.Remove(rules.Stocks.TroopsId, hurt);
             var strain = new WarStrain(fallen, _occupationShare, weeks);
             ExhaustionRule.Accrue(_country.Ledger, rules.Terms.Exhaustion, _field.PopulationId, strain);
         }

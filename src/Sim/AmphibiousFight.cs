@@ -15,8 +15,8 @@ namespace GS.Sim
         {
             (FrontSide sideA, FrontSide sideB) = sides;
             NavalRules naval = field.Rules.Combat.Field.Naval;
-            double readyA = FleetRule.Readiness(field.Countries[front.SideA].Ledger, field.Rules);
-            double readyB = FleetRule.Readiness(field.Countries[front.SideB].Ledger, field.Rules);
+            double readyA = FleetPower.Read(field.Countries[front.SideA], field.Rules);
+            double readyB = FleetPower.Read(field.Countries[front.SideB], field.Rules);
             bool invadesA = FleetRule.CanInvade(readyA, readyB, naval.Amphibious);
             bool invadesB = !invadesA && FleetRule.CanInvade(readyB, readyA, naval.Amphibious);
             if (!invadesA && !invadesB)

@@ -209,6 +209,7 @@ def convert_country(raw):
         "pesawat": round(max(0.2, 2.5 * mil_scale), 2),
         "pertahanan_udara": round(max(0.3, 4.5 * mil_scale), 2),
         "rudal": round(max(0.2, 2.5 * mil_scale), 2),
+        "drone": round(max(0.2, 1.6 * round(max(0.2, 2.5 * mil_scale), 2)), 2),
         "pabrik_cip": round(max(0.2, 7.0 * tech_scale), 2),
         "pusat_data": round(max(0.2, 7.0 * tech_scale), 2),
     }

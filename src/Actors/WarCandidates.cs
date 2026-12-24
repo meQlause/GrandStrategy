@@ -85,7 +85,8 @@ namespace GS.Actors
             }
 
             var move = new WarMove(WarMoveKind.Declare, targetId, PeaceTerms.StatusQuo);
-            double cost = costs.DeclareCost * costScale * (1.0 - KinDiscount(world, targetId));
+            double fear = world.Deterrence(targetId);
+            double cost = costs.DeclareCost * costScale * fear * (1.0 - KinDiscount(world, targetId));
             return Make(CandidateKind.War, move, cost, changes);
         }
 

@@ -148,6 +148,7 @@
       "pesawat",
       "pertahanan_udara",
       "rudal",
+      "drone",
       "hulu_ledak"
     ],
     "levels": [
@@ -277,6 +278,22 @@
       "produksi": 0.002,
       "infrastruktur": 0.002,
       "perumahan": 0.001
+    }
+  },
+  "drones": {
+    "stock": "drone",
+    "launchRate": 0.08,
+    "wear": 0.35,
+    "killRate": 0.012,
+    "wreckRate": 0.02,
+    "halfPerTroop": 1.0,
+    "defenseStock": "pertahanan_udara",
+    "defenseCost": 0.004,
+    "intercept": 0.04,
+    "screenPerTroop": 0.5,
+    "damage": {
+      "infrastruktur": 0.0001,
+      "perumahan": 0.00008
     }
   },
   "nuclear": {

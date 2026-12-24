@@ -17,9 +17,9 @@ namespace GS.Sim
             double support = 0.0;
             foreach (TheaterRule rule in field.Rules.Combat.Field.Theaters)
             {
-                double capacityA = Commit(field.Countries[front.SideA].Ledger, field.Rules, rule, weeks);
+                double capacityA = Commit(field.Countries[front.SideA], field.Rules, rule, weeks);
                 double capacityB =
-                    Commit(field.Countries[front.SideB].Ledger, field.Rules, rule, weeks)
+                    Commit(field.Countries[front.SideB], field.Rules, rule, weeks)
                     + AllySupport.TheaterCapacity(field, front, rule, weeks);
                 support += ResolveTheater(field, front, borders, new TheaterClash(rule, capacityA, capacityB, weeks));
             }
@@ -56,40 +56,45 @@ namespace GS.Sim
                 return 1.0;
             }
 
-            StockLedger attacker = field.Countries[isSideALeading ? front.SideA : front.SideB].Ledger;
-            StockLedger defender = field.Countries[isSideALeading ? front.SideB : front.SideA].Ledger;
+            Country attacker = field.Countries[isSideALeading ? front.SideA : front.SideB];
+            Country defender = field.Countries[isSideALeading ? front.SideB : front.SideA];
             return Intercept(field.Rules, clash, attacker, defender);
         }
 
-        private static double Intercept(WarRules rules, TheaterClash clash, StockLedger attacker, StockLedger defender)
+        private static double Intercept(WarRules rules, TheaterClash clash, Country attacker, Country defender)
         {
             TheaterDefense defense = clash.Rule.Defense;
-            double stock = defender.Get(defense.StockId);
-            double ready = stock * Supply.Ratio(defender, rules, stock * clash.Weeks);
+            double stock = defender.Ledger.Get(defense.StockId);
+            double ready = stock * Supply.Ratio(defender.Ledger, rules, stock * clash.Weeks);
             if (ready <= 0.0)
             {
                 return 1.0;
             }
 
             double attackerAir = Math.Max(clash.CapacityA, clash.CapacityB);
-            double effectiveDefense = ready * defense.Intercept;
+            double effectiveDefense = ready * defense.Intercept * TechScale.Read(defender, TechTargets.Intercept);
             if (effectiveDefense <= 0.0)
             {
                 return 1.0;
             }
 
             double screen = effectiveDefense / (effectiveDefense + attackerAir);
-            defender.Remove(defense.StockId, ready * PeriodFraction(defense.Cost, clash.Weeks));
-            attacker.Remove(clash.Rule.StockId, attackerAir * PeriodFraction(defense.Attrition * screen, clash.Weeks));
+            double exposed = attackerAir / TechScale.Read(attacker, TechTargets.Air);
+            defender.Ledger.Remove(defense.StockId, ready * PeriodFraction(defense.Cost, clash.Weeks));
+            attacker.Ledger.Remove(
+                clash.Rule.StockId,
+                exposed * PeriodFraction(defense.Attrition * screen, clash.Weeks)
+            );
             return 1.0 - screen;
         }
 
-        private static double Commit(StockLedger ledger, WarRules rules, TheaterRule profile, double weeks)
+        private static double Commit(Country country, WarRules rules, TheaterRule profile, double weeks)
         {
+            StockLedger ledger = country.Ledger;
             double stock = ledger.Get(profile.StockId);
             double ready = stock * Supply.Ratio(ledger, rules, stock * weeks);
             ledger.Remove(profile.StockId, ready * PeriodFraction(profile.Cost, weeks));
-            return ready;
+            return ready * TechScale.Read(country, TechTargets.Air);
         }
 
         private static void Damage(ProvinceDamage damage, TheaterRule rule, string? target, double pressure)

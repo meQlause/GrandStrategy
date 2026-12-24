@@ -6,6 +6,8 @@ namespace GS.Sim
 {
     public sealed partial class Simulation
     {
+        public TechBoard? Tech => _models.Research?.Board;
+
         public ProvinceCard? ReadProvinceCard(string provinceId) => ProvinceCardReader.Read(_models, provinceId);
 
         public NationCard? ReadNationCard(string countryId) => NationCardReader.Read(_models, _flows, countryId);

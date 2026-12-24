@@ -36,9 +36,24 @@ namespace GS.Core
 
         public NuclearRules Nuclear { get; private set; } = NuclearRules.None;
 
+        public DroneRules Drones { get; private set; } = DroneRules.None;
+
         public BattlefieldRules WithNuclear(NuclearRules nuclear)
         {
-            return new BattlefieldRules(Damage, Theaters, Naval, Missiles) { Nuclear = nuclear ?? NuclearRules.None };
+            return new BattlefieldRules(Damage, Theaters, Naval, Missiles)
+            {
+                Nuclear = nuclear ?? NuclearRules.None,
+                Drones = Drones,
+            };
+        }
+
+        public BattlefieldRules WithDrones(DroneRules drones)
+        {
+            return new BattlefieldRules(Damage, Theaters, Naval, Missiles)
+            {
+                Nuclear = Nuclear,
+                Drones = drones ?? DroneRules.None,
+            };
         }
     }
 }

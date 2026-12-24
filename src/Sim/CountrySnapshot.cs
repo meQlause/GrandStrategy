@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using GS.Economy;
+using GS.Research;
 using GS.Society;
 using GS.Trade;
 using Amounts = System.Collections.Generic.IReadOnlyDictionary<string, double>;
@@ -48,6 +49,8 @@ namespace GS.Sim
         public Amounts Capacities { get; internal set; } = new Dictionary<string, double>();
 
         public IReadOnlyDictionary<string, int> TechTiers { get; internal set; } = new Dictionary<string, int>();
+
+        public TechSet Techs { get; internal set; } = TechSet.Empty;
 
         public Amounts Stocks { get; }
 

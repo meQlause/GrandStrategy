@@ -30,6 +30,8 @@ namespace GS.Research
 
         public double Abroad { get; private set; }
 
+        public TechState? Tech { get; set; }
+
         public int UnlockedTiers => _realised.Count;
 
         public IReadOnlyDictionary<string, double> Focus => _focus;
@@ -47,6 +49,7 @@ namespace GS.Research
                 Level = Level,
                 Abroad = Abroad,
                 _knowledge = _knowledge.Clone(),
+                Tech = Tech?.Clone(),
             };
             foreach (KeyValuePair<string, Dictionary<int, string>> item in _choices)
             {

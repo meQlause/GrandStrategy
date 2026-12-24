@@ -28,7 +28,7 @@ namespace GS.War
         {
             Country holder = country ?? throw new ArgumentNullException(nameof(country));
             double scale = holder.Modifiers.Resolve(MilitaryKeys.QualityPower, 1.0);
-            return Strength(holder.Ledger, rules, quality, factor * scale);
+            return Strength(holder.Ledger, rules, quality, factor * scale * TechScale.Read(holder, TechTargets.Land));
         }
 
         public static void Wear(StockLedger ledger, WarRules rules, QualityLevel quality, double weeks)

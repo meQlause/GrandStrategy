@@ -28,6 +28,7 @@ namespace GS.Unity.Sim
             "relations.json",
             "research.json",
             "stocks.json",
+            "technologies.json",
             "trade.json",
             "war.json",
             "world.json",

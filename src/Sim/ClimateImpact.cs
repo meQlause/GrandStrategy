@@ -54,6 +54,9 @@ namespace GS.Sim
         public static void Apply(ClimateRules rules, ClimateReading state, Country country, ModelSet models)
         {
             (double farmFactor, double coastalFactor) = Factors(rules, state, country.CountryId, models.War.Map);
+            double hurt = TechScale.Read(country, TechTargets.ClimateShield);
+            farmFactor = Soften(farmFactor, hurt);
+            coastalFactor = Soften(coastalFactor, hurt);
             bool coastalFarms = rules.Coastal.Targets.Contains(ClimateKeys.FarmRecipe);
             double netFarm = coastalFarms ? farmFactor * coastalFactor : farmFactor;
             country.Modifiers.Put(ClimateKeys.ClimateSource, ClimateKeys.FarmRecipe, netFarm, 0.0);
@@ -83,6 +86,9 @@ namespace GS.Sim
                 }
             }
         }
+
+        private static double Soften(double factor, double hurt) =>
+            factor < 1.0 ? 1.0 - ((1.0 - factor) * hurt) : factor;
 
         private static (double Farm, double Coastal) Factors(ClimateRules rules, Reading state, string id, Map map)
         {

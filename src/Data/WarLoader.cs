@@ -24,7 +24,9 @@ namespace GS.Data
             NavalRules naval = NavalLoader.Load(root, stockIds);
             MissileRules missiles = MissileLoader.Load(root, stockIds, damageKinds);
             NuclearRules nuclear = NuclearLoader.Load(root, stockIds, recipeIds, damageKinds);
-            var field = new BattlefieldRules(damage, theaters, naval, missiles).WithNuclear(nuclear);
+            var field = new BattlefieldRules(damage, theaters, naval, missiles)
+                .WithNuclear(nuclear)
+                .WithDrones(DroneLoader.Load(root, stockIds, damageKinds));
             var rules = new WarRules(stocks, LoadCombat(root, field), LoadTables(root, recipeIds), terms);
             return rules
                 .WithAid(AidLoader.Load(root, stockIds))

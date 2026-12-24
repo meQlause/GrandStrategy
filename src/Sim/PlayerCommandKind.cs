@@ -17,5 +17,8 @@ namespace GS.Sim
         CrisisChoice,
         ChooseEvent,
         HoldEvents,
+        ResearchFocus,
+        ResearchGoal,
+        ResearchDesign,
     }
 }

@@ -34,6 +34,8 @@ namespace GS.Actors
 
         public int Year { get; private set; }
 
+        public Func<string, double> Deterrence { get; private set; } = _ => 1.0;
+
         public WarContext WithNuclear(bool hasTech, double warheads)
         {
             WarContext copy = Copy();
@@ -70,6 +72,13 @@ namespace GS.Actors
             return copy;
         }
 
+        public WarContext WithDeterrence(Func<string, double> deterrence)
+        {
+            WarContext copy = Copy();
+            copy.Deterrence = deterrence ?? throw new ArgumentNullException(nameof(deterrence));
+            return copy;
+        }
+
         private WarContext Copy()
         {
             return new WarContext(Rules, Map, Book, SelfId)
@@ -80,6 +89,7 @@ namespace GS.Actors
                 ProxyTargets = ProxyTargets,
                 SelfIdentity = SelfIdentity,
                 Year = Year,
+                Deterrence = Deterrence,
             };
         }
     }

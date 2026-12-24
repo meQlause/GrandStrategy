@@ -80,14 +80,15 @@ namespace GS.Sim
         {
             NuclearDelivery delivery = field.Rules.Combat.Field.Nuclear.Delivery;
             double speed = field.AxisOf(salvo.AttackerId, delivery.BranchId, ResearchKeys.SpeedAxis);
-            StockLedger defender = field.Countries[salvo.DefenderId].Ledger;
+            Country defender = field.Countries[salvo.DefenderId];
             var incoming = new StrikeSalvo(salvo.Fired, speed, 1.0);
             double surviving = StrikeMath.Defend(field, defender, delivery.Defense, incoming);
             double reach = field.AxisOf(salvo.AttackerId, delivery.BranchId, ResearchKeys.ReachAxis);
             var query = new StrikeQuery(salvo.AttackerId, salvo.DefenderId, reach, delivery.ReachScale);
             string? target = MissileTargets.Select(field, query, salvo.Rule.Damage);
             double power = field.AxisOf(salvo.AttackerId, delivery.BranchId, ResearchKeys.PowerAxis);
-            double pressure = surviving * (1.0 + power);
+            double boost = TechScale.Read(field.Countries[salvo.AttackerId], TechTargets.Warhead);
+            double pressure = surviving * (1.0 + power) * boost;
             StrikeMath.Inflict(field.Damage, salvo.Rule.Damage, target, pressure);
             SpreadFallout(field, salvo.Rule, target, pressure);
             field.Winter.AddSoot(salvo.Rule.Payload.Soot * (salvo.Fired / salvo.Rule.Payload.Warheads));

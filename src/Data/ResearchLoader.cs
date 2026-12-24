@@ -30,7 +30,7 @@ namespace GS.Data
             ResearchTuning tuning = LoadTuning(root);
             List<ResearchBranch> wired = branches.Select(item => item.WithVariants(tuning.Variants)).ToList();
             ResearchLinks links = LoadLinks(root, stockIds, wired);
-            return new ResearchCatalog(tuning, wired, links);
+            return new ResearchCatalog(tuning, wired, links) { Tech = TechLoader.Load(directory, root, wired) };
         }
 
         private static ResearchLinks LoadLinks(JToken root, ISet<string> stockIds, List<ResearchBranch> branches)

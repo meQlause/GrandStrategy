@@ -80,15 +80,16 @@ namespace GS.Sim
             }
 
             double total = 0.0;
-            foreach (StockLedger ledger in DefendingAllies(field, front).Select(ally => ally.Ledger))
+            foreach (Country ally in DefendingAllies(field, front))
             {
+                StockLedger ledger = ally.Ledger;
                 double stock = ledger.Get(rule.StockId);
                 double ready = stock * Supply.Ratio(ledger, field.Rules, stock * weeks) * rate;
                 if (ready > 0.0)
                 {
                     double fraction = 1.0 - Math.Pow(1.0 - rule.Cost, weeks);
                     ledger.Remove(rule.StockId, ready * fraction);
-                    total += ready;
+                    total += ready * TechScale.Read(ally, TechTargets.Air);
                 }
             }
 

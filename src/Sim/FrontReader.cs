@@ -53,8 +53,8 @@ namespace GS.Sim
         private static List<string> Landings(WarStep war, string invaderId, string defenderId)
         {
             NavalRules naval = war.Rules.Combat.Field.Naval;
-            double attack = FleetRule.Readiness(war.FindCountry(invaderId)!.Ledger, war.Rules);
-            double shield = FleetRule.Readiness(war.FindCountry(defenderId)!.Ledger, war.Rules);
+            double attack = FleetPower.Read(war.FindCountry(invaderId)!, war.Rules);
+            double shield = FleetPower.Read(war.FindCountry(defenderId)!, war.Rules);
             return FleetRule.CanInvade(attack, shield, naval.Amphibious)
                 ? SeaRoutes.Between(war.Map, naval, invaderId, defenderId).SelectMany(item => item.TargetPorts).ToList()
                 : new List<string>();

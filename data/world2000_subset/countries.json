@@ -34,6 +34,7 @@
       "pesawat": 0.81,
       "pertahanan_udara": 1.46,
       "rudal": 0.81,
+      "drone": 1.3,
       "pabrik_cip": 3.3,
       "pusat_data": 3.3
     },
@@ -133,6 +134,7 @@
       "pesawat": 3.38,
       "pertahanan_udara": 6.08,
       "rudal": 3.38,
+      "drone": 5.41,
       "pabrik_cip": 4.81,
       "pusat_data": 4.81
     },
@@ -257,6 +259,7 @@
       "pesawat": 14.54,
       "pertahanan_udara": 26.18,
       "rudal": 14.54,
+      "drone": 23.26,
       "pabrik_cip": 19.72,
       "pusat_data": 19.72,
       "hulu_ledak": 2.33
@@ -384,6 +387,7 @@
       "pesawat": 3.02,
       "pertahanan_udara": 5.43,
       "rudal": 3.02,
+      "drone": 4.83,
       "pabrik_cip": 10.66,
       "pusat_data": 10.66,
       "hulu_ledak": 0.48
@@ -486,6 +490,7 @@
       "pesawat": 2.69,
       "pertahanan_udara": 4.85,
       "rudal": 2.69,
+      "drone": 4.3,
       "pabrik_cip": 14.81,
       "pusat_data": 14.81
     },
@@ -584,6 +589,7 @@
       "pesawat": 14.23,
       "pertahanan_udara": 25.61,
       "rudal": 14.23,
+      "drone": 22.77,
       "pabrik_cip": 11.89,
       "pusat_data": 11.89,
       "hulu_ledak": 2.28
@@ -711,6 +717,7 @@
       "pesawat": 0.85,
       "pertahanan_udara": 1.53,
       "rudal": 0.85,
+      "drone": 1.36,
       "pabrik_cip": 3.05,
       "pusat_data": 3.05
     },
@@ -840,6 +847,7 @@
       "pesawat": 3.45,
       "pertahanan_udara": 6.21,
       "rudal": 3.45,
+      "drone": 5.52,
       "pabrik_cip": 28.28,
       "pusat_data": 28.28
     },
@@ -966,6 +974,7 @@
       "pesawat": 2.03,
       "pertahanan_udara": 3.65,
       "rudal": 2.03,
+      "drone": 3.25,
       "pabrik_cip": 6.49,
       "pusat_data": 6.49
     },
@@ -1066,6 +1075,7 @@
       "pesawat": 0.34,
       "pertahanan_udara": 0.62,
       "rudal": 0.34,
+      "drone": 0.54,
       "pabrik_cip": 1.55,
       "pusat_data": 1.55
     },
@@ -1187,6 +1197,7 @@
       "pesawat": 3.96,
       "pertahanan_udara": 7.13,
       "rudal": 3.96,
+      "drone": 6.34,
       "pabrik_cip": 2.95,
       "pusat_data": 2.95,
       "hulu_ledak": 0.63
@@ -1314,6 +1325,7 @@
       "pesawat": 3.08,
       "pertahanan_udara": 5.54,
       "rudal": 3.08,
+      "drone": 4.93,
       "pabrik_cip": 0.72,
       "pusat_data": 0.72
     },
@@ -1389,6 +1401,7 @@
       "pesawat": 0.69,
       "pertahanan_udara": 1.24,
       "rudal": 0.69,
+      "drone": 1.1,
       "pabrik_cip": 1.22,
       "pusat_data": 1.22
     },
@@ -1488,6 +1501,7 @@
       "pesawat": 2.79,
       "pertahanan_udara": 5.03,
       "rudal": 2.79,
+      "drone": 4.46,
       "pabrik_cip": 1.89,
       "pusat_data": 1.89
     },
@@ -1589,6 +1603,7 @@
       "pesawat": 3.63,
       "pertahanan_udara": 6.53,
       "rudal": 3.63,
+      "drone": 5.81,
       "pabrik_cip": 11.4,
       "pusat_data": 11.4,
       "hulu_ledak": 0.58
@@ -1691,6 +1706,7 @@
       "pesawat": 20.0,
       "pertahanan_udara": 36.0,
       "rudal": 20.0,
+      "drone": 32.0,
       "pabrik_cip": 56.0,
       "pusat_data": 56.0,
       "hulu_ledak": 3.2

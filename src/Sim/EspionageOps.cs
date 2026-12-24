@@ -106,13 +106,14 @@ namespace GS.Sim
         private static EspionageProfile ProfileOf(ModelSet models, Country country)
         {
             string id = country.CountryId;
-            double research = models.Research?.Progress(id) ?? 0.0;
+            double research = (models.Research?.Progress(id) ?? 0.0) + TechScale.Edge(country, TechTargets.SpyReach);
             double aiLevel = AiStep.AutomationLevel(country, models, models.Research);
             int step = models.Finance.Knows(id)
                 ? models.Finance.Policy(id).Steps.GetValueOrDefault(GovernanceKeys.Bureaucracy)
                 : 0;
             double bureaucracy = models.Content.World.Politics.Actors.Bureaucracy.CapacityLevel(step);
-            return new EspionageProfile(research, aiLevel, bureaucracy);
+            double shield = TechScale.Edge(country, TechTargets.SpyShield);
+            return new EspionageProfile(research, aiLevel, bureaucracy + shield);
         }
 
         private static void ExecuteEffect(Prepared prep, double magnitude)

@@ -31,13 +31,14 @@ namespace GS.Sim
             }
 
             double speed = field.AxisOf(attackerId, missiles.BranchId, ResearchKeys.SpeedAxis);
-            StockLedger defender = field.Countries[defenderId].Ledger;
+            Country defender = field.Countries[defenderId];
             var salvo = new StrikeSalvo(fired, speed, weeks);
             double surviving = StrikeMath.Defend(field, defender, missiles.Defense, salvo);
             double reach = field.AxisOf(attackerId, missiles.BranchId, ResearchKeys.ReachAxis);
             string? target = MissileTargets.Select(field, attackerId, defenderId, reach);
             double power = field.AxisOf(attackerId, missiles.BranchId, ResearchKeys.PowerAxis);
-            StrikeMath.Inflict(field.Damage, missiles.Damage, target, surviving * (1.0 + power));
+            double boost = TechScale.Read(field.Countries[attackerId], TechTargets.Missile);
+            StrikeMath.Inflict(field.Damage, missiles.Damage, target, surviving * (1.0 + power) * boost);
         }
 
         private static double Fire(StockLedger attacker, WarRules rules, MissileRules missiles, double weeks)

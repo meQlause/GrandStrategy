@@ -46,6 +46,13 @@ namespace GS.Sim
             }
         }
 
+        public double Wealth(string countryId, ModelSet models)
+        {
+            List<string> provinces = models.War.Map.OwnedBy(countryId).ToList();
+            bool isKnown = _rules.IsActive && provinces.Count > 0;
+            return isKnown ? Math.Clamp(Math.Exp(-provinces.Average(item => Gap(item, models))), 0.0, 1.0) : 0.5;
+        }
+
         private void Teach(Country country, ModelSet models)
         {
             List<string> provinces = models.War.Map.OwnedBy(country.CountryId).ToList();

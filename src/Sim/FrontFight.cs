@@ -15,6 +15,7 @@ namespace GS.Sim
             {
                 Fight(field, front, (sideA, sideB), weeks);
                 MissileStrike.Run(field, front, weeks);
+                DroneStrike.Run(field, front, weeks);
                 return;
             }
 
@@ -25,6 +26,7 @@ namespace GS.Sim
             }
 
             MissileStrike.Run(field, front, weeks);
+            DroneStrike.Run(field, front, weeks);
         }
 
         internal static void Warn(WarField field, Front front, FrontSide side)
