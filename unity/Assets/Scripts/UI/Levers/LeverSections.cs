@@ -16,7 +16,9 @@ namespace GS.Unity.UI
                     "budget:pendidikan",
                     "budget:kesejahteraan",
                     "social:ubi",
-                    "migration:immigration"
+                    "migration:immigration",
+                    "labor:minimum_wage",
+                    "labor:law"
                 ),
                 Levers(0, 2, "governance:civil_liberty", "governance:bureaucracy", "climate:carbon_tax"),
                 Levers(

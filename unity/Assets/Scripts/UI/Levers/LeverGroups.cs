@@ -13,7 +13,9 @@ namespace GS.Unity.UI
                     "budget:pendidikan",
                     "budget:kesejahteraan",
                     "social:ubi",
-                    "migration:immigration"
+                    "migration:immigration",
+                    "labor:minimum_wage",
+                    "labor:law"
                 ),
                 Group("Kebijakan", "governance:civil_liberty", "governance:bureaucracy", "climate:carbon_tax"),
                 Group(
@@ -26,12 +28,31 @@ namespace GS.Unity.UI
                     "economy:quality_standard"
                 ),
                 Group(
+                    "Subsidi",
+                    "subsidy:pangan",
+                    "subsidy:energi",
+                    "sector:pertanian",
+                    "sector:industri",
+                    "sector:cip",
+                    "sector:energi_bersih"
+                ),
+                Group(
+                    "Stimulus & kendali",
+                    "stimulus:proyek",
+                    "stimulus:pajak",
+                    "stimulus:kredit",
+                    "ownership:state",
+                    "price:control"
+                ),
+                Group(
                     "Dagang",
                     "tariff:pangan",
                     "tariff:energi",
                     "tariff:mineral",
                     "tariff:barang_industri",
                     "tariff:cip",
+                    "ban:pangan",
+                    "ban:energi",
                     "ban:mineral",
                     "ban:barang_industri",
                     "ban:cip"

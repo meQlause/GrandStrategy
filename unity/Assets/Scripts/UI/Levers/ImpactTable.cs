@@ -48,7 +48,8 @@ namespace GS.Unity.UI
             {
                 LeverEffects.ForLevel(context, target, level).CopyTo(cells, 1);
                 var change = new Dictionary<string, int> { { target, level } };
-                cells[cells.Length - 1] = LeverEffects.Cost(context, change) + " MP";
+                bool isLocked = context.Draft.IsLocked(target, level);
+                cells[cells.Length - 1] = isLocked ? "terkunci" : LeverEffects.Cost(context, change) + " MP";
             }
 
             return cells;

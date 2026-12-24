@@ -15,8 +15,7 @@ namespace GS.Unity.UI
             float share = 1f / range.Levels.Count;
             for (int index = 0; index < range.Levels.Count; index++)
             {
-                int picked = index;
-                Button hit = LeverArt.Hit(track, "Opt_" + index, () => context.Draft.Pick(target, picked));
+                Button hit = Slot(track, context, target, index);
                 var slot = new Vector4(index * share, 0f, (index + 1) * share, 1f);
                 UiPlace.Set(hit.GetComponent<RectTransform>(), slot, Vector4.zero);
                 Image notch = LeverArt.Piece(hit.transform, Sprite(index, current, shown));
@@ -28,6 +27,7 @@ namespace GS.Unity.UI
                     notch.pixelsPerUnitMultiplier = 5f / UiMetrics.Scale;
                 }
 
+                notch.color = hit.interactable ? notch.color : UiPalette.Muted;
                 if (index == shown && shown != current)
                 {
                     Fill(notch);
@@ -38,6 +38,13 @@ namespace GS.Unity.UI
                     Marker(hit.transform);
                 }
             }
+        }
+
+        private static Button Slot(RectTransform track, SectionContext context, string target, int index)
+        {
+            Button hit = LeverArt.Hit(track, "Opt_" + index, () => context.Draft.Pick(target, index));
+            hit.interactable = !context.Draft.IsLocked(target, index);
+            return hit;
         }
 
         private static void Fill(Image notch)
