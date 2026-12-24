@@ -1,7 +1,7 @@
 # Perbatasan dan laut tahun 2000
 
 Tujuan: tetangga darat dan laut tiap provinsi mengikuti peta asli per 1 Januari 2000 (D-02, D-15, D-97).
-Status 24 Des 2026: selesai di cabang `perbatasan-tahun-2000`, di atas `ekonomi-dolar` 446cfb6. Putaran pertama hanya data dan alat Python. Putaran kedua, atas persetujuan Ardial, menambah pembagian 28 laut dan pembetulan pemisahan wilayah, jadi C# di `src/` ikut berubah dan DLL perlu dibangun ulang. **Belum dijalankan:** tes lewat NUnit asli, linter, Unity, ponsel.
+Status 24 Des 2026: **BELUM SELESAI, jangan dipasang dulu.** Yang tersisa: negara komputer lebih jarang mencaplok (disetujui Ardial, sedang dikerjakan di cabang ini). Cabang `perbatasan-tahun-2000`, di atas `ekonomi-dolar` 446cfb6. Isinya perbatasan darat, 28 laut, pembetulan pemisahan wilayah, dan bahan bakar pendaratan yang lebih hemat, semuanya disetujui Ardial. C# di `src/` ikut berubah, jadi DLL perlu dibangun ulang. **Belum dijalankan:** tes lewat NUnit asli, linter, Unity, ponsel.
 
 ## 1. Sebab kelirunya
 
@@ -24,7 +24,7 @@ Bagian itu dihapus. Konverter sekarang membaca `sources/world2000/normalized/bor
 | Isi ke data game | `python tools/world2000/convert_world2000.py` |
 | Periksa | `python sources/world2000/check_borders.py` |
 
-Dari data game, hanya `countries.json` (`neighbours` dan `seaZones`) dan `war.json` (daftar `naval.zones`) yang berubah, di `data/world2000` dan `data/world2000_subset`. Jumlah provinsi tetap 256. `centre` dan `units` di `borders_2000.json` bisa dipakai untuk panah serangan dan tekstur ID provinsi.
+Dari data game, hanya `countries.json` (`neighbours` dan `seaZones`) dan `war.json` (daftar `naval.zones` dan `fuelCost`) yang berubah, di `data/world2000` dan `data/world2000_subset`. `fuelCost` juga diubah di `data/proto3/war.json`, karena konverter menyalin aturan perang dari sana. Jumlah provinsi tetap 256. `centre` dan `units` di `borders_2000.json` bisa dipakai untuk panah serangan dan tekstur ID provinsi.
 
 ## 3. Aturan yang dipakai
 
@@ -53,34 +53,38 @@ Dari data game, hanya `countries.json` (`neighbours` dan `seaZones`) dan `war.js
 3. **Taiwan, Somaliland, Siprus Utara:** Taiwan negara sendiri seperti di daftar game, dua lainnya ikut Somalia dan Siprus.
 4. **Wilayah seberang laut** seperti Guyana Prancis, Ceuta, dan Melilla tidak memberi tetangga. Kalau Guyana Prancis dihitung, Brasil bisa menyerang Prancis lewat darat.
 5. **Krimea di gambar peta.** Tekstur ID (`world_z0_id.png`) mewarnainya sebagai Rusia. Datanya sudah benar, gambarnya belum.
-6. **Perang laut yang macet**, lihat bagian 8.
+6. **Seberapa sering negara diserang dan dicaplok**, lihat bagian 8. Belum diputuskan, jadi belum diubah.
 
 ## 6. Pemeriksaan
 
 - 299 pasangan negara cocok dengan daftar batas CIA World Factbook. Empat beda disengaja dan dicatat di `factbook_land_borders.json`. Pencocokan memakai edisi masa kini yang dipetakan ke negara tahun 2000, karena edisi 2000 tidak bisa dibuka dari cloud.
 - Konverter dijalankan ulang: berkas data selain `countries.json` dan `war.json` isinya sama.
-- Data yang sama dan seed yang sama dijalankan dua kali: hasilnya sama persis. Data `proto3` tidak diubah.
+- Data yang sama dan seed yang sama dijalankan dua kali: hasilnya sama persis. Di `proto3` hanya `fuelCost` yang berubah.
 - Tes proyek dijalankan di cloud lewat pengganti NUnit kecil buatan sendiri: 752 lulus, 0 gagal (Core 124, Data 123, Trade 29, Actors 51, War 40, Economy 64, Events 15, Research 25, Society 44, Sim 222, Console 15).
 - Peta 16 negara (`world2000_subset`): perang 3 kali per percobaan sebelum, 2 sampai 3 sesudah. Output 2025 $42,6 sampai $49,5 triliun sebelum, $36,5 sampai $43,5 triliun sesudah.
 - Waktu hitung per minggu: naik sekitar 6% pada 6 tahun pertama, diukur di komputer cloud. Ukur di ponsel dengan `tools/bench`.
 
-Simulasi 192 negara, seed 1, 2, 3 selama 50 tahun. Kolom kedua hanya membetulkan perbatasan darat dan pemisahan wilayah dengan empat laut lama, kolom ketiga memakai semuanya:
+Simulasi 192 negara, seed 1, 2, 3 selama 50 tahun. Kolom kedua hanya membetulkan perbatasan darat dan pemisahan wilayah dengan empat laut lama, kolom ketiga menambah 28 laut, kolom terakhir juga menghemat bahan bakar dan itulah isi cabang ini:
 
-| Hal | Sebelum | Darat dan pemisahan | Semua, 28 laut |
-|---|---|---|---|
-| Perang yang dimulai sampai 2050 | 57 sampai 63 | 75 sampai 83 | 81 sampai 82 |
-| Di antaranya antartetangga darat di dunia nyata | 8 sampai 11 | 62 sampai 70 | 64 sampai 67 |
-| Di antaranya tidak terhubung darat maupun laut dekat | 41 sampai 46 | 11 sampai 13 | 0 |
-| Provinsi direbut | 50 sampai 53 | 93 sampai 101 | 85 sampai 102 |
-| Negara yang masih hidup 2050 | 146 sampai 149 | 128 sampai 137 | 128 sampai 134 |
-| Output dunia 2025 | $69,0 sampai $69,7 triliun | $68,7 sampai $69,5 triliun | $60,2 sampai $69,6 triliun |
-| Output dunia 2050 | $130 sampai $143 triliun | $148 sampai $151 triliun | $117 sampai $149 triliun |
-| Amerika Serikat 2025 | $21,7 sampai $22,5 triliun | $21,8 sampai $22,4 triliun | $12,8 sampai $22,7 triliun |
-| Dagang per output dunia 2025 | 15,7 sampai 16,2% | 15,5 sampai 16,0% | 16,8 sampai 17,7% |
-| Krisis utang 2025 | 29 sampai 33 negara | 28 sampai 37 negara | 29 sampai 35 negara |
-| Indonesia 2025 | $410 sampai $430 miliar | $410 sampai $430 miliar | $410 sampai $440 miliar |
-| Tiongkok 2050 | $16 sampai $18 triliun | $14 sampai $18 triliun | $22 sampai $24 triliun |
-| Jerman 2050 | $4,9 sampai $5,2 triliun | $2,0 sampai $3,0 triliun | $3,4 sampai $3,5 triliun, di seed 1 direbut Prancis sebelum 2025 |
+| Hal | Sebelum | Darat dan pemisahan | Ditambah 28 laut | Isi cabang |
+|---|---|---|---|---|
+| Perang yang dimulai sampai 2050 | 57 sampai 63 | 75 sampai 83 | 81 sampai 82 | 89 sampai 99 |
+| Di antaranya antartetangga darat di dunia nyata | 8 sampai 11 | 62 sampai 70 | 64 sampai 67 | 67 sampai 68 |
+| Di antaranya tidak terhubung darat maupun laut dekat | 41 sampai 46 | 11 sampai 13 | 0 | 0 |
+| Perang yang berlangsung 8 tahun atau lebih | 11 sampai 16 | 11 sampai 14 | 10 sampai 12 | 1 sampai 3 |
+| Provinsi direbut | 50 sampai 53 | 93 sampai 101 | 85 sampai 102 | 115 sampai 134 |
+| Negara yang masih hidup 2025 | 155 | 142 sampai 147 | 142 sampai 148 | 131 sampai 135 |
+| Negara yang masih hidup 2050 | 146 sampai 149 | 128 sampai 137 | 128 sampai 134 | 111 sampai 116 |
+| Output dunia 2025 | $69,0 sampai $69,7 triliun | $68,7 sampai $69,5 triliun | $60,2 sampai $69,6 triliun | $68,0 sampai $68,8 triliun |
+| Output dunia 2050 | $130 sampai $143 triliun | $148 sampai $151 triliun | $117 sampai $149 triliun | $160 sampai $168 triliun |
+| Amerika Serikat 2025 | $21,7 sampai $22,5 triliun | $21,8 sampai $22,4 triliun | $12,8 sampai $22,7 triliun | $20,5 sampai $21,7 triliun |
+| Dagang per output dunia 2025 | 15,7 sampai 16,2% | 15,5 sampai 16,0% | 16,8 sampai 17,7% | 16,7 sampai 17,9% |
+| Krisis utang 2025 | 29 sampai 33 negara | 28 sampai 37 negara | 29 sampai 35 negara | 24 sampai 28 negara |
+| Indonesia 2025 | $410 sampai $430 miliar | $410 sampai $430 miliar | $410 sampai $440 miliar | $390 sampai $430 miliar |
+| Tiongkok 2050 | $16 sampai $18 triliun | $14 sampai $18 triliun | $22 sampai $24 triliun | $19 sampai $23 triliun |
+| Jerman 2050 | $4,9 sampai $5,2 triliun | $2,0 sampai $3,0 triliun | $3,4 sampai $3,5 triliun, di seed 1 direbut Prancis | $2,8 sampai $4,1 triliun |
+
+Seed 4 dan 5 dengan isi cabang: output 2025 $70,0 dan $73,5 triliun, negara yang masih hidup 2050 114 dan 113.
 
 Ekonomi tidak disetel ulang.
 
@@ -90,13 +94,13 @@ Ekonomi tidak disetel ulang.
 
 `OccupationLevy` memakai pangsa provinsi dengan cara serupa. Belum diperiksa lebih jauh dan tidak diubah.
 
-## 8. Temuan yang belum dibetulkan: perang laut macet
+## 8. Perang laut macet: sudah dibetulkan
 
-Pendaratan memakan bahan bakar `fuelCost` × armada tiap minggu (0,2 di `war.json`), sedangkan merebut provinsi butuh paling cepat 40 minggu. Makin besar armadanya, makin cepat bahan bakarnya habis. Contoh seed 1: Amerika Serikat menyerang Antigua dan Barbuda pada 2013 dengan bahan bakar 4.296, habis dalam setahun, lalu perangnya terbuka sampai 2050. Selama itu ekonominya tertahan.
+Pendaratan memakan bahan bakar `fuelCost` × armada tiap minggu. Dengan nilai lama 0,2, bahan bakar habis sebelum 40 minggu yang dibutuhkan untuk merebut provinsi, dan makin besar armadanya makin cepat habis. Contoh: Amerika Serikat menyerang Antigua dan Barbuda pada 2013 dengan bahan bakar 4.296, habis dalam setahun, lalu perangnya terbuka sampai 2050 dan ekonominya tertahan. Dengan laut yang kecil ini terjadi di dua dari tiga seed, jadi output dunia 2025 turun ke $60 triliun.
 
-Perang macet ini sudah ada sebelum perubahan apa pun: 11 sampai 16 perang per percobaan berlangsung 8 tahun atau lebih, sekarang 10 sampai 12. Bedanya, dengan laut yang kecil tetangga terdekat Amerika Serikat adalah pulau-pulau Karibia, jadi di dua dari tiga seed negara itu ikut macet sejak 2013. Itulah sebab output dunia 2025 turun ke $60 triliun di seed 1 dan 3.
+Atas persetujuan Ardial, `fuelCost` menjadi 0,02. Perang laut sekarang selesai dan output 2025 kembali.
 
-Percobaan di luar cabang, `fuelCost` 0,2 menjadi 0,02 tanpa perubahan lain, seed 1, 2, 3 selama 50 tahun: output dunia 2025 kembali ke $68,0 sampai $68,8 triliun dan 2050 menjadi $160 sampai $168 triliun, perang yang berlangsung 8 tahun atau lebih turun ke 1 sampai 3, dan Jerman tidak direbut. Akibat sampingannya, negara yang masih hidup tahun 2050 turun dari 128 sampai 134 menjadi 111 sampai 116, karena pulau-pulau kecil lebih sering direbut. Ini mengubah aturan perang, jadi menunggu pilihan Ardial dan belum ada di cabang ini.
+Akibatnya negara lebih sering direbut: yang masih hidup tahun 2050 tinggal 111 sampai 116. Di seed 3 Indonesia menyerang India pada 2044 dan direbut seluruhnya pada 2048 (tanpa pemain). Membuat negara komputer lebih jarang menyerang dan mencaplok sudah ditanyakan ke Ardial dan belum dijawab. Jangan diubah sebelum ada jawabannya.
 
 ## 9. Pemasangan
 
