@@ -50,11 +50,17 @@ namespace GS.Unity.UI
                 .AddComponent<SoundWatcher>()
                 .Watch(_session, (_map, _camera), () => _screens.IsOpen && _screens.Active == EconomyScreen);
             _session.StateChanged += Refresh;
+            WatchTurns();
             Refresh();
         }
 
         public void ShowCountryCard(WorldCountryEntry entry)
         {
+            if (_session.IsBusy)
+            {
+                return;
+            }
+
             UiSound.Cue("peta:pilih");
             _session.SelectedCountryId = entry.id;
             _map.SetSelected(entry.id);
@@ -70,6 +76,11 @@ namespace GS.Unity.UI
 
         public void ShowExplainTooltip(string countryId, string topic)
         {
+            if (_session.IsBusy)
+            {
+                return;
+            }
+
             CloseOverlays();
             _tooltip.ShowTopic(countryId, topic);
         }
@@ -100,12 +111,6 @@ namespace GS.Unity.UI
         {
             OpenScreen(screen);
             _screens.PickTab(tab);
-        }
-
-        private void Advance(int weeks)
-        {
-            UiSound.Cue("HudTopBarEvents.Advance");
-            _session.AdvanceWeeks(weeks);
         }
 
         private void OpenKenapa(HudIndicatorDef def)

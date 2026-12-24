@@ -65,7 +65,8 @@ namespace GS.Unity.UI
         public void Show(GameSession session)
         {
             _year.text = session.YearText();
-            _week.text = "minggu " + session.WeekOfYear();
+            _week.text = "minggu " + session.WeekOfYear() + (session.IsBusy ? "..." : string.Empty);
+            _week.color = session.IsBusy ? UiPalette.BronzeLight : UiPalette.Muted;
         }
 
         public void SetActive(int active)

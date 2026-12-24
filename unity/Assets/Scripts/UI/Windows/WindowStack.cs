@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -10,6 +11,7 @@ namespace GS.Unity.UI
         private readonly List<RaycastResult> _hits = new List<RaycastResult>();
 
         public Transform Dock { get; set; }
+        public Func<bool> IsHeld { get; set; }
 
         private void Update()
         {
@@ -34,7 +36,7 @@ namespace GS.Unity.UI
                 _open[index].Dim(UiMetrics.IsWide && index < _open.Count - 1);
             }
 
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (Input.GetKeyDown(KeyCode.Escape) && !IsHeld())
             {
                 _open[_open.Count - 1].Close?.Invoke();
             }

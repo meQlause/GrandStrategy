@@ -91,12 +91,12 @@ namespace GS.Unity.Map
 
         private void RotateSun()
         {
-            if (_sun == null || _session == null || _session.Sim == null)
+            if (_sun == null || _session == null)
             {
                 return;
             }
 
-            float angle = (_session.Sim.CurrentWeek % 52) * (360f / 52f);
+            float angle = (_session.Week % 52) * (360f / 52f);
             _sun.transform.rotation = Quaternion.Euler(
                 48f + 12f * Mathf.Sin(angle * Mathf.Deg2Rad),
                 -32f + angle * 0.15f,

@@ -34,7 +34,7 @@ namespace GS.Unity.Audio
 
         private void Update()
         {
-            if (_cues == null || Time.unscaledTime < _nextAt || _session.Sim == null)
+            if (_cues == null || Time.unscaledTime < _nextAt || _session.Sim == null || _session.IsBusy)
             {
                 return;
             }
