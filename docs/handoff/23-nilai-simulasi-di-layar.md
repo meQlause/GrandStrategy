@@ -14,6 +14,8 @@ Status: selesai di kode, belum dibuka di Unity (2026-12-24). Gaya tetap D-160 "B
 | Setoran, biaya, dan perlawanan pendudukan | Militer, Damai |
 | Reputasi dan sumbangannya ke pengaruh | Dunia, Diplomasi |
 | Skor warisan, masa dominasi, urutan dunia | Dunia, Peringkat, lalu "Skor warisan"; juga terbuka sendiri di tahun 2500 |
+| Tahap keruntuhan, tiga syarat pecah, dan jalan keluarnya | Ekonomi, Utang & cadangan; Militer, Front & perang. Hilang sendiri bila keadaan tenang |
+| Permainan selesai | Jendela warisan dengan sebab runtuhnya |
 | Kemajuan rata-rata negara | Mode peta "Kemajuan", kartu negara |
 
 ## Cara kerja

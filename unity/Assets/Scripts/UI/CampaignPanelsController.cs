@@ -99,7 +99,7 @@ namespace GS.Unity.UI
 
         private bool ReportEnd(int year, CountrySnapshot player)
         {
-            if (!_isOver && (player == null || player.War.Held == 0))
+            if (!_isOver && (player == null || player.War.Held == 0 || Collapse()?.HasFallen == true))
             {
                 _isOver = true;
                 _session.IsPaused = true;
@@ -119,8 +119,15 @@ namespace GS.Unity.UI
             return true;
         }
 
-        private string FallStory(int year) =>
-            $"Tahun {year}: {_countryName()} kehilangan seluruh wilayahnya.";
+        private CollapseReading Collapse() => _session.Insight.Collapse(_session.PlayerCountryId);
+
+        private string FallStory(int year)
+        {
+            CollapseReading reading = Collapse();
+            return reading != null && reading.HasFallen
+                ? CollapseText.Ending(reading, _countryName())
+                : $"Tahun {year}: {_countryName()} kehilangan seluruh wilayahnya.";
+        }
 
         private void Replay(LegacyMode mode)
         {

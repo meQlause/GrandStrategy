@@ -16,6 +16,8 @@ namespace GS.Unity.UI
                 Live(new SectionSlot(0, 1, ColumnSide.Left, 1), (column, use) => new LivingView(column, use)),
                 Live(new SectionSlot(0, 1, ColumnSide.Left, 2), (column, use) => new MigrationView(column, use)),
                 Live(new SectionSlot(1, 1, ColumnSide.Left, -1), (column, use) => new DebtView(column, use)),
+                Live(new SectionSlot(1, 1, ColumnSide.Right, -1), (column, use) => new CollapseView(column, use)),
+                Live(new SectionSlot(2, 2, ColumnSide.Left, -1), (column, use) => new CollapseView(column, use)),
                 Live(new SectionSlot(1, 1, ColumnSide.Right, 1), (column, use) => new ReservesView(column, use)),
                 Live(new SectionSlot(1, Stimulus, ColumnSide.Left), (column, use) => new StimulusView(column, use)),
                 new SectionEntry(new SectionSlot(1, Stimulus, ColumnSide.Left, 1), StimulusView.Trends),
