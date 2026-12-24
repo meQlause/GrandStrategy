@@ -32,6 +32,12 @@ namespace GS.Sim
                 : CollapseReader.Read(_models, state, _uprising.AtRisk(countryId));
         }
 
+        public IReadOnlyList<CollapseReading> Restless() =>
+            _states
+                .Values.Where(item => item.Stage != CollapseStage.Calm && _models.ById.ContainsKey(item.CountryId))
+                .Select(item => Read(item.CountryId))
+                .ToList();
+
         public void Tick(TickInfo info)
         {
             if (info.Fires(TickTier.Monthly))

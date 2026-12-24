@@ -8,7 +8,7 @@ using GS.Events;
 
 namespace GS.Sim
 {
-    internal sealed class EventDesk
+    internal sealed partial class EventDesk
     {
         private const int HoldWeeks = 12;
 
@@ -18,6 +18,7 @@ namespace GS.Sim
         private readonly EventState _state;
         private readonly DecisionDesk _decisions;
         private readonly EventEffects _effects;
+        private readonly TroubleBook _troubles;
         private readonly long _seed;
         private readonly int _horizonYears;
         private readonly Dictionary<string, int> _indexById;
@@ -37,6 +38,7 @@ namespace GS.Sim
             _reach = new EventReach(models);
             _state = new EventState(models, _reach, catalog.Tuning);
             _effects = new EventEffects(models, _engine, _reach);
+            _troubles = new TroubleBook(catalog.Tuning);
             RequireReadable(catalog);
         }
 
@@ -79,6 +81,7 @@ namespace GS.Sim
         {
             _state.Begin(research);
             _engine.Expire(week);
+            _troubles.Expire(week);
             CloseOverdue(week, year);
             foreach (EventInstance instance in _engine.Spawn(_state, week))
             {
@@ -116,6 +119,7 @@ namespace GS.Sim
 
             Country country = _models.ById[chooser];
             var record = new EventRecord(chooser, instance.ScopeId, instance.Definition.EventId, instance.Draw.Label);
+            Note(instance, record);
             if (IsHeld(chooser) && instance.Definition.Choices.Count > 0)
             {
                 _held.Add(new HeldEvent(instance, record, week + HoldWeeks));
@@ -149,6 +153,7 @@ namespace GS.Sim
                 _effects.Settle(result, _models.ById[record.CountryId], picked);
             }
 
+            _troubles.Settle(instance.InstanceId, picked, week);
             _records.Add(record);
         }
 
