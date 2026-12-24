@@ -106,14 +106,14 @@ namespace GS.Sim
         private RecipeRun RunScaled(Recipe recipe, Country country, Allocation allocation, double rate)
         {
             bool isAutomated = _aiTargets.Contains(recipe.RecipeId);
-            bool isShifted = _workerKeys.TryGetValue(recipe.RecipeId, out string? key);
-            if (!isAutomated && !isShifted)
+            string? key = _workerKeys.GetValueOrDefault(recipe.RecipeId);
+            if (!isAutomated && key == null)
             {
                 return RecipeRunner.Run(recipe, country.Ledger, rate, allocation);
             }
 
             double automated = isAutomated ? country.Modifiers.Resolve(AiKeys.WorkerScale, 1.0) : 1.0;
-            double workerScale = isShifted ? country.Modifiers.Resolve(key!, automated) : automated;
+            double workerScale = key != null ? country.Modifiers.Resolve(key, automated) : automated;
             var scale = new RecipeScale(rate, _workerStockId, workerScale);
             return RecipeRunner.RunScaled(recipe, country.Ledger, allocation, scale);
         }

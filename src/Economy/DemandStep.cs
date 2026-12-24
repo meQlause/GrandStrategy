@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using GS.Core;
 
 namespace GS.Economy
@@ -28,14 +29,13 @@ namespace GS.Economy
 
         private static void Lift(Country country, ProgramRules programs, double lift)
         {
-            foreach (string target in programs.Demand.Targets)
+            foreach (string target in programs.Demand.Targets.Where(IsMoved))
             {
-                if (lift > 1.0 || country.Modifiers.Holds(ProgramKeys.DemandSource, target))
-                {
-                    country.Modifiers.Put(ProgramKeys.DemandSource, target, lift, 0.0);
-                    country.Modifiers.Put(ProgramKeys.DemandSource, programs.WorkerKeys[target], 1.0 / lift, 0.0);
-                }
+                country.Modifiers.Put(ProgramKeys.DemandSource, target, lift, 0.0);
+                country.Modifiers.Put(ProgramKeys.DemandSource, programs.WorkerKeys[target], 1.0 / lift, 0.0);
             }
+
+            bool IsMoved(string target) => lift > 1.0 || country.Modifiers.Holds(ProgramKeys.DemandSource, target);
         }
     }
 }

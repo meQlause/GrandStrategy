@@ -55,10 +55,7 @@ namespace GS.Economy
             }
 
             double pressure =
-                (rules.DeficitWeight * deficitRatio)
-                + (rules.DemandWeight * demandPressure)
-                + LastShock
-                + heat;
+                (rules.DeficitWeight * deficitRatio) + (rules.DemandWeight * demandPressure) + LastShock + heat;
             pressure = (pressure * (1.0 - Math.Clamp(hold, 0.0, 1.0))) - (rules.Anchoring * (Level - 1.0));
             Level = Math.Clamp(Level * (1.0 + pressure), rules.MinLevel, rules.MaxLevel);
             Inflation = PrevYearLevel > 0.0 ? (Level / PrevYearLevel) - 1.0 : 0.0;

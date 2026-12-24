@@ -22,12 +22,13 @@ namespace GS.Data
         private static EmergencyRules LoadEmergency(JToken section)
         {
             JToken? item = section["emergency"];
-            return item == null
-                ? EmergencyRules.Always
-                : new EmergencyRules(
-                    ContentCheck.Positive(item, "inflation", "emergency"),
-                    ContentCheck.Fraction(item, "direction", "emergency")
-                );
+            if (item == null)
+            {
+                return EmergencyRules.Always;
+            }
+
+            double inflation = ContentCheck.Positive(item, "inflation", "emergency");
+            return new EmergencyRules(inflation, ContentCheck.Fraction(item, "direction", "emergency"));
         }
 
         private static PowerEnds Ends(JToken section, string key)

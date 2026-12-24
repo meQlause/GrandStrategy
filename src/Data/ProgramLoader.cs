@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using GS.Core;
 using Newtonsoft.Json.Linq;
-using Effects = System.Collections.Generic.IReadOnlyList<GS.Core.ProgramEffect>;
 
 namespace GS.Data
 {
@@ -35,8 +34,8 @@ namespace GS.Data
         {
             foreach (ProgramPackage package in programs.Packages)
             {
-                bool isFound = ranges.TryGetValue(package.Target, out LeverRange? range);
-                if (!isFound || range!.Levels.Count != package.Levels.Count)
+                LeverRange? range = ranges.GetValueOrDefault(package.Target);
+                if (range == null || range.Levels.Count != package.Levels.Count)
                 {
                     throw new InvalidDataException("program '" + package.Target + "' needs one level per lever level");
                 }
@@ -83,7 +82,7 @@ namespace GS.Data
             return known;
         }
 
-        private static Effects LoadLevel(JToken level, string owner, ISet<string> known)
+        private static List<ProgramEffect> LoadLevel(JToken level, string owner, ISet<string> known)
         {
             var effects = new List<ProgramEffect>();
             foreach (JProperty item in level.Children<JProperty>())
@@ -107,11 +106,8 @@ namespace GS.Data
         {
             JToken item = Section(section, "habit");
             double gain = ContentCheck.Fraction(item, "gainRate", "habit");
-            return new HabitRules(
-                gain,
-                ContentCheck.Fraction(item, "fadeRate", "habit"),
-                Math.Max(0.0, ContentCheck.Number(item, "weight", "habit"))
-            );
+            double fade = ContentCheck.Fraction(item, "fadeRate", "habit");
+            return new HabitRules(gain, fade, Math.Max(0.0, ContentCheck.Number(item, "weight", "habit")));
         }
 
         private static DemandRules LoadDemand(JToken section, FinanceReferences references)
@@ -121,11 +117,9 @@ namespace GS.Data
             targets.ForEach(id => ContentCheck.Known(references.RecipeIds, id, "demand"));
             double heat = ContentCheck.Positive(item, "heat", "demand");
             var rules = new DemandRules(heat, ContentCheck.Positive(item, "lift", "demand"), targets);
-            return rules.WithSlack(
-                ContentCheck.Fraction(item, "trendRate", "demand"),
-                ContentCheck.Positive(item, "idleHalf", "demand"),
-                ContentCheck.Positive(item, "gapHalf", "demand")
-            );
+            double trend = ContentCheck.Fraction(item, "trendRate", "demand");
+            double idle = ContentCheck.Positive(item, "idleHalf", "demand");
+            return rules.WithSlack(trend, idle, ContentCheck.Positive(item, "gapHalf", "demand"));
         }
 
         private static ProjectRules LoadProject(JToken section, FinanceReferences references)

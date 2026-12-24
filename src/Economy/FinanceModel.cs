@@ -136,7 +136,7 @@ namespace GS.Economy
             double lent = saved * Household.Savings.FundingShare;
             checkedCountry.Ledger.Add(Household.Savings.StockId, saved - lent);
             checkedCountry.Ledger.Add(_rules.Money.FundsStockId, lent);
-            PriceSupportStep.Settle(checkedCountry, state, _rules, Bill(state, coverage, goods));
+            PriceSupportStep.Settle(checkedCountry, state, _rules, Bill(coverage, goods));
             DemandStep.Run(checkedCountry, state, _rules.Programs, _population.PopulationStockId);
             SpendingEffects.StepPrices(state);
             MonthSettle.Run(checkedCountry, state, _rules, stability);
@@ -180,7 +180,7 @@ namespace GS.Economy
             return HouseholdBudget.Plan(income, books.Basket * tax, books.PrimaryCost, Household.Propensity);
         }
 
-        private HouseholdBill Bill(FinanceState state, IReadOnlyDictionary<string, double> coverage, double goods) =>
+        private HouseholdBill Bill(IReadOnlyDictionary<string, double> coverage, double goods) =>
             new HouseholdBill(_population.Needs, coverage, Household.Comfort, goods);
 
         private double BasketCost(FinanceState state, IReadOnlyDictionary<string, double>? coverage) =>

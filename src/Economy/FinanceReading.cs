@@ -105,6 +105,9 @@ namespace GS.Economy
 
         public IReadOnlyDictionary<string, double> OutputParts { get; }
 
+        private static Dictionary<string, double> Scaled(Dictionary<string, double> values, double scale) =>
+            values.ToDictionary(item => item.Key, item => item.Value * scale);
+
         private void ReadPrograms(FinanceState state, double scale)
         {
             Programs = state.Year.Programs * scale;
@@ -112,8 +115,5 @@ namespace GS.Economy
             Dividend = state.Year.Dividend * scale;
             Slack = state.Slack;
         }
-
-        private static Dictionary<string, double> Scaled(Dictionary<string, double> values, double scale) =>
-            values.ToDictionary(item => item.Key, item => item.Value * scale);
     }
 }

@@ -1,25 +1,27 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using EffectList = System.Collections.Generic.List<GS.Core.ProgramEffect>;
 using Effects = System.Collections.Generic.IReadOnlyList<GS.Core.ProgramEffect>;
 
 namespace GS.Core
 {
     public sealed class ProgramPackage
     {
-        private readonly Effects[,] _shifts;
+        private readonly Effects[][] _shifts;
 
         public ProgramPackage(string target, IReadOnlyList<Effects> levels)
         {
             Target = target;
             Levels = levels ?? throw new ArgumentNullException(nameof(levels));
             Source = "tuas:" + target;
-            _shifts = new Effects[levels.Count, levels.Count];
+            _shifts = new Effects[levels.Count][];
             for (int step = 0; step < levels.Count; step++)
             {
+                _shifts[step] = new Effects[levels.Count];
                 for (int start = 0; start < levels.Count; start++)
                 {
-                    _shifts[step, start] = Shift(levels, step, start);
+                    _shifts[step][start] = Shift(levels, step, start);
                 }
             }
         }
@@ -30,9 +32,9 @@ namespace GS.Core
 
         public IReadOnlyList<Effects> Levels { get; }
 
-        public Effects Between(int start, int step) => _shifts[Bound(step), Bound(start)];
+        public Effects Between(int start, int step) => _shifts[Bound(step)][Bound(start)];
 
-        private static Effects Shift(IReadOnlyList<Effects> levels, int step, int start)
+        private static EffectList Shift(IReadOnlyList<Effects> levels, int step, int start)
         {
             var names = levels.SelectMany(level => level).Select(effect => effect.Target).Distinct();
             return names

@@ -76,7 +76,7 @@ namespace GS.Tests.Core
 
         private static ProgramPackage Package()
         {
-            var none = new ProgramEffect[0];
+            var none = new List<ProgramEffect>();
             var levels = new List<IReadOnlyList<ProgramEffect>> { none, new[] { Half }, new[] { Full } };
             return new ProgramPackage("contoh", levels);
         }

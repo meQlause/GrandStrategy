@@ -67,7 +67,8 @@ namespace GS.Tests.Data
         }
 
         private static ContentFixture Fixture() =>
-            new ContentFixture().Edit("finance.json", "{\"fundsStock\"", Programs + "\"fundsStock\"")
+            new ContentFixture()
+                .Edit("finance.json", "{\"fundsStock\"", Programs + "\"fundsStock\"")
                 .Edit("actors.json", "\"levers\":[", Lever);
     }
 }

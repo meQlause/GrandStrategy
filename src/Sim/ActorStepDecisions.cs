@@ -10,9 +10,8 @@ namespace GS.Sim
         {
             string id = country.CountryId;
             var stance = new Stance(_models.Society.Read(id).Direction, _governments[id].Leader.DelayScale);
-            var filter = new CandidateFilter(isInCrisis, plan.Partners).WithEmergency(
-                EmergencyGate.IsActive(_models, id)
-            );
+            var filter = new CandidateFilter(isInCrisis, plan.Partners);
+            filter = filter.WithEmergency(EmergencyGate.IsActive(_models, id));
             var built = CandidateBuilder.Build(_rules.Policy, _models.Finance.Policy(id).Steps, stance, filter);
             var allowed = built.Where(item => Automation.AllowsCandidate(id, item)).ToList();
             var all = CandidateScreen.Apply(allowed, plan, _rules.Scoring.Forecast.Scale.Think.MaxCandidates);
