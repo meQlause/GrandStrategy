@@ -12,7 +12,7 @@
 | blender/ | skrip Blender (peta, citykit, worldmap) |
 
 ## Sinkronisasi ke Unity (jalankan sebelum membuka Unity pada clone baru)
-1. `dotnet build src/Sim -c Release`
+1. `dotnet build GrandStrategy.sln -c Release`
 2. `powershell -NoProfile -ExecutionPolicy Bypass -File tools/sync/sync_sim_dlls.ps1`
 
 Langkah ini menyalin:

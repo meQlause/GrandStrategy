@@ -27,19 +27,6 @@ namespace GS.Unity.UI
             }
         }
 
-        public static string Ending(int year, string code, CollapseReading collapse)
-        {
-            if (!collapse.HasFallen)
-            {
-                return $"Tahun {year}: {code} kehilangan seluruh wilayahnya.";
-            }
-
-            string start = $"Tahun {collapse.FallenYear}: ";
-            return collapse.IsCapitalFight
-                ? $"{start}pemerintah {code} bangkrut dan kalah oleh pemberontakan di ibu kota."
-                : $"{start}{code} runtuh. Tentara tak digaji dan daerah terakhir jatuh ke pemberontak.";
-        }
-
         private static string Regions(CollapseReading collapse) =>
             collapse.AtRisk.Count > 0 ? $"{collapse.AtRisk.Count} provinsi ingin lepas" : "Pasukan terus berkurang";
 
