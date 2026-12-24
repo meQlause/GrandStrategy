@@ -24,13 +24,19 @@ namespace GS.Core
         {
             Modifier checkedModifier = modifier ?? throw new ArgumentNullException(nameof(modifier));
             var key = (checkedModifier.Source, checkedModifier.TargetRecipeId);
-            if (_modifiers.TryGetValue(key, out Modifier? current) && SameValues(current, checkedModifier))
+            if (!IsHeld(key, checkedModifier.Multiplier, checkedModifier.Addend))
             {
-                return;
+                Store(key, checkedModifier);
             }
+        }
 
-            _modifiers[key] = checkedModifier;
-            _resolved.Remove(checkedModifier.TargetRecipeId);
+        public void Put(string source, string target, double multiplier, double addend)
+        {
+            var key = (source, target);
+            if (!IsHeld(key, multiplier, addend))
+            {
+                Store(key, new Modifier(source, target, multiplier, addend));
+            }
         }
 
         public ModifierSet Clone()
@@ -84,10 +90,17 @@ namespace GS.Core
             return Math.Max(0.0, (baseRate + value.Addend) * value.Multiplier);
         }
 
-        private static bool SameValues(Modifier current, Modifier next)
+        private bool IsHeld((string Source, string Target) key, double multiplier, double addend)
         {
-            return Math.Abs(current.Addend - next.Addend) <= 1e-12
-                && Math.Abs(current.Multiplier - next.Multiplier) <= 1e-12;
+            return _modifiers.TryGetValue(key, out Modifier? current)
+                && Math.Abs(current.Addend - addend) <= 1e-12
+                && Math.Abs(current.Multiplier - multiplier) <= 1e-12;
+        }
+
+        private void Store((string Source, string Target) key, Modifier modifier)
+        {
+            _modifiers[key] = modifier;
+            _resolved.Remove(key.Target);
         }
     }
 }

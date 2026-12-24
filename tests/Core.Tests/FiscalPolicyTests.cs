@@ -21,6 +21,14 @@ namespace GS.Tests.Core
         }
 
         [Test]
+        public void OneLeverReadsAsInTheListOrFallsBackWhenUnknown()
+        {
+            FiscalPolicy policy = New();
+            Assert.That(policy.Lever("budget:health", 0.5), Is.EqualTo(policy.Levers()["budget:health"]));
+            Assert.That(policy.Lever("tidak_ada", 0.5), Is.EqualTo(0.5));
+        }
+
+        [Test]
         public void WithChangesOnlyTheNamedTargetsAndKeepsTheDebtAndCorporateRates()
         {
             var changes = new Dictionary<string, int> { { FiscalPolicy.IncomeTax, 2 }, { "budget:health", 0 } };

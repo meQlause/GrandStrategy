@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using GS.Actors;
 using GS.Core;
 using GS.Data;
@@ -65,7 +64,7 @@ namespace GS.Tests.Sim
             Assert.That(registered.Count, Is.EqualTo(1));
             string rebelId = registered[0];
             Assert.That(models.War.Book.FrontOf("bumira")?.Involves(rebelId), Is.True);
-            Assert.That(models.War.Map.OwnedBy(rebelId).Count(), Is.GreaterThanOrEqualTo(1));
+            Assert.That(models.War.Map.OwnedBy(rebelId).Count, Is.GreaterThanOrEqualTo(1));
         }
     }
 }

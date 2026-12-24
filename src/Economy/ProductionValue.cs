@@ -11,7 +11,7 @@ namespace GS.Economy
         public static double Added(Recipe recipe, double rate, MoneyBook money)
         {
             RecipeFlows flows = recipe.Flows;
-            return Math.Max(0.0, rate * (money.Worth(flows.Outputs) - money.Worth(flows.Inputs)));
+            return Math.Max(0.0, rate * (money.Worth(flows.OutputList) - money.Worth(flows.InputList)));
         }
 
         public static (double Output, double Due) Sum(Country country, Recipes recipes, FinanceState state, Rules rules)
@@ -66,7 +66,11 @@ namespace GS.Economy
         {
             MoneyBook money = state.Prices.Producer;
             double quality = QualityFactor(recipe.RecipeId, state.CivilQuality, rules.CivilQuality);
-            OutputBreakdown.Record(state.Month, run, Added(recipe, 1.0, money), quality);
+            if (!state.IsForecast)
+            {
+                OutputBreakdown.Record(state.Month, run, Added(recipe, 1.0, money), quality);
+            }
+
             return Added(recipe, run.Rate, money) * quality;
         }
 

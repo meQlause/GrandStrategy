@@ -85,9 +85,9 @@ namespace GS.Core
 
         public bool Holds(string countryId) => _heldBy.Count(countryId) > 0;
 
-        public IEnumerable<string> HeldBy(string countryId) => _heldBy.Get(countryId);
+        public IReadOnlyList<string> HeldBy(string countryId) => _heldBy.Get(countryId);
 
-        public IEnumerable<string> OwnedBy(string countryId) => _ownedBy.Get(countryId);
+        public IReadOnlyList<string> OwnedBy(string countryId) => _ownedBy.Get(countryId);
 
         public IEnumerable<string> Gains(string holderId, string ownerId) =>
             _heldBy.Get(holderId).Where(id => Owner(id) == ownerId);

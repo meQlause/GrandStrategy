@@ -56,12 +56,12 @@ namespace GS.Sim
             (double farmFactor, double coastalFactor) = Factors(rules, state, country.CountryId, models.War.Map);
             bool coastalFarms = rules.Coastal.Targets.Contains(ClimateKeys.FarmRecipe);
             double netFarm = coastalFarms ? farmFactor * coastalFactor : farmFactor;
-            country.Modifiers.Put(new Modifier(ClimateKeys.ClimateSource, ClimateKeys.FarmRecipe, netFarm, 0.0));
+            country.Modifiers.Put(ClimateKeys.ClimateSource, ClimateKeys.FarmRecipe, netFarm, 0.0);
             foreach (string target in rules.Coastal.Targets)
             {
                 if (target != ClimateKeys.FarmRecipe)
                 {
-                    country.Modifiers.Put(new Modifier(ClimateKeys.ClimateSource, target, coastalFactor, 0.0));
+                    country.Modifiers.Put(ClimateKeys.ClimateSource, target, coastalFactor, 0.0);
                 }
             }
         }

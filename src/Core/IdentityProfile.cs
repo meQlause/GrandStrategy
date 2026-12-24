@@ -7,24 +7,28 @@ namespace GS.Core
 {
     public sealed class IdentityProfile
     {
+        private readonly Dictionary<string, double> _ethnicity;
+        private readonly Dictionary<string, double> _religion;
+
         public IdentityProfile(Shares? ethnicity, Shares? religion, Shares? ancestry)
         {
-            Ethnicity = Copy(ethnicity);
-            Religion = Copy(religion);
+            _ethnicity = Copy(ethnicity);
+            _religion = Copy(religion);
             Ancestry = Copy(ancestry);
+            Diversity = Math.Max(DiversityOf(_ethnicity), DiversityOf(_religion));
         }
 
         public static IdentityProfile Empty { get; } = new IdentityProfile(null, null, null);
 
-        public IReadOnlyDictionary<string, double> Ethnicity { get; }
+        public IReadOnlyDictionary<string, double> Ethnicity => _ethnicity;
 
-        public IReadOnlyDictionary<string, double> Religion { get; }
+        public IReadOnlyDictionary<string, double> Religion => _religion;
 
         public IReadOnlyDictionary<string, double> Ancestry { get; }
 
         public bool IsEmpty => Ethnicity.Count == 0 && Religion.Count == 0;
 
-        public double Diversity => Math.Max(DiversityOf(Ethnicity), DiversityOf(Religion));
+        public double Diversity { get; }
 
         public static IdentityProfile FromProvinces(IReadOnlyList<Province> provinces, string homeId)
         {
@@ -64,8 +68,8 @@ namespace GS.Core
         public double Affinity(IdentityProfile other)
         {
             IdentityProfile target = other ?? throw new ArgumentNullException(nameof(other));
-            double ethnic = Overlap(Ethnicity, target.Ethnicity);
-            double religious = Overlap(Religion, target.Religion);
+            double ethnic = Overlap(_ethnicity, target._ethnicity);
+            double religious = Overlap(_religion, target._religion);
             int ethnicPair = Ethnicity.Count > 0 && target.Ethnicity.Count > 0 ? 1 : 0;
             int religiousPair = Religion.Count > 0 && target.Religion.Count > 0 ? 1 : 0;
             int dimensions = ethnicPair + religiousPair;
@@ -124,14 +128,20 @@ namespace GS.Core
         private static double DiversityOf(Shares values) =>
             values.Count > 0 ? Math.Clamp(1.0 - values.Values.Sum(value => value * value), 0.0, 1.0) : 0.0;
 
-        private static double Overlap(Shares first, Shares second)
+        private static double Overlap(Dictionary<string, double> first, Dictionary<string, double> second)
         {
             if (first.Count == 0 || second.Count == 0)
             {
                 return 0.0;
             }
 
-            return first.Sum(item => Math.Min(item.Value, second.GetValueOrDefault(item.Key)));
+            double total = 0.0;
+            foreach (KeyValuePair<string, double> item in first)
+            {
+                total += Math.Min(item.Value, second.TryGetValue(item.Key, out double share) ? share : 0.0);
+            }
+
+            return total;
         }
     }
 }

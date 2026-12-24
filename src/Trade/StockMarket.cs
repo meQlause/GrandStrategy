@@ -6,6 +6,7 @@ namespace GS.Trade
     internal sealed class StockMarket
     {
         private const double Tiny = 1e-9;
+        private static readonly Comparison<Buyer> LargestWantFirst = CompareBuyers;
 
         private readonly MarketContext _context;
         private readonly Dictionary<(string From, string To), double> _distances =
@@ -95,7 +96,7 @@ namespace GS.Trade
                 }
             }
 
-            _buyers.Sort(CompareBuyers);
+            _buyers.Sort(LargestWantFirst);
             return _buyers;
         }
 

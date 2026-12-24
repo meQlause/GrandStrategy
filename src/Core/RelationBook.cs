@@ -9,7 +9,6 @@ namespace GS.Core
     public sealed class RelationBook
     {
         private readonly RelationBook? _fallback;
-        private readonly bool _trackHistory;
         private readonly List<string> _ids;
         private readonly PairMap _values;
         private readonly PairMap _baselines;
@@ -32,34 +31,28 @@ namespace GS.Core
             _before = new PairMap(_values);
             _year = new RelationTally();
             _last = new RelationTally();
-            _trackHistory = true;
+            HasHistory = true;
         }
 
         private RelationBook(RelationBook source, bool trackHistory, IEnumerable<string>? activeIds)
         {
             Rules = source.Rules;
             _ids = activeIds == null ? source._ids : activeIds.Distinct().ToList();
-            _values = new PairMap();
+            _values = new PairMap(_ids.Count * _ids.Count);
             _baselines = source._baselines;
             RelationPairOps.CopyAll(_ids, source, _values);
-            if (activeIds == null)
-            {
-                _dirty = new PairSet(source._dirty);
-            }
-            else
-            {
-                _dirty = new PairSet(_values.Keys);
-            }
-
+            _dirty = activeIds == null ? new PairSet(source._dirty) : new PairSet(_values.Keys);
             _start = trackHistory ? Filter(source._start) : new PairMap();
             _before = trackHistory ? Filter(source._before) : new PairMap();
             _year = trackHistory ? source._year.Copy() : new RelationTally();
             _last = trackHistory ? source._last.Copy() : new RelationTally();
-            _trackHistory = trackHistory;
+            HasHistory = trackHistory;
             _fallback = activeIds == null ? source._fallback : source;
         }
 
         public RelationRules Rules { get; }
+
+        public bool HasHistory { get; }
 
         public IReadOnlyList<string> Ids => _ids;
 
@@ -102,13 +95,17 @@ namespace GS.Core
         public void Nudge(string holder, string target, RelationCause cause)
         {
             RelationCause added = cause ?? throw new ArgumentNullException(nameof(cause));
-            var key = (holder, target);
-            _values[key] = RelationRules.Clamp(Get(holder, target) + added.Amount);
-            _dirty.Add(key);
-            if (_trackHistory)
+            Shift((holder, target), added.Amount);
+            if (HasHistory)
             {
                 _year.Add(holder, target, added);
             }
+        }
+
+        public void Shift((string Holder, string Target) key, double amount)
+        {
+            _values[key] = RelationRules.Clamp(Get(key.Holder, key.Target) + amount);
+            _dirty.Add(key);
         }
 
         public void Settle()
@@ -127,7 +124,7 @@ namespace GS.Core
 
         public void CloseYear()
         {
-            if (!_trackHistory)
+            if (!HasHistory)
             {
                 return;
             }
@@ -164,7 +161,7 @@ namespace GS.Core
             if (Math.Abs(delta) > 1e-15)
             {
                 _values[key] = next;
-                if (_trackHistory)
+                if (HasHistory)
                 {
                     _year.Add(key.Holder, key.Target, new RelationCause(RelationKinds.Recovery, string.Empty, delta));
                 }

@@ -69,6 +69,8 @@ namespace GS.Economy
 
         public int MonthsBooked { get; set; }
 
+        public bool IsForecast { get; private set; }
+
         public FinanceReading? Last { get; set; }
 
         public FinanceReading? Now { get; set; }
@@ -80,6 +82,7 @@ namespace GS.Economy
             copy.Month = Month.Clone();
             copy.Orders = new Dictionary<string, double>(Orders);
             copy.Prices = Prices.Clone();
+            copy.IsForecast = true;
             return copy;
         }
 

@@ -23,12 +23,15 @@ namespace GS.Core
             return new MoneyBook(FundsStockId, prices, Inflation);
         }
 
-        public double Worth(IEnumerable<KeyValuePair<string, double>> amounts)
+        public double PriceOf(string stockId) => Prices.TryGetValue(stockId, out double price) ? price : 0.0;
+
+        public double Worth(IReadOnlyList<KeyValuePair<string, double>> amounts)
         {
+            var list = amounts ?? throw new ArgumentNullException(nameof(amounts));
             double total = 0.0;
-            foreach (KeyValuePair<string, double> amount in amounts ?? throw new ArgumentNullException(nameof(amounts)))
+            for (int index = 0; index < list.Count; index++)
             {
-                total += amount.Value * (Prices.TryGetValue(amount.Key, out double price) ? price : 0.0);
+                total += list[index].Value * PriceOf(list[index].Key);
             }
 
             return total;

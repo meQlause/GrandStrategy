@@ -57,12 +57,8 @@ namespace GS.Society
             state.Band = BandRule.Find(_rules.Reporting.Bands, stability);
             state.ShownStability = stability;
             state.ShownBand = state.Band;
-            foreach (GroupDefinition group in _rules.Groups)
-            {
-                state.Satisfaction[group.GroupId] = stability;
-            }
-
-            state.ShownSatisfaction = new Dictionary<string, double>(state.Satisfaction);
+            state.Satisfaction = _rules.Groups.ToDictionary(group => group.GroupId, group => stability);
+            state.ShownSatisfaction = state.Satisfaction;
             var blend = new StabilityBlend(stability, stability, 0.0);
             state.Parts = SocietyView.Parts(state.Power, state.Satisfaction, blend);
             state.ShownParts = state.Parts;
@@ -165,7 +161,7 @@ namespace GS.Society
             state.Band = BandRule.Find(_rules.Reporting.Bands, state.Stability);
             state.ShownStability = state.Stability;
             state.ShownBand = state.Band;
-            state.ShownSatisfaction = new Dictionary<string, double>(state.Satisfaction);
+            state.ShownSatisfaction = state.Satisfaction;
             state.Trace = _trace.Compute(power, used, state.Last);
             state.Last = used;
         }

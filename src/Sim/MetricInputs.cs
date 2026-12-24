@@ -142,15 +142,9 @@ namespace GS.Sim
                 return 0.0;
             }
 
-            double selfScore = diplomacy.ScoreOf(models, countryId);
-            double leaderScore = models
-                .Countries.Select(other => other.CountryId)
-                .Where(id => id != countryId && models.IsLive(id))
-                .Select(id => diplomacy.ScoreOf(models, id))
-                .DefaultIfEmpty(0.0)
-                .Max();
-
-            double threat = BalancingMath.ThreatScore(balancing, leaderScore, selfScore);
+            var scores = new PowerScores(models);
+            double leaderScore = scores.StrongestOther(countryId);
+            double threat = BalancingMath.ThreatScore(balancing, leaderScore, scores.Of(countryId));
             if (threat <= 0.0)
             {
                 return 0.0;
@@ -159,7 +153,7 @@ namespace GS.Sim
             double total = 0.0;
             foreach (string partnerId in DefensePartners(models, diplomacy.Book, countryId))
             {
-                total += BalancingMath.AllianceSecurityGain(balancing, threat, diplomacy.ScoreOf(models, partnerId));
+                total += BalancingMath.AllianceSecurityGain(balancing, threat, scores.Of(partnerId));
             }
 
             return Math.Clamp(total, 0.0, 1.0);

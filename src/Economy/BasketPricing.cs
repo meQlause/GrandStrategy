@@ -6,17 +6,18 @@ namespace GS.Economy
 {
     internal static class BasketPricing
     {
-        public static double Cost(MoneyBook money, IEnumerable<Need> needs, double population, Coverage? coverage)
+        public static double Cost(MoneyBook money, IReadOnlyList<Need> needs, double population, Coverage? coverage)
         {
-            var amounts = new List<KeyValuePair<string, double>>();
-            foreach (Need need in needs)
+            double total = 0.0;
+            for (int index = 0; index < needs.Count; index++)
             {
+                Need need = needs[index];
                 double covered = coverage == null ? 1.0 : coverage[need.StockId];
                 double quantity = need.PerCapita * population * covered;
-                amounts.Add(new KeyValuePair<string, double>(need.StockId, quantity));
+                total += quantity * money.PriceOf(need.StockId);
             }
 
-            return money.Worth(amounts);
+            return total;
         }
     }
 }

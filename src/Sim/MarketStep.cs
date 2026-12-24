@@ -32,7 +32,11 @@ namespace GS.Sim
             if (_ghostBuffer.Count > 0)
             {
                 _allBuffer.Clear();
-                _allBuffer.AddRange(_seatsBuffer);
+                for (int index = 0; index < _seatsBuffer.Count; index++)
+                {
+                    _allBuffer.Add(_seatsBuffer[index]);
+                }
+
                 for (int index = 0; index < _ghosts.Count; index++)
                 {
                     Participant ghost = _ghosts[index];

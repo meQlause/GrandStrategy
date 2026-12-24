@@ -7,9 +7,13 @@ namespace GS.Trade
 {
     internal sealed class ExchangeMarket
     {
+        private static readonly Comparison<(Participant Other, double Weight)> HeaviestFirst = CompareWeights;
+
         private readonly MarketContext _context;
         private readonly Dictionary<(string First, string Second), double> _ties =
             new Dictionary<(string First, string Second), double>();
+
+        private readonly Dictionary<string, Participant> _seats = new Dictionary<string, Participant>();
 
         public ExchangeMarket(MarketContext context)
         {
@@ -42,15 +46,29 @@ namespace GS.Trade
                 Renew(all);
             }
 
-            var seats = all.ToDictionary(item => item.CountryId);
+            _seats.Clear();
+            for (int index = 0; index < all.Count; index++)
+            {
+                _seats.Add(all[index].CountryId, all[index]);
+            }
+
             foreach (KeyValuePair<(string First, string Second), double> tie in _ties)
             {
-                bool isPresent = seats.TryGetValue(tie.Key.First, out Participant? first);
-                if (seats.TryGetValue(tie.Key.Second, out Participant? second) && isPresent)
+                bool isPresent = _seats.TryGetValue(tie.Key.First, out Participant? first);
+                if (_seats.TryGetValue(tie.Key.Second, out Participant? second) && isPresent)
                 {
                     Swap(first, second, tie.Value);
                 }
             }
+        }
+
+        private static int CompareWeights(
+            (Participant Other, double Weight) left,
+            (Participant Other, double Weight) right
+        )
+        {
+            int byWeight = right.Weight.CompareTo(left.Weight);
+            return byWeight != 0 ? byWeight : string.CompareOrdinal(left.Other.CountryId, right.Other.CountryId);
         }
 
         private static bool IsSeated(MarketContext context, (string First, string Second) tie) =>
@@ -87,14 +105,27 @@ namespace GS.Trade
             }
         }
 
-        private IEnumerable<(Participant Other, double Weight)> Nearest(Participant who, IReadOnlyList<Participant> all)
+        private List<(Participant Other, double Weight)> Nearest(Participant who, IReadOnlyList<Participant> all)
         {
-            return all.Where(item => item.CountryId != who.CountryId && !_context.IsCut(who, item))
-                .Select(item => (Other: item, Weight: Volume(item) * Closeness(who, item)))
-                .Where(item => item.Weight > 0.0 && Volume(who) > 0.0)
-                .OrderByDescending(item => item.Weight)
-                .ThenBy(item => item.Other.CountryId, StringComparer.Ordinal)
-                .Take(Rules.Partners);
+            var near = new List<(Participant Other, double Weight)>();
+            for (int index = 0; index < all.Count && Volume(who) > 0.0; index++)
+            {
+                Participant item = all[index];
+                if (item.CountryId == who.CountryId || _context.IsCut(who, item))
+                {
+                    continue;
+                }
+
+                double weight = Volume(item) * Closeness(who, item);
+                if (weight > 0.0)
+                {
+                    near.Add((item, weight));
+                }
+            }
+
+            near.Sort(HeaviestFirst);
+            near.RemoveRange(Math.Min(near.Count, Rules.Partners), Math.Max(0, near.Count - Rules.Partners));
+            return near;
         }
 
         private double Volume(Participant who) => Math.Max(0.0, who.Output * Rules.Share(who.CountryId));

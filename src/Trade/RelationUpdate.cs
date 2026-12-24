@@ -149,7 +149,13 @@ namespace GS.Trade
 
         private void Hit(string actorId, string targetId, string kind, double amount)
         {
-            _book.Nudge(targetId, actorId, new RelationCause(kind, actorId, amount));
+            if (_book.HasHistory)
+            {
+                _book.Nudge(targetId, actorId, new RelationCause(kind, actorId, amount));
+                return;
+            }
+
+            _book.Shift((targetId, actorId), amount);
         }
     }
 }

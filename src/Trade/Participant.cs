@@ -7,6 +7,8 @@ namespace GS.Trade
 {
     public sealed class Participant
     {
+        private static readonly Amounts NoOrders = new Dictionary<string, double>();
+
         public Participant(string id, StockLedger ledger, Amounts stance, double level)
         {
             CountryId = id;
@@ -44,7 +46,7 @@ namespace GS.Trade
 
         public IdentityProfile Identity { get; private set; } = IdentityProfile.Empty;
 
-        public Amounts Orders { get; private set; } = new Dictionary<string, double>();
+        public Amounts Orders { get; private set; } = NoOrders;
 
         public double Output { get; private set; }
 

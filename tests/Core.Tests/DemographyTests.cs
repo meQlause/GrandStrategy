@@ -49,6 +49,18 @@ namespace GS.Tests.Core
         }
 
         [Test]
+        public void FillForgetsTheCoverageOfTheLastCountry()
+        {
+            var coverage = new Dictionary<string, double> { { "fuel", 0.2 } };
+            var needs = new List<Need> { new Need("food", 0.1, true) };
+            var ledger = new StockLedger();
+            ledger.Add("food", 50);
+            NeedRule.Fill(coverage, ledger, needs, (1000.0, 0.5));
+            Assert.That(coverage, Has.Count.EqualTo(1));
+            Assert.That(coverage["food"], Is.EqualTo(0.25).Within(1e-9));
+        }
+
+        [Test]
         public void ZeroPopulationNeedsNothing()
         {
             var ledger = new StockLedger();

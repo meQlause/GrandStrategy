@@ -32,8 +32,9 @@ namespace GS.Core
         private static Limits LimitInputs(RecipeFlows flows, StockLedger stocks, double rate)
         {
             string? limiting = null;
-            foreach (KeyValuePair<string, double> input in flows.Inputs)
+            for (int index = 0; index < flows.InputList.Count; index++)
             {
+                KeyValuePair<string, double> input = flows.InputList[index];
                 double limit = stocks.Get(input.Key) / input.Value;
                 if (limit < rate)
                 {
@@ -49,8 +50,9 @@ namespace GS.Core
         {
             double rate = Math.Max(0.0, scale.Capacity);
             string? limiting = null;
-            foreach (KeyValuePair<string, double> need in flows.Requirements)
+            for (int index = 0; index < flows.RequirementList.Count; index++)
             {
+                KeyValuePair<string, double> need = flows.RequirementList[index];
                 double unit = need.Key == scale.StockId ? need.Value * scale.Factor : need.Value;
                 double limit = unit > 0.0 ? pools.Available(stocks, need.Key) / unit : rate;
                 if (limit < rate)
@@ -66,18 +68,21 @@ namespace GS.Core
         private static void Apply(RecipeFlows flows, StockLedger ledger, Allocation allocation, RecipeScale scale)
         {
             double rate = scale.Capacity;
-            foreach (KeyValuePair<string, double> input in flows.Inputs)
+            for (int index = 0; index < flows.InputList.Count; index++)
             {
+                KeyValuePair<string, double> input = flows.InputList[index];
                 ledger.Remove(input.Key, rate * input.Value);
             }
 
-            foreach (KeyValuePair<string, double> output in flows.Outputs)
+            for (int index = 0; index < flows.OutputList.Count; index++)
             {
+                KeyValuePair<string, double> output = flows.OutputList[index];
                 allocation.Defer(output.Key, rate * output.Value);
             }
 
-            foreach (KeyValuePair<string, double> need in flows.Requirements)
+            for (int index = 0; index < flows.RequirementList.Count; index++)
             {
+                KeyValuePair<string, double> need = flows.RequirementList[index];
                 double unit = need.Key == scale.StockId ? need.Value * scale.Factor : need.Value;
                 allocation.Claim(need.Key, rate * unit);
             }

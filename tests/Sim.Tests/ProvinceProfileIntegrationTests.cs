@@ -19,7 +19,7 @@ namespace GS.Tests.Sim
         public void IntegrationPolicySpendsCapitalAndUpkeepReducesAccrual()
         {
             ModelSet models = Models(out _);
-            string target = models.War.Map.OwnedBy("cyrenex").First();
+            string target = models.War.Map.OwnedBy("cyrenex")[0];
             models.War.Map.Annex(target, "bumira");
             var actors = new ActorStep(models, new SeededRandom(1), 1, _ => new SilentSource());
             Assert.That(actors.SetProvinceIntegration("ardenia", target, "lunak"), Is.False);
@@ -38,7 +38,7 @@ namespace GS.Tests.Sim
         {
             ModelSet soft = Models(out _);
             ModelSet std = Models(out _);
-            string id = soft.War.Map.OwnedBy("cyrenex").First();
+            string id = soft.War.Map.OwnedBy("cyrenex")[0];
             AnnexAndSeed(soft, id, 0.50);
             AnnexAndSeed(std, id, 0.50);
             soft.Focus!.Life.Integration.SetPolicy(id, "lunak");
@@ -61,7 +61,7 @@ namespace GS.Tests.Sim
         {
             ModelSet hard = Models(out _);
             ModelSet std = Models(out _);
-            string id = hard.War.Map.OwnedBy("cyrenex").First();
+            string id = hard.War.Map.OwnedBy("cyrenex")[0];
             AnnexAndSeed(hard, id, 0.72);
             AnnexAndSeed(std, id, 0.72);
             hard.Society.ResetStability("bumira", 0.35);
@@ -122,7 +122,7 @@ namespace GS.Tests.Sim
         {
             ModelSet models = Models(out _);
             models.ById["bumira"].Ledger.Add("kesehatan", 25000.0);
-            string id = models.War.Map.OwnedBy("cyrenex").First();
+            string id = models.War.Map.OwnedBy("cyrenex")[0];
             AnnexAndSeed(models, id, 0.20);
             models.Focus!.Life.Integration.SetPolicy(id, "lunak");
             Country[] scope = { models.ById["bumira"] };
@@ -166,7 +166,7 @@ namespace GS.Tests.Sim
         private static double AccrueYear(bool setSoft)
         {
             ModelSet models = Models(out _);
-            string target = models.War.Map.OwnedBy("cyrenex").First();
+            string target = models.War.Map.OwnedBy("cyrenex")[0];
             models.War.Map.Annex(target, "bumira");
             var actors = new ActorStep(models, new SeededRandom(1), 1, _ => new SilentSource());
             double cost = 0.0;

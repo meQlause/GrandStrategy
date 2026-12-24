@@ -14,7 +14,7 @@ namespace GS.Sim
             IReadOnlyDictionary<string, int> steps = policy.Steps;
             SocietyReading society = models.Society.Read(id);
             double liberty = steps.ContainsKey(GovernanceKeys.CivilLiberty)
-                ? policy.Levers().GetValueOrDefault(GovernanceKeys.CivilLiberty, 0.5)
+                ? policy.Lever(GovernanceKeys.CivilLiberty, 0.5)
                 : 1.0 - society.Direction;
             int bureauStep = steps.GetValueOrDefault(GovernanceKeys.Bureaucracy);
             double bureaucracy = models.Content.World.Politics.Actors.Bureaucracy.CapacityLevel(bureauStep);
@@ -52,7 +52,7 @@ namespace GS.Sim
 
             double scale = (double)active / rules.EthicsTriggers.Count;
             double penalty = Math.Clamp(weight * religious * scale, 0.0, 1.0);
-            country.Modifiers.Put(new Modifier(IdentityKeys.EthicsSource, SocietyKeys.Stability, 1.0, -penalty));
+            country.Modifiers.Put(IdentityKeys.EthicsSource, SocietyKeys.Stability, 1.0, -penalty);
         }
 
         private static int ActiveTriggers(string countryId, IdentityRules rules, ResearchStep research)

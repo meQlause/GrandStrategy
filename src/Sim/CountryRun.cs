@@ -141,7 +141,7 @@ namespace GS.Sim
             }
 
             _lastNuclear = gate;
-            _country.Modifiers.Put(new Modifier(MilitaryKeys.NuclearGateSource, nuclear.Delivery.StockId, gate, 0.0));
+            _country.Modifiers.Put(MilitaryKeys.NuclearGateSource, nuclear.Delivery.StockId, gate, 0.0);
         }
 
         private void ApplyBureaucracy()
@@ -168,7 +168,7 @@ namespace GS.Sim
 
             foreach (string target in rules.Crowd.EconomyTargets)
             {
-                _country.Modifiers.Put(new Modifier(GovernanceKeys.BureaucracySource, target, factor, 0.0));
+                _country.Modifiers.Put(GovernanceKeys.BureaucracySource, target, factor, 0.0);
             }
         }
 
@@ -190,7 +190,7 @@ namespace GS.Sim
             _country.Modifiers.RemoveSource(ClimateKeys.CarbonTaxSource);
             foreach (KeyValuePair<string, double> modifier in rules.Modifiers(step))
             {
-                _country.Modifiers.Put(new Modifier(ClimateKeys.CarbonTaxSource, modifier.Key, modifier.Value, 0.0));
+                _country.Modifiers.Put(ClimateKeys.CarbonTaxSource, modifier.Key, modifier.Value, 0.0);
             }
         }
     }

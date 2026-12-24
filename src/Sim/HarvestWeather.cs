@@ -19,7 +19,7 @@ namespace GS.Sim
         public void Apply(Country country)
         {
             double factor = _random.NextRange(_setting.Minimum, _setting.Maximum);
-            country.Modifiers.Put(new Modifier(Source, _setting.RecipeId, factor, 0.0));
+            country.Modifiers.Put(Source, _setting.RecipeId, factor, 0.0);
         }
     }
 }

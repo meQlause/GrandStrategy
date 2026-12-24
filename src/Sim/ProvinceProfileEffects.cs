@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using GS.Core;
 using GS.Data;
 using GS.War;
@@ -166,11 +165,15 @@ namespace GS.Sim
                 return 1.0;
             }
 
-            var profiles = map.HeldBy(countryId)
-                .Select(life.Integration.ProfileOf)
-                .Where(item => item != null)
-                .Select(item => item!)
-                .ToList();
+            var profiles = new List<Profile>();
+            foreach (string id in map.HeldBy(countryId))
+            {
+                if (life.Integration.ProfileOf(id) is Profile profile)
+                {
+                    profiles.Add(profile);
+                }
+            }
+
             return QualityFactor(profiles, quality, rules);
         }
     }

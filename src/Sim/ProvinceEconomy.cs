@@ -110,8 +110,7 @@ namespace GS.Sim
                 FillSamples(live[index], true);
             }
 
-            var lookup = live.ToDictionary(item => item.CountryId);
-            _life.Yearly(_sampleBuffer, lookup);
+            _life.Yearly(_sampleBuffer, live.ToDictionary(item => item.CountryId));
         }
 
         public void Review(Country country, Technology? technology)
@@ -133,8 +132,16 @@ namespace GS.Sim
         public bool Applies(Country country, string recipeId) =>
             _rules.RecipeIds.Contains(recipeId) && (country.Provinces.Count != 0 || _war.Map.Holds(country.CountryId));
 
-        public double Capacity(Country country, string recipeId) =>
-            _war.Map.HeldBy(country.CountryId).Sum(id => Contribution(id, recipeId));
+        public double Capacity(Country country, string recipeId)
+        {
+            double total = 0.0;
+            foreach (string id in _war.Map.HeldBy(country.CountryId))
+            {
+                total += Contribution(id, recipeId);
+            }
+
+            return total;
+        }
 
         public double Contribution(string provinceId, string recipeId)
         {
@@ -152,14 +159,12 @@ namespace GS.Sim
             OccupationRules terms = _war.Rules.Terms.Occupation;
             double possession = ProvinceProfileEffects.PossessionShare(map, terms, _life.Integration, provinceId);
             ProvinceProfileValues? profile = _life.Integration.ProfileOf(provinceId);
-            ProvinceProfileRules profileRules = _rules.Life.Profile;
             double profileFactor =
                 profile == null
                     ? 1.0
-                    : ProvinceProfileEffects.EconomyFactor(profile, recipeId, focus.FocusId, profileRules);
-            double policy = _life.Integration.PolicyOf(provinceId).OutputFactor;
+                    : ProvinceProfileEffects.EconomyFactor(profile, recipeId, focus.FocusId, _rules.Life.Profile);
             double value = baseline * local * focus.Production.GetValueOrDefault(recipeId, 1.0) * health;
-            return value * possession * profileFactor * policy;
+            return value * possession * profileFactor * _life.Integration.PolicyOf(provinceId).OutputFactor;
         }
 
         private void Shift(string countryId, string provinceId, ProvinceFocusPackage next)

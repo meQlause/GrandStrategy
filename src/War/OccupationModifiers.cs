@@ -57,7 +57,7 @@ namespace GS.War
                     double gained = Gained(world, members, terms, possession);
                     if (gained > 0.0 || kept < 1.0)
                     {
-                        country.Modifiers.Put(new Modifier(MilitaryKeys.OccupationSource, recipeId, kept, gained));
+                        country.Modifiers.Put(MilitaryKeys.OccupationSource, recipeId, kept, gained);
                     }
                 }
             }

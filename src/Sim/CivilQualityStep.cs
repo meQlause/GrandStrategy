@@ -24,11 +24,11 @@ namespace GS.Sim
             double quality = Math.Clamp((standard * 0.45) + (schooling * 0.35) + (capital * 0.2), 0.0, 1.0);
             models.Finance.SetCivilQuality(id, quality);
             country.Modifiers.RemoveSource(FinanceKeys.QualitySource);
-            country.Modifiers.Put(new Modifier(FinanceKeys.QualitySource, rules.TargetRecipe, volume, 0.0));
+            country.Modifiers.Put(FinanceKeys.QualitySource, rules.TargetRecipe, volume, 0.0);
             if (rules.LivingBonus > 0.0)
             {
                 double living = Math.Max(0.85, 1.0 + ((quality - 0.5) * rules.LivingBonus));
-                country.Modifiers.Put(new Modifier(FinanceKeys.QualitySource, SocietyKeys.LivingStandard, living, 0.0));
+                country.Modifiers.Put(FinanceKeys.QualitySource, SocietyKeys.LivingStandard, living, 0.0);
             }
         }
 

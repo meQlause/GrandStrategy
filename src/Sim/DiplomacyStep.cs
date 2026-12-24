@@ -9,7 +9,7 @@ namespace GS.Sim
     internal sealed class DiplomacyStep
     {
         private readonly Dictionary<string, int> _propagandaExpires;
-        private readonly Dictionary<string, double> _powerScores;
+        private Dictionary<string, double> _powerScores;
         private readonly List<DiplomacyRecord> _records = new List<DiplomacyRecord>();
         private readonly SeededRandom? _random;
 
@@ -30,7 +30,7 @@ namespace GS.Sim
             Book = book;
             _random = null;
             _propagandaExpires = new Dictionary<string, int>(source._propagandaExpires, StringComparer.Ordinal);
-            _powerScores = new Dictionary<string, double>(source._powerScores, StringComparer.Ordinal);
+            _powerScores = source._powerScores;
             PlayerCountryId = source.PlayerCountryId;
             Year = source.Year;
             IsForecast = true;
@@ -54,17 +54,14 @@ namespace GS.Sim
 
         public void SetScores(Rankings rankings)
         {
-            _powerScores.Clear();
+            var scores = new Dictionary<string, double>(StringComparer.Ordinal);
             foreach (KeyValuePair<string, PowerRanking> entry in rankings)
             {
-                _powerScores[entry.Key] = entry.Value.Score;
+                scores[entry.Key] = entry.Value.Score;
             }
-        }
 
-        public double ScoreOf(ModelSet models, string countryId) =>
-            _powerScores.TryGetValue(countryId, out double cached)
-                ? cached
-                : DiplomacyMoveOps.FallbackScore(models, countryId);
+            _powerScores = scores;
+        }
 
         public double SovereigntyPenalty(string countryId) => DiplomacyWorldOps.SovereigntyPenalty(Book, countryId);
 
@@ -165,7 +162,7 @@ namespace GS.Sim
         public void ApplyPropaganda(Country target, int year, double magnitude)
         {
             _propagandaExpires[target.CountryId] = year + Rules.Espionage.PropagandaDurationYears;
-            target.Modifiers.Put(new Modifier(DiplomacyKeys.PropagandaSource, SocietyKeys.Stability, 1.0, -magnitude));
+            target.Modifiers.Put(DiplomacyKeys.PropagandaSource, SocietyKeys.Stability, 1.0, -magnitude);
         }
 
         public void HandleWarDeclaration(WarField field, string attackerId, string targetId) =>

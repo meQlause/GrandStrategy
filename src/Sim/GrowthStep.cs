@@ -52,7 +52,7 @@ namespace GS.Sim
             double gap = provinces.Count > 0 ? provinces.Average(item => Gap(item, models)) : 0.0;
             foreach (GrowthSpill spill in _rules.Spills)
             {
-                country.Modifiers.Put(new Modifier(GrowthKeys.Source, spill.TargetId, spill.Factor(gap), 0.0));
+                country.Modifiers.Put(GrowthKeys.Source, spill.TargetId, spill.Factor(gap), 0.0);
             }
         }
 

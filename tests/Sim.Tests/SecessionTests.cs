@@ -34,7 +34,7 @@ namespace GS.Tests.Sim
 
             Assert.That(events, Has.Some.Contains("cyrenex merdeka kembali dari bumira"));
             Assert.That(models.IsLive("cyrenex"), Is.True);
-            Assert.That(models.War.Map.OwnedBy("cyrenex").Count(), Is.GreaterThanOrEqualTo(1));
+            Assert.That(models.War.Map.OwnedBy("cyrenex").Count, Is.GreaterThanOrEqualTo(1));
             Assert.That(models.Trade.Relations.Get("cyrenex", "bumira"), Is.LessThan(0.0));
             Assert.That(models.Focus.Life.Separatism(cyrenexProvinces[0]), Is.EqualTo(0.0));
         }
@@ -84,7 +84,7 @@ namespace GS.Tests.Sim
             Assert.That(spawned, Is.Not.Null);
             string expected = "negara baru " + spawned!.CountryId + " memisahkan diri dari ardenia";
             Assert.That(events, Has.Some.Contains(expected));
-            Assert.That(models.War.Map.OwnedBy("ardenia").Count(), Is.GreaterThanOrEqualTo(1));
+            Assert.That(models.War.Map.OwnedBy("ardenia").Count, Is.GreaterThanOrEqualTo(1));
             Assert.That(models.IsLive("ardenia"), Is.True);
             Assert.That(models.IsLive(spawned.CountryId), Is.True);
             double relation = models.Trade.Relations.Get(spawned.CountryId, "ardenia");

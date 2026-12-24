@@ -11,10 +11,11 @@ namespace GS.Research
         private readonly Dictionary<string, Dictionary<int, string>> _choices =
             new Dictionary<string, Dictionary<int, string>>();
 
-        private readonly Dictionary<string, Dictionary<string, double>> _realised =
-            new Dictionary<string, Dictionary<string, double>>();
+        private readonly Dictionary<(string Branch, int Tier), Dictionary<string, double>> _realised =
+            new Dictionary<(string Branch, int Tier), Dictionary<string, double>>();
 
-        private readonly Dictionary<string, double> _merged = new Dictionary<string, double>();
+        private readonly Dictionary<string, Dictionary<string, double>> _merged =
+            new Dictionary<string, Dictionary<string, double>>();
 
         private readonly long _seed;
 
@@ -52,7 +53,7 @@ namespace GS.Research
                 copy._choices[item.Key] = new Dictionary<int, string>(item.Value);
             }
 
-            foreach (KeyValuePair<string, Dictionary<string, double>> item in _realised)
+            foreach (KeyValuePair<(string Branch, int Tier), Dictionary<string, double>> item in _realised)
             {
                 copy._realised[item.Key] = new Dictionary<string, double>(item.Value);
             }
@@ -62,9 +63,9 @@ namespace GS.Research
                 copy._focus[item.Key] = item.Value;
             }
 
-            foreach (KeyValuePair<string, double> item in _merged)
+            foreach (KeyValuePair<string, Dictionary<string, double>> item in _merged)
             {
-                copy._merged[item.Key] = item.Value;
+                copy._merged[item.Key] = new Dictionary<string, double>(item.Value);
             }
 
             return copy;
@@ -86,24 +87,24 @@ namespace GS.Research
 
         public SeededRandom StreamFor(string branchId, int tier) => SeededRandom.Split(_seed, KeyOf(branchId), tier);
 
-        public bool HasRealised(string branchId, int tier) => _realised.ContainsKey(RealisedKey(branchId, tier));
+        public bool HasRealised(string branchId, int tier) => _realised.ContainsKey((branchId, tier));
 
         public void SetRealised(string branchId, int tier, Dictionary<string, double> gains)
         {
-            _realised[RealisedKey(branchId, tier)] = gains;
+            _realised[(branchId, tier)] = gains;
             ClearMerged(branchId);
         }
 
         public double Realised(string branchId, int tier, string axis)
         {
-            return _realised.TryGetValue(RealisedKey(branchId, tier), out Dictionary<string, double>? gains)
+            return _realised.TryGetValue((branchId, tier), out Dictionary<string, double>? gains)
                 ? gains.GetValueOrDefault(axis)
                 : 0.0;
         }
 
         public void Degrade(string branchId, int tier, double factor)
         {
-            if (!_realised.TryGetValue(RealisedKey(branchId, tier), out Dictionary<string, double>? gains))
+            if (!_realised.TryGetValue((branchId, tier), out Dictionary<string, double>? gains))
             {
                 return;
             }
@@ -152,12 +153,20 @@ namespace GS.Research
 
         internal bool TryMerged(string branchId, string axis, out double value)
         {
-            return _merged.TryGetValue(MergedKey(branchId, axis), out value);
+            value = 0.0;
+            return _merged.TryGetValue(branchId, out Dictionary<string, double>? byAxis)
+                && byAxis.TryGetValue(axis, out value);
         }
 
         internal void StoreMerged(string branchId, string axis, double value)
         {
-            _merged[MergedKey(branchId, axis)] = value;
+            if (!_merged.TryGetValue(branchId, out Dictionary<string, double>? byAxis))
+            {
+                byAxis = new Dictionary<string, double>();
+                _merged[branchId] = byAxis;
+            }
+
+            byAxis[axis] = value;
         }
 
         private static long KeyOf(string text)
@@ -165,28 +174,6 @@ namespace GS.Research
             return StableKey.Hash(text ?? throw new ArgumentNullException(nameof(text)));
         }
 
-        private static string RealisedKey(string branchId, int tier)
-        {
-            return branchId + "|" + tier;
-        }
-
-        private static string MergedKey(string branchId, string axis)
-        {
-            return branchId + "|" + axis;
-        }
-
-        private void ClearMerged(string branchId)
-        {
-            if (_merged.Count == 0)
-            {
-                return;
-            }
-
-            string prefix = branchId + "|";
-            foreach (string key in _merged.Keys.Where(key => key.StartsWith(prefix, StringComparison.Ordinal)).ToList())
-            {
-                _merged.Remove(key);
-            }
-        }
+        private void ClearMerged(string branchId) => _merged.Remove(branchId);
     }
 }

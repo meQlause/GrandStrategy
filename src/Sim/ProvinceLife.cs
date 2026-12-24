@@ -135,7 +135,7 @@ namespace GS.Sim
             country.Modifiers.RemoveSource(Source);
             if (factor < 1.0)
             {
-                country.Modifiers.Put(new Modifier(Source, SocietyKeys.Stability, factor, 0.0));
+                country.Modifiers.Put(Source, SocietyKeys.Stability, factor, 0.0);
             }
         }
 

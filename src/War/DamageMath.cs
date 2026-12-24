@@ -53,7 +53,7 @@ namespace GS.War
             affected.Remove(id);
             foreach (KeyValuePair<string, double> loss in losses.Where(item => item.Value > 0.0))
             {
-                country.Modifiers.Put(new Modifier(source, loss.Key, Math.Max(0.0, 1.0 - loss.Value), 0.0));
+                country.Modifiers.Put(source, loss.Key, Math.Max(0.0, 1.0 - loss.Value), 0.0);
                 affected.Add(id);
             }
         }

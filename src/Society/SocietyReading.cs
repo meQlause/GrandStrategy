@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 
 namespace GS.Society
 {
@@ -14,14 +13,14 @@ namespace GS.Society
             ExtremeYears = state.ExtremeYears;
             IsExtreme = state.IsExtreme;
             Emigrants = state.Emigrants;
-            Flights = new Dictionary<string, double>(state.Flights);
+            Flights = state.Flights;
             Unemployment = state.Unemployment;
-            Levels = new Dictionary<string, double>(state.Levels);
-            Satisfaction = new Dictionary<string, double>(isNow ? state.ShownSatisfaction : state.Satisfaction);
-            Trace = state.Trace.ToList();
-            Parts = (isNow ? state.ShownParts : state.Parts).ToList();
-            Power = new Dictionary<string, double>(state.Power);
-            Shares = new Dictionary<string, double>(state.Profile.Shares);
+            Levels = state.Levels;
+            Satisfaction = isNow ? state.ShownSatisfaction : state.Satisfaction;
+            Trace = state.Trace;
+            Parts = isNow ? state.ShownParts : state.Parts;
+            Power = state.Power;
+            Shares = state.Profile.Shares;
         }
 
         public double Stability { get; }

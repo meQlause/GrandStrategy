@@ -1,4 +1,3 @@
-using System.Linq;
 using GS.Core;
 using GS.War;
 
@@ -11,7 +10,7 @@ namespace GS.Sim
             TerritoryMap map = field.Map;
             if (!field.Rules.IsActive)
             {
-                return new CountryWar(string.Empty, 0.0, 1.0) { Held = map.HeldBy(countryId).Count() };
+                return new CountryWar(string.Empty, 0.0, 1.0) { Held = map.HeldBy(countryId).Count };
             }
 
             WarRules rules = field.Rules;
@@ -24,7 +23,7 @@ namespace GS.Sim
             string enemy = field.Book.FrontOf(countryId)?.Other(countryId) ?? string.Empty;
             return new CountryWar(enemy, power, ratio)
             {
-                Held = map.HeldBy(countryId).Count(),
+                Held = map.HeldBy(countryId).Count,
                 Territory = map.Share(countryId),
                 OccupierId = field.Book.Postwar.Find(countryId)?.OccupierId ?? string.Empty,
             };

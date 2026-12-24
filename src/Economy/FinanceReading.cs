@@ -6,6 +6,8 @@ namespace GS.Economy
 {
     public sealed class FinanceReading
     {
+        private static readonly IReadOnlyDictionary<string, double> NoParts = new Dictionary<string, double>();
+
         internal FinanceReading(FinanceState state, double scale)
         {
             FlowBooks year = state.Year;
@@ -23,8 +25,8 @@ namespace GS.Economy
             Inflation = state.Prices.Inflation;
             CostOfLiving = year.Disposable > 0.0 ? Math.Min(1.0, year.PrimaryCost / year.Disposable) : 1.0;
             LivingStandard = year.Basket > 0.0 ? year.Consumed / year.Basket : 0.0;
-            Spending = year.Spending.ToDictionary(item => item.Key, item => item.Value * scale);
-            OutputParts = year.OutputParts.ToDictionary(item => item.Key, item => item.Value * scale);
+            Spending = state.IsForecast ? NoParts : Scaled(year.Spending, scale);
+            OutputParts = state.IsForecast ? NoParts : Scaled(year.OutputParts, scale);
             Debt = state.Debt;
             NetDebt = state.Debt - state.Reserve;
             DebtToOutput = Output > 0.0 ? state.Debt / Output : 0.0;
@@ -93,5 +95,8 @@ namespace GS.Economy
         public IReadOnlyDictionary<string, double> Spending { get; }
 
         public IReadOnlyDictionary<string, double> OutputParts { get; }
+
+        private static Dictionary<string, double> Scaled(Dictionary<string, double> values, double scale) =>
+            values.ToDictionary(item => item.Key, item => item.Value * scale);
     }
 }

@@ -71,15 +71,6 @@ namespace GS.Sim
             };
         }
 
-        public static double FallbackScore(ModelSet models, string countryId)
-        {
-            string popId = models.Content.World.Population.PopulationStockId;
-            double maxPop = models.LiveCountries().Select(item => item.Ledger.Get(popId)).DefaultIfEmpty(0.0).Max();
-            return maxPop > 0.0 && models.ById.TryGetValue(countryId, out Country? self)
-                ? Math.Clamp(self.Ledger.Get(popId) / maxPop, 0.0, 1.0)
-                : 0.0;
-        }
-
         private static void AppendNonKeep(List<Candidate> target, Candidates built)
         {
             for (int index = 0; index < built.Count; index++)

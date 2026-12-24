@@ -85,14 +85,14 @@ namespace GS.Sim
         private static void ApplyProgram(Country country, AiRules rules, int programStep)
         {
             double factor = rules.ProgramCapacityFactor(programStep);
-            country.Modifiers.Put(new Modifier(AiKeys.ProgramSource, rules.Stocks.ChipRecipe, factor, 0.0));
-            country.Modifiers.Put(new Modifier(AiKeys.ProgramSource, rules.Stocks.DataCenterRecipe, factor, 0.0));
+            country.Modifiers.Put(AiKeys.ProgramSource, rules.Stocks.ChipRecipe, factor, 0.0);
+            country.Modifiers.Put(AiKeys.ProgramSource, rules.Stocks.DataCenterRecipe, factor, 0.0);
         }
 
         private static void ApplyUbi(Country country, AiRules rules, int ubiStep)
         {
             double security = rules.UbiWorkSecurity(ubiStep);
-            country.Modifiers.Put(new Modifier(AiKeys.UbiSource, AiKeys.UbiSecurityTarget, 1.0, security));
+            country.Modifiers.Put(AiKeys.UbiSource, AiKeys.UbiSecurityTarget, 1.0, security);
         }
 
         private static void ApplyAutomation(Country country, AiRules rules, int tier, double compute)
@@ -103,10 +103,10 @@ namespace GS.Sim
             IReadOnlyList<string> targets = rules.Tuning.EconomyTargets;
             for (int index = 0; index < targets.Count; index++)
             {
-                country.Modifiers.Put(new Modifier(AiKeys.AutomationSource, targets[index], output, 0.0));
+                country.Modifiers.Put(AiKeys.AutomationSource, targets[index], output, 0.0);
             }
 
-            country.Modifiers.Put(new Modifier(AiKeys.AutomationSource, AiKeys.WorkerScale, workerScale, 0.0));
+            country.Modifiers.Put(AiKeys.AutomationSource, AiKeys.WorkerScale, workerScale, 0.0);
         }
 
         private static void ApplyMilitary(Country country, AiRules rules, int tier, double factor)
@@ -121,11 +121,11 @@ namespace GS.Sim
             double production = 1.0 + (military.ProductionBonus * factor);
             for (int index = 0; index < military.Recipes.Count; index++)
             {
-                country.Modifiers.Put(new Modifier(AiKeys.MilitarySource, military.Recipes[index], production, 0.0));
+                country.Modifiers.Put(AiKeys.MilitarySource, military.Recipes[index], production, 0.0);
             }
 
             double power = 1.0 + (military.PowerBonus * factor);
-            country.Modifiers.Put(new Modifier(AiKeys.MilitarySource, MilitaryKeys.QualityPower, power, 0.0));
+            country.Modifiers.Put(AiKeys.MilitarySource, MilitaryKeys.QualityPower, power, 0.0);
         }
     }
 }

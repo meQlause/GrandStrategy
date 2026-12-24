@@ -14,6 +14,7 @@ namespace GS.Sim
         private readonly ResearchStep? _fallback;
         private readonly Dictionary<string, ResearchState> _states = new Dictionary<string, ResearchState>();
         private readonly HashSet<string> _breakthroughs = new HashSet<string>();
+        private readonly Dictionary<string, int> _leaders = new Dictionary<string, int>();
         private Dictionary<string, double> _powers = new Dictionary<string, double>();
         private bool _powersShared;
 
@@ -170,14 +171,25 @@ namespace GS.Sim
 
         private Dictionary<string, int> Leaders(IReadOnlyList<Country> countries)
         {
-            var leaders = new Dictionary<string, int>();
-            foreach (ResearchBranch branch in _catalog.Branches)
+            for (int index = 0; index < _catalog.Branches.Count; index++)
             {
-                leaders[branch.BranchId] =
-                    countries.Count == 0 ? 0 : countries.Max(item => branch.Tier(_states[item.CountryId]));
+                ResearchBranch branch = _catalog.Branches[index];
+                _leaders[branch.BranchId] = HighestTier(branch, countries);
             }
 
-            return leaders;
+            return _leaders;
+        }
+
+        private int HighestTier(ResearchBranch branch, IReadOnlyList<Country> countries)
+        {
+            int highest = 0;
+            for (int index = 0; index < countries.Count; index++)
+            {
+                int tier = branch.Tier(_states[countries[index].CountryId]);
+                highest = index == 0 ? tier : Math.Max(highest, tier);
+            }
+
+            return highest;
         }
     }
 }

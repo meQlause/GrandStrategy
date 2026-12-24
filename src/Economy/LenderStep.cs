@@ -44,7 +44,7 @@ namespace GS.Economy
             }
 
             double factor = Math.Max(0.1, 1.0 - (exposure * contagion.DemandShock));
-            country.Modifiers.Put(new Modifier(FinanceKeys.ContagionSource, contagion.DemandTarget, factor, 0.0));
+            country.Modifiers.Put(FinanceKeys.ContagionSource, contagion.DemandTarget, factor, 0.0);
         }
 
         private static void ApplyLoanPenalty(Country country, FinanceState state)
@@ -57,7 +57,7 @@ namespace GS.Economy
             }
 
             double factor = Math.Max(0.5, 1.0 - state.LoanStabilityPenalty);
-            country.Modifiers.Put(new Modifier(FinanceKeys.ConditionalLoanSource, SocietyKeys.Stability, factor, 0.0));
+            country.Modifiers.Put(FinanceKeys.ConditionalLoanSource, SocietyKeys.Stability, factor, 0.0);
         }
 
         private static void ApplyCrisisPenalty(Country country, FinanceState state, LenderRules lender)
@@ -66,7 +66,7 @@ namespace GS.Economy
             if (state.IsInCrisis && lender.CrisisStabilityPenalty > 0.0)
             {
                 double factor = Math.Max(0.0, 1.0 - lender.CrisisStabilityPenalty);
-                country.Modifiers.Put(new Modifier(FinanceKeys.DebtCrisisSource, SocietyKeys.Stability, factor, 0.0));
+                country.Modifiers.Put(FinanceKeys.DebtCrisisSource, SocietyKeys.Stability, factor, 0.0);
             }
         }
     }

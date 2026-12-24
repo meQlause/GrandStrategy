@@ -55,13 +55,13 @@ namespace GS.Sim
             double production = rules.Tables.MobilizationAt(step).Production;
             foreach (string recipeId in rules.Tables.Recipes)
             {
-                country.Modifiers.Put(new Modifier(MilitaryKeys.MobilizationSource, recipeId, production, 0.0));
+                country.Modifiers.Put(MilitaryKeys.MobilizationSource, recipeId, production, 0.0);
             }
 
             QualityLevel quality = field.Quality(id);
-            country.Modifiers.Put(new Modifier(MilitaryKeys.QualitySource, MilitaryKeys.Budget, quality.Yield, 0.0));
+            country.Modifiers.Put(MilitaryKeys.QualitySource, MilitaryKeys.Budget, quality.Yield, 0.0);
             double power = field.QualityPowerFactor(id, quality.Name);
-            country.Modifiers.Put(new Modifier(MilitaryKeys.QualityPowerSource, MilitaryKeys.QualityPower, power, 0.0));
+            country.Modifiers.Put(MilitaryKeys.QualityPowerSource, MilitaryKeys.QualityPower, power, 0.0);
         }
 
         private static void ApplyUpkeep(Country country, WarUpkeepRules upkeep)

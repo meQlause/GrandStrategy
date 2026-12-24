@@ -61,7 +61,7 @@ namespace GS.Economy
             double multiplier = curve.Multiplier(country.Ledger.Get(category.StockId) / annualOutput);
             foreach (string target in curve.Targets)
             {
-                country.Modifiers.Put(new Modifier(category.CategoryId, target, multiplier, 0.0));
+                country.Modifiers.Put(category.CategoryId, target, multiplier, 0.0);
             }
         }
 

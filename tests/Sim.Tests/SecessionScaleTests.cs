@@ -31,7 +31,7 @@ namespace GS.Tests.Sim
         public void AProvinceOfTheSameCountryKeepsItsPopulationShare()
         {
             ModelSet models = Build();
-            string first = models.War.Map.OwnedBy("bumira").First();
+            string first = models.War.Map.OwnedBy("bumira")[0];
             double share = SecessionNaming.PopShare(models, "bumira", new List<string> { first });
             Assert.That(share, Is.EqualTo(models.Focus!.Life.Share(first)).Within(1e-6));
         }

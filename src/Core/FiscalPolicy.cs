@@ -42,6 +42,9 @@ namespace GS.Core
 
         public IReadOnlyDictionary<string, int> Steps => _levels.Steps;
 
+        public double Lever(string target, double fallback) =>
+            _levels.Steps.ContainsKey(target) ? _levels.Value(target) : fallback;
+
         public Amounts Levers()
         {
             return _levels.Values();

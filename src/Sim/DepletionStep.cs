@@ -172,7 +172,7 @@ namespace GS.Sim
                 left[entry.RecipeId] = next;
                 double ratio = Math.Clamp(next / start, 0.0, 1.0);
                 double factor = entry.MinFactor + ((1.0 - entry.MinFactor) * Math.Pow(ratio, entry.Power));
-                country.Modifiers.Put(new Modifier(FinanceKeys.DepletionSource, entry.RecipeId, factor, 0.0));
+                country.Modifiers.Put(FinanceKeys.DepletionSource, entry.RecipeId, factor, 0.0);
             }
         }
 

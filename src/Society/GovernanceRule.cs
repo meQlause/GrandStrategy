@@ -48,7 +48,7 @@ namespace GS.Society
             double leakage = Math.Clamp(corruption * maxLeakage, 0.0, maxLeakage);
             if (leakage > 0.0)
             {
-                country.Modifiers.Put(new Modifier(SocietyKeys.CorruptionSource, FinanceKeys.Leakage, 1.0, leakage));
+                country.Modifiers.Put(SocietyKeys.CorruptionSource, FinanceKeys.Leakage, 1.0, leakage);
             }
             else
             {

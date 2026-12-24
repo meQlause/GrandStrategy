@@ -24,7 +24,7 @@ namespace GS.Tests.Sim
             ContentSet content = ContentLoader.Load(DataDirectory.Find());
             var map = new TerritoryMap(content.Countries);
             var damage = new GS.War.ProvinceDamage(content.World.Politics.War.Combat.Field.Damage);
-            string province = map.HeldBy("cyrenex").First();
+            string province = map.HeldBy("cyrenex")[0];
 
             damage.Inflict(province, "produksi", 0.5);
             damage.Inflict(province, "produksi", 0.5);
@@ -41,7 +41,7 @@ namespace GS.Tests.Sim
             var map = new TerritoryMap(content.Countries);
             var damage = new GS.War.ProvinceDamage(content.World.Politics.War.Combat.Field.Damage);
             var countries = content.Countries.ToDictionary(country => country.CountryId);
-            string province = map.HeldBy("cyrenex").First();
+            string province = map.HeldBy("cyrenex")[0];
             damage.Capture(province);
             map.Annex(province, "bumira");
             Country controller = countries["bumira"];

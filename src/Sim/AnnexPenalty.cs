@@ -131,7 +131,7 @@ namespace GS.Sim
             if (burden > 0.0)
             {
                 double factor = Math.Max(0.0, 1.0 - burden);
-                country.Modifiers.Put(new Modifier(ModifierSource, SocietyKeys.Stability, factor, 0.0));
+                country.Modifiers.Put(ModifierSource, SocietyKeys.Stability, factor, 0.0);
             }
         }
 

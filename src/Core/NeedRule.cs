@@ -9,21 +9,29 @@ namespace GS.Core
     {
         public static Coverage Consume(StockLedger ledger, double population, IReadOnlyList<Need> needs)
         {
-            return ConsumeScaled(ledger, population, needs, 1.0);
+            var coverage = new Scaled();
+            Fill(coverage, ledger, needs, (population, 1.0));
+            return coverage;
         }
 
-        public static Scaled ConsumeScaled(StockLedger ledger, double people, IReadOnlyList<Need> needs, double scale)
+        public static void Fill(
+            Scaled coverage,
+            StockLedger ledger,
+            IReadOnlyList<Need> needs,
+            (double People, double Scale) demand
+        )
         {
+            Scaled target = coverage ?? throw new ArgumentNullException(nameof(coverage));
             StockLedger stocks = ledger ?? throw new ArgumentNullException(nameof(ledger));
-            var coverage = new Scaled();
-            foreach (Need need in needs ?? throw new ArgumentNullException(nameof(needs)))
+            IReadOnlyList<Need> wants = needs ?? throw new ArgumentNullException(nameof(needs));
+            target.Clear();
+            for (int index = 0; index < wants.Count; index++)
             {
-                double wanted = Math.Max(0.0, people) * need.PerCapita;
+                Need need = wants[index];
+                double wanted = Math.Max(0.0, demand.People) * need.PerCapita;
                 double taken = stocks.Remove(need.StockId, wanted);
-                coverage[need.StockId] = (wanted > 0.0 ? taken / wanted : 1.0) * scale;
+                target[need.StockId] = (wanted > 0.0 ? taken / wanted : 1.0) * demand.Scale;
             }
-
-            return coverage;
         }
     }
 }

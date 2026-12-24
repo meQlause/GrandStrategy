@@ -16,7 +16,7 @@ namespace GS.Society
             ShownBand = band;
             Expectations = groups.ToDictionary(group => group.GroupId, group => group.InitialAspiration);
             Satisfaction = groups.ToDictionary(group => group.GroupId, group => profile.Stability);
-            ShownSatisfaction = new Dictionary<string, double>(Satisfaction);
+            ShownSatisfaction = Satisfaction;
             Levels = groups.SelectMany(group => group.NeedWeights.Keys).Distinct().ToDictionary(id => id, id => 0.0);
             Last = new Appraisal(new Dictionary<string, double>(), Expectations);
         }
@@ -63,13 +63,6 @@ namespace GS.Society
 
         public Dictionary<string, double> Power { get; set; } = new Dictionary<string, double>();
 
-        public SocietyState Clone()
-        {
-            var copy = (SocietyState)MemberwiseClone();
-            copy.Satisfaction = new Dictionary<string, double>(Satisfaction);
-            copy.ShownSatisfaction = new Dictionary<string, double>(ShownSatisfaction);
-            copy.ShownParts = new List<Contribution>(ShownParts);
-            return copy;
-        }
+        public SocietyState Clone() => (SocietyState)MemberwiseClone();
     }
 }

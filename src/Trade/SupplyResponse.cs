@@ -19,7 +19,7 @@ namespace GS.Trade
                 double shipped = context.Books[who.CountryId].ShippedOf(item.Key) / reserve.Fill;
                 double target = context.Target(who, item.Key, demand) + shipped;
                 double factor = context.Rules.Response.Factor(target, who.Ledger.Get(item.Key));
-                country.Modifiers.Put(new Modifier(TradeKeys.ResponseSource, item.Value, factor, 0.0));
+                country.Modifiers.Put(TradeKeys.ResponseSource, item.Value, factor, 0.0);
             }
         }
     }

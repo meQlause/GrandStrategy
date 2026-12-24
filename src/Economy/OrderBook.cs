@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using GS.Core;
 using Amounts = System.Collections.Generic.IReadOnlyDictionary<string, double>;
+using Entries = System.Collections.Generic.IReadOnlyList<System.Collections.Generic.KeyValuePair<string, double>>;
 
 namespace GS.Economy
 {
@@ -36,12 +37,15 @@ namespace GS.Economy
                 return;
             }
 
-            foreach (Recipe recipe in recipes)
+            for (int index = 0; index < recipes.Count; index++)
             {
+                Recipe recipe = recipes[index];
                 bool hasRun = country.LastRuns.TryGetValue(recipe.RecipeId, out RecipeRun? run);
                 double rate = hasRun ? Wanted(recipe, run) : 0.0;
-                foreach (KeyValuePair<string, double> input in recipe.Flows.Inputs)
+                Entries inputs = recipe.Flows.InputList;
+                for (int entry = 0; entry < inputs.Count; entry++)
                 {
+                    KeyValuePair<string, double> input = inputs[entry];
                     state.Orders[input.Key] = state.Orders.GetValueOrDefault(input.Key) + (rate * input.Value);
                 }
             }

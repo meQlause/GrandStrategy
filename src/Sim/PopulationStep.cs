@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using GS.Core;
 using GS.Economy;
 using GS.Society;
@@ -13,6 +14,7 @@ namespace GS.Sim
         private readonly FinanceModel _finance;
         private readonly SocietyModel _society;
         private readonly WarRules _war;
+        private readonly Dictionary<string, double> _coverage = new Dictionary<string, double>();
 
         public PopulationStep(PopulationRules rules, FinanceModel finance, SocietyModel society, WarRules war)
         {
@@ -29,7 +31,8 @@ namespace GS.Sim
             HouseholdPlan plan = _finance.BeginMonth(country);
             double population = country.Ledger.Get(_rules.PopulationStockId);
             double scale = plan.Affordability;
-            var coverage = NeedRule.ConsumeScaled(country.Ledger, population * scale, _rules.Needs, scale);
+            Dictionary<string, double> coverage = _coverage;
+            NeedRule.Fill(coverage, country.Ledger, _rules.Needs, (population * scale, scale));
             double income = _finance.EndMonth(country, coverage, _society.Read(country.CountryId).Stability);
             double food = coverage[_rules.FoodStockId];
             double standard = country.Modifiers.Resolve(SocietyKeys.LivingStandard, income);

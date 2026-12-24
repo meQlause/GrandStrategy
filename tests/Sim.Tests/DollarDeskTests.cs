@@ -1,4 +1,3 @@
-using System.Linq;
 using GS.Data;
 using GS.Sim;
 using NUnit.Framework;
@@ -26,7 +25,7 @@ namespace GS.Tests.Sim
             DollarFixture.CloseBooks(models);
             double own = models.Dollars.Rate("idn");
             double taken = models.Dollars.Rate("jpn");
-            models.War.Map.Annex(models.War.Map.OwnedBy("jpn").First(), "idn");
+            models.War.Map.Annex(models.War.Map.OwnedBy("jpn")[0], "idn");
             double mixed = models.Dollars.Rate("idn");
 
             Assert.That(mixed, Is.GreaterThan(System.Math.Min(own, taken)));

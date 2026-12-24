@@ -85,7 +85,15 @@ namespace GS.Core
 
         public Front? FrontOf(string countryId)
         {
-            return _fronts.FirstOrDefault(front => front.Involves(countryId));
+            for (int index = 0; index < _fronts.Count; index++)
+            {
+                if (_fronts[index].Involves(countryId))
+                {
+                    return _fronts[index];
+                }
+            }
+
+            return null;
         }
 
         public bool IsAtWar(string countryId)

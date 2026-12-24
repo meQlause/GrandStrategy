@@ -192,7 +192,7 @@ namespace GS.Sim
             double delta = target == SocietyKeys.Stability ? addend : mult - 1.0;
             if (Math.Abs(delta) > 1e-9)
             {
-                country.Modifiers.Put(new Modifier(DiplomacyKeys.OrganizationSource, target, mult, addend));
+                country.Modifiers.Put(DiplomacyKeys.OrganizationSource, target, mult, addend);
             }
         }
     }

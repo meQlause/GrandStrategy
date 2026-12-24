@@ -62,7 +62,7 @@ namespace GS.Economy
         {
             var copy = (FlowBooks)MemberwiseClone();
             copy.Spending = new Dictionary<string, double>(Spending);
-            copy.OutputParts = new Dictionary<string, double>(OutputParts);
+            copy.OutputParts = new Dictionary<string, double>();
             return copy;
         }
 

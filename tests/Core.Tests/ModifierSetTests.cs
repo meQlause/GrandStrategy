@@ -40,6 +40,18 @@ namespace GS.Tests.Core
         }
 
         [Test]
+        public void PutByValuesReplacesAndRefreshesTheAnswer()
+        {
+            var set = new ModifierSet();
+            set.Put("weather", "farm", 0.5, 0.0);
+            Assert.That(set.Resolve("farm", 10), Is.EqualTo(5));
+            set.Put("weather", "farm", 2.0, 1.0);
+            var same = new ModifierSet();
+            same.Put(new Modifier("weather", "farm", 2.0, 1.0));
+            Assert.That(set.Resolve("farm", 10), Is.EqualTo(same.Resolve("farm", 10)));
+        }
+
+        [Test]
         public void ResultNeverNegative()
         {
             var set = new ModifierSet();
