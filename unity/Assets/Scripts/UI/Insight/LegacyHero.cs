@@ -21,7 +21,10 @@ namespace GS.Unity.UI
             Image medal = LeverArt.Piece(well, "medali");
             var left = new Vector4(0f, 0.5f, 0f, 0.5f);
             UiPlace.Set(medal.rectTransform, left, new Vector4(12f, -33f, 78f, 33f));
-            Text rank = LeverArt.Write(medal.transform, "#" + own.Place, 21f, Vector4.zero);
+            Text rank = LeverArt.Write(medal.transform, "#" + own.Place, 21f, new Vector4(10f, 0f, -10f, 0f));
+            rank.resizeTextMaxSize = rank.fontSize;
+            rank.resizeTextMinSize = UiMetrics.Font(12f);
+            rank.resizeTextForBestFit = true;
             rank.alignment = TextAnchor.MiddleCenter;
             rank.font = UiFactory.FontOf(UiFontRole.Title);
             rank.color = UiPalette.BronzeLight;

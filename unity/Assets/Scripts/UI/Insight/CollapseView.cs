@@ -47,6 +47,7 @@ namespace GS.Unity.UI
             _title.text = CollapseText.Title(reading);
             _line.text = CollapseText.Line(reading);
             _wayOut.text = CollapseText.WayOut(reading);
+            _wayOut.transform.parent.gameObject.SetActive(_wayOut.text.Length > 0);
             _steps.Show((int)reading.Stage);
             Check(_arrears, reading.Arrears, reading.Arrears > 0.0 ? "Menumpuk" : string.Empty);
             bool isLow = reading.Stability < reading.StabilityLimit;
