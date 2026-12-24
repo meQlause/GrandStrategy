@@ -12,6 +12,7 @@ namespace GS.Unity.UI
         private readonly CountryWindow _country;
         private readonly ProvinceWindow _province;
         private readonly EventWindow _events;
+        private readonly TechWindow _tech;
 
         public HudSheets(Transform root, HudSheetsSetup setup)
         {
@@ -23,14 +24,26 @@ namespace GS.Unity.UI
             _country = new CountryWindow(root, foreign);
             _province = new ProvinceWindow(root, own);
             _events = new EventWindow(root, own);
+            _tech = new TechWindow(root, own);
         }
 
         public KenapaWindow Kenapa => _kenapa;
 
         public bool IsAnyOpen =>
-            _kenapa.IsOpen || _compare.IsOpen || _levers.IsOpen || _country.IsOpen || _province.IsOpen;
+            _kenapa.IsOpen
+            || _compare.IsOpen
+            || _levers.IsOpen
+            || _country.IsOpen
+            || _province.IsOpen
+            || _tech.IsOpen;
 
         public void OpenEvent() => _events.Reopen();
+
+        public void OpenTech()
+        {
+            HideAll();
+            _tech.Open();
+        }
 
         public void OpenCompare()
         {
@@ -59,6 +72,7 @@ namespace GS.Unity.UI
             _levers.Hide();
             _country.Hide();
             _province.Hide();
+            _tech.Hide();
         }
 
         public void Refresh()
@@ -76,6 +90,7 @@ namespace GS.Unity.UI
             _levers.Refresh();
             _country.Refresh();
             _province.Refresh();
+            _tech.Refresh();
             _events.Offer();
         }
     }

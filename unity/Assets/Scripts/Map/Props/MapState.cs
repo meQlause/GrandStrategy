@@ -14,6 +14,7 @@ namespace GS.Unity.Map
         >
         {
             ["tier"] = (snap, key) => snap.TechTiers.TryGetValue(key, out int tier) ? tier : 0f,
+            ["tech"] = (snap, key) => snap.Techs.Knows(key) ? 1f : 0f,
             ["stock"] = (snap, key) => Lookup(snap.Stocks, key),
             ["perCapita"] = (snap, key) => Lookup(snap.PerCapita, key),
             ["capacity"] = (snap, key) => Lookup(snap.Capacities, key),

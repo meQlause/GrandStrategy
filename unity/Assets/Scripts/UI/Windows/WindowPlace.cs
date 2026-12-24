@@ -25,6 +25,14 @@ namespace GS.Unity.UI
             UiPlace.Set(root, whole, new Vector4(0f, UiMetrics.BottomBarHeight, 0f, 0f));
         }
 
+        public static void Whole(RectTransform root)
+        {
+            float foot = UiMetrics.IsWide ? UiMetrics.BottomBarHeight + MainLeft : UiMetrics.BottomBarHeight;
+            float edge = UiMetrics.IsWide ? MainLeft : 0f;
+            float head = UiMetrics.IsWide ? Top : 0f;
+            UiPlace.Set(root, new Vector4(0f, 0f, 1f, 1f), new Vector4(edge, foot, -edge, -head));
+        }
+
         public static void Side(RectTransform root)
         {
             if (UiMetrics.IsWide)

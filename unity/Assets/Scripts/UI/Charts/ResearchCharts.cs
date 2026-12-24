@@ -18,12 +18,31 @@ namespace GS.Unity.UI
         {
             var spec = new ChartSpec("Teknologi dibanding tetangga", ChartUnit.Score);
             LineChart.Add(column, spec, ChartData.Compare(context, ChartKeys.Category(Category)));
+            if (context.Sim?.Tech != null)
+            {
+                Branches(column, context);
+                return;
+            }
+
             SectionKit.Heading(column, "Tingkat tiap cabang");
             var tiers = context.Snapshot?.TechTiers ?? new Dictionary<string, int>();
             foreach (KeyValuePair<string, int> item in tiers.OrderByDescending(entry => entry.Value))
             {
                 var row = new BarValue(ChartData.Name(item.Key), item.Value, item.Value / TopTier);
                 BarRows.Share(column, row);
+            }
+        }
+
+        private static void Branches(RectTransform column, SectionContext context)
+        {
+            TechBoard board = context.Sim.Tech;
+            SectionKit.Heading(column, "Bagian pohon yang dikuasai");
+            var open = Enumerable.Range(0, board.Tree.Branches.Count).Where(branch => TechRail.IsOpen(board, branch));
+            foreach (int branch in open.OrderByDescending(item => TechRail.ShareOf(board, context.Player, item)))
+            {
+                float share = TechRail.ShareOf(board, context.Player, branch);
+                string name = board.Tree.Branches[branch].ShortName;
+                BarRows.Share(column, new BarValue(name, share, share) { Unit = ChartUnit.Percent });
             }
         }
 

@@ -60,7 +60,15 @@ namespace GS.Unity.UI
         {
             if (context.Country == context.Player)
             {
-                DirectionRows.Add(column, context);
+                if (context.Sim.Tech != null)
+                {
+                    TechRows.Add(column, context);
+                }
+                else
+                {
+                    DirectionRows.Add(column, context);
+                }
+
                 LeverColumns.Rows(column, context, "research:budget");
             }
         }

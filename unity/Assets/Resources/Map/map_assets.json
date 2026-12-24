@@ -414,9 +414,9 @@
       "segmentLength": 0.1,
       "requires": [
         {
-          "source": "tier",
-          "key": "reaktor",
-          "min": 2
+          "source": "tech",
+          "key": "transmisi_hvdc",
+          "min": 1
         }
       ],
       "links": {
@@ -646,8 +646,8 @@
       "model": "energy_nuclear",
       "requires": [
         {
-          "source": "tier",
-          "key": "reaktor",
+          "source": "tech",
+          "key": "fisi_generasi_3",
           "min": 1
         },
         {
@@ -679,9 +679,9 @@
       "model": "energy_fusion",
       "requires": [
         {
-          "source": "tier",
-          "key": "reaktor",
-          "min": 3
+          "source": "tech",
+          "key": "fusi_komersial",
+          "min": 1
         }
       ],
       "amount": {
@@ -731,9 +731,9 @@
       "model": "energy_solar",
       "requires": [
         {
-          "source": "tier",
-          "key": "reaktor",
-          "min": 2
+          "source": "tech",
+          "key": "surya_fotovoltaik",
+          "min": 1
         }
       ],
       "amount": {
@@ -756,9 +756,9 @@
       "model": "energy_geothermal",
       "requires": [
         {
-          "source": "tier",
-          "key": "reaktor",
-          "min": 2
+          "source": "tech",
+          "key": "panas_bumi_lanjut",
+          "min": 1
         }
       ],
       "amount": {
@@ -785,8 +785,8 @@
       "model": "part_wind_tower",
       "requires": [
         {
-          "source": "tier",
-          "key": "reaktor",
+          "source": "tech",
+          "key": "tenaga_angin",
           "min": 1
         }
       ],
@@ -1146,9 +1146,9 @@
       "model": "rural_vertical_farm",
       "requires": [
         {
-          "source": "tier",
-          "key": "pertanian",
-          "min": 4
+          "source": "tech",
+          "key": "tani_vertikal",
+          "min": 1
         }
       ],
       "amount": {
@@ -1173,9 +1173,9 @@
       "model": "rural_aquaculture",
       "requires": [
         {
-          "source": "tier",
-          "key": "pertanian",
-          "min": 2
+          "source": "tech",
+          "key": "akuakultur",
+          "min": 1
         }
       ],
       "amount": {
@@ -1329,9 +1329,9 @@
           "lateral": 0.0,
           "requires": [
             {
-              "source": "tier",
-              "key": "kecerdasan_buatan",
-              "min": 2
+              "source": "tech",
+              "key": "drone_bersenjata",
+              "min": 1
             }
           ],
           "count": 1,

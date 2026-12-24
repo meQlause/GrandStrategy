@@ -17,6 +17,7 @@ namespace GS.Unity.UI
                 OpenProvince = id => _sheets.OpenProvince(id),
                 OpenGrowth = () => OpenKenapa(Growth),
                 OpenLegacy = () => _panels.Campaign.OpenLegacy(),
+                OpenTech = OpenTech,
                 Changed = active => _bottomBar.SetActive(active),
             };
 
@@ -65,7 +66,7 @@ namespace GS.Unity.UI
             {
                 Event = () => _sheets.OpenEvent(),
                 Peace = () => OpenLevers(2, 3),
-                Research = () => OpenLevers(3, 0),
+                Research = OpenTech,
                 Offers = () => OpenLevers(4, 0),
                 Debt = () => OpenLevers(1, 1),
                 War = () => OpenLevers(2, 2),
@@ -78,7 +79,7 @@ namespace GS.Unity.UI
             {
                 Provinces = () => OpenLevers(0, 0),
                 Army = () => OpenLevers(2, 0),
-                Research = () => OpenLevers(3, 0),
+                Research = OpenTech,
                 Treaties = () => OpenLevers(4, 0),
             };
 
@@ -99,6 +100,12 @@ namespace GS.Unity.UI
             }
 
             return lines.ToString();
+        }
+
+        private void OpenTech()
+        {
+            PrepareSheet();
+            _sheets.OpenTech();
         }
 
         private void ShowAdvisor()

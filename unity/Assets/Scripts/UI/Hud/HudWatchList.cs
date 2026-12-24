@@ -69,6 +69,12 @@ namespace GS.Unity.UI
         private static void Research(RectTransform column, SectionContext context, Action open)
         {
             Head(column, "Riset berjalan");
+            if (context.Sim?.Tech != null)
+            {
+                Running(column, context, open);
+                return;
+            }
+
             var tiers = context.Session.ReadCountry(context.Player)?.TechTiers;
             if (tiers == null)
             {
@@ -86,6 +92,21 @@ namespace GS.Unity.UI
                 var row = new HudWatchRow("riset", ChartData.Name(branch.Key), open);
                 row.Share = branch.Value / TopTier;
                 row.Value = "T" + branch.Value;
+                Row(column, row);
+            }
+        }
+
+        private static void Running(RectTransform column, SectionContext context, Action open)
+        {
+            TechBoard board = context.Sim.Tech;
+            foreach (int index in TechRows.Running(board, context.Player).Take(3))
+            {
+                double share = board.Progress(context.Player, index);
+                var row = new HudWatchRow("riset", board.Tree.Nodes[index].Name, open)
+                {
+                    Share = (float)share,
+                    Value = Math.Floor(share * 100.0).ToString("0") + "%",
+                };
                 Row(column, row);
             }
         }

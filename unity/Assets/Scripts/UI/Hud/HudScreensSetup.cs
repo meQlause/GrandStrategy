@@ -21,5 +21,7 @@ namespace GS.Unity.UI
         public Action OpenGrowth { get; set; }
 
         public Action OpenLegacy { get; set; }
+
+        public Action OpenTech { get; set; }
     }
 }

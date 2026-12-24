@@ -65,7 +65,7 @@ namespace GS.Unity.Audio
         private void AddResearch(List<string> cues, YearSnapshotEventArgs latest)
         {
             CountrySnapshot? own = latest.Countries.FirstOrDefault(snap => snap.CountryId == _session.PlayerCountryId);
-            int tiers = own?.TechTiers.Values.Sum() ?? 0;
+            int tiers = own == null ? 0 : own.TechTiers.Values.Sum() + own.Techs.Count;
             if (_tiers >= 0 && tiers > _tiers)
             {
                 cues.Add("riset:selesai");

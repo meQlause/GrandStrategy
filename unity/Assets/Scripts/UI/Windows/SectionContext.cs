@@ -32,6 +32,8 @@ namespace GS.Unity.UI
 
         public Action OpenLegacy { get; set; }
 
+        public Action OpenTech { get; set; }
+
         public string Confirm { get; private set; } = string.Empty;
 
         public void Ask(string key, Action run)

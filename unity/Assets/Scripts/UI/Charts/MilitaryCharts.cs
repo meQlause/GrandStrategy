@@ -10,7 +10,15 @@ namespace GS.Unity.UI
         private const int Screen = 2;
         private const string Category = "militer";
         private static readonly string[] Supplies = { "peralatan", "amunisi", "bahan_bakar" };
-        private static readonly string[] Arms = { "pasukan", "armada", "pesawat", "pertahanan_udara", "rudal" };
+        private static readonly string[] Arms =
+        {
+            "pasukan",
+            "armada",
+            "pesawat",
+            "pertahanan_udara",
+            "rudal",
+            "drone",
+        };
 
         public static IReadOnlyList<SectionEntry> All { get; } =
             new[]
