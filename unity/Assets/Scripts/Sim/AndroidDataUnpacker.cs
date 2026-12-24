@@ -12,6 +12,7 @@ namespace GS.Unity.Sim
             "actors.json",
             "ai.json",
             "climate.json",
+            "collapse.json",
             "countries.json",
             "diplomacy.json",
             "dollars.json",

@@ -23,6 +23,7 @@ namespace GS.Unity.UI
             }
 
             Occupations(context, events, found);
+            CollapseNotice.Add(context, events, found);
             found.Add(new HudNotice("peringatan", "Penasihat", "Lihat saran") { Open = events.Advisor });
             found.Add(new HudNotice("kronik", "Kronik", Latest(context)) { Open = events.Chronicle });
             return found;
