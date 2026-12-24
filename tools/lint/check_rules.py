@@ -14,7 +14,7 @@ SHORT_NAMES = {"id", "hp", "xp", "ui", "_"}
 CODE_DIRS = ("src", "tests")
 SKIP_PARTS = {"bin", "obj"}
 ALLOWED_REFS = {
-    "Core": set(), "Research": {"Core"}, "Economy": {"Core"}, "Trade": {"Economy", "Core"}, "War": {"Economy", "Core"},
+    "Core": set(), "Land": set(), "Research": {"Core"}, "Economy": {"Core"}, "Trade": {"Economy", "Core"}, "War": {"Economy", "Core"},
     "Society": {"Economy", "Core"}, "Actors": {"Core"}, "Events": {"Core"}, "Data": {"Core", "Research", "Events"},
     "Sim": {"Core", "Economy", "Trade", "Society", "Actors", "War", "Events", "Data", "Research"}, "Console": {"Sim"},
 }

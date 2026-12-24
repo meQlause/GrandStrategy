@@ -32,6 +32,7 @@ namespace GS.Sim
             War.SetDiplomacy(Diplomacy);
             Climate = new ClimateStep(content.Climate);
             Growth = new GrowthStep(content.Growth);
+            Land = new ProvinceLandStep(content.ProvinceLand);
             Dollars = new DollarDesk(this, content.Dollars);
             Depletion = new DepletionStep(finance.Rules.Depletion, _countries);
             SyncInitialDiplomacy();
@@ -59,6 +60,7 @@ namespace GS.Sim
             War.SetDiplomacy(Diplomacy);
             Climate = source.Climate.Fork();
             Growth = source.Growth;
+            Land = source.Land;
             Dollars = source.Dollars;
             Depletion = source.Depletion.Fork(activeIds);
             Research = source.Research?.Fork(new[] { countryId });
@@ -95,6 +97,8 @@ namespace GS.Sim
 
         public GrowthStep Growth { get; }
 
+        public ProvinceLandStep Land { get; }
+
         public DollarDesk Dollars { get; }
 
         public ProvinceEconomy? Focus { get; }
@@ -113,6 +117,7 @@ namespace GS.Sim
             models.Research = content.Research == null ? null : new ResearchStep(content.Research, ids, seed);
             models.War.SetResearch(models.Research);
             models.Growth.Begin(models.Countries, models);
+            models.Land.CloseYear(models.Countries, models);
             return models;
         }
 

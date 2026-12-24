@@ -25,6 +25,7 @@ namespace GS.Data
         public const string Identity = "identity.json";
         public const string Dollars = "dollars.json";
         public const string Growth = "growth.json";
+        public const string ProvinceLand = "province-land.json";
 
         public static JToken? ReadOptional(string directory, string name)
         {

@@ -1,0 +1,71 @@
+{
+  "development": {
+    "incomeLow": 300,
+    "incomeHigh": 40000,
+    "incomeWeight": 0.7,
+    "educationWeight": 0.15,
+    "healthWeight": 0.15
+  },
+  "footprint": {
+    "townShareLow": 0.2,
+    "townShareHigh": 0.9,
+    "spaceGain": 3.0
+  },
+  "pace": {
+    "grow": 0.12,
+    "fade": 0.02
+  },
+  "stage": {
+    "knots": [
+      {
+        "knowledge": 0,
+        "stage": 0.0
+      },
+      {
+        "knowledge": 2000,
+        "stage": 0.7
+      },
+      {
+        "knowledge": 10000,
+        "stage": 1.2
+      },
+      {
+        "knowledge": 40000,
+        "stage": 1.8
+      },
+      {
+        "knowledge": 100000,
+        "stage": 2.4
+      },
+      {
+        "knowledge": 200000,
+        "stage": 3.2
+      },
+      {
+        "knowledge": 330000,
+        "stage": 4.0
+      },
+      {
+        "knowledge": 420000,
+        "stage": 5.0
+      },
+      {
+        "knowledge": 1000000,
+        "stage": 6.0
+      }
+    ],
+    "knowledgeOffset": 300,
+    "bonusBranch": "kecerdasan_buatan",
+    "bonusTier": 5,
+    "bonusStage": 0.3,
+    "levelLow": 0.15,
+    "levelHigh": 0.8,
+    "builtLow": 0.45,
+    "builtHigh": 0.85,
+    "builtGain": 1.35,
+    "builtBase": 0.1,
+    "paceUp": 0.02,
+    "paceDown": 0.01
+  },
+  "ruinStock": "perumahan"
+}

@@ -34,6 +34,8 @@ namespace GS.Data
 
         public GrowthRules Growth { get; internal set; } = GrowthRules.None;
 
+        public ProvinceLandRules ProvinceLand { get; internal set; } = ProvinceLandRules.None;
+
         public Stocks Stocks { get; }
 
         public Recipes Recipes { get; }
@@ -55,6 +57,7 @@ namespace GS.Data
                 Identity = Identity,
                 Dollars = Dollars,
                 Growth = Growth,
+                ProvinceLand = ProvinceLand,
             };
         }
     }

@@ -50,6 +50,8 @@ namespace GS.Sim
 
         public Profile? ReadProvinceProfile(string id) => Focus?.Life.Integration.ReadProfile(id);
 
+        public IReadOnlyList<ProvinceLandReading> ReadProvinceLands() => _models.Land.Snapshot();
+
         public IEnumerable<StatSample> History(string countryId, string stockId) => _history.Read(countryId, stockId);
 
         public Offers PendingDiplomacyOffers(string id) => _models.Diplomacy.PendingOffers(id);

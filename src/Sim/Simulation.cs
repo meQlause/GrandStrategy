@@ -119,6 +119,7 @@ namespace GS.Sim
             _models.War.CloseYear();
             _models.Climate.CloseYear(live, _models);
             _models.Growth.CloseYear(live, _models);
+            _models.Land.CloseYear(live, _models);
             _models.Depletion.CloseYear(live);
             _models.Diplomacy.CloseYear(year, _models, _rankings.Latest);
             _actors.Run(year);
