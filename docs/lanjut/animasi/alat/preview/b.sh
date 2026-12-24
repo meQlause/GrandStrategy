@@ -1,0 +1,1 @@
+cd /root/work/preview/${1:-game}; dotnet build -c Release -v q 2>&1 | grep -E "error|rror\(s\)" | sort -u | sed 's/\[\/root.*//' | sed 's#/home/user/grandstrategy/unity/Assets/Scripts/##' | cut -c1-240 | head -${2:-40}

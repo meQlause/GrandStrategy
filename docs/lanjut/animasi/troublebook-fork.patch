@@ -1,0 +1,31 @@
+diff --git a/src/Sim/TroubleBook.cs b/src/Sim/TroubleBook.cs
+index 1ab129b..2252345 100644
+--- a/src/Sim/TroubleBook.cs
++++ b/src/Sim/TroubleBook.cs
+@@ -1,14 +1,15 @@
+ using System;
+ using System.Collections.Generic;
+ using System.Linq;
++using GS.Core;
+ using GS.Events;
+ 
+ namespace GS.Sim
+ {
+-    internal sealed class TroubleBook
++    internal sealed class TroubleBook : Forkable
+     {
+         private readonly EventTuning _tuning;
+-        private readonly List<TroubleReading> _active = new List<TroubleReading>();
++        private List<TroubleReading> _active = new List<TroubleReading>();
+ 
+         public TroubleBook(EventTuning tuning)
+         {
+@@ -45,6 +46,8 @@ namespace GS.Sim
+ 
+         public void Expire(long week) => _active.RemoveAll(item => item.EndWeek <= week);
+ 
++        protected override void Rewire(ForkMap map) => _active = map.Copy(_active, list => list.ToList());
++
+         internal static double Gravity(EventInstance instance, IEventState state)
+         {
+             ProceduralSpec? spec = instance.Definition.Procedural;

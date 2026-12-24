@@ -1,0 +1,18 @@
+a1 | scene=UnpaidArmy | city=Jakarta | prov=0 | frames=48
+a2 | scene=Breaking | city=Jakarta | frames=48
+a4 | scene=perang_ibu_kota | city=Jakarta | prov=0 | frames=72
+b8 | scene=konvoi_diblokade | city=Jakarta | other=mys | frames=40 | y=.6
+b9 | scene=pengungsi | city=Damascus | country=syr | other=tur | prov=0 | frames=48 | y=.4
+b6 | scene=bencana_alam/letusan gunung | city=Jakarta | frames=48
+ruin | country=idn | months=13
+a3 | city=Jakarta | zoom=0.012 | x=.5 | y=-.35 | wait=12 | frames=60
+b1 | scene=gelombang_protes | city=Paris | country=fra | frames=54 | choice=tindak_tegas
+b2 | scene=wabah_penyakit | city=Jakarta | frames=40
+b3 | scene=banjir_pesisir | city=Jakarta | frames=48
+b4 | scene=krisis_energi | city=New York | country=usa | frames=60 | zoom=0.004
+b5 | scene=gagal_panen | city=Jakarta | frames=36
+b6 | scene=bencana_alam/letusan gunung | city=Jakarta | frames=48
+b7 | scene=bencana_alam/gempa | city=Jakarta | frames=36 | left=.55
+b8 | scene=konvoi_diblokade | city=Jakarta | other=mys | frames=40 | y=.4
+b9 | scene=pengungsi | city=Damascus | country=syr | other=tur | prov=0 | frames=48
+c1 | scene=resesi | city=New York | country=usa | frames=48

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework><Nullable>disable</Nullable><LangVersion>9.0</LangVersion><EnableDefaultCompileItems>false</EnableDefaultCompileItems><AllowUnsafeBlocks>false</AllowUnsafeBlocks></PropertyGroup>
+<ItemGroup>
+<Compile Include="/home/user/grandstrategy/unity/Assets/Scripts/Map/**/*.cs" Exclude="/home/user/grandstrategy/unity/Assets/Scripts/Map/MapCaptureMode.cs;/home/user/grandstrategy/unity/Assets/Scripts/Map/CaptureTiers.cs;/home/user/grandstrategy/unity/Assets/Scripts/Map/MapCapturePerf.cs" />
+<Compile Include="/home/user/grandstrategy/unity/Assets/Scripts/Sim/**/*.cs" Exclude="/home/user/grandstrategy/unity/Assets/Scripts/Sim/AndroidDataUnpacker.cs" />
+<Compile Include="*.cs" />
+<Reference Include="/root/work/build/tree/src/Sim/bin/Release/netstandard2.1/GS.*.dll" /><Reference Include="/root/work/build/tree/src/Land/bin/Release/netstandard2.1/GS.Land.dll" /><Reference Include="/usr/lib/dotnet/sdk/8.0.134/Newtonsoft.Json.dll" />
+<ProjectReference Include="../shim/shim.csproj" /></ItemGroup></Project>
