@@ -94,7 +94,7 @@ namespace GS.Sim
                 }
             }
 
-            return gross * (1.0 - cut);
+            return country.Modifiers.Resolve(ProgramKeys.Emission, gross * (1.0 - cut));
         }
 
         private void AdvanceAtmosphere(double emissions)

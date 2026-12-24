@@ -38,6 +38,7 @@ namespace GS.Economy
             StabilityTerm = state.StabilityTerm;
             Contagion = state.Contagion;
             CivilQuality = state.CivilQuality;
+            ReadPrograms(state, scale);
         }
 
         public double Revenue { get; }
@@ -53,6 +54,14 @@ namespace GS.Economy
         public double Bureaucracy { get; }
 
         public double AgingBurden { get; }
+
+        public double Programs { get; private set; }
+
+        public double PriceSupport { get; private set; }
+
+        public double Dividend { get; private set; }
+
+        public double Slack { get; private set; }
 
         public double Deficit { get; }
 
@@ -95,6 +104,14 @@ namespace GS.Economy
         public IReadOnlyDictionary<string, double> Spending { get; }
 
         public IReadOnlyDictionary<string, double> OutputParts { get; }
+
+        private void ReadPrograms(FinanceState state, double scale)
+        {
+            Programs = state.Year.Programs * scale;
+            PriceSupport = state.Year.PriceSupport * scale;
+            Dividend = state.Year.Dividend * scale;
+            Slack = state.Slack;
+        }
 
         private static Dictionary<string, double> Scaled(Dictionary<string, double> values, double scale) =>
             values.ToDictionary(item => item.Key, item => item.Value * scale);

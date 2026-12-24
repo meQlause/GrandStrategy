@@ -107,7 +107,7 @@ namespace GS.Economy
             double rawDeficit = books.Output > 0.0 ? books.Deficit / books.Output : 0.0;
             double deficitRatio = Math.Clamp(Math.Max(0.0, rawDeficit - 0.12), 0.0, 2.0);
             double demand = books.Basket > 0.0 ? Math.Max(0.0, (books.Consumed / books.Basket) - 6.0) : 0.0;
-            state.Prices.Step(deficitRatio, demand);
+            state.Prices.Step(deficitRatio, demand, state.PriceHeat, state.PriceHold);
         }
 
         public static double Withdraw(Country country, FinanceState state, HouseholdRules household, double tax)

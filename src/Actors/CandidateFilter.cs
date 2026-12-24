@@ -13,5 +13,10 @@ namespace GS.Actors
         public bool IsInCrisis { get; }
 
         public ISet<string>? Partners { get; }
+
+        public bool HasEmergency { get; private set; } = true;
+
+        public CandidateFilter WithEmergency(bool hasEmergency) =>
+            new CandidateFilter(IsInCrisis, Partners) { HasEmergency = hasEmergency };
     }
 }

@@ -23,7 +23,8 @@ namespace GS.Data
             return rules
                 .WithCapitalDiminishing(LoadDiminishing(root, references))
                 .WithDepletion(DepletionLoader.Load(root, references))
-                .WithCivilQuality(CivilQualityLoader.Load(root, references));
+                .WithCivilQuality(CivilQualityLoader.Load(root, references))
+                .WithPrograms(ProgramLoader.Load(root, references));
         }
 
         private static CapitalDiminishingRules LoadDiminishing(JToken root, FinanceReferences references)

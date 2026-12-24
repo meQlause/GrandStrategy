@@ -15,7 +15,19 @@ namespace GS.Data
             var levers = LoadLevers(section, targets);
             var options = LoadOptions(section);
             var costs = new PolicyCosts(Ends(section, "delayMonths"), Ends(section, "costScale"));
-            return new PolicyRules(levers, options, costs, LoadPackages(section));
+            var rules = new PolicyRules(levers, options, costs, LoadPackages(section));
+            return rules.WithEmergency(LoadEmergency(section));
+        }
+
+        private static EmergencyRules LoadEmergency(JToken section)
+        {
+            JToken? item = section["emergency"];
+            return item == null
+                ? EmergencyRules.Always
+                : new EmergencyRules(
+                    ContentCheck.Positive(item, "inflation", "emergency"),
+                    ContentCheck.Fraction(item, "direction", "emergency")
+                );
         }
 
         private static PowerEnds Ends(JToken section, string key)
@@ -74,14 +86,26 @@ namespace GS.Data
                 throw new InvalidDataException(owner + " needs one distinct name per level");
             }
 
-            return new LeverRange(levels, list);
+            return new LeverRange(levels, list).WithStart(LoadStart(item, list, owner));
+        }
+
+        private static string? LoadStart(JToken item, List<string> names, string owner)
+        {
+            string? start = item.Value<string>("start");
+            if (start != null && !names.Contains(start))
+            {
+                throw new InvalidDataException(owner + " has unknown 'start' level '" + start + "'");
+            }
+
+            return start;
         }
 
         private static LeverTerms LoadTerms(JToken item, string id)
         {
             double cost = ContentCheck.Number(item, "cost", "lever '" + id + "'");
             bool isDelayed = item.Value<bool?>("delayed") ?? false;
-            return new LeverTerms(cost, isDelayed, item.Value<string>("role") ?? string.Empty);
+            var terms = new LeverTerms(cost, isDelayed, item.Value<string>("role") ?? string.Empty);
+            return item.Value<bool?>("emergency") == true ? terms.AsEmergency() : terms;
         }
 
         private static List<CrisisOption> LoadOptions(JToken section)

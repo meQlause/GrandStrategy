@@ -12,6 +12,7 @@ namespace GS.Sim
         private readonly HashSet<string> _scaledIds;
         private readonly HashSet<string> _aiTargets;
         private readonly string _workerStockId;
+        private readonly IReadOnlyDictionary<string, string> _workerKeys;
         private readonly Dictionary<TickTier, Recipe[]> _byTier;
         private readonly Dictionary<string, double> _decay;
         private readonly Dictionary<string, double> _baseline;
@@ -28,7 +29,8 @@ namespace GS.Sim
             _aiTargets = content.AiRules.IsActive
                 ? new HashSet<string>(content.AiRules.Tuning.EconomyTargets)
                 : new HashSet<string>();
-            _workerStockId = content.AiRules.Stocks.WorkerStock;
+            _workerKeys = content.World.Economy.Finance.Rules.Programs.WorkerKeys;
+            _workerStockId = _workerKeys.Count > 0 ? _population.PopulationStockId : content.AiRules.Stocks.WorkerStock;
             List<Recipe> ordered = content.Recipes.OrderBy(recipe => recipe.Priority).ToList();
             _byTier = ordered.GroupBy(recipe => recipe.Tier).ToDictionary(group => group.Key, group => group.ToArray());
             _decay = content
@@ -51,6 +53,7 @@ namespace GS.Sim
                 allocation.ScalePool(_population.PopulationStockId, country.Age.LaborScale(_population.Age));
             }
 
+            HoldBack(country, allocation);
             if (_byTier.TryGetValue(tier, out Recipe[]? recipes))
             {
                 foreach (Recipe recipe in recipes)
@@ -69,6 +72,15 @@ namespace GS.Sim
             if (tier == TickTier.Yearly)
             {
                 StockDecay.Apply(country.Ledger, _decay);
+            }
+        }
+
+        private void HoldBack(Country country, Allocation allocation)
+        {
+            if (_workerKeys.Count > 0)
+            {
+                double idle = country.Modifiers.Shift(ProgramKeys.Unemployment);
+                allocation.Withhold(_population.PopulationStockId, idle);
             }
         }
 
@@ -93,12 +105,15 @@ namespace GS.Sim
 
         private RecipeRun RunScaled(Recipe recipe, Country country, Allocation allocation, double rate)
         {
-            if (!_aiTargets.Contains(recipe.RecipeId))
+            bool isAutomated = _aiTargets.Contains(recipe.RecipeId);
+            bool isShifted = _workerKeys.TryGetValue(recipe.RecipeId, out string? key);
+            if (!isAutomated && !isShifted)
             {
                 return RecipeRunner.Run(recipe, country.Ledger, rate, allocation);
             }
 
-            double workerScale = country.Modifiers.Resolve(AiKeys.WorkerScale, 1.0);
+            double automated = isAutomated ? country.Modifiers.Resolve(AiKeys.WorkerScale, 1.0) : 1.0;
+            double workerScale = isShifted ? country.Modifiers.Resolve(key!, automated) : automated;
             var scale = new RecipeScale(rate, _workerStockId, workerScale);
             return RecipeRunner.RunScaled(recipe, country.Ledger, allocation, scale);
         }

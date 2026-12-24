@@ -103,12 +103,23 @@ namespace GS.Sim
                 new CauseFactor("birokrasi", fin.Bureaucracy, -fin.Bureaucracy, "aparatur"),
                 new CauseFactor("beban penuaan", fin.AgingBurden, -fin.AgingBurden, "lansia"),
             };
+            AddPrograms(factors, fin);
             foreach (KeyValuePair<string, double> spend in fin.Spending.OrderByDescending(item => item.Value).Take(3))
             {
                 factors.Add(new CauseFactor("belanja " + spend.Key, spend.Value, -spend.Value, "anggaran"));
             }
 
             return new CauseReport(countryId, "defisit", fin.Deficit, factors);
+        }
+
+        private static void AddPrograms(List<CauseFactor> factors, FinanceReading fin)
+        {
+            var extra = new[]
+            {
+                new CauseFactor("subsidi harga", fin.PriceSupport, -fin.PriceSupport, "pangan & energi"),
+                new CauseFactor("subsidi & stimulus", fin.Programs, -fin.Programs, "program negara"),
+            };
+            factors.AddRange(extra.Where(item => item.Value > 0.0));
         }
 
         private static CauseReport CivilQuality(ModelSet models, Country country)

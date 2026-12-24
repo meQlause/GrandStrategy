@@ -130,7 +130,13 @@
         "target": "tax:corporate",
         "cost": 1.0,
         "delayed": true,
-        "levels": [0.3, 0.4, 0.5, 0.625, 0.75],
+        "levels": [
+          0.3,
+          0.4,
+          0.5,
+          0.625,
+          0.75
+        ],
         "role": "revenue"
       },
       {
@@ -2424,6 +2430,246 @@
           0,
           1
         ]
+      },
+      {
+        "id": "larangan_ekspor_pangan",
+        "target": "ban:pangan",
+        "cost": 0.5,
+        "levels": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "larangan_ekspor_energi",
+        "target": "ban:energi",
+        "cost": 0.5,
+        "levels": [
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "id": "subsidi_pangan",
+        "target": "subsidy:pangan",
+        "cost": 0.6,
+        "role": "spending",
+        "names": [
+          "tidak",
+          "sebagian",
+          "besar"
+        ],
+        "start": "tidak",
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "subsidi_energi",
+        "target": "subsidy:energi",
+        "cost": 0.6,
+        "role": "spending",
+        "names": [
+          "tidak",
+          "sebagian",
+          "besar"
+        ],
+        "start": "tidak",
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "subsidi_pertanian",
+        "target": "sector:pertanian",
+        "cost": 0.5,
+        "role": "spending",
+        "names": [
+          "tidak",
+          "sedang",
+          "besar"
+        ],
+        "start": "tidak",
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "subsidi_industri",
+        "target": "sector:industri",
+        "cost": 0.5,
+        "role": "spending",
+        "names": [
+          "tidak",
+          "sedang",
+          "besar"
+        ],
+        "start": "tidak",
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "subsidi_cip",
+        "target": "sector:cip",
+        "cost": 0.5,
+        "role": "spending",
+        "names": [
+          "tidak",
+          "sedang",
+          "besar"
+        ],
+        "start": "tidak",
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "subsidi_energi_bersih",
+        "target": "sector:energi_bersih",
+        "cost": 0.5,
+        "role": "spending",
+        "names": [
+          "tidak",
+          "sedang",
+          "besar"
+        ],
+        "start": "tidak",
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "stimulus_proyek",
+        "target": "stimulus:proyek",
+        "cost": 0.6,
+        "role": "spending",
+        "names": [
+          "tidak",
+          "sedang",
+          "besar"
+        ],
+        "start": "tidak",
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "stimulus_pajak",
+        "target": "stimulus:pajak",
+        "cost": 0.6,
+        "role": "spending",
+        "names": [
+          "tidak",
+          "sedang",
+          "besar"
+        ],
+        "start": "tidak",
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "stimulus_kredit",
+        "target": "stimulus:kredit",
+        "cost": 0.6,
+        "names": [
+          "tidak",
+          "sedang",
+          "besar"
+        ],
+        "start": "tidak",
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "kepemilikan_negara",
+        "target": "ownership:state",
+        "cost": 1.2,
+        "delayed": true,
+        "names": [
+          "swasta",
+          "campuran",
+          "negara"
+        ],
+        "start": "swasta",
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "kontrol_harga",
+        "target": "price:control",
+        "cost": 1.0,
+        "emergency": true,
+        "names": [
+          "tidak",
+          "kebutuhan_pokok",
+          "luas"
+        ],
+        "start": "tidak",
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      {
+        "id": "upah_minimum",
+        "target": "labor:minimum_wage",
+        "cost": 0.8,
+        "delayed": true,
+        "names": [
+          "tidak_ada",
+          "rendah",
+          "sedang",
+          "tinggi"
+        ],
+        "start": "sedang",
+        "levels": [
+          0.0,
+          0.33,
+          0.67,
+          1.0
+        ]
+      },
+      {
+        "id": "hukum_perburuhan",
+        "target": "labor:law",
+        "cost": 0.9,
+        "delayed": true,
+        "names": [
+          "longgar",
+          "sedang",
+          "ketat"
+        ],
+        "start": "sedang",
+        "levels": [
+          0.0,
+          0.5,
+          1.0
+        ]
       }
     ],
     "crisisOptions": [
@@ -2480,6 +2726,10 @@
     "packages": {
       "discount": 0.9,
       "width": 2
+    },
+    "emergency": {
+      "inflation": 0.05,
+      "direction": 0.7
     }
   },
   "scoring": {

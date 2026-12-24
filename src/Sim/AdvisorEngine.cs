@@ -104,7 +104,8 @@ namespace GS.Sim
             PolicyRules policy = mod.Content.World.Politics.Actors.Policy;
             Steps steps = mod.Finance.Policy(id).Steps;
             bool crisis = mod.Finance.IsInCrisis(id);
-            return CandidateBuilder.Build(policy, steps, sta, new CandidateFilter(crisis, plan.Partners));
+            var filter = new CandidateFilter(crisis, plan.Partners).WithEmergency(EmergencyGate.IsActive(mod, id));
+            return CandidateBuilder.Build(policy, steps, sta, filter);
         }
     }
 }

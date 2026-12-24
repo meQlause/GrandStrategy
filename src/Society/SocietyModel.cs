@@ -105,7 +105,7 @@ namespace GS.Society
             Dictionary<string, double> levels = SocietyView.Levels(checkedCountry, state, state.Unemployment);
             checkedCountry.Coverage.Reset();
             var used = new Appraisal(levels, state.Expectations);
-            Appraise(state, levels);
+            Appraise(checkedCountry, state, levels);
             UpdateStability(checkedCountry, state, used);
             ApplyConsequences(checkedCountry, state);
         }
@@ -128,7 +128,7 @@ namespace GS.Society
             return state;
         }
 
-        private void Appraise(SocietyState state, Dictionary<string, double> levels)
+        private void Appraise(Country country, SocietyState state, Dictionary<string, double> levels)
         {
             var satisfaction = new Dictionary<string, double>();
             var expectations = new Dictionary<string, Aspiration>();
@@ -136,8 +136,9 @@ namespace GS.Society
             foreach (GroupDefinition group in _rules.Groups)
             {
                 Aspiration expectation = state.Expectations[group.GroupId];
-                satisfaction[group.GroupId] = SatisfactionRule.Overall(group, levels, expectation, tuning);
-                expectations[group.GroupId] = SatisfactionRule.Adapt(group, levels, expectation, tuning);
+                var own = SocietyView.For(country, group, levels);
+                satisfaction[group.GroupId] = SatisfactionRule.Overall(group, own, expectation, tuning);
+                expectations[group.GroupId] = SatisfactionRule.Adapt(group, own, expectation, tuning);
             }
 
             state.Levels = levels;

@@ -260,7 +260,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "subsidy:energi": "sebagian"
+      }
     },
     "and": {
       "debt": 134.7,
@@ -350,7 +353,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "subsidy:energi": "sebagian"
+      }
     },
     "atg": {
       "debt": 116.9,
@@ -710,7 +716,10 @@
       "carbonTax": "tidak",
       "aiProgram": "rendah",
       "ubi": "tidak",
-      "qualityStandard": "sedang"
+      "qualityStandard": "sedang",
+      "programs": {
+        "subsidy:energi": "sebagian"
+      }
     },
     "bgd": {
       "debt": 12722.4,
@@ -845,7 +854,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "ownership:state": "negara"
+      }
     },
     "bel": {
       "debt": 1763.1,
@@ -1115,7 +1127,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "ownership:state": "campuran"
+      }
     },
     "bwa": {
       "debt": 240.6,
@@ -1250,7 +1265,10 @@
       "carbonTax": "tidak",
       "aiProgram": "rendah",
       "ubi": "tidak",
-      "qualityStandard": "tinggi"
+      "qualityStandard": "tinggi",
+      "programs": {
+        "subsidy:energi": "sebagian"
+      }
     },
     "bgr": {
       "debt": 1379.5,
@@ -1745,7 +1763,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "ownership:state": "campuran"
+      }
     },
     "col": {
       "debt": 2148.0,
@@ -2105,7 +2126,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "ownership:state": "negara"
+      }
     },
     "cyp": {
       "debt": 159.0,
@@ -2420,7 +2444,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "subsidy:energi": "sebagian"
+      }
     },
     "egy": {
       "debt": 10601.1,
@@ -2465,7 +2492,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "subsidy:energi": "besar"
+      }
     },
     "slv": {
       "debt": 482.0,
@@ -3050,7 +3080,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "subsidy:energi": "sebagian"
+      }
     },
     "grc": {
       "debt": 1846.0,
@@ -3590,7 +3623,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "subsidy:energi": "besar"
+      }
     },
     "irn": {
       "debt": 8917.2,
@@ -3635,7 +3671,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "subsidy:energi": "besar"
+      }
     },
     "irq": {
       "debt": 2723.8,
@@ -3680,7 +3719,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "subsidy:energi": "besar"
+      }
     },
     "irl": {
       "debt": 668.5,
@@ -4130,7 +4172,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "ownership:state": "negara"
+      }
     },
     "kor": {
       "debt": 1497.8,
@@ -4220,7 +4265,10 @@
       "carbonTax": "tidak",
       "aiProgram": "rendah",
       "ubi": "tidak",
-      "qualityStandard": "tinggi"
+      "qualityStandard": "tinggi",
+      "programs": {
+        "subsidy:energi": "sebagian"
+      }
     },
     "kgz": {
       "debt": 698.5,
@@ -4535,7 +4583,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "sedang"
+      "qualityStandard": "sedang",
+      "programs": {
+        "subsidy:energi": "sebagian"
+      }
     },
     "lie": {
       "debt": 132.0,
@@ -4850,7 +4901,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "sedang"
+      "qualityStandard": "sedang",
+      "programs": {
+        "subsidy:energi": "sebagian"
+      }
     },
     "mdv": {
       "debt": 79.6,
@@ -5255,7 +5309,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "ownership:state": "campuran"
+      }
     },
     "mco": {
       "debt": 116.6,
@@ -5840,7 +5897,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "subsidy:energi": "sebagian"
+      }
     },
     "nor": {
       "debt": 614.4,
@@ -5930,7 +5990,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "sedang"
+      "qualityStandard": "sedang",
+      "programs": {
+        "subsidy:energi": "sebagian"
+      }
     },
     "pak": {
       "debt": 21447.1,
@@ -6830,7 +6893,10 @@
       "carbonTax": "tidak",
       "aiProgram": "rendah",
       "ubi": "tidak",
-      "qualityStandard": "sedang"
+      "qualityStandard": "sedang",
+      "programs": {
+        "subsidy:energi": "besar"
+      }
     },
     "sen": {
       "debt": 1250.0,
@@ -7370,7 +7436,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "subsidy:energi": "sebagian"
+      }
     },
     "sur": {
       "debt": 105.8,
@@ -7595,7 +7664,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "ownership:state": "campuran"
+      }
     },
     "tha": {
       "debt": 5075.0,
@@ -7910,7 +7982,11 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "subsidy:energi": "besar",
+        "ownership:state": "negara"
+      }
     },
     "tuv": {
       "debt": 94.4,
@@ -8090,7 +8166,10 @@
       "carbonTax": "tidak",
       "aiProgram": "rendah",
       "ubi": "tidak",
-      "qualityStandard": "tinggi"
+      "qualityStandard": "tinggi",
+      "programs": {
+        "subsidy:energi": "sebagian"
+      }
     },
     "gbr": {
       "debt": 17304.5,
@@ -8315,7 +8394,11 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "subsidy:energi": "besar",
+        "ownership:state": "campuran"
+      }
     },
     "vut": {
       "debt": 47.4,
@@ -8405,7 +8488,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "sedang"
+      "qualityStandard": "sedang",
+      "programs": {
+        "subsidy:energi": "besar"
+      }
     },
     "vnm": {
       "debt": 12175.3,
@@ -8450,7 +8536,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "ownership:state": "campuran"
+      }
     },
     "yem": {
       "debt": 1867.5,
@@ -8495,7 +8584,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "subsidy:energi": "besar"
+      }
     },
     "yug": {
       "debt": 1649.8,
@@ -8540,7 +8632,10 @@
       "carbonTax": "tidak",
       "aiProgram": "sangat_rendah",
       "ubi": "tidak",
-      "qualityStandard": "rendah"
+      "qualityStandard": "rendah",
+      "programs": {
+        "ownership:state": "campuran"
+      }
     },
     "zmb": {
       "debt": 3433.2,
@@ -8821,6 +8916,433 @@
       1.1,
       1.0,
       0.92
+    ]
+  },
+  "programs": {
+    "habit": {
+      "gainRate": 0.04,
+      "fadeRate": 0.02,
+      "weight": 1.5
+    },
+    "demand": {
+      "heat": 0.6,
+      "lift": 5.0,
+      "targets": [
+        "pabrik"
+      ],
+      "trendRate": 0.02,
+      "idleHalf": 0.05,
+      "gapHalf": 0.04
+    },
+    "projects": {
+      "stock": "infrastruktur",
+      "yield": 0.4,
+      "investmentRecipe": "investasi_modal",
+      "elasticity": 0.7
+    },
+    "wages": {
+      "pekerja": 1.0,
+      "kelas_menengah": 0.5
+    },
+    "packages": [
+      {
+        "target": "subsidy:pangan",
+        "levels": [
+          {},
+          {
+            "harga:subsidi:pangan": {
+              "times": 0.9
+            }
+          },
+          {
+            "harga:subsidi:pangan": {
+              "times": 0.78
+            }
+          }
+        ]
+      },
+      {
+        "target": "subsidy:energi",
+        "levels": [
+          {},
+          {
+            "harga:subsidi:energi": {
+              "times": 0.75
+            }
+          },
+          {
+            "harga:subsidi:energi": {
+              "times": 0.5
+            }
+          }
+        ]
+      },
+      {
+        "target": "sector:pertanian",
+        "levels": [
+          {},
+          {
+            "belanja:usaha": {
+              "add": 0.004
+            },
+            "pertanian": {
+              "times": 1.04
+            },
+            "kerja:kebutuhan:pertanian": {
+              "times": 0.984
+            }
+          },
+          {
+            "belanja:usaha": {
+              "add": 0.01
+            },
+            "pertanian": {
+              "times": 1.08
+            },
+            "kerja:kebutuhan:pertanian": {
+              "times": 0.968
+            }
+          }
+        ]
+      },
+      {
+        "target": "sector:industri",
+        "levels": [
+          {},
+          {
+            "belanja:usaha": {
+              "add": 0.006
+            },
+            "pabrik": {
+              "times": 1.025
+            },
+            "kerja:kebutuhan:pabrik": {
+              "times": 0.9875
+            }
+          },
+          {
+            "belanja:usaha": {
+              "add": 0.015
+            },
+            "pabrik": {
+              "times": 1.05
+            },
+            "kerja:kebutuhan:pabrik": {
+              "times": 0.975
+            }
+          }
+        ]
+      },
+      {
+        "target": "sector:cip",
+        "levels": [
+          {},
+          {
+            "belanja:usaha": {
+              "add": 0.003
+            },
+            "pabrik_cip": {
+              "times": 1.25
+            },
+            "pusat_data": {
+              "times": 1.1
+            }
+          },
+          {
+            "belanja:usaha": {
+              "add": 0.008
+            },
+            "pabrik_cip": {
+              "times": 1.5
+            },
+            "pusat_data": {
+              "times": 1.25
+            }
+          }
+        ]
+      },
+      {
+        "target": "sector:energi_bersih",
+        "levels": [
+          {},
+          {
+            "belanja:usaha": {
+              "add": 0.009
+            },
+            "iklim:emisi": {
+              "times": 0.93
+            },
+            "kerja:kebutuhan:pembangkit": {
+              "times": 1.03
+            }
+          },
+          {
+            "belanja:usaha": {
+              "add": 0.028
+            },
+            "iklim:emisi": {
+              "times": 0.83
+            },
+            "kerja:kebutuhan:pembangkit": {
+              "times": 1.06
+            }
+          }
+        ]
+      },
+      {
+        "target": "stimulus:proyek",
+        "levels": [
+          {},
+          {
+            "belanja:proyek": {
+              "add": 0.01
+            },
+            "permintaan:dorongan": {
+              "add": 0.01
+            }
+          },
+          {
+            "belanja:proyek": {
+              "add": 0.025
+            },
+            "permintaan:dorongan": {
+              "add": 0.025
+            }
+          }
+        ]
+      },
+      {
+        "target": "stimulus:pajak",
+        "levels": [
+          {},
+          {
+            "belanja:warga": {
+              "add": 0.01
+            },
+            "permintaan:dorongan": {
+              "add": 0.007
+            }
+          },
+          {
+            "belanja:warga": {
+              "add": 0.025
+            },
+            "permintaan:dorongan": {
+              "add": 0.0175
+            }
+          }
+        ]
+      },
+      {
+        "target": "stimulus:kredit",
+        "levels": [
+          {},
+          {
+            "kredit:baru": {
+              "add": 0.01
+            },
+            "kredit:gerus_tabungan": {
+              "add": 0.03
+            },
+            "investasi_modal": {
+              "times": 1.12
+            },
+            "kerja:kebutuhan:pabrik": {
+              "times": 1.008,
+              "years": 4
+            },
+            "permintaan:dorongan": {
+              "add": 0.008
+            }
+          },
+          {
+            "kredit:baru": {
+              "add": 0.02
+            },
+            "kredit:gerus_tabungan": {
+              "add": 0.07
+            },
+            "investasi_modal": {
+              "times": 1.25
+            },
+            "kerja:kebutuhan:pabrik": {
+              "times": 1.02,
+              "years": 4
+            },
+            "permintaan:dorongan": {
+              "add": 0.018
+            }
+          }
+        ]
+      },
+      {
+        "target": "ownership:state",
+        "levels": [
+          {},
+          {
+            "bumn:setoran": {
+              "add": 0.04
+            },
+            "kerja:kebutuhan:pabrik": {
+              "times": 1.02,
+              "years": 5
+            },
+            "kerja:kebutuhan:tambang": {
+              "times": 1.02,
+              "years": 5
+            },
+            "pekerjaan": {
+              "times": 1.02
+            }
+          },
+          {
+            "bumn:setoran": {
+              "add": 0.1
+            },
+            "kerja:kebutuhan:pabrik": {
+              "times": 1.06,
+              "years": 5
+            },
+            "kerja:kebutuhan:tambang": {
+              "times": 1.06,
+              "years": 5
+            },
+            "pekerjaan": {
+              "times": 1.04
+            },
+            "kebocoran": {
+              "add": 0.02
+            }
+          }
+        ]
+      },
+      {
+        "target": "price:control",
+        "levels": [
+          {},
+          {
+            "harga:batas:pangan": {
+              "times": 0.88
+            },
+            "harga:batas:energi": {
+              "times": 0.8
+            },
+            "kerja:kebutuhan:pertanian": {
+              "times": 1.06,
+              "years": 3
+            },
+            "kerja:kebutuhan:pembangkit": {
+              "times": 1.06,
+              "years": 3
+            },
+            "harga:redam": {
+              "add": 0.4
+            },
+            "kebocoran": {
+              "add": 0.02
+            }
+          },
+          {
+            "harga:batas:pangan": {
+              "times": 0.8
+            },
+            "harga:batas:energi": {
+              "times": 0.7
+            },
+            "harga:batas:barang_industri": {
+              "times": 0.85
+            },
+            "kerja:kebutuhan:pertanian": {
+              "times": 1.12,
+              "years": 3
+            },
+            "kerja:kebutuhan:pembangkit": {
+              "times": 1.12,
+              "years": 3
+            },
+            "kerja:kebutuhan:pabrik": {
+              "times": 1.05,
+              "years": 3
+            },
+            "harga:redam": {
+              "add": 0.8
+            },
+            "kebocoran": {
+              "add": 0.05
+            }
+          }
+        ]
+      },
+      {
+        "target": "labor:minimum_wage",
+        "levels": [
+          {
+            "upah:porsi": {
+              "times": 0.965
+            },
+            "standar_hidup:pekerja": {
+              "times": 0.93
+            }
+          },
+          {
+            "upah:porsi": {
+              "times": 0.985
+            },
+            "standar_hidup:pekerja": {
+              "times": 0.97
+            }
+          },
+          {},
+          {
+            "upah:porsi": {
+              "times": 1.035
+            },
+            "standar_hidup:pekerja": {
+              "times": 1.07
+            },
+            "kerja:menganggur": {
+              "add": 0.012
+            }
+          }
+        ]
+      },
+      {
+        "target": "labor:law",
+        "levels": [
+          {
+            "pekerjaan": {
+              "times": 0.99
+            },
+            "upah:porsi": {
+              "times": 0.965
+            },
+            "kerja:kebutuhan:pabrik": {
+              "times": 0.985
+            },
+            "investasi_modal": {
+              "times": 1.03
+            }
+          },
+          {},
+          {
+            "pekerjaan": {
+              "times": 1.01
+            },
+            "upah:porsi": {
+              "times": 1.035
+            },
+            "kerja:kebutuhan:pabrik": {
+              "times": 1.02
+            },
+            "investasi_modal": {
+              "times": 0.97
+            },
+            "kerja:menganggur": {
+              "add": 0.002
+            }
+          }
+        ]
+      }
     ]
   }
 }

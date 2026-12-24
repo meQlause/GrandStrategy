@@ -17,6 +17,10 @@ namespace GS.Core
 
         public IReadOnlyList<string> Names { get; }
 
+        public string? StartName { get; private set; }
+
+        public LeverRange WithStart(string? name) => new LeverRange(Levels, Names) { StartName = name };
+
         public int StepOf(string name)
         {
             int index = Names.ToList().IndexOf(name);

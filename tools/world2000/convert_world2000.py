@@ -50,6 +50,7 @@ REGION_MAP = {
 TUNING = Path(__file__).with_name("economy_tuning.json")
 GROWTH = Path(__file__).with_name("growth_tuning.json")
 WAR = Path(__file__).with_name("war_tuning.json")
+LEVERS = Path(__file__).with_name("economy_levers.json")
 BORDERS = Path("sources/world2000/normalized/borders_2000.json")
 
 
@@ -363,6 +364,11 @@ def build_scenario(raw_countries, base_data_dir, out_dir):
     fin_base["income"]["household"]["comfort"] = tuning["comfort"]
     fin_base["lender"]["trust"]["debtWeight"] = tuning["debtWeight"]
     fin_base["spending"]["purchases"] = {"stock": "barang_industri", "share": tuning["purchases"]}
+    added = json.loads(LEVERS.read_text(encoding="utf-8"))
+    fin_base["programs"] = added["programs"]
+    for iso, chosen in program_starts(added["start"]).items():
+        if iso in fin_countries:
+            fin_countries[iso]["programs"] = chosen
     (out_dir / "finance.json").write_text(json.dumps(fin_base, indent=2), encoding="utf-8")
 
     act_base = json.loads((base_data_dir / "actors.json").read_text(encoding="utf-8"))
@@ -376,7 +382,9 @@ def build_scenario(raw_countries, base_data_dir, out_dir):
             "delayed": False,
             "levels": [0, 1],
         })
+    levers.extend(added["levers"])
     act_base["policy"]["levers"] = levers
+    act_base["policy"]["emergency"] = added["emergency"]
     if len(countries) > 30:
         spot = next(i for i, lv in enumerate(levers) if lv["id"] == "pajak_konsumsi") + 1
         levers[spot:spot] = tuning["levers"]
@@ -414,6 +422,15 @@ def build_scenario(raw_countries, base_data_dir, out_dir):
     for k, v in list(climate_base.get("emissions", {}).items()):
         climate_base["emissions"][k] = round(v * scale_factor, 7)
     (out_dir / "climate.json").write_text(json.dumps(climate_base, indent=2), encoding="utf-8")
+
+
+def program_starts(section):
+    chosen = {}
+    for target, levels in section.items():
+        for level, ids in levels.items():
+            for iso in ids:
+                chosen.setdefault(iso, {})[target] = level
+    return chosen
 
 
 def write_relations(ids, out_dir):

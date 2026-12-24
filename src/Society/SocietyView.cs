@@ -10,7 +10,8 @@ namespace GS.Society
         public static Dictionary<string, double> Levels(Country country, SocietyState state, double unemployment)
         {
             double security = Math.Clamp(country.Modifiers.Resolve(AiKeys.UbiSecurityTarget, 0.0), 0.0, 1.0);
-            double employment = 1.0 - (unemployment * (1.0 - security));
+            double worked = 1.0 - (unemployment * (1.0 - security));
+            double employment = country.Modifiers.Resolve(SocietyKeys.Jobs, worked);
             var levels = new Dictionary<string, double>();
             foreach (string id in state.Levels.Keys)
             {
@@ -19,6 +20,15 @@ namespace GS.Society
             }
 
             return levels;
+        }
+
+        public static Amounts For(Country country, GroupDefinition group, Dictionary<string, double> levels)
+        {
+            double shared = levels.GetValueOrDefault(SocietyKeys.LivingStandard);
+            double own = country.Modifiers.Resolve(group.StandardKey, shared);
+            return Math.Abs(own - shared) <= 1e-12
+                ? levels
+                : new Dictionary<string, double>(levels) { [SocietyKeys.LivingStandard] = own };
         }
 
         public static double Aim(Country country, Amounts power, Amounts satisfaction, IdentityRules identity)
@@ -57,7 +67,8 @@ namespace GS.Society
             foreach (GroupDefinition group in rules.Groups)
             {
                 Aspiration hope = state.Expectations[group.GroupId];
-                satisfaction[group.GroupId] = SatisfactionRule.Overall(group, levels, hope, rules.Tuning);
+                Amounts own = For(country, group, levels);
+                satisfaction[group.GroupId] = SatisfactionRule.Overall(group, own, hope, rules.Tuning);
             }
 
             state.ShownSatisfaction = satisfaction;

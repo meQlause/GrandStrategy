@@ -32,10 +32,10 @@ namespace GS.Data
             return new HashSet<string>(BaseMetrics.Concat(forecast.Assets.Select(asset => asset.StockId)));
         }
 
-        public static ActorRules Load(JToken root, FinanceReferences references, IEnumerable<string> categoryIds)
+        public static ActorRules Load(JToken root, FinanceReferences references, IEnumerable<string> spending)
         {
             ForecastRules forecast = LoadForecast(root, references.StockIds);
-            PolicyRules policy = PolicyRulesLoader.Load(root, Targets(references, categoryIds));
+            PolicyRules policy = PolicyRulesLoader.Load(root, Targets(references, spending));
             double longest = Math.Max(policy.DelayMonths.Democratic, policy.DelayMonths.Authoritarian);
             int shortest = Math.Min(forecast.HorizonYears, forecast.Scale.Coarse.HorizonYears);
             if (longest >= shortest * TickScheduler.MonthsPerYear)
@@ -52,9 +52,9 @@ namespace GS.Data
             return new ActorRules(policy, scoring, capital, leaders).WithBureaucracy(bureaucracy);
         }
 
-        private static HashSet<string> Targets(FinanceReferences references, IEnumerable<string> categoryIds)
+        private static HashSet<string> Targets(FinanceReferences references, IEnumerable<string> spending)
         {
-            var targets = new HashSet<string>(categoryIds.Select(id => FiscalPolicy.BudgetPrefix + id))
+            var targets = new HashSet<string>(spending)
             {
                 FiscalPolicy.IncomeTax,
                 FiscalPolicy.ConsumptionTax,

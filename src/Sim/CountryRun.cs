@@ -89,6 +89,7 @@ namespace GS.Sim
             ApplyBureaucracy();
             ApplyCarbonTax();
             CivilQualityStep.Apply(_country, _models);
+            ProgramShift.Apply(_country, _models);
             AiStep.ApplyModifiers(_country, _models);
             AiStep.ApplyDecay(_country, _models.Content.AiRules);
             IdentityStep.ApplyEthics(_country, _models);
