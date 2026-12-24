@@ -45,14 +45,12 @@ namespace GS.Unity.Map
         private static PropMesh LoadMesh(string path, UnitModelConfig config)
         {
             GameObject temp = Object.Instantiate(Resources.Load<GameObject>(path));
-            MeshFilter filter = temp.GetComponentInChildren<MeshFilter>(true);
-            Matrix4x4 node = filter.transform.localToWorldMatrix;
-            Mesh mesh = filter.sharedMesh;
+            Mesh mesh = UnitMeshMerger.Merge(temp, path);
             Object.Destroy(temp);
-            Vector3 size = new PropMesh(mesh, node).Bounds.size;
+            Vector3 size = mesh.bounds.size;
             float fit = config.length / Mathf.Max(size.x, size.z);
             Quaternion yaw = Quaternion.Euler(0f, config.yawOffset, 0f);
-            return new PropMesh(mesh, Matrix4x4.Scale(Vector3.one * fit) * Matrix4x4.Rotate(yaw) * node);
+            return new PropMesh(mesh, Matrix4x4.Scale(Vector3.one * fit) * Matrix4x4.Rotate(yaw));
         }
     }
 

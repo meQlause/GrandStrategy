@@ -54,6 +54,7 @@ Shader "GrandStrategy/AtlasTerrainHD"
             #include "Assets/Shaders/Include/AtlasPoliticalLib.hlsl"
             #include "Assets/Shaders/Include/AtlasStyleLib.hlsl"
             #include "Assets/Shaders/Include/AtlasVillageLib.hlsl"
+            #include "Assets/Shaders/Include/AtlasWarLib.hlsl"
 
             struct Attributes
             {
@@ -137,6 +138,7 @@ Shader "GrandStrategy/AtlasTerrainHD"
                 float3 field = float3(_TerrMix.z, 0.0, 0.0);
                 float2 sideIds = float2(idx, idx);
                 float texelRate = TexelsPerPixel(tuv);
+                float2 warField = WarField(uv);
                 if (idx > 0.5 && landCov > 0.25 && abs(rawSigned) < _TerrMix.z - 1.0)
                 {
                     field = BorderField(tuv);
@@ -153,6 +155,7 @@ Shader "GrandStrategy/AtlasTerrainHD"
                     col = lerp(col, pal.rgb * (0.64 + 0.36 * col), tint);
                     col = _PolMode > 0.5 ? CountryFill(col, pal.rgb, camDist, landCov) : col;
                     col = lerp(col, gold, abs(idx - _SelectedIndex) < 0.5 ? _TerrSelectTint : 0.0);
+                    col = WarGround(col, uv, input.positionWS.xz, warField, idx);
                     float isSelectedEdge = _SelectedIndex > 0.5 && any(abs(sideIds - _SelectedIndex) < 0.5) ? 1.0 : 0.0;
                     col = CountryBorder(col, pal.rgb, float2(field.x, texelRate), isSelectedEdge);
                 }

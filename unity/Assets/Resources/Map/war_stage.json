@@ -1,0 +1,318 @@
+{
+  "replay": {
+    "weekSeconds": 1.8,
+    "monthSeconds": 3.4,
+    "yearSeconds": 8.0,
+    "shortFrom": 8.0,
+    "holdLong": 3.0,
+    "holdShort": 1.3
+  },
+  "ground": {
+    "climbCost": 2.4,
+    "noiseCost": 0.45,
+    "noisePerUnit": 1.7,
+    "costMin": 0.35,
+    "costMax": 5.0,
+    "hatchPoints": 22.0,
+    "hatchSpeed": 0.12,
+    "occupiedFill": 0.58,
+    "settledFill": 0.62,
+    "glow": 1.0,
+    "scorch": 0.8,
+    "sweepSeconds": 2.1
+  },
+  "scale": {
+    "pointsMin": 380.0,
+    "pointsMax": 820.0,
+    "pointsDefault": 720.0,
+    "unitPointsNear": 52.0,
+    "unitPointsFar": 36.0,
+    "unitMin": 0.06,
+    "unitMax": 0.3,
+    "modelsFadeFrom": 9.5,
+    "modelsFadeTo": 12.5,
+    "arrowsFadeFrom": 2.7,
+    "arrowsFadeTo": 4.4,
+    "teethUntil": 26.0,
+    "pingFrom": 14.0,
+    "liveFrontsMobile": 2,
+    "liveFrontsDesktop": 4
+  },
+  "arrow": {
+    "widthBase": 0.5,
+    "widthTroops": 0.9,
+    "widthMinPoints": 7.0,
+    "widthMaxPoints": 34.0,
+    "lengthUnits": 9.0,
+    "lengthMinPoints": 60.0,
+    "liftUnits": 0.34,
+    "farReach": 14.0,
+    "stagingMin": 0.45,
+    "stagingIdeal": 1.6
+  },
+  "force": {
+    "troopsPerTruck": 4.0,
+    "trucksMin": 3,
+    "trucksMax": 9,
+    "fleetPerShip": 9.0,
+    "shipsMax": 3,
+    "sortieSeconds": 46.0,
+    "sortieMin": 0.9,
+    "sortieMax": 4.0,
+    "helicopterFrom": 5.0,
+    "missileStep": 1.1,
+    "missileShare": 0.04,
+    "missilesMax": 4,
+    "craftMax": 7,
+    "wrecksMax": 12
+  },
+  "effects": {
+    "particlesMobile": 700,
+    "particlesDesktop": 1400,
+    "density": 1.0
+  },
+  "attackers": [
+    {
+      "unit": "mbt_gen3",
+      "side": 0,
+      "ahead": -0.95,
+      "size": 1.05,
+      "weapon": "gun"
+    },
+    {
+      "unit": "mbt_gen3",
+      "side": -1.25,
+      "ahead": -1.15,
+      "size": 1.05,
+      "weapon": "gun"
+    },
+    {
+      "unit": "mbt_gen3",
+      "side": 1.25,
+      "ahead": -1.15,
+      "size": 1.05,
+      "weapon": "gun"
+    },
+    {
+      "unit": "ifv",
+      "side": -0.62,
+      "ahead": -2.25,
+      "size": 0.95,
+      "weapon": "gun"
+    },
+    {
+      "unit": "ifv",
+      "side": 0.68,
+      "ahead": -2.3,
+      "size": 0.95,
+      "weapon": "gun"
+    },
+    {
+      "unit": "infantry_squad",
+      "side": -1.9,
+      "ahead": -0.8,
+      "size": 0.55,
+      "weapon": "rifle"
+    },
+    {
+      "unit": "spg",
+      "side": -1.15,
+      "ahead": -3.5,
+      "size": 0.95,
+      "weapon": "shell"
+    },
+    {
+      "unit": "spg",
+      "side": 0.95,
+      "ahead": -3.6,
+      "size": 0.95,
+      "weapon": "shell"
+    },
+    {
+      "unit": "infantry_squad",
+      "side": 1.9,
+      "ahead": -0.85,
+      "size": 0.55,
+      "weapon": "rifle"
+    },
+    {
+      "unit": "mlrs",
+      "side": 0,
+      "ahead": -4.7,
+      "size": 0.95,
+      "weapon": "shell"
+    }
+  ],
+  "defenders": [
+    {
+      "unit": "mbt_gen3",
+      "side": 0.3,
+      "ahead": 1.1,
+      "size": 1.05,
+      "weapon": "gun"
+    },
+    {
+      "unit": "mbt_gen3",
+      "side": -1.1,
+      "ahead": 1.3,
+      "size": 1.05,
+      "weapon": "gun"
+    },
+    {
+      "unit": "ifv",
+      "side": 1.3,
+      "ahead": 1.45,
+      "size": 0.95,
+      "weapon": "gun"
+    },
+    {
+      "unit": "infantry_squad",
+      "side": -0.4,
+      "ahead": 0.75,
+      "size": 0.55,
+      "weapon": "rifle"
+    },
+    {
+      "unit": "spg",
+      "side": 0.2,
+      "ahead": 3.1,
+      "size": 0.95,
+      "weapon": "shell"
+    },
+    {
+      "unit": "mbt_gen3",
+      "side": -0.2,
+      "ahead": 2.2,
+      "size": 1.05,
+      "weapon": "gun"
+    },
+    {
+      "unit": "infantry_squad",
+      "side": 1.9,
+      "ahead": 0.95,
+      "size": 0.55,
+      "weapon": "rifle"
+    }
+  ],
+  "navalPaint": {
+    "id": "naval",
+    "requires": [],
+    "colors": [
+      "#7E8A93",
+      "#2A2E32",
+      "#55606A",
+      "#B4BCC2",
+      "#1D3440",
+      "#6F7A82",
+      "#3B4B55"
+    ],
+    "roughness": [
+      0.7,
+      0.9,
+      0.55,
+      0.4,
+      0.08,
+      0.85,
+      0.2
+    ],
+    "metallic": [
+      0.05,
+      0.0,
+      0.4,
+      0.85,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "emit": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "macroVar": 0.08
+  },
+  "sounds": [
+    {
+      "id": "artillery",
+      "clips": [
+        "Efek/Perang/sfx_perang_artileri_1",
+        "Efek/Perang/sfx_perang_artileri_2",
+        "Efek/Perang/sfx_perang_artileri_3"
+      ],
+      "volume": 0.5,
+      "gap": 0.35
+    },
+    {
+      "id": "tank",
+      "clips": [
+        "Efek/Perang/sfx_perang_ledakan_1"
+      ],
+      "volume": 0.22,
+      "gap": 0.4
+    },
+    {
+      "id": "blast",
+      "clips": [
+        "Efek/Perang/sfx_perang_ledakan_1",
+        "Efek/Perang/sfx_perang_ledakan_2",
+        "Efek/Perang/sfx_perang_ledakan_3"
+      ],
+      "volume": 0.45,
+      "gap": 0.22
+    },
+    {
+      "id": "jet",
+      "clips": [
+        "Efek/Perang/sfx_perang_jet_lewat"
+      ],
+      "volume": 0.45,
+      "gap": 1.6
+    },
+    {
+      "id": "naval",
+      "clips": [
+        "Efek/Perang/sfx_perang_meriam_kapal"
+      ],
+      "volume": 0.4,
+      "gap": 0.9
+    },
+    {
+      "id": "launch",
+      "clips": [
+        "Efek/Perang/sfx_perang_rudal_luncur"
+      ],
+      "volume": 0.7,
+      "gap": 0.5
+    },
+    {
+      "id": "strike",
+      "clips": [
+        "Efek/Perang/sfx_perang_rudal_hantam"
+      ],
+      "volume": 0.85,
+      "gap": 0.4
+    },
+    {
+      "id": "capture",
+      "clips": [
+        "Efek/Perang/sfx_perang_wilayah_direbut"
+      ],
+      "volume": 0.8,
+      "gap": 0.8,
+      "isFlat": true
+    },
+    {
+      "id": "front",
+      "clips": [
+        "Efek/Perang/sfx_perang_front_loop"
+      ],
+      "volume": 0.5,
+      "gap": 0.0,
+      "isLoop": true
+    }
+  ]
+}

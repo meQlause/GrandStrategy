@@ -24,6 +24,7 @@ namespace GS.Unity.Sim
         public int SpeedLevel { get; set; } = 1;
 
         public event Action StateChanged;
+        public event Action WeekPassed;
 
         public void StartNew(string scenarioFolder, long seed, string playerCountryId) =>
             StartFromDirectory(Path.Combine(Application.streamingAssetsPath, scenarioFolder), seed, playerCountryId);
@@ -61,7 +62,12 @@ namespace GS.Unity.Sim
                 return;
             }
 
-            Sim.RunWeeks(weeks);
+            for (int week = 0; week < weeks; week++)
+            {
+                Sim.RunWeeks(1);
+                WeekPassed?.Invoke();
+            }
+
             StateChanged?.Invoke();
         }
 
