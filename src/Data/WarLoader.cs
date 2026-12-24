@@ -32,7 +32,7 @@ namespace GS.Data
                 .WithUpkeep(UpkeepLoader.Load(root, stockIds))
                 .WithProxy(ProxyLoader.Load(root, stockIds))
                 .WithCivilWar(CivilWarLoader.Load(root))
-                .WithSettlement(SettlementLoader.Load(root, stockIds));
+                .WithSettlement(SettlementLoader.Load(root));
         }
 
         public static void Check(WarRules rules, LeverRange? quality, LeverRange? mobilization)

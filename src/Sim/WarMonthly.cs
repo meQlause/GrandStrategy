@@ -32,6 +32,7 @@ namespace GS.Sim
             field.Damage.Month(field.Map, field.Countries, field.Focus?.RecipeIds);
             field.Winter.Apply(field.Countries.Values);
             AnnexPenalty.Monthly(field);
+            PostwarStep.Monthly(field);
             foreach (Front front in field.Book.Fronts)
             {
                 Sour(field, front.SideB, front.SideA);

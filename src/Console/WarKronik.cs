@@ -16,6 +16,12 @@ namespace GS.Console
 
         private static string Text(WarEvent item)
         {
+            if (item.Kind >= WarEventKind.OccupationStarted)
+            {
+                string verb = item.Kind == WarEventKind.OccupationStarted ? " menduduki " : " mengakhiri pendudukan ";
+                return item.CountryId + verb + item.OtherId;
+            }
+
             if (item.Kind >= WarEventKind.NuclearThreat)
             {
                 return NuclearText(item);

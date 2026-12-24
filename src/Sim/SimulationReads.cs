@@ -54,6 +54,8 @@ namespace GS.Sim
 
         public FinanceReading FinanceNow(string countryId) => _models.Finance.ReadNow(countryId);
 
+        public IReadOnlyList<OccupationReading> ReadOccupations() => _models.War.Occupations();
+
         public IReadOnlyList<string> ProvincesOf(string countryId) => _models.War.Map.HeldBy(countryId).ToList();
 
         public IReadOnlyList<string> NeighborsOf(string countryId)

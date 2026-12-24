@@ -10,6 +10,8 @@ namespace GS.Sim
 {
     internal sealed class WarField
     {
+        private IReadOnlyDictionary<string, Country>? _homes;
+
         public WarField(WarRules rules, TerritoryMap map, RelationBook relations, FinanceModel finance)
         {
             Rules = rules;
@@ -50,6 +52,12 @@ namespace GS.Sim
 
         public IReadOnlyDictionary<string, Country> Countries { get; set; } = new Dictionary<string, Country>();
 
+        public IReadOnlyDictionary<string, Country> Homes
+        {
+            get => _homes ?? Countries;
+            set => _homes = value;
+        }
+
         public List<WarEvent> Events { get; } = new List<WarEvent>();
 
         public HashSet<string> Starved { get; } = new HashSet<string>();
@@ -65,6 +73,19 @@ namespace GS.Sim
         public string PopulationId { get; set; } = string.Empty;
 
         public IReadOnlyDictionary<string, double> Tech { get; set; } = new Dictionary<string, double>();
+
+        public void TakeTallies(WarField source)
+        {
+            foreach (KeyValuePair<string, double> item in source.DefenseAid)
+            {
+                DefenseAid[item.Key] = item.Value;
+            }
+
+            foreach (KeyValuePair<string, double> item in source.AnnexBurden)
+            {
+                AnnexBurden[item.Key] = item.Value;
+            }
+        }
 
         public void SeedSeparatism(IEnumerable<string> provinceIds, double initial)
         {

@@ -17,6 +17,8 @@ namespace GS.Sim
 
         public double Supply { get; }
 
+        public string OccupierId { get; internal set; } = string.Empty;
+
         public int Held { get; internal set; }
 
         public double Territory { get; internal set; }

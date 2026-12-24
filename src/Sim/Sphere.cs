@@ -8,11 +8,11 @@ namespace GS.Sim
     {
         public static double Of(WarField field, string countryId)
         {
-            double scale = field.Countries.TryGetValue(countryId, out Country? self) ? self.Scale : 0.0;
-            double own = HomeScale.Land(field.Map, field.Countries, countryId);
+            double scale = field.Homes.TryGetValue(countryId, out Country? self) ? self.Scale : 0.0;
+            double own = HomeScale.Land(field.Map, field.Homes, countryId);
             double swayed = field
                 .Book.BeatenBy(countryId, field.Year)
-                .Sum(id => HomeScale.Land(field.Map, field.Countries, id));
+                .Sum(id => HomeScale.Land(field.Map, field.Homes, id));
             double reach = own + (swayed * field.Rules.Settlement.Influence);
             return scale > 0.0 ? reach / scale : reach;
         }

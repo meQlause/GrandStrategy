@@ -442,13 +442,13 @@
     "truceYears": 10,
     "defeatsToAnnex": 3,
     "influence": 0.5,
-    "reparations": 0.1,
-    "reparationStocks": [
-      "uang",
-      "barang_industri",
-      "mineral",
-      "energi",
-      "pangan"
-    ]
+    "occupation": {
+      "years": 3,
+      "incomeShare": 0.15,
+      "garrisonCost": 0.02,
+      "troopsPerPerson": 0.01,
+      "garrisonHold": 0.6,
+      "resistancePerYear": 0.4
+    }
   }
 }

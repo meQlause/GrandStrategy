@@ -1,5 +1,4 @@
-using System.Collections.Generic;
-using System.Linq;
+using System.IO;
 using GS.Core;
 using Newtonsoft.Json.Linq;
 
@@ -9,7 +8,7 @@ namespace GS.Data
     {
         private const string Owner = "war settlement";
 
-        public static SettlementRules Load(JToken root, ISet<string> stockIds)
+        public static SettlementRules Load(JToken root)
         {
             JToken? section = root["settlement"];
             if (section == null)
@@ -20,20 +19,19 @@ namespace GS.Data
             int truce = ContentCheck.Count(section, "truceYears", Owner);
             int defeats = ContentCheck.Count(section, "defeatsToAnnex", Owner);
             double influence = ContentCheck.Fraction(section, "influence", Owner);
-            double share = ContentCheck.Fraction(section, "reparations", Owner);
-            var reparations = new ReparationRules(share, Stocks(section, stockIds));
-            return new SettlementRules(truce, defeats, influence, reparations);
+            JToken occupation = section["occupation"] ?? throw new InvalidDataException(Owner + " needs 'occupation'");
+            return new SettlementRules(truce, defeats, influence, Occupation(occupation));
         }
 
-        private static List<string> Stocks(JToken section, ISet<string> stockIds)
+        private static PostwarRules Occupation(JToken section)
         {
-            var ids = ContentCheck.Items(section, "reparationStocks").Select(item => item.Value<string>()!).ToList();
-            foreach (string id in ids)
-            {
-                ContentCheck.Known(stockIds, id, Owner);
-            }
-
-            return ids;
+            const string Source = Owner + " occupation";
+            int years = ContentCheck.Count(section, "years", Source);
+            double income = ContentCheck.Fraction(section, "incomeShare", Source);
+            double cost = ContentCheck.Fraction(section, "garrisonCost", Source);
+            double troops = ContentCheck.Positive(section, "troopsPerPerson", Source);
+            var garrison = new GarrisonRules(cost, troops, ContentCheck.Fraction(section, "garrisonHold", Source));
+            return new PostwarRules(years, income, garrison, ContentCheck.Fraction(section, "resistancePerYear", Source));
         }
     }
 }

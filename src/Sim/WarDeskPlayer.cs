@@ -9,7 +9,10 @@ namespace GS.Sim
     {
         public IReadOnlyList<Candidate> PlayerMoves(Country country, int year) =>
             _models.War.IsActive
-                ? Moves(country, year).Where(item => item.Edit.War != null && IsPlayerKind(item.Edit.War)).ToList()
+                ? Moves(country, year)
+                    .Where(item => item.Edit.War != null && IsPlayerKind(item.Edit.War))
+                    .Concat(OccupationCandidates.Build(_models.War.Book, country.CountryId))
+                    .ToList()
                 : new List<Candidate>();
 
         public bool TakePlayerMove(Country country, WarMove move, int year)

@@ -13,13 +13,15 @@ namespace GS.Core
         private readonly Dictionary<Pair, int> _victories = new Dictionary<Pair, int>();
         private readonly Dictionary<Pair, int> _defeats = new Dictionary<Pair, int>();
 
+        public PostwarBook Postwar { get; private set; } = new PostwarBook();
+
         public IReadOnlyList<Front> Fronts => _fronts;
 
         public IReadOnlyList<PeaceOffer> Offers => _offers;
 
         public WarBook Clone()
         {
-            var copy = new WarBook();
+            var copy = new WarBook { Postwar = Postwar.Clone() };
             copy._fronts.AddRange(_fronts.Select(front => front.Clone()));
             copy._offers.AddRange(_offers);
             foreach (KeyValuePair<Pair, int> truce in _truces)
@@ -47,6 +49,8 @@ namespace GS.Core
             _victories[(winnerId, loserId)] = untilYear;
             _defeats[(winnerId, loserId)] = DefeatsBy(winnerId, loserId) + 1;
         }
+
+        public void EndInfluence(string winnerId, string loserId) => _victories.Remove((winnerId, loserId));
 
         public int DefeatsBy(string winnerId, string loserId)
         {

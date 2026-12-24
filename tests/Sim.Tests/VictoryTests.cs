@@ -14,30 +14,41 @@ namespace GS.Tests.Sim
     {
         private const string Winner = "bumira";
         private const string Loser = "cyrenex";
-        private const string Money = "uang";
 
-        [Test]
-        public void AComputerWinnerTakesReparationsAndLeaves()
+        [TestCase(null)]
+        [TestCase(Winner)]
+        [TestCase(Loser)]
+        public void ATotalVictoryStartsAnOccupationAndTheLoserKeepsItsLand(string? player)
         {
-            WarField field = Field(3, null);
+            WarField field = Field(3, player);
             var land = field.Map.OwnedBy(Loser).ToList();
-            field.Countries[Loser].Ledger.Add(Money, 100.0);
-            double before = field.Countries[Loser].Ledger.Get(Money);
             Defeat(field);
             Assert.That(field.Map.HeldBy(Loser), Is.EquivalentTo(land));
-            Assert.That(field.Countries[Loser].Ledger.Get(Money), Is.EqualTo(before * 0.9).Within(1e-9));
+            Assert.That(field.Book.Postwar.Of(Loser)!.OccupierId, Is.EqualTo(Winner));
             Assert.That(field.Book.Fronts, Is.Empty);
             Assert.That(field.Book.HasTruce(Winner, Loser, field.Year + 9), Is.True);
             Assert.That(field.Events.Any(item => item.Kind == WarEventKind.Conquest), Is.False);
         }
 
         [Test]
-        public void ThePlayerStillAnnexesAfterTheFirstTotalVictory()
+        public void ThePlayerMayAnnexAnOccupiedCountry()
+        {
+            WarField field = Field(1, Winner);
+            Defeat(field);
+            Release(field, WarMoveKind.AnnexOccupied);
+            Assert.That(field.Map.OwnedBy(Loser), Is.Empty);
+            Assert.That(field.Book.Postwar.All, Is.Empty);
+            Assert.That(field.Events.Any(item => item.Kind == WarEventKind.Conquest), Is.True);
+        }
+
+        [Test]
+        public void ThePlayerMayLeaveEarly()
         {
             WarField field = Field(3, Winner);
             Defeat(field);
-            Assert.That(field.Map.OwnedBy(Loser), Is.Empty);
-            Assert.That(field.Events.Any(item => item.Kind == WarEventKind.Conquest), Is.True);
+            Release(field, WarMoveKind.LeaveOccupied);
+            Assert.That(field.Map.Holds(Loser), Is.True);
+            Assert.That(field.Book.Postwar.All, Is.Empty);
         }
 
         [Test]
@@ -62,6 +73,14 @@ namespace GS.Tests.Sim
             Assert.That(Sphere.Of(field, Winner), Is.EqualTo(before).Within(1e-9));
         }
 
+        private static void Release(WarField field, WarMoveKind kind) =>
+            WarResolution.Apply(
+                field,
+                new WarMove(kind, Loser, PeaceTerms.StatusQuo),
+                Winner,
+                new List<GS.Actors.ScoreTerm>()
+            );
+
         private static void Defeat(WarField field)
         {
             Front front = field.Book.Open(Winner, Loser, field.Year);
@@ -80,8 +99,8 @@ namespace GS.Tests.Sim
             var finance = new FinanceModel(world.Economy.Finance, content.Recipes, world.Population);
             var society = new SocietyModel(world.Politics.Society, world.Population.PopulationStockId);
             var models = new ModelSet(content, society, finance, new TierRunner(content));
-            var reparations = new ReparationRules(0.1, new List<string> { Money });
-            WarRules rules = world.Politics.War.WithSettlement(new SettlementRules(10, defeats, 0.5, reparations));
+            var occupation = new PostwarRules(3, 0.15, new GarrisonRules(0.01, 0.01, 0.8), 0.3);
+            WarRules rules = world.Politics.War.WithSettlement(new SettlementRules(10, defeats, 0.5, occupation));
             var diplomacy = new DiplomacyStep(DiplomacyRules.None, 1);
             diplomacy.SetPlayerCountry(player);
             return new WarField(rules, models.War.Map, models.Trade.Relations, finance)

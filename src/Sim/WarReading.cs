@@ -26,6 +26,7 @@ namespace GS.Sim
             {
                 Held = map.HeldBy(countryId).Count(),
                 Territory = map.Share(countryId),
+                OccupierId = field.Book.Postwar.Of(countryId)?.OccupierId ?? string.Empty,
             };
         }
     }
