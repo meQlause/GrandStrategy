@@ -7,7 +7,7 @@ using ReserveMap = System.Collections.Generic.Dictionary<string, System.Collecti
 
 namespace GS.Sim
 {
-    internal sealed class DepletionStep
+    internal sealed partial class DepletionStep
     {
         private readonly DepletionRules _rules;
         private readonly ReserveMap _initial;
