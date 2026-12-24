@@ -1,0 +1,46 @@
+using System; using System.Collections; using System.Collections.Generic; using System.Diagnostics; using System.IO; using System.Linq; using System.Reflection;
+using GS.Core; using GS.Data; using GS.Events; using GS.Sim;
+public static class Lab {
+  static readonly BindingFlags F=BindingFlags.Instance|BindingFlags.NonPublic|BindingFlags.Public;
+  static object Get(object o,string n){ var t=o.GetType(); while(t!=null){ var f=t.GetField(n,F); if(f!=null) return f.GetValue(o); var p=t.GetProperty(n,F); if(p!=null) return p.GetValue(o); t=t.BaseType; } throw new Exception(n); }
+  static readonly string[] Rec={"pertanian","tambang","pembangkit","pabrik","pabrik_cip","pusat_data"};
+  static IEnumerable<(string s,string t,double m)> Mods(Country c){ var d=(Dictionary<(string Source,string Target),Modifier>)Get(c.Modifiers,"_modifiers"); foreach(var kv in d) yield return (kv.Key.Source,kv.Key.Target,kv.Value.Multiplier); }
+  public static int Main(string[] a){
+    System.Globalization.CultureInfo.CurrentCulture=System.Globalization.CultureInfo.InvariantCulture;
+    string dir=a[0]; long seed=long.Parse(a[1]); int years=int.Parse(a[2]); string outp=a[3]; int every=a.Length>4?int.Parse(a[4]):10;
+    var c=ContentLoader.Load(dir); var cat=EventLoader.Load(dir,c); bool keep=Environment.GetEnvironmentVariable("KEEP")=="1"; var s=keep?new Simulation(c,seed,id=>new Keep(),cat):new Simulation(c,seed,null,cat);
+    var models=(ModelSet)Get(s,"_models");
+    using var w=new StreamWriter(outp+".csv"); using var wc=new StreamWriter(outp+".c.csv"); using var wm=new StreamWriter(outp+".mods.csv");
+    w.WriteLine("year,n,out,const,usd,usdpc,pop,working,elderly,crisis,debt_ratio_med,unpaid,wars,wars_new,stab,trust,capital,cap_out,living,col,food,level,co2,temp,sea,price_pangan,price_energi,price_mineral,price_barang,v_pertanian,v_tambang,v_pembangkit,v_pabrik,v_cip,v_data,p_dasar,p_pengubah,p_kurang,p_mutu,reserve,deficit,interest,aging,birth,sec_ms,top1,top1share,growth_med,secess");
+    wc.WriteLine("year,id,out,const,usd,pop,working,elderly,crisis,debtr,rev,def,int,aging,trust,stab,capr,schoolpc,healthr,infrar,living,col,reserve,ai,level,growth,corr,unpaid,war,short,spend,room");
+    wm.WriteLine("year,recipe,source,avg");
+    var sw=Stopwatch.StartNew(); using var wl2=new StreamWriter(outp+".lev.csv"); wl2.WriteLine("year,id,lever,value"); using var wd=new StreamWriter(outp+".dec.csv"); wd.WriteLine("year,id,crisis,kind,subject,dir"); var seen=new HashSet<GS.Sim.ActorEvent>();
+    s.YearCompleted+=(o,e)=>{
+      var L=e.Countries; double P(CountrySnapshot x,string k)=>x.Stocks.TryGetValue(k,out var v)?v:0;
+      double sum(Func<CountrySnapshot,double> f)=>L.Sum(f); double pop=sum(x=>P(x,"pekerja")); double wavg(Func<CountrySnapshot,double> f)=>L.Sum(x=>f(x)*P(x,"pekerja"))/pop;
+      double med(Func<CountrySnapshot,double> f){ var l=L.Select(f).OrderBy(v=>v).ToList(); return l.Count>0?l[l.Count/2]:0; }
+      double usd(CountrySnapshot x)=>s.Dollars.Year(x,x.Finance.Output);
+      double part(string k)=>sum(x=>x.Finance.OutputParts.Where(p=>p.Key.StartsWith(k+"|")).Sum(p=>p.Value));
+      double rv(string id){ double t=0; foreach(var cn in s.Countries) if(models.IsLive(cn.CountryId)&&cn.LastRuns.TryGetValue(id,out var r)) t+=r.Rate; return t; }
+      double outp0=sum(x=>x.Finance.Output); var wl=new List<double>(); 
+      double ud=sum(usd); var top=L.OrderByDescending(usd).First();
+      double price(string k){ foreach(var x in L) if(x.Trade.Stocks.TryGetValue(k,out var v)) return v.Parts.World; return 0; }
+      var by=s.Countries.ToDictionary(x=>x.CountryId);
+      double wk=0,el=0; foreach(var x in L){ wk+=by[x.CountryId].Age.Working*P(x,"pekerja"); el+=by[x.CountryId].Age.Elderly*P(x,"pekerja"); }
+      w.WriteLine(string.Join(",",new object[]{e.Year,L.Count,outp0,sum(x=>x.Finance.ConstantOutput),ud,ud/(pop*30000),pop,wk/pop,el/pop,L.Count(x=>x.Finance.IsInCrisis),med(x=>x.Finance.DebtToOutput),sum(x=>x.Finance.Unpaid)/Math.Max(1,outp0),models.War.Book.Fronts.Count,e.WarEvents.Count(v=>v.Kind.ToString()=="Declared"||v.Kind.ToString()=="Start"),wavg(x=>x.Society.Stability),wavg(x=>x.Finance.Trust),sum(x=>P(x,"modal")),sum(x=>P(x,"modal"))/Math.Max(1,outp0),wavg(x=>x.Finance.LivingStandard),wavg(x=>x.Finance.CostOfLiving),sum(x=>P(x,"pangan"))/pop,wavg(x=>x.Finance.PriceLevel),e.Climate.Co2,e.Climate.TemperatureDelta,e.Climate.SeaLevelMeters,price("pangan"),price("energi"),price("mineral"),price("barang_industri"),rv("pertanian"),rv("tambang"),rv("pembangkit"),rv("pabrik"),rv("pabrik_cip"),rv("pusat_data"),part("dasar"),part("pengubah"),part("kekurangan"),part("mutu"),wavg(x=>x.ResourceReserve),sum(x=>x.Finance.Deficit)/Math.Max(1,outp0),sum(x=>x.Finance.Interest)/Math.Max(1,outp0),sum(x=>x.Finance.AgingBurden)/Math.Max(1,outp0),L.Sum(x=>by[x.CountryId].Age.CrudeDeath(by[x.CountryId].Modifiers.Resolve("mortalitas",0.012),c.World.Population.Age)*P(x,"pekerja"))/pop,sw.ElapsedMilliseconds,top.CountryId,usd(top)/ud,med(x=>s.Dollars.Growth(x.CountryId).Rate),e.SecessionEvents.Count}));
+      foreach(var x in L) foreach(var ev in x.Actors.Events) if(seen.Add(ev)&&ev.Kind!=GS.Sim.ActorEventKind.LeaderStarted) wd.WriteLine($"{ev.Year},{ev.CountryId},{(x.Finance.IsInCrisis?1:0)},{ev.Kind},{ev.Subject},{ev.Direction}"); wd.Flush();
+      var dq=Environment.GetEnvironmentVariable("DUMP"); if(dq!=null){ var pt=dq.Split(':'); if(e.Year>=int.Parse(pt[1])&&by.TryGetValue(pt[0],out var dc)){ var ms=Mods(dc).OrderBy(m=>m.t).ToList(); var sn=L.First(z=>z.CountryId==pt[0]); Console.WriteLine($"Y{e.Year} const {sn.Finance.ConstantOutput:F0} runs "+string.Join(" ",Rec.Select(rr=>rr+"="+(dc.LastRuns.TryGetValue(rr,out var q)?q.Rate.ToString("F0"):"-")))+" stocks "+string.Join(" ",sn.Stocks.Select(kv=>kv.Key+"="+kv.Value.ToString("G4")))+" mods "+string.Join(" ",ms.Where(m=>Math.Abs(m.m-1)>0.03).Select(m=>m.t+"<"+m.s+"="+m.m.ToString("F2")))); } }
+      if((e.Year%every)==0){ w.Flush(); foreach(var x in L) foreach(var lv in x.Actors.Levers) wl2.WriteLine($"{e.Year},{x.CountryId},{lv.Key},{lv.Value}"); wl2.Flush();
+        foreach(var x in L){ var cn=by[x.CountryId]; double q=Math.Max(1e-9,x.Finance.Output); double lv=0; try{ var pv=models.War.Map.OwnedBy(x.CountryId).ToList(); lv=pv.Count>0?pv.Average(p=>models.Growth.Level(p)):0;}catch{}
+          string sh=string.Join("|",x.Finance.OutputParts.Where(p=>p.Key.StartsWith("kekurangan")).Select(p=>p.Key.Substring(11)+":"+(p.Value/q).ToString("F2")));
+          wc.WriteLine(string.Join(",",new object[]{e.Year,x.CountryId,x.Finance.Output,x.Finance.ConstantOutput,usd(x),P(x,"pekerja"),cn.Age.Working,cn.Age.Elderly,x.Finance.IsInCrisis?1:0,x.Finance.DebtToOutput,x.Finance.Revenue/q,x.Finance.Deficit/q,x.Finance.Interest/q,x.Finance.AgingBurden/q,x.Finance.Trust,x.Society.Stability,P(x,"modal")/q,P(x,"pendidikan")/P(x,"pekerja"),P(x,"kesehatan")/q,P(x,"infrastruktur")/q,x.Finance.LivingStandard,x.Finance.CostOfLiving,x.ResourceReserve,x.TechTiers.GetValueOrDefault("kecerdasan_buatan"),lv,s.Dollars.Growth(x.CountryId).Rate,x.Corruption,x.Finance.Unpaid/q,models.War.Book.IsAtWar(x.CountryId)?1:0,sh,x.Finance.Spending.Values.Sum()/q,cn.Coverage==null?0:cn.Age.Room})); }
+        wc.Flush();
+        var agg=new Dictionary<(string,string),(double v,double wt)>(); foreach(var x in L){ var cn=by[x.CountryId]; var ms=Mods(cn).ToLookup(m=>(m.t,m.s),m=>m.m); var srcs=Mods(cn).Select(m=>m.s).Distinct().ToList(); foreach(var r in Rec.Append("mortalitas")){ double wt=cn.Capacities.GetValueOrDefault(r); if(r=="mortalitas") wt=P(x,"pekerja"); foreach(var m in Mods(cn).Where(m=>m.t==r)){ var k=(r,m.s); agg.TryGetValue(k,out var o2); agg[k]=(o2.v+Math.Log(Math.Max(1e-6,m.m))*wt,o2.wt); } agg.TryGetValue((r,"_w"),out var ww); agg[(r,"_w")]=(ww.v+wt,0);} }
+        foreach(var kv in agg.Where(k=>k.Key.Item2!="_w")){ double tw=agg[(kv.Key.Item1,"_w")].v; wm.WriteLine($"{e.Year},{kv.Key.Item1},{kv.Key.Item2},{Math.Exp(kv.Value.v/tw):F4}"); } wm.Flush();
+      }
+    };
+    for(int y=0;y<years;y++) s.RunWeeks(52);
+    Console.WriteLine($"{outp} done {sw.Elapsed.TotalSeconds:F0}s"); return 0; }
+}
+
+public sealed class Keep:GS.Actors.IDecisionSource{ public GS.Actors.Verdict Decide(GS.Actors.DecisionContext x)=>new GS.Actors.Verdict(x.MustChoose&&x.Candidates.Count>1?x.Candidates[1]:x.Candidates[0],new List<GS.Actors.ScoreTerm>()); }

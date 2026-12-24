@@ -1,0 +1,38 @@
+using System; using System.Collections; using System.Collections.Generic; using System.IO; using System.Linq; using System.Reflection; using System.Text.RegularExpressions;
+namespace NUnit.Framework {
+ [AttributeUsage(AttributeTargets.Class)] public class TestFixtureAttribute:Attribute{}
+ [AttributeUsage(AttributeTargets.Method)] public class TestAttribute:Attribute{}
+ [AttributeUsage(AttributeTargets.Method)] public class SetUpAttribute:Attribute{}
+ [AttributeUsage(AttributeTargets.Method)] public class OneTimeSetUpAttribute:Attribute{}
+ [AttributeUsage(AttributeTargets.Method,AllowMultiple=true)] public class TestCaseAttribute:Attribute{ public object[] A; public TestCaseAttribute(params object[] a){A=a??new object[]{null};} public object ExpectedResult{get;set;} }
+ public class AssertionException:Exception{ public AssertionException(string m):base(m){} } public class IgnoreException:Exception{ public IgnoreException(string m):base(m){} }
+ public class TestContext{ public static TestContext CurrentContext=new TestContext(); public string TestDirectory=>AppContext.BaseDirectory; public static TextWriter Progress=>Console.Out; public static TextWriter Out=>Console.Out; }
+ public abstract class C{ public abstract bool M(object a); public C And_;
+  protected static double D(object o)=>Convert.ToDouble(o,System.Globalization.CultureInfo.InvariantCulture);
+  protected static bool Num(object o)=>o is sbyte or byte or short or ushort or int or uint or long or ulong or float or double or decimal;
+  public static bool Eq(object a,object b,double tol=0){ if(a==null||b==null) return a==null&&b==null; if(Num(a)&&Num(b)){ if(D(a).Equals(D(b))) return true; return Math.Abs(D(a)-D(b))<=tol; } if(a is string||b is string) return a.Equals(b); if(a is IEnumerable x&&b is IEnumerable y){ var l=x.Cast<object>().ToList(); var m=y.Cast<object>().ToList(); return l.Count==m.Count&&l.Zip(m,(p,q)=>Eq(p,q,tol)).All(v=>v);} if(a.GetType().IsGenericType&&a.GetType().Name.StartsWith("KeyValuePair")){ dynamic p=a,q=b; return Eq((object)p.Key,(object)q.Key,tol)&&Eq((object)p.Value,(object)q.Value,tol);} if(a is System.Runtime.CompilerServices.ITuple t&&b is System.Runtime.CompilerServices.ITuple u&&t.Length==u.Length){ for(int i=0;i<t.Length;i++) if(!Eq(t[i],u[i],tol)) return false; return true; } return a.Equals(b); }
+  public static int Cmp(object a,object b){ if(Num(a)&&Num(b)) return D(a).CompareTo(D(b)); return ((IComparable)a).CompareTo(b); }
+  public E And=>new E(c=>new F(o=>M(o)&&c.M(o))); public E Or=>new E(c=>new F(o=>M(o)||c.M(o))); }
+ public class F:C{ Func<object,bool> f; public F(Func<object,bool> f){this.f=f;} public override bool M(object a)=>f(a); }
+ public class EqC:C{ object e; double tol; public EqC(object e){this.e=e;} public EqC Within(double t){tol=t;return this;} public override bool M(object a)=>Eq(a,e,tol); }
+ public class E{ Func<C,C> w; public E(Func<C,C> w){this.w=w;}
+  C R(Func<object,bool> f)=>w(new F(f));
+  public E Not=>new E(c=>w(new F(o=>!c.M(o)))); 
+  public E All=>new E(c=>w(new F(o=>((IEnumerable)o).Cast<object>().All(c.M)))); public E Some=>new E(c=>w(new F(o=>((IEnumerable)o).Cast<object>().Any(c.M))));
+  public E Count=>new E(c=>w(new F(o=>{ var p=o.GetType().GetProperty("Count")??o.GetType().GetInterfaces().Select(i=>i.GetProperty("Count")).First(q=>q!=null); return c.M(p.GetValue(o)); }))); public E Length=>new E(c=>w(new F(o=>c.M(o is Array a?a.Length:((string)o).Length))));
+  public C EqualTo(object e)=>w(new EqC(e)); public C GreaterThan(object e)=>R(o=>C.Cmp(o,e)>0); public C LessThan(object e)=>R(o=>C.Cmp(o,e)<0); public C GreaterThanOrEqualTo(object e)=>R(o=>C.Cmp(o,e)>=0); public C LessThanOrEqualTo(object e)=>R(o=>C.Cmp(o,e)<=0);
+  public C True=>R(o=>o is true); public C False=>R(o=>o is false); public C Null=>R(o=>o==null); public C Zero=>R(o=>C.Eq(o,0)); public C Positive=>R(o=>C.Cmp(o,0)>0); public C Negative=>R(o=>C.Cmp(o,0)<0);
+  public C Empty=>R(o=>o is string s?s.Length==0:!((IEnumerable)o).Cast<object>().Any()); public C InRange(object a,object b)=>R(o=>C.Cmp(o,a)>=0&&C.Cmp(o,b)<=0); public C SameAs(object e)=>R(o=>ReferenceEquals(o,e));
+  static bool Sup(object a,object b){ var l=((IEnumerable)a).Cast<object>().ToList(); foreach(var x in ((IEnumerable)b).Cast<object>()){ int i=l.FindIndex(y=>C.Eq(y,x)); if(i<0) return false; l.RemoveAt(i);} return true; }
+  public C EquivalentTo(IEnumerable e)=>R(o=>Sup(o,e)&&Sup(e,o)); public C SupersetOf(IEnumerable e)=>R(o=>Sup(o,e)); public C SubsetOf(IEnumerable e)=>R(o=>Sup(e,o));
+  public C Ordered=>R(o=>{ var l=((IEnumerable)o).Cast<object>().ToList(); for(int i=1;i<l.Count;i++) if(C.Cmp(l[i-1],l[i])>0) return false; return true; });
+  public C Contain(object e)=>R(o=>o is string s?s.Contains((string)e):((IEnumerable)o).Cast<object>().Any(x=>C.Eq(x,e))); public C Contains(object e)=>Contain(e); public C Member(object e)=>Contain(e);
+  public C ContainKey(object k)=>R(o=>{ foreach(dynamic kv in (IEnumerable)o) if(C.Eq((object)kv.Key,k)) return true; return false; }); public C StartWith(string e)=>R(o=>((string)o).StartsWith(e)); public C EndWith(string e)=>R(o=>((string)o).EndsWith(e));
+  public C Matches(string e)=>R(o=>Regex.IsMatch((string)o,e)); public C Matches<T>(Predicate<T> p)=>R(o=>p((T)o)); public C Match(string e)=>Matches(e); }
+ public static class Is{ static E N=>new E(c=>c); public static E Not=>N.Not; public static E All=>N.All; public static EqC EqualTo(object e)=>new EqC(e); public static C GreaterThan(object e)=>N.GreaterThan(e); public static C LessThan(object e)=>N.LessThan(e); public static C GreaterThanOrEqualTo(object e)=>N.GreaterThanOrEqualTo(e); public static C LessThanOrEqualTo(object e)=>N.LessThanOrEqualTo(e); public static C True=>N.True; public static C False=>N.False; public static C Null=>N.Null; public static C Zero=>N.Zero; public static C Positive=>N.Positive; public static C Negative=>N.Negative; public static C Empty=>N.Empty; public static C InRange(object a,object b)=>N.InRange(a,b); public static C SameAs(object e)=>N.SameAs(e); public static C EquivalentTo(IEnumerable e)=>N.EquivalentTo(e); public static C SupersetOf(IEnumerable e)=>N.SupersetOf(e); public static C SubsetOf(IEnumerable e)=>N.SubsetOf(e); public static C Ordered=>N.Ordered; }
+ public static class Has{ static E N=>new E(c=>c); public static E Count=>N.Count; public static E Length=>N.Length; public static E Some=>N.Some; public static E All=>N.All; public static C Member(object e)=>N.Member(e); }
+ public static class Does{ static E N=>new E(c=>c); public static E Not=>N.Not; public static C Contain(object e)=>N.Contain(e); public static C ContainKey(object e)=>N.ContainKey(e); public static C StartWith(string e)=>N.StartWith(e); public static C EndWith(string e)=>N.EndWith(e); public static C Match(string e)=>N.Matches(e); }
+ public static class Assert{ public static void That(object a,C c,object m=null){ if(!c.M(a)) throw new AssertionException("got "+(a is IEnumerable e&&a is not string?"["+string.Join(", ",e.Cast<object>().Take(12))+"]":a)+" "+m); } public static void That(bool b,string m=null){ if(!b) throw new AssertionException("false "+m); }
+  public static T Throws<T>(Action f) where T:Exception{ try{f();}catch(T e) when(e.GetType()==typeof(T)){return e;}catch(Exception e){throw new AssertionException("threw "+e.GetType());} throw new AssertionException("no throw"); }
+  public static void DoesNotThrow(Action f)=>f(); public static void Ignore(string m)=>throw new IgnoreException(m); public static void Fail(string m="")=>throw new AssertionException(m); public static void Multiple(Action f)=>f(); }
+}
