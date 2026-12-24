@@ -120,6 +120,8 @@ namespace GS.Unity.UI
                     return PerCapitaOutput(snap);
                 case MapOverlayMode.Hubungan:
                     return PlayerRelation(snap.CountryId);
+                case MapOverlayMode.Kemajuan:
+                    return (float)ProgressScale.Of(_session.Insight, snap.CountryId);
                 case MapOverlayMode.Perang:
                     return WarLevel(snap.War);
                 default:

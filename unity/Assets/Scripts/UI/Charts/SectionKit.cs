@@ -52,11 +52,12 @@ namespace GS.Unity.UI
             return title;
         }
 
-        public static void Note(RectTransform column, string message)
+        public static Text Note(RectTransform column, string message)
         {
             RectTransform block = Block(column, "Note", 34f);
             Text text = Write(block, message, 12f, TextAnchor.UpperLeft);
             text.color = UiPalette.Muted;
+            return text;
         }
 
         public static void Divider(RectTransform block)

@@ -16,7 +16,7 @@ namespace GS.Unity.UI
         public HudSheets(Transform root, HudSheetsSetup setup)
         {
             var own = new SectionContext(setup.Session, setup.Map, setup.Refresh, true);
-            var foreign = new SectionContext(setup.Session, setup.Map, setup.Refresh);
+            var foreign = new SectionContext(setup.Session, setup.Map, setup.Refresh) { OpenProvince = OpenProvince };
             _kenapa = new KenapaWindow(root, own, setup.Readings);
             _compare = new CompareWindow(root, own);
             _levers = new AllLeversWindow(root, own);

@@ -22,6 +22,7 @@ namespace GS.Unity.UI
             {
                 OpenProvince = id => setup.OpenProvince?.Invoke(id),
                 OpenGrowth = () => setup.OpenGrowth?.Invoke(),
+                OpenLegacy = () => setup.OpenLegacy?.Invoke(),
             };
             _cards.Add(Create());
         }

@@ -10,7 +10,7 @@ namespace GS.Unity.UI
         private const float MainHeight = 664f;
         private const float SideLeft = 820f;
         private const float SideWidth = 372f;
-        private const float SideHeight = 528f;
+        private const float SideHeight = 664f;
         private const float PhoneSide = 352f;
 
         public static void Main(RectTransform root)

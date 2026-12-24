@@ -75,6 +75,18 @@
       "highLabel": "Berperang",
       "lowColor": { "r": 0.25, "g": 0.45, "b": 0.35, "a": 0.35 },
       "highColor": { "r": 0.95, "g": 0.15, "b": 0.12, "a": 0.9 }
+    },
+    {
+      "id": "Kemajuan",
+      "label": "Kemajuan",
+      "hint": "Kemajuan rata-rata provinsi, dari tertinggal sampai megapolitan",
+      "countryFill": true,
+      "tintStrength": 0.0,
+      "hasLegend": true,
+      "lowLabel": "Tertinggal",
+      "highLabel": "Megapolitan",
+      "lowColor": { "r": 0.36, "g": 0.27, "b": 0.2, "a": 0.85 },
+      "highColor": { "r": 0.98, "g": 0.8, "b": 0.42, "a": 0.9 }
     }
   ],
   "picker": {

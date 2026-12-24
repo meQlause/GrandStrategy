@@ -19,5 +19,7 @@ namespace GS.Unity.UI
         public Action<int> Changed { get; set; }
 
         public Action OpenGrowth { get; set; }
+
+        public Action OpenLegacy { get; set; }
     }
 }

@@ -16,6 +16,7 @@ namespace GS.Unity.UI
                 Applied = OnPolicyApplied,
                 OpenProvince = id => _sheets.OpenProvince(id),
                 OpenGrowth = () => OpenKenapa(Growth),
+                OpenLegacy = () => _panels.Campaign.OpenLegacy(),
                 Changed = active => _bottomBar.SetActive(active),
             };
 
@@ -48,7 +49,10 @@ namespace GS.Unity.UI
         private HudChromeSetup ChromeSetup(Transform root) =>
             new HudChromeSetup
             {
-                Context = new SectionContext(_session, _map, Refresh, true),
+                Context = new SectionContext(_session, _map, Refresh, true)
+                {
+                    OpenProvince = id => _sheets.OpenProvince(id),
+                },
                 Notices = NoticeEvents(),
                 Watch = WatchEvents(),
                 CreatePicker = () => new MapModePicker(_map, new MapModeColors(_session, _map.Modes), () => { }),

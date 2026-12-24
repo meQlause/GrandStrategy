@@ -71,21 +71,10 @@ namespace GS.Unity.UI
 
         private static void Occupation(RectTransform column, SectionContext context)
         {
-            SectionKit.Heading(column, "Pendudukan");
-            var mine = context.Sim.ReadOccupations().Where(item => Involves(item, context)).ToList();
-            foreach (OccupationReading item in mine)
-            {
-                string unrest = item.Resistance.ToString("P0", ChartFormat.Culture);
-                string names = $"{context.NameOf(item.OccupierId)} menduduki {context.NameOf(item.OccupiedId)}";
-                SectionKit.Note(column, $"{names} sampai {item.EndYear}. Perlawanan {unrest}.");
-            }
-
+            SectionKit.Heading(column, "Akhiri pendudukan");
             Moves(column, context, WarMoveKind.LeaveOccupied);
             Moves(column, context, WarMoveKind.AnnexOccupied);
         }
-
-        private static bool Involves(OccupationReading item, SectionContext context) =>
-            item.OccupierId == context.Player || item.OccupiedId == context.Player;
 
         private static void Moves(RectTransform column, SectionContext context, WarMoveKind kind)
         {

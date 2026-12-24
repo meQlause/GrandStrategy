@@ -21,6 +21,7 @@ namespace GS.Unity.UI
             Map = map;
             Refresh = refresh;
             Draft = new LeverDraft(this);
+            ScreenCatalog.HasStimulus = session.Sim != null && Draft.TryRange(StimulusView.Key, out _);
         }
 
         public LeverDraft Draft { get; }
@@ -28,6 +29,8 @@ namespace GS.Unity.UI
         public Action<string> OpenProvince { get; set; }
 
         public Action OpenGrowth { get; set; }
+
+        public Action OpenLegacy { get; set; }
 
         public string Confirm { get; private set; } = string.Empty;
 

@@ -1,5 +1,5 @@
-using System.Linq;
 using GS.Sim;
+using GS.Unity.Sim;
 using UnityEngine;
 
 namespace GS.Unity.UI
@@ -8,7 +8,9 @@ namespace GS.Unity.UI
     {
         private readonly SectionContext _context;
         private readonly SheetWindow _window;
+        private ProvinceView _view;
         private string _province = string.Empty;
+        private string _built = string.Empty;
 
         public ProvinceWindow(Transform parent, SectionContext context)
         {
@@ -30,72 +32,29 @@ namespace GS.Unity.UI
 
         public void Refresh()
         {
-            if (!IsOpen)
+            InsightBook book = _context.Session.Insight;
+            ProvinceCard card = IsOpen ? book.Province(_province) : null;
+            if (card == null)
             {
                 return;
             }
 
-            _window.Clear();
-            var spec = new ChartSpec("Stabilitas sejak 2000", ChartUnit.Percent);
-            var series = ChartData.Series(_context, ChartKeys.Province(_province), "Stabilitas");
-            LineChart.Add(_window.Body, spec, new[] { series });
-            if (_context.Sim.ProvincesOf(_context.Player).Contains(_province))
+            string shape = $"{_province}:{card.OwnerId}:{card.ControllerId}:{card.CanIntegrate}";
+            if (shape != _built)
             {
-                Focus();
-                Integration();
-            }
-        }
-
-        private void Focus()
-        {
-            SectionKit.Heading(_window.Body, "Fokus provinsi");
-            string current = _context.Sim.ReadProvinceFocus(_province) ?? string.Empty;
-            foreach (string recipe in _context.Sim.ReadFocusRecipes().Take(7))
-            {
-                Choice(
-                    "infrastruktur",
-                    recipe,
-                    current == recipe,
-                    () => _context.Sim.SetProvinceFocus(_context.Player, _province, recipe)
-                );
-            }
-        }
-
-        private void Integration()
-        {
-            SectionKit.Heading(_window.Body, "Integrasi");
-            string current = _context.Sim.ReadProvinceIntegration(_province);
-            foreach (string policy in _context.Sim.ReadIntegrationPolicies())
-            {
-                Choice(
-                    "bendera",
-                    policy,
-                    current == policy,
-                    () => _context.Sim.SetProvinceIntegration(_context.Player, _province, policy)
-                );
-            }
-        }
-
-        private void Choice(string icon, string id, bool isChosen, System.Func<bool> apply)
-        {
-            string line = isChosen ? "Sedang berlaku" : "Pilih untuk provinsi ini";
-            double money = _context.Sim.IntegrationMoney(id);
-            if (money > 0.0)
-            {
-                line += " · " + MoneyText.Cost(_context, money) + "/tahun";
-            }
-
-            var spec = new ActionSpec(icon, ChartData.Name(id), line);
-            if (!isChosen)
-            {
-                spec.Run = () =>
+                if (_context.Session.IsBusy)
                 {
-                    apply();
-                    Refresh();
-                };
+                    _window.Clear();
+                    _built = string.Empty;
+                    return;
+                }
+
+                _built = shape;
+                _window.Clear();
+                _view = new ProvinceView(_window.Body, _context, card, Open);
             }
 
-            ActionRow.Add(_window.Body, spec);
+            _view.Show(card);
         }
     }
 }

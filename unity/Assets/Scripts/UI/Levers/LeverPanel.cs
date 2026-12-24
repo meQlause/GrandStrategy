@@ -7,27 +7,31 @@ namespace GS.Unity.UI
         private readonly SectionContext _context;
         private readonly ScreenWindow _window;
         private readonly Action _onApplied;
+        private readonly SectionColumn _left;
+        private readonly SectionColumn _right;
 
         public LeverPanel(SectionContext context, ScreenWindow window, Action onApplied)
         {
             _context = context;
             _window = window;
             _onApplied = onApplied;
+            _left = new SectionColumn(window.Left, context);
+            _right = new SectionColumn(window.Right, context);
             _window.Foot.Apply.onClick.AddListener(ApplyStaged);
             _window.Foot.Cancel.onClick.AddListener(Cancel);
         }
 
         public void Show(int screen, int tab)
         {
-            HudUi.Clear(_window.Left);
-            HudUi.Clear(_window.Right);
             if (_context.Sim == null)
             {
+                _left.Clear();
+                _right.Clear();
                 return;
             }
 
-            SectionCatalog.Build(new SectionSlot(screen, tab, ColumnSide.Left), _window.Left, _context);
-            SectionCatalog.Build(new SectionSlot(screen, tab, ColumnSide.Right), _window.Right, _context);
+            _left.Show(new SectionSlot(screen, tab, ColumnSide.Left));
+            _right.Show(new SectionSlot(screen, tab, ColumnSide.Right));
             ShowFoot();
         }
 

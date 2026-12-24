@@ -16,6 +16,9 @@ namespace GS.Unity.UI
 
         public IReadOnlyList<ChartPoint> Points { get; }
 
+        public ChartSeries Times(double scale) =>
+            new ChartSeries(Label, Points.Select(point => new ChartPoint(point.Time, point.Value * scale)).ToList());
+
         public double Last => Points.Count > 0 ? Points[Points.Count - 1].Value : 0.0;
 
         public double Change => Points.Count > 1 ? Last - Points[Points.Count - 2].Value : 0.0;

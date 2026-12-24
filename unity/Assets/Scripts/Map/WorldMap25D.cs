@@ -11,6 +11,7 @@ namespace GS.Unity.Map
         Ekonomi,
         Hubungan,
         Perang,
+        Kemajuan,
     }
 
     public sealed class WorldMap25D : MonoBehaviour

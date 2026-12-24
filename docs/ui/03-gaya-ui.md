@@ -265,13 +265,13 @@ Satu baris = ikon 18, nama, label Baru bila perlu, deret takik, nama tingkat. Ti
 
 ## 10. Isi 18 tab
 
-Dari 20 tab di D-95, dua tidak punya tab sendiri: **Kelompok & Stabilitas** masuk ke Ikhtisar, dan **Subsidi & Stimulus** disembunyikan sampai simulasinya ada. Kolom kiri selalu data, kolom kanan tuas atau tindakan. Kata "baru" berarti belum punya tombol di game sekarang.
+Dari 20 tab di D-95, dua tidak punya tab sendiri: **Kelompok & Stabilitas** masuk ke Ikhtisar, dan **Subsidi & Stimulus** baru muncul di Ekonomi bila tuasnya ada di data. Kolom kiri selalu data, kolom kanan tuas atau tindakan. Kata "baru" berarti belum punya tombol di game sekarang.
 
 ### 10.1 Negara
 
 | Tab | Kiri | Kanan |
 |---|---|---|
-| Ikhtisar | Grafik kepuasan empat kelompok, batang kelompok sekarang, penduduk | Grafik stabilitas, penyebab 12 bulan, struktur umur, provinsi paling goyah |
+| Ikhtisar | Tabel kelompok (jumlah, pengaruh, puas), grafik kepuasan, penduduk | Daftar provinsi, grafik stabilitas, penyebab 12 bulan, struktur umur |
 | Kesejahteraan & kerja | Standar hidup, pengangguran, lansia, penduduk | Anggaran kesehatan, pendidikan, kesejahteraan, jaminan pendapatan, imigrasi |
 | Kebijakan & teknologi | Korupsi, modal politik, emisi, stabilitas dan penyebabnya | Kebebasan sipil, birokrasi, pajak karbon |
 | Arah Negara | Posisi Demokratis–Otoriter, kepercayaan pemberi pinjaman | Pemimpin, agenda dan kemajuannya, pengaruh pemimpin |

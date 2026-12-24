@@ -16,6 +16,7 @@ namespace GS.Unity.UI
                 ChartSections.Right(Screen, 0, Stability),
                 ChartSections.Right(Screen, 0, People),
                 ChartSections.Left(Screen, 1, Welfare),
+                new SectionEntry(new SectionSlot(Screen, 1, ColumnSide.Left, 3), Population),
                 ChartSections.Left(Screen, 2, Governance),
                 ChartSections.Left(Screen, 3, Direction),
                 ChartSections.Right(Screen, 3, NationLeader.Build),
@@ -28,20 +29,13 @@ namespace GS.Unity.UI
                 .Select(id => ChartData.Series(context, ChartKeys.Satisfaction(id), ChartData.Name(id)))
                 .ToList();
             LineChart.Add(column, new ChartSpec("Kepuasan tiap kelompok", ChartUnit.Percent), series);
-            SectionKit.Heading(column, "Kelompok sekarang");
-            foreach (ChartSeries item in series)
-            {
-                var row = new BarValue(item.Label, item.Last, (float)item.Last) { Unit = ChartUnit.Percent };
-                row.Change = item.Change;
-                BarRows.Share(column, row);
-            }
-
             Population(column, context);
         }
 
         private static void Population(RectTransform column, SectionContext context)
         {
-            var series = ChartData.Series(context, ChartKeys.Stock("pekerja"), "Penduduk");
+            double scale = InsightRules.Current.peoplePerWorker;
+            var series = ChartData.Series(context, ChartKeys.Stock("pekerja"), "Penduduk").Times(scale);
             LineChart.Add(column, new ChartSpec("Penduduk", ChartUnit.Amount), new[] { series });
         }
 
@@ -67,7 +61,6 @@ namespace GS.Unity.UI
                     new BarValue("Lansia", old, (float)old),
                 }
             );
-            ProvinceBars.Add(column, context);
         }
 
         private static void Welfare(RectTransform column, SectionContext context)
@@ -83,7 +76,6 @@ namespace GS.Unity.UI
             );
             var living = ChartData.Series(context, ChartKeys.Living, "Standar hidup");
             LineChart.Add(column, new ChartSpec("Standar hidup", ChartUnit.Percent), new[] { living });
-            Population(column, context);
         }
 
         private static BarValue Inverse(BarValue value)

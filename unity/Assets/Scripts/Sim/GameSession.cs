@@ -15,12 +15,14 @@ namespace GS.Unity.Sim
     {
         private readonly Dictionary<string, CountrySnapshot> _latestByCountry =
             new Dictionary<string, CountrySnapshot>();
+        private InsightBook _insight;
         private ContentSet _content;
         private EventCatalog _catalog;
         private YearSnapshotEventArgs _closedYear;
 
         public Simulation Sim { get; private set; }
         public YearSnapshotEventArgs LatestYear { get; private set; }
+        public InsightBook Insight => _insight ??= new InsightBook(this);
         public string PlayerCountryId { get; private set; } = "idn";
         public string SelectedCountryId { get; set; } = "idn";
         public bool IsPaused { get; set; } = true;

@@ -6,7 +6,7 @@ namespace GS.Unity.UI
     {
         private static readonly string[] ReserveGoods = { "pangan", "energi", "mineral", "barang_industri", "cip" };
 
-        private static readonly string[] BanGoods = { "mineral", "barang_industri", "cip" };
+        private static readonly string[] BanGoods = { "pangan", "energi", "mineral", "barang_industri", "cip" };
 
         public static void Rows(RectTransform column, SectionContext context, params string[] targets)
         {

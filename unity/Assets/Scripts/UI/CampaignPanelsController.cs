@@ -15,10 +15,13 @@ namespace GS.Unity.UI
         private readonly PauseSheet _pause;
         private readonly SheetWindow _gallery;
         private readonly EventModal _modal;
+        private readonly LegacyWindow _legacy;
+        private readonly Func<string> _countryName;
         private int _lastCheckedYear = 2000;
         private bool _wasAtWar;
         private bool _hasEnded;
         private bool _isOver;
+        private string _story = string.Empty;
 
         internal CampaignPanelsController(Transform root, WorldMap25D map, PauseContext context)
         {
@@ -27,13 +30,22 @@ namespace GS.Unity.UI
             _pause = new PauseSheet(root, context);
             _gallery = new SheetWindow(root, true);
             _modal = new EventModal(root, context.Theme, context.ReturnToMenu);
+            var own = new SectionContext(_session, map, () => { }, true);
+            _countryName = () => own.NameOf(own.Player);
+            _legacy = new LegacyWindow(root, own)
+            {
+                Replay = Replay,
+                Leave = context.ReturnToMenu,
+            };
             BuildGallery();
             _session.StateChanged += OnStateChanged;
         }
 
-        public bool IsOpen => _stats.IsOpen || _pause.IsOpen || _gallery.IsOpen || _modal.IsOpen;
+        public bool IsOpen => _stats.IsOpen || _pause.IsOpen || _gallery.IsOpen || _modal.IsOpen || _legacy.IsOpen;
 
         public void OpenStats() => _stats.Open();
+
+        public void OpenLegacy() => _legacy.Open(LegacyMode.Now);
 
         public void OpenPauseMenu() => _pause.Open();
 
@@ -44,6 +56,7 @@ namespace GS.Unity.UI
             _stats.Hide();
             _pause.Hide();
             _gallery.Hide();
+            _legacy.Hide();
         }
 
         private void BuildGallery()
@@ -86,11 +99,12 @@ namespace GS.Unity.UI
 
         private bool ReportEnd(int year, CountrySnapshot player)
         {
-            string code = _session.PlayerCountryId.ToUpperInvariant();
             if (!_isOver && (player == null || player.War.Held == 0))
             {
                 _isOver = true;
-                Show("Negara runtuh", $"Tahun {year}: {code} kehilangan seluruh wilayahnya.", "negara_runtuh.mp4");
+                _session.IsPaused = true;
+                _story = FallStory(year);
+                _legacy.Open(LegacyMode.Fallen, _story);
                 return true;
             }
 
@@ -100,9 +114,29 @@ namespace GS.Unity.UI
             }
 
             _hasEnded = true;
-            string body = $"{code} bertahan hingga {LastYear} di peringkat {player.Ranking.Rank}.";
-            Show("Akhir kampanye", body, "peluncuran_roket.mp4");
+            _session.IsPaused = true;
+            _legacy.Open(LegacyMode.Ending);
             return true;
+        }
+
+        private string FallStory(int year) =>
+            $"Tahun {year}: {_countryName()} kehilangan seluruh wilayahnya.";
+
+        private void Replay(LegacyMode mode)
+        {
+            if (mode == LegacyMode.Fallen)
+            {
+                Show("Negara runtuh", _story, "negara_runtuh.mp4");
+                return;
+            }
+
+            Show("Akhir kampanye", EndingLine(), "peluncuran_roket.mp4");
+        }
+
+        private string EndingLine()
+        {
+            int rank = _session.ReadCountry(_session.PlayerCountryId)?.Ranking.Rank ?? 0;
+            return $"{_countryName()} bertahan hingga {LastYear} di peringkat {rank}.";
         }
 
         private bool ReportWar(int year, CountrySnapshot player)

@@ -33,3 +33,4 @@ DLL `GS.*.dll` di `unity/Assets/Plugins/GS/` dan JSON skenario di `unity/Assets/
 18. [Animasi perang dan invasi](18-animasi-perang.md)
 19. [Pendudukan setelah kalah total](19-pendudukan.md)
 20. [Kecepatan simulasi saat maju waktu](20-kecepatan-simulasi.md)
+23. [Semua nilai simulasi tampil di layar](23-nilai-simulasi-di-layar.md)

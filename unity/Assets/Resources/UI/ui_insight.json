@@ -1,0 +1,87 @@
+{
+  "peoplePerWorker": 30000,
+  "unhappyBelow": 0.45,
+  "fastInflation": 0.08,
+  "hotResistance": 0.5,
+  "progress": {
+    "usesDollarIncome": true,
+    "incomeLow": 300,
+    "incomeHigh": 40000,
+    "incomeWeight": 0.7,
+    "educationWeight": 0.15,
+    "healthWeight": 0.15,
+    "classes": [
+      { "name": "Tertinggal", "icon": "benih", "min": 0.0 },
+      { "name": "Berkembang", "icon": "rumah", "min": 0.3 },
+      { "name": "Maju", "icon": "output", "min": 0.55 },
+      { "name": "Megapolitan", "icon": "pajak_perusahaan", "min": 0.78 }
+    ]
+  },
+  "names": [
+    { "id": "pangan", "name": "Pangan", "icon": "pangan" },
+    { "id": "energi_tambang", "name": "Energi", "icon": "energi" },
+    { "id": "industri", "name": "Industri", "icon": "barang_industri" },
+    { "id": "dagang_pelabuhan", "name": "Pelabuhan", "icon": "pelabuhan" },
+    { "id": "pertahanan", "name": "Pertahanan", "icon": "pertahanan" },
+    { "id": "riset_pendidikan", "name": "Kampus", "icon": "pendidikan" },
+    { "id": "pariwisata_budaya", "name": "Wisata", "icon": "wisata" },
+    { "id": "pertanian", "name": "Pertanian", "icon": "pangan" },
+    { "id": "tambang", "name": "Tambang", "icon": "mineral" },
+    { "id": "pembangkit", "name": "Listrik", "icon": "energi" },
+    { "id": "pabrik", "name": "Pabrik", "icon": "output" },
+    { "id": "amunisi", "name": "Amunisi", "icon": "rudal" },
+    { "id": "bahan_bakar", "name": "Bahan bakar", "icon": "kargo" },
+    { "id": "perumahan", "name": "Rumah", "icon": "rumah" },
+    { "id": "infrastruktur", "name": "Infrastruktur", "icon": "infrastruktur" },
+    { "id": "produksi", "name": "Pabrik", "icon": "output" },
+    { "id": "lahan", "name": "Lahan", "icon": "pangan" },
+    { "id": "radiasi", "name": "Radiasi", "icon": "nuklir" },
+    { "id": "dataran", "name": "Dataran", "icon": "" },
+    { "id": "gunung", "name": "Pegunungan", "icon": "" },
+    { "id": "hutan", "name": "Hutan", "icon": "" },
+    { "id": "kota", "name": "Perkotaan", "icon": "" },
+    { "id": "gurun", "name": "Gurun", "icon": "" },
+    { "id": "tropis", "name": "iklim tropis", "icon": "" },
+    { "id": "sedang", "name": "iklim sedang", "icon": "" },
+    { "id": "tinggi", "name": "iklim dingin", "icon": "" },
+    { "id": "sangat_makmur", "name": "Sangat makmur", "icon": "" },
+    { "id": "semi_urban", "name": "Semi kota", "icon": "" },
+    { "id": "sangat_menua", "name": "Sangat tua", "icon": "" },
+    { "id": "menua", "name": "Menua", "icon": "" },
+    { "id": "sangat_muda", "name": "Sangat muda", "icon": "" },
+    { "id": "masa_integrasi", "name": "Mulai menyatu", "icon": "" },
+    { "id": "wilayah_inti", "name": "Wilayah inti", "icon": "" },
+    { "id": "pekerja", "name": "Pekerja", "icon": "barang_industri" },
+    { "id": "militer", "name": "Militer", "icon": "militer" },
+    { "id": "elite_bisnis", "name": "Elite bisnis", "icon": "ekonomi" },
+    { "id": "kelas_menengah", "name": "Kelas menengah", "icon": "kepuasan" },
+    { "id": "standar_hidup", "name": "Hidup lebih layak", "icon": "" },
+    { "id": "stabilitas", "name": "Lebih aman", "icon": "" },
+    { "id": "pekerjaan", "name": "Cari kerja", "icon": "" },
+    { "id": "hubungan", "name": "Hubungan dekat", "icon": "" },
+    { "id": "jarak", "name": "Jarak dekat", "icon": "" }
+  ],
+  "wealthNames": ["Miskin", "Berkembang", "Menengah", "Makmur", "Sangat makmur"],
+  "reserveNames": [
+    { "id": "tambang", "name": "Isi tambang", "icon": "mineral" },
+    { "id": "pembangkit", "name": "Sumber energi", "icon": "energi" }
+  ],
+  "stimulusGroups": [
+    {
+      "name": "Subsidi untuk warga",
+      "targets": ["subsidy:pangan", "subsidy:energi", "price:control"]
+    },
+    {
+      "name": "Subsidi sektor",
+      "targets": ["sector:pertanian", "sector:industri", "sector:cip", "sector:energi_bersih"]
+    },
+    {
+      "name": "Dorongan ekonomi",
+      "targets": ["stimulus:proyek", "stimulus:pajak", "stimulus:kredit"]
+    },
+    {
+      "name": "Kepemilikan",
+      "targets": ["ownership:state"]
+    }
+  ]
+}

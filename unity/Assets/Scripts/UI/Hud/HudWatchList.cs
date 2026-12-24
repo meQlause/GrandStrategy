@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using GS.Sim;
+using GS.Unity.Sim;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -24,17 +25,24 @@ namespace GS.Unity.UI
         private static void Provinces(RectTransform column, SectionContext context, Action open)
         {
             Head(column, "Provinsi");
-            var weakest = context
-                .Sim.ProvincesOf(context.Player)
-                .Select(id => (Id: id, Series: ChartData.Series(context, ChartKeys.Province(id), id)))
-                .Where(item => item.Series.Points.Count > 0)
-                .OrderBy(item => item.Series.Last)
+            InsightBook book = context.Session.Insight;
+            var cards = book.ProvincesOf(context.Player)
+                .Select(book.Province)
+                .Where(item => item != null)
+                .OrderByDescending(item => item.Separatism)
+                .ThenBy(ProgressScale.Level)
                 .Take(6);
-            foreach (var item in weakest)
+            foreach (ProvinceCard card in cards)
             {
-                var row = new HudWatchRow("provinsi", ProvinceNames.Label(item.Id), open);
-                row.Share = (float)item.Series.Last;
-                row.Value = Math.Round(item.Series.Last * 100.0).ToString("0");
+                string id = card.ProvinceId;
+                double level = ProgressScale.Level(card);
+                Action show = context.OpenProvince == null ? open : () => context.OpenProvince(id);
+                bool isRestless = card.Separatism >= card.SeparatismAlarm;
+                var row = new HudWatchRow(isRestless ? "peringatan" : "provinsi", ProvinceNames.Label(id), show)
+                {
+                    Share = (float)level,
+                    Value = Math.Floor(level * 100.0).ToString("0"),
+                };
                 Row(column, row);
             }
         }

@@ -34,6 +34,7 @@ namespace GS.Unity.UI
             }
 
             _window.Clear();
+            CountryCard.Add(_window.Body, _context);
             SectionKit.Heading(_window.Body, "Dibanding kita");
             Versus("Output", ChartKeys.Output, ChartUnit.Dollar);
             Versus("Militer", ChartKeys.Category("militer"), ChartUnit.Score);
