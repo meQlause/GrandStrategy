@@ -59,6 +59,7 @@ namespace GS.Economy
             if (_states.TryGetValue(countryId, out FinanceState? old))
             {
                 _states[countryId] = NewState(old.Policy.WithDebt(0.0));
+                _states[countryId].StartOutput = old.StartOutput;
             }
         }
 
@@ -66,7 +67,14 @@ namespace GS.Economy
             _states[countryId]
                 .Relieve(relief ?? throw new ArgumentNullException(nameof(relief)), _rules.Lender.MaxPenalty);
 
+        public void Reprice(string countryId, double factor) => _states[countryId].Reprice(factor);
+
         public double Level(string countryId) => _states[countryId].Prices.Level;
+
+        public double StartOutput(string countryId) => _states[countryId].StartOutput;
+
+        public TradeFlow Flow(string countryId) =>
+            new TradeFlow(_states[countryId].Orders, _states[countryId].Month.Output);
 
         public double AfterTax(string countryId) => _states[countryId].AfterTax;
 
@@ -77,7 +85,8 @@ namespace GS.Economy
 
         public void SetCivilQuality(string countryId, double quality) => _states[countryId].CivilQuality = quality;
 
-        public void Credit(string countryId, double customs) => _states[countryId].Customs += customs;
+        public void Credit(string countryId, double customs, double duty = 0.0) =>
+            _states[countryId].Credit(customs, duty);
 
         public void SetMarket(string countryId, MarketQuote quote) =>
             _states[countryId].Prices.Apply(quote ?? throw new ArgumentNullException(nameof(quote)));
@@ -97,6 +106,9 @@ namespace GS.Economy
             IncomeStep.Collect(_rules.Income, checkedCountry, state, _rules.Bureaucracy);
             (double output, double due) = ProductionValue.Sum(checkedCountry, _monthly, state, _rules);
             state.Month.Output = output;
+            double constant = ProductionValue.Constant(checkedCountry, _monthly, state, _rules);
+            state.Month.ConstantOutput = constant;
+            state.StartOutput = state.StartOutput > 0.0 ? state.StartOutput : TickScheduler.MonthsPerYear * constant;
             double net = IncomeStep.Earn(_rules, checkedCountry, state, due);
             double transfer = Spend(checkedCountry, state);
             state.Plan = PlanHouseholds(checkedCountry, state, net + transfer);
@@ -112,6 +124,7 @@ namespace GS.Economy
             double budget = state.Plan!.ComfortMoney / (1.0 + rate);
             double services = budget * Household.ServicesShare;
             MoneyBook market = state.Prices.Consumer;
+            OrderBook.Comfort(state, _rules, Household.Comfort, budget - services);
             double goods = ComfortMarket.Buy(checkedCountry.Ledger, market, Household.Comfort, budget - services);
             books.Consumed = BasketCost(state, coverage) + services + goods;
             books.Consumption = TaxRule.Flat(books.Consumed, rate);
@@ -162,17 +175,9 @@ namespace GS.Economy
             double limit = state.IsInCrisis ? state.LastRevenue - overhead : double.PositiveInfinity;
             books.Spending = BudgetRule.Allocate(books.Output, state.Policy.Budget, _rules.Spending, limit);
             double annual = TickScheduler.MonthsPerYear * books.Output;
-            CapitalDiminishingRules diminishing = _rules.CapitalDiminishing;
-            double capitalFactor = SpendingEffects.StepCapital(country, diminishing, annual);
-            double kept = 1.0 - Math.Min(1.0, country.Modifiers.Resolve(FinanceKeys.Leakage, 0.0));
-            foreach (SpendingCategory category in _rules.Spending.Categories)
-            {
-                double spent = books.Spending[category.CategoryId] * kept;
-                double factor = diminishing.IsActive && category.StockId == diminishing.StockId ? capitalFactor : 1.0;
-                SpendingEffects.Fund(country, category, spent, factor);
-                SpendingEffects.Modify(country, category, annual);
-            }
-
+            double kept = SpendingEffects.Deliver(country, state, _rules, annual);
+            OrderBook.Fill(country.Ledger, state, _rules);
+            OrderBook.Industry(state, country, _monthly);
             return kept * (SpendingEffects.Transfers(_rules.Spending.Categories, books.Spending) + books.Ubi);
         }
 

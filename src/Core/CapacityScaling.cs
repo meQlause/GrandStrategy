@@ -1,14 +1,18 @@
 using System;
+using System.Collections.Generic;
 
 namespace GS.Core
 {
     public sealed class CapacityScaling
     {
-        public CapacityScaling(string stockId, double elasticity)
+        public CapacityScaling(string stockId, double elasticity, IReadOnlyCollection<string>? natural = null)
         {
             StockId = stockId;
             Elasticity = elasticity;
+            Natural = natural ?? Array.Empty<string>();
         }
+
+        public IReadOnlyCollection<string> Natural { get; }
 
         public string StockId { get; }
 

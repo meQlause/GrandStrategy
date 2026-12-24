@@ -44,7 +44,7 @@ namespace GS.Sim
                 string id = country.CountryId;
                 raw[id] = new RawScores
                 {
-                    { RankingKeys.Economy, Math.Max(0.0, readers.Finance.Read(id).Output) },
+                    { RankingKeys.Economy, Math.Max(0.0, readers.Dollars.Yearly(id)) },
                     { RankingKeys.Military, MilitaryRaw(country, rules.Dominance) },
                     { RankingKeys.Technology, tech?.GetValueOrDefault(id) ?? 0.0 },
                     { RankingKeys.Influence, InfluenceRaw(country, rules.Dominance.Influence, readers.Relations) },

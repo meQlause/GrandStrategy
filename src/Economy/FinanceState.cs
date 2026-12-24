@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using GS.Core;
 
 namespace GS.Economy
@@ -44,6 +45,8 @@ namespace GS.Economy
 
         public double Fund { get; set; }
 
+        public double StartOutput { get; set; }
+
         public double Population { get; set; }
 
         public double DebtTerm { get; set; }
@@ -57,6 +60,8 @@ namespace GS.Economy
         public double LoanStabilityPenalty { get; set; }
 
         public HouseholdPlan? Plan { get; set; }
+
+        public Dictionary<string, double> Orders { get; set; } = new Dictionary<string, double>();
 
         public FlowBooks Month { get; set; }
 
@@ -73,8 +78,21 @@ namespace GS.Economy
             var copy = (FinanceState)MemberwiseClone();
             copy.Year = Year.Clone();
             copy.Month = Month.Clone();
+            copy.Orders = new Dictionary<string, double>(Orders);
             copy.Prices = Prices.Clone();
             return copy;
+        }
+
+        public void Credit(double customs, double duty)
+        {
+            Customs += customs;
+            Pending -= duty;
+        }
+
+        public void Reprice(double factor)
+        {
+            Debt *= factor;
+            Reserve *= factor;
         }
 
         public void Relieve(DebtRelief relief, double maxPenalty)

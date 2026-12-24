@@ -14,9 +14,11 @@ namespace GS.Trade
         private readonly Dictionary<string, TradeBooks> _last;
         private readonly MarketContext _context;
         private readonly StockMarket _market;
+        private readonly ExchangeMarket _exchange;
         private readonly ReadingBuilder _reading;
         private readonly bool _trackHistory;
         private readonly PartnerBook _partners;
+        private bool _isNewYear = true;
 
         public TradeWorld(TradeSetup setup, IReadOnlyList<Country> countries, DiplomacyBook? diplomacy = null)
         {
@@ -30,6 +32,7 @@ namespace GS.Trade
             _last = members.ToDictionary(item => item.CountryId, item => new TradeBooks());
             _context = new MarketContext(_setup, links, demand, _month) { Diplomacy = diplomacy };
             _market = new StockMarket(_context);
+            _exchange = new ExchangeMarket(_context);
             _reading = new ReadingBuilder(_context, _prices);
             _trackHistory = true;
             _partners = new PartnerBook();
@@ -46,6 +49,7 @@ namespace GS.Trade
             DiplomacyBook? diplomacy = source._context.Diplomacy?.Clone();
             _context = new MarketContext(_setup, links, source._context.Demand, _month) { Diplomacy = diplomacy };
             _market = new StockMarket(_context);
+            _exchange = source._exchange.Fork(_context);
             _reading = new ReadingBuilder(_context, _prices);
             _trackHistory = true;
             _partners = source._partners.Clone();
@@ -62,6 +66,7 @@ namespace GS.Trade
             DiplomacyBook? diplomacy = source._context.Diplomacy?.ForkForForecast(new HashSet<string>(activeIds));
             _context = new MarketContext(_setup, links, source._context.Demand, _month) { Diplomacy = diplomacy };
             _market = new StockMarket(_context);
+            _exchange = source._exchange.Fork(_context);
             _reading = new ReadingBuilder(_context, _prices);
             _trackHistory = false;
             _partners = new PartnerBook();
@@ -75,10 +80,7 @@ namespace GS.Trade
 
         public void SetDiplomacy(DiplomacyBook? diplomacy) => _context.Diplomacy = diplomacy;
 
-        public IReadOnlyList<string> TopPartners(string countryId, int count)
-        {
-            return _partners.Top(countryId, count);
-        }
+        public IReadOnlyList<string> TopPartners(string countryId, int count) => _partners.Top(countryId, count);
 
         public IReadOnlyList<(string Country, double Share)> PartnerShares(string countryId, int count) =>
             _partners.Shares(countryId, count);
@@ -89,20 +91,11 @@ namespace GS.Trade
             return _partners.Exposure(countryId, check);
         }
 
-        public double LinkCost(string from, string target)
-        {
-            return _context.Links.Distance(from, target, _setup.Rules.Links);
-        }
+        public double LinkCost(string from, string target) => _context.Links.Distance(from, target, _setup.Rules.Links);
 
-        public TradeWorld Fork()
-        {
-            return new TradeWorld(this);
-        }
+        public TradeWorld Fork() => new TradeWorld(this);
 
-        public TradeWorld ForkForForecast(IReadOnlyList<string> activeIds)
-        {
-            return new TradeWorld(this, activeIds);
-        }
+        public TradeWorld ForkForForecast(IReadOnlyList<string> activeIds) => new TradeWorld(this, activeIds);
 
         public void Register(Country country, TerritoryMap map)
         {
@@ -121,10 +114,7 @@ namespace GS.Trade
             _context.Links.Register(checkedCountry, checkedMap);
         }
 
-        public double Customs(string countryId)
-        {
-            return _month[countryId].Customs;
-        }
+        public double Customs(string countryId) => _month[countryId].Customs;
 
         public void Settle(IReadOnlyList<Participant> all)
         {
@@ -144,6 +134,8 @@ namespace GS.Trade
                 _prices[stockId] = PriceMove.World(rule, _prices[stockId], _setup.Money.Prices[stockId], pressure);
             }
 
+            _exchange.Settle(members, _trackHistory && _isNewYear);
+            _isNewYear = false;
             new RelationUpdate(_context).Apply(members);
             if (_trackHistory)
             {
@@ -166,10 +158,7 @@ namespace GS.Trade
             }
         }
 
-        public MarketQuote Quote(Participant who)
-        {
-            return new MarketQuote(_prices, _reading.Premiums(who));
-        }
+        public MarketQuote Quote(Participant who) => new MarketQuote(_prices, _reading.Premiums(who));
 
         public void CloseYear()
         {
@@ -178,6 +167,7 @@ namespace GS.Trade
                 return;
             }
 
+            _isNewYear = true;
             Relations.CloseYear();
             _partners.CloseYear();
             foreach (KeyValuePair<string, TradeBooks> item in _year)
@@ -186,6 +176,12 @@ namespace GS.Trade
                 item.Value.Clear();
             }
         }
+
+        public void Respond(Participant who, Country country) => SupplyResponse.Apply(_context, who, country);
+
+        public double Duty(string countryId) => _month[countryId].Duty;
+
+        public double Turnover(string countryId) => _last[countryId].Turnover;
 
         public TradeReading Read(Participant who)
         {

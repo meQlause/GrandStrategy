@@ -16,6 +16,22 @@ namespace GS.Economy
             }
         }
 
+        public static double Deliver(Country country, FinanceState state, FinanceRules rules, double annual)
+        {
+            CapitalDiminishingRules diminishing = rules.CapitalDiminishing;
+            double capitalFactor = StepCapital(country, diminishing, annual);
+            double kept = 1.0 - Math.Min(1.0, country.Modifiers.Resolve(FinanceKeys.Leakage, 0.0));
+            foreach (SpendingCategory category in rules.Spending.Categories)
+            {
+                double spent = state.Month.Spending[category.CategoryId] * kept;
+                double factor = diminishing.IsActive && category.StockId == diminishing.StockId ? capitalFactor : 1.0;
+                Fund(country, category, spent, factor);
+                Modify(country, category, annual);
+            }
+
+            return kept;
+        }
+
         public static double StepCapital(Country country, CapitalDiminishingRules rules, double annualOutput)
         {
             if (!rules.IsActive || annualOutput <= 0.0)

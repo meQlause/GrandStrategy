@@ -740,7 +740,7 @@
       "id": "kecerdasan_buatan",
       "tiers": [
         {
-          "threshold": 12,
+          "threshold": 60,
           "name": "ai_sempit",
           "gains": {
             "kapabilitas": {
@@ -758,7 +758,7 @@
           }
         },
         {
-          "threshold": 100,
+          "threshold": 1400,
           "name": "ai_generatif",
           "gains": {
             "kapabilitas": {
@@ -776,7 +776,7 @@
           }
         },
         {
-          "threshold": 350,
+          "threshold": 5500,
           "name": "agen_otonom",
           "gains": {
             "kapabilitas": {

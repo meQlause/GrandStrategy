@@ -46,6 +46,22 @@ namespace GS.Economy
             return (output, due);
         }
 
+        public static double Constant(Country country, Recipes recipes, FinanceState state, Rules rules)
+        {
+            double total = 0.0;
+            for (int index = 0; index < recipes.Count; index++)
+            {
+                Recipe recipe = recipes[index];
+                if (country.LastRuns.TryGetValue(recipe.RecipeId, out RecipeRun? run))
+                {
+                    double quality = QualityFactor(recipe.RecipeId, state.CivilQuality, rules.CivilQuality);
+                    total += Added(recipe, run.Rate, rules.Money) * quality;
+                }
+            }
+
+            return total;
+        }
+
         private static double Booked(Recipe recipe, RecipeRun run, FinanceState state, Rules rules)
         {
             MoneyBook money = state.Prices.Producer;

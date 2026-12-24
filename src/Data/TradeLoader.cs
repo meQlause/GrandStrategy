@@ -27,7 +27,9 @@ namespace GS.Data
             JToken links = Section(root, "links");
             var costs = new LinkCosts(Cost(links, "neighbour"), Cost(links, "sea"));
             var rules = new TradeRules(tradable, costs, LoadReserve(root, stockIds), LoadPrices(root));
-            return rules.WithRelations(RelationLoader.Load(root["relations"], starts, countryIds));
+            ResponseRules response = SupplyLoader.Response(root["response"], stockIds);
+            TradeRules supplied = rules.WithSupply(response, SupplyLoader.Exchange(root["exchange"], tradable));
+            return supplied.WithRelations(RelationLoader.Load(root["relations"], starts, countryIds));
         }
 
         private static JToken Section(JToken root, string key)

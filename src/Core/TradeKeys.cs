@@ -5,6 +5,7 @@ namespace GS.Core
 {
     public static class TradeKeys
     {
+        public const string ResponseSource = "pasar";
         public const string Tariff = "tariff:";
         public const string Reserve = "reserve:";
         public const string Ban = "ban:";

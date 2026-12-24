@@ -28,13 +28,13 @@ namespace GS.Sim
         public ClimateRules ClimateRules => _content.Climate;
         public AiRules AiRules => _content.AiRules;
         public PlayerDesk Player => _player;
+        public DollarDesk Dollars => _player.Hud.Dollars;
         public long Seed { get; }
         public long CurrentWeek => _week;
         public string? PlayerCountryId => _player.PlayerCountryId;
         private ProvinceEconomy? Focus => _models.Focus;
 
-        public CauseReport Explain(string id, string topic) =>
-            RankingBook.IsTopic(topic) ? _rankings.Explain(id) : CausalExplainer.Explain(_models, _actors, id, topic);
+        public CauseReport Explain(string id, string topic) => _player.Hud.Explain(id, topic);
 
         public double ReadProvinceDamage(string id, string stockId) => _models.War.Damage.Read(id, stockId);
 

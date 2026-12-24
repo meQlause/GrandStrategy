@@ -1,0 +1,21 @@
+{
+  "note": "Real GDP 2000, World Bank NY.GDP.MKTP.CD (CC BY 4.0) via sources/world2000. TWN: IMF WEO. PRK and VAT: estimates, no official figure.",
+  "gdpBillionUsd2000": {
+    "aus": 416.902,
+    "bra": 655.4482,
+    "chn": 1223.7549,
+    "fra": 1360.9591,
+    "deu": 1966.9807,
+    "ind": 468.3955,
+    "idn": 165.021,
+    "jpn": 5042.3818,
+    "kor": 597.4872,
+    "nga": 69.1715,
+    "rus": 259.7101,
+    "sau": 189.5149,
+    "zaf": 151.7528,
+    "tur": 274.7485,
+    "gbr": 1671.5978,
+    "usa": 10250.952
+  }
+}

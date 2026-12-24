@@ -1,0 +1,107 @@
+{
+  "frontier": {
+    "incomePerCapita": 36330,
+    "yearlyGrowth": 0.014
+  },
+  "catchUp": {
+    "rate": 0.006,
+    "fadeYears": 30
+  },
+  "policy": {
+    "gain": 0.12,
+    "reference": 0.5,
+    "drivers": [
+      {
+        "id": "pendidikan",
+        "weight": 0.25,
+        "half": 0.3
+      },
+      {
+        "id": "infrastruktur",
+        "weight": 0.15,
+        "half": 0.6
+      },
+      {
+        "id": "modal",
+        "weight": 0.15,
+        "half": 0.045
+      },
+      {
+        "id": "stabilitas",
+        "weight": 0.2,
+        "half": 0.72
+      },
+      {
+        "id": "kebersihan",
+        "weight": 0.1,
+        "half": 0.9
+      },
+      {
+        "id": "dagang",
+        "weight": 0.1,
+        "half": 0.35
+      },
+      {
+        "id": "riset",
+        "weight": 0.05,
+        "half": 1.5
+      }
+    ]
+  },
+  "shocks": {
+    "war": 0.02,
+    "crisis": 0.01,
+    "min": -0.06,
+    "max": 0.1
+  },
+  "spills": [
+    {
+      "target": "riset_kecepatan",
+      "elasticity": 0.35,
+      "scale": 1.0
+    },
+    {
+      "target": "militer",
+      "elasticity": 0.35,
+      "scale": 1.6
+    }
+  ],
+  "start": {
+    "income": {
+      "aus": 21909.0,
+      "bra": 3766.5,
+      "chn": 969.2,
+      "fra": 22340.6,
+      "deu": 23925.9,
+      "ind": 442.8,
+      "idn": 763.7,
+      "jpn": 39752.9,
+      "kor": 12710.3,
+      "nga": 547.3,
+      "rus": 1771.6,
+      "sau": 11714.6,
+      "zaf": 3217.8,
+      "tur": 4199.4,
+      "gbr": 28383.9,
+      "usa": 36330.0
+    },
+    "momentum": {
+      "aus": 0.0072,
+      "bra": -0.0086,
+      "chn": 0.0438,
+      "fra": 0.0006,
+      "deu": -0.0031,
+      "ind": 0.0006,
+      "idn": -0.0131,
+      "jpn": -0.0027,
+      "kor": 0.0218,
+      "nga": -0.0051,
+      "rus": 0.0213,
+      "sau": -0.0155,
+      "zaf": -0.0039,
+      "tur": -0.0155,
+      "gbr": 0.0098,
+      "usa": 0.008
+    }
+  }
+}

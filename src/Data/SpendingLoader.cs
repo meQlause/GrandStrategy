@@ -20,7 +20,21 @@ namespace GS.Data
             }
 
             double months = ContentCheck.Positive(section, "reserveMonths", "spending");
-            return new SpendingPlan(categories, months, ContentCheck.Fraction(section, "notableDeficit", "spending"));
+            double notable = ContentCheck.Fraction(section, "notableDeficit", "spending");
+            return new SpendingPlan(categories, months, notable).WithPurchases(LoadPurchases(section, references));
+        }
+
+        private static PurchaseRules LoadPurchases(JToken spending, FinanceReferences references)
+        {
+            JToken? section = spending["purchases"];
+            if (section == null)
+            {
+                return PurchaseRules.None;
+            }
+
+            string stock = ContentCheck.Text(section, "stock", "purchases");
+            ContentCheck.Known(references.StockIds, stock, "purchases");
+            return new PurchaseRules(stock, ContentCheck.Fraction(section, "share", "purchases"));
         }
 
         private static SpendingCategory LoadCategory(JToken item, FinanceReferences references)

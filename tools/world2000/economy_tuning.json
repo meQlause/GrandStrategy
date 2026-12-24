@@ -1,0 +1,63 @@
+{
+  "employment": 0.98,
+  "startMonths": 6.0,
+  "spend": 0.52,
+  "services": 0.2,
+  "comfort": {
+    "barang_industri": 0.7,
+    "pangan": 0.2,
+    "energi": 0.1
+  },
+  "purchases": 0.8,
+  "response": {
+    "recipes": {
+      "pangan": "pertanian",
+      "energi": "pembangkit",
+      "mineral": "tambang"
+    },
+    "cut": 1.0,
+    "rise": 0.2,
+    "min": 0.3,
+    "max": 1.8
+  },
+  "exchange": {
+    "stock": "barang_industri",
+    "partners": 12,
+    "tariffDrag": 1.0
+  },
+  "exchangeShare": 0.9,
+  "customs": 0.08,
+  "debtWeight": 0.5,
+  "room": {
+    "pertanian": 1.03,
+    "tambang": 1.03,
+    "pembangkit": 1.0,
+    "pabrik": 1.3
+  },
+  "capital": 0.02,
+  "capitalElasticity": 0.25,
+  "pupils": 0.5,
+  "cheapBelow": 1.0,
+  "thresholds": {
+    "ai_sempit": 60,
+    "ai_generatif": 1400,
+    "agen_otonom": 5500
+  },
+  "priority": {
+    "pabrik": 7
+  },
+  "importCap": 0.02,
+  "fuelSeller": 50,
+  "retain": 0.25,
+  "levers": [
+    {
+      "id": "pajak_korporasi",
+      "target": "tax:corporate",
+      "cost": 1.0,
+      "delayed": true,
+      "levels": [0.3, 0.4, 0.5, 0.625, 0.75],
+      "role": "revenue"
+    }
+  ],
+  "upkeep": 0.25
+}

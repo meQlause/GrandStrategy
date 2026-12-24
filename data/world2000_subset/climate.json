@@ -9,9 +9,9 @@
   "cleanTechBranch": "reaktor",
   "cleanTechReductionPerTier": 0.16,
   "emissions": {
-    "pembangkit": 0.0003208,
-    "pabrik": 7.29e-05,
-    "tambang": 6.56e-05
+    "pembangkit": 0.0001551,
+    "pabrik": 3.53e-05,
+    "tambang": 3.17e-05
   },
   "farmImpact": {
     "minFactor": 0.25,

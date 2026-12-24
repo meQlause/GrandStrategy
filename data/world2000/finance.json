@@ -9,16 +9,16 @@
   },
   "income": {
     "wageShare": 0.6,
-    "retainShare": 0.1,
+    "retainShare": 0.25,
     "idlePayout": 0.5,
     "household": {
       "propensity": 0.7,
       "savingsStock": "tabungan",
-      "servicesShare": 0.5,
+      "servicesShare": 0.2,
       "comfort": {
-        "barang_industri": 0.6,
+        "barang_industri": 0.7,
         "pangan": 0.2,
-        "energi": 0.2
+        "energi": 0.1
       },
       "fundingShare": 0.1,
       "drawShare": 0.25
@@ -93,11 +93,15 @@
         "stock": "peralatan",
         "perMoney": 0.05
       }
-    ]
+    ],
+    "purchases": {
+      "stock": "barang_industri",
+      "share": 0.8
+    }
   },
   "lender": {
     "trust": {
-      "debtWeight": 1.0,
+      "debtWeight": 0.5,
       "stabilityWeight": 0.4,
       "stabilityRef": 0.5,
       "smoothing": 0.1
@@ -124,10 +128,10 @@
   },
   "countries": {
     "afg": {
-      "debt": 618.1,
+      "debt": 2187.7,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -169,10 +173,10 @@
       "qualityStandard": "rendah"
     },
     "alb": {
-      "debt": 200.0,
+      "debt": 520.9,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -214,10 +218,10 @@
       "qualityStandard": "rendah"
     },
     "dza": {
-      "debt": 1918.6,
+      "debt": 3835.5,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -259,21 +263,21 @@
       "qualityStandard": "rendah"
     },
     "and": {
-      "debt": 200.0,
+      "debt": 134.7,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "normal"
       },
       "military": {
@@ -283,7 +287,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -304,10 +308,10 @@
       "qualityStandard": "tinggi"
     },
     "ago": {
-      "debt": 621.4,
+      "debt": 2027.5,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -349,21 +353,21 @@
       "qualityStandard": "rendah"
     },
     "atg": {
-      "debt": 200.0,
+      "debt": 116.9,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "normal"
       },
       "military": {
@@ -373,7 +377,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -394,9 +398,9 @@
       "qualityStandard": "sedang"
     },
     "arg": {
-      "debt": 4266.3,
+      "debt": 5704.7,
       "taxes": {
-        "income": "rendah",
+        "income": "normal",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -439,9 +443,9 @@
       "qualityStandard": "sedang"
     },
     "arm": {
-      "debt": 200.0,
+      "debt": 511.4,
       "taxes": {
-        "income": "rendah",
+        "income": "normal",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -484,21 +488,21 @@
       "qualityStandard": "rendah"
     },
     "aus": {
-      "debt": 2001.8,
+      "debt": 1845.2,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "normal"
       },
       "military": {
@@ -508,7 +512,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -529,10 +533,10 @@
       "qualityStandard": "tinggi"
     },
     "aut": {
-      "debt": 1498.3,
+      "debt": 1431.4,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -553,7 +557,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -574,10 +578,10 @@
       "qualityStandard": "tinggi"
     },
     "aze": {
-      "debt": 328.9,
+      "debt": 1046.7,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -619,21 +623,21 @@
       "qualityStandard": "rendah"
     },
     "bhs": {
-      "debt": 200.0,
+      "debt": 44.7,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "normal"
       },
       "military": {
@@ -643,7 +647,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -664,10 +668,10 @@
       "qualityStandard": "tinggi"
     },
     "bhr": {
-      "debt": 200.0,
+      "debt": 64.3,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -688,7 +692,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -709,21 +713,21 @@
       "qualityStandard": "sedang"
     },
     "bgd": {
-      "debt": 2802.5,
+      "debt": 12722.4,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -754,10 +758,10 @@
       "qualityStandard": "rendah"
     },
     "brb": {
-      "debt": 200.0,
+      "debt": 121.6,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -778,7 +782,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -799,9 +803,9 @@
       "qualityStandard": "sedang"
     },
     "blr": {
-      "debt": 200.0,
+      "debt": 527.1,
       "taxes": {
-        "income": "rendah",
+        "income": "normal",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -844,10 +848,10 @@
       "qualityStandard": "rendah"
     },
     "bel": {
-      "debt": 1870.7,
+      "debt": 1763.1,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -868,7 +872,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -889,21 +893,21 @@
       "qualityStandard": "tinggi"
     },
     "blz": {
-      "debt": 200.0,
+      "debt": 95.4,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -934,10 +938,10 @@
       "qualityStandard": "sedang"
     },
     "ben": {
-      "debt": 260.7,
+      "debt": 870.6,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -979,10 +983,10 @@
       "qualityStandard": "rendah"
     },
     "btn": {
-      "debt": 200.0,
+      "debt": 71.6,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -1024,10 +1028,10 @@
       "qualityStandard": "rendah"
     },
     "bol": {
-      "debt": 499.9,
+      "debt": 1399.0,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -1069,10 +1073,10 @@
       "qualityStandard": "rendah"
     },
     "bih": {
-      "debt": 229.5,
+      "debt": 713.3,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -1114,9 +1118,9 @@
       "qualityStandard": "rendah"
     },
     "bwa": {
-      "debt": 200.0,
+      "debt": 240.6,
       "taxes": {
-        "income": "rendah",
+        "income": "normal",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -1159,10 +1163,10 @@
       "qualityStandard": "rendah"
     },
     "bra": {
-      "debt": 14825.6,
+      "debt": 27980.5,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -1204,21 +1208,21 @@
       "qualityStandard": "rendah"
     },
     "brn": {
-      "debt": 200.0,
+      "debt": 106.0,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "tinggi"
       },
       "military": {
@@ -1228,7 +1232,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -1249,10 +1253,10 @@
       "qualityStandard": "tinggi"
     },
     "bgr": {
-      "debt": 488.5,
+      "debt": 1379.5,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -1294,9 +1298,9 @@
       "qualityStandard": "rendah"
     },
     "bfa": {
-      "debt": 366.2,
+      "debt": 1376.5,
       "taxes": {
-        "income": "rendah",
+        "income": "sangat_rendah",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -1304,11 +1308,11 @@
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -1339,21 +1343,21 @@
       "qualityStandard": "rendah"
     },
     "bdi": {
-      "debt": 200.0,
+      "debt": 723.4,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "sangat_tinggi"
       },
       "military": {
@@ -1384,21 +1388,21 @@
       "qualityStandard": "rendah"
     },
     "khm": {
-      "debt": 382.7,
+      "debt": 1617.0,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "normal"
       },
       "military": {
@@ -1429,21 +1433,21 @@
       "qualityStandard": "rendah"
     },
     "cmr": {
-      "debt": 1000.9,
+      "debt": 2541.9,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "sangat_rendah",
+        "investasi": "sangat_rendah",
         "militer": "rendah"
       },
       "military": {
@@ -1474,7 +1478,7 @@
       "qualityStandard": "rendah"
     },
     "can": {
-      "debt": 6716.5,
+      "debt": 6280.6,
       "taxes": {
         "income": "normal",
         "consumption": "normal",
@@ -1484,11 +1488,11 @@
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -1498,7 +1502,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -1519,10 +1523,10 @@
       "qualityStandard": "tinggi"
     },
     "cpv": {
-      "debt": 200.0,
+      "debt": 90.1,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -1564,10 +1568,10 @@
       "qualityStandard": "rendah"
     },
     "caf": {
-      "debt": 200.0,
+      "debt": 460.9,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -1609,10 +1613,10 @@
       "qualityStandard": "rendah"
     },
     "tcd": {
-      "debt": 261.4,
+      "debt": 910.3,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -1654,10 +1658,10 @@
       "qualityStandard": "rendah"
     },
     "chl": {
-      "debt": 392.9,
+      "debt": 684.3,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -1699,10 +1703,10 @@
       "qualityStandard": "sedang"
     },
     "chn": {
-      "debt": 60826.9,
+      "debt": 228382.3,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -1744,10 +1748,10 @@
       "qualityStandard": "rendah"
     },
     "col": {
-      "debt": 1002.1,
+      "debt": 2148.0,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -1789,10 +1793,10 @@
       "qualityStandard": "rendah"
     },
     "com": {
-      "debt": 200.0,
+      "debt": 76.1,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -1834,10 +1838,10 @@
       "qualityStandard": "rendah"
     },
     "cog": {
-      "debt": 200.0,
+      "debt": 426.6,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -1879,21 +1883,21 @@
       "qualityStandard": "rendah"
     },
     "cod": {
-      "debt": 4986.5,
+      "debt": 18086.0,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "sangat_rendah",
+        "investasi": "sangat_rendah",
         "militer": "rendah"
       },
       "military": {
@@ -1924,10 +1928,10 @@
       "qualityStandard": "rendah"
     },
     "cri": {
-      "debt": 259.7,
+      "debt": 494.9,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -1969,21 +1973,21 @@
       "qualityStandard": "rendah"
     },
     "civ": {
-      "debt": 840.5,
+      "debt": 2105.6,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -2014,10 +2018,10 @@
       "qualityStandard": "rendah"
     },
     "hrv": {
-      "debt": 427.1,
+      "debt": 770.2,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -2059,9 +2063,9 @@
       "qualityStandard": "sedang"
     },
     "cub": {
-      "debt": 829.5,
+      "debt": 1944.5,
       "taxes": {
-        "income": "rendah",
+        "income": "normal",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -2104,10 +2108,10 @@
       "qualityStandard": "rendah"
     },
     "cyp": {
-      "debt": 200.0,
+      "debt": 159.0,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -2128,7 +2132,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -2149,10 +2153,10 @@
       "qualityStandard": "sedang"
     },
     "cze": {
-      "debt": 1067.1,
+      "debt": 1881.4,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -2194,9 +2198,9 @@
       "qualityStandard": "sedang"
     },
     "dnk": {
-      "debt": 1098.4,
+      "debt": 933.3,
       "taxes": {
-        "income": "normal",
+        "income": "rendah",
         "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
@@ -2204,11 +2208,11 @@
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -2218,7 +2222,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -2239,21 +2243,21 @@
       "qualityStandard": "tinggi"
     },
     "dji": {
-      "debt": 200.0,
+      "debt": 100.7,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "sangat_tinggi"
       },
       "military": {
@@ -2284,10 +2288,10 @@
       "qualityStandard": "rendah"
     },
     "dma": {
-      "debt": 200.0,
+      "debt": 106.0,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -2329,10 +2333,10 @@
       "qualityStandard": "sedang"
     },
     "dom": {
-      "debt": 213.0,
+      "debt": 438.8,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -2374,10 +2378,10 @@
       "qualityStandard": "rendah"
     },
     "ecu": {
-      "debt": 709.6,
+      "debt": 1590.7,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -2419,10 +2423,10 @@
       "qualityStandard": "rendah"
     },
     "egy": {
-      "debt": 4066.7,
+      "debt": 10601.1,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -2464,10 +2468,10 @@
       "qualityStandard": "rendah"
     },
     "slv": {
-      "debt": 211.7,
+      "debt": 482.0,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -2509,9 +2513,9 @@
       "qualityStandard": "rendah"
     },
     "gnq": {
-      "debt": 200.0,
+      "debt": 93.2,
       "taxes": {
-        "income": "rendah",
+        "income": "normal",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -2554,21 +2558,21 @@
       "qualityStandard": "rendah"
     },
     "eri": {
-      "debt": 200.0,
+      "debt": 261.3,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "sangat_tinggi"
       },
       "military": {
@@ -2599,10 +2603,10 @@
       "qualityStandard": "rendah"
     },
     "est": {
-      "debt": 200.0,
+      "debt": 236.0,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -2644,21 +2648,21 @@
       "qualityStandard": "sedang"
     },
     "eth": {
-      "debt": 3455.8,
+      "debt": 12376.8,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "sangat_rendah",
+        "investasi": "sangat_rendah",
         "militer": "sangat_tinggi"
       },
       "military": {
@@ -2689,10 +2693,10 @@
       "qualityStandard": "rendah"
     },
     "fji": {
-      "debt": 200.0,
+      "debt": 121.0,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -2734,9 +2738,9 @@
       "qualityStandard": "rendah"
     },
     "fin": {
-      "debt": 965.5,
+      "debt": 912.4,
       "taxes": {
-        "income": "normal",
+        "income": "rendah",
         "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
@@ -2744,11 +2748,11 @@
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -2758,7 +2762,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -2779,21 +2783,21 @@
       "qualityStandard": "tinggi"
     },
     "fra": {
-      "debt": 10962.0,
+      "debt": 10275.4,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "normal"
       },
       "military": {
@@ -2803,7 +2807,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -2824,10 +2828,10 @@
       "qualityStandard": "tinggi"
     },
     "gab": {
-      "debt": 200.0,
+      "debt": 145.1,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -2869,10 +2873,10 @@
       "qualityStandard": "rendah"
     },
     "gmb": {
-      "debt": 200.0,
+      "debt": 162.1,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -2914,10 +2918,10 @@
       "qualityStandard": "rendah"
     },
     "geo": {
-      "debt": 206.4,
+      "debt": 762.1,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -2959,21 +2963,21 @@
       "qualityStandard": "rendah"
     },
     "deu": {
-      "debt": 15225.7,
+      "debt": 14717.4,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -2983,7 +2987,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -3004,10 +3008,10 @@
       "qualityStandard": "tinggi"
     },
     "gha": {
-      "debt": 603.0,
+      "debt": 2564.5,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -3049,10 +3053,10 @@
       "qualityStandard": "rendah"
     },
     "grc": {
-      "debt": 1478.6,
+      "debt": 1846.0,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -3073,7 +3077,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -3094,10 +3098,10 @@
       "qualityStandard": "sedang"
     },
     "grd": {
-      "debt": 200.0,
+      "debt": 103.5,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -3139,9 +3143,9 @@
       "qualityStandard": "sedang"
     },
     "gtm": {
-      "debt": 239.3,
+      "debt": 507.3,
       "taxes": {
-        "income": "rendah",
+        "income": "normal",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -3184,10 +3188,10 @@
       "qualityStandard": "rendah"
     },
     "gin": {
-      "debt": 312.1,
+      "debt": 1003.9,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -3229,10 +3233,10 @@
       "qualityStandard": "rendah"
     },
     "gnb": {
-      "debt": 200.0,
+      "debt": 136.4,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -3274,21 +3278,21 @@
       "qualityStandard": "rendah"
     },
     "guy": {
-      "debt": 200.0,
+      "debt": 100.8,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "normal",
+        "kesehatan": "normal",
+        "pendidikan": "normal",
+        "infrastruktur": "tinggi",
+        "investasi": "tinggi",
         "militer": "normal"
       },
       "military": {
@@ -3319,21 +3323,21 @@
       "qualityStandard": "rendah"
     },
     "hti": {
-      "debt": 373.0,
+      "debt": 1141.0,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "normal"
       },
       "military": {
@@ -3364,7 +3368,7 @@
       "qualityStandard": "rendah"
     },
     "hnd": {
-      "debt": 333.2,
+      "debt": 859.1,
       "taxes": {
         "income": "rendah",
         "consumption": "rendah",
@@ -3409,10 +3413,10 @@
       "qualityStandard": "rendah"
     },
     "hun": {
-      "debt": 1169.1,
+      "debt": 2246.2,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -3454,21 +3458,21 @@
       "qualityStandard": "sedang"
     },
     "isl": {
-      "debt": 200.0,
+      "debt": 136.2,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -3478,7 +3482,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -3499,21 +3503,21 @@
       "qualityStandard": "tinggi"
     },
     "ind": {
-      "debt": 40344.8,
+      "debt": 172774.7,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "tinggi"
       },
       "military": {
@@ -3544,10 +3548,10 @@
       "qualityStandard": "rendah"
     },
     "idn": {
-      "debt": 8515.4,
+      "debt": 31832.6,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -3589,10 +3593,10 @@
       "qualityStandard": "rendah"
     },
     "irn": {
-      "debt": 4000.9,
+      "debt": 8917.2,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -3634,10 +3638,10 @@
       "qualityStandard": "rendah"
     },
     "irq": {
-      "debt": 1588.4,
+      "debt": 2723.8,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -3679,21 +3683,21 @@
       "qualityStandard": "rendah"
     },
     "irl": {
-      "debt": 733.7,
+      "debt": 668.5,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -3703,7 +3707,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -3724,21 +3728,21 @@
       "qualityStandard": "tinggi"
     },
     "isr": {
-      "debt": 1974.0,
+      "debt": 1682.1,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "sangat_tinggi"
       },
       "military": {
@@ -3748,7 +3752,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -3769,21 +3773,21 @@
       "qualityStandard": "tinggi"
     },
     "ita": {
-      "debt": 9820.0,
+      "debt": 10079.7,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "normal"
       },
       "military": {
@@ -3793,7 +3797,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -3814,10 +3818,10 @@
       "qualityStandard": "tinggi"
     },
     "jam": {
-      "debt": 421.3,
+      "debt": 788.9,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -3859,21 +3863,21 @@
       "qualityStandard": "rendah"
     },
     "jpn": {
-      "debt": 29075.2,
+      "debt": 22940.9,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "sangat_rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -3883,7 +3887,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -3904,10 +3908,10 @@
       "qualityStandard": "tinggi"
     },
     "jor": {
-      "debt": 595.7,
+      "debt": 1414.7,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -3949,9 +3953,9 @@
       "qualityStandard": "rendah"
     },
     "kaz": {
-      "debt": 811.1,
+      "debt": 2111.9,
       "taxes": {
-        "income": "rendah",
+        "income": "normal",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -3994,10 +3998,10 @@
       "qualityStandard": "rendah"
     },
     "ken": {
-      "debt": 1033.4,
+      "debt": 3697.3,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -4039,10 +4043,10 @@
       "qualityStandard": "rendah"
     },
     "kir": {
-      "debt": 200.0,
+      "debt": 92.7,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -4084,9 +4088,9 @@
       "qualityStandard": "rendah"
     },
     "prk": {
-      "debt": 1955.0,
+      "debt": 4005.9,
       "taxes": {
-        "income": "rendah",
+        "income": "sangat_rendah",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -4094,11 +4098,11 @@
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "sangat_tinggi"
       },
       "military": {
@@ -4129,21 +4133,21 @@
       "qualityStandard": "rendah"
     },
     "kor": {
-      "debt": 1120.5,
+      "debt": 1497.8,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "normal"
       },
       "military": {
@@ -4153,7 +4157,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -4174,21 +4178,21 @@
       "qualityStandard": "sedang"
     },
     "kwt": {
-      "debt": 330.8,
+      "debt": 277.5,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "sangat_tinggi"
       },
       "military": {
@@ -4198,7 +4202,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -4219,10 +4223,10 @@
       "qualityStandard": "tinggi"
     },
     "kgz": {
-      "debt": 200.0,
+      "debt": 698.5,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -4264,10 +4268,10 @@
       "qualityStandard": "rendah"
     },
     "lao": {
-      "debt": 200.0,
+      "debt": 670.8,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -4309,10 +4313,10 @@
       "qualityStandard": "rendah"
     },
     "lva": {
-      "debt": 200.0,
+      "debt": 406.4,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -4354,21 +4358,21 @@
       "qualityStandard": "rendah"
     },
     "lbn": {
-      "debt": 971.9,
+      "debt": 1784.7,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "sangat_tinggi"
       },
       "military": {
@@ -4399,10 +4403,10 @@
       "qualityStandard": "rendah"
     },
     "lso": {
-      "debt": 200.0,
+      "debt": 271.3,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -4444,10 +4448,10 @@
       "qualityStandard": "rendah"
     },
     "lbr": {
-      "debt": 200.0,
+      "debt": 349.6,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -4489,10 +4493,10 @@
       "qualityStandard": "rendah"
     },
     "lby": {
-      "debt": 593.8,
+      "debt": 883.5,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -4534,21 +4538,21 @@
       "qualityStandard": "sedang"
     },
     "lie": {
-      "debt": 201.5,
+      "debt": 132.0,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "sangat_rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "sangat_rendah",
+        "investasi": "sangat_rendah",
         "militer": "normal"
       },
       "military": {
@@ -4558,7 +4562,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -4579,9 +4583,9 @@
       "qualityStandard": "tinggi"
     },
     "ltu": {
-      "debt": 282.1,
+      "debt": 591.0,
       "taxes": {
-        "income": "rendah",
+        "income": "normal",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -4624,21 +4628,21 @@
       "qualityStandard": "rendah"
     },
     "lux": {
-      "debt": 200.0,
+      "debt": 122.5,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -4648,7 +4652,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -4669,9 +4673,9 @@
       "qualityStandard": "tinggi"
     },
     "mkd": {
-      "debt": 200.0,
+      "debt": 330.4,
       "taxes": {
-        "income": "rendah",
+        "income": "normal",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -4714,21 +4718,21 @@
       "qualityStandard": "rendah"
     },
     "mdg": {
-      "debt": 507.2,
+      "debt": 2039.3,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -4759,10 +4763,10 @@
       "qualityStandard": "rendah"
     },
     "mwi": {
-      "debt": 347.5,
+      "debt": 1328.5,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -4804,10 +4808,10 @@
       "qualityStandard": "rendah"
     },
     "mys": {
-      "debt": 1742.8,
+      "debt": 3178.1,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -4849,10 +4853,10 @@
       "qualityStandard": "sedang"
     },
     "mdv": {
-      "debt": 200.0,
+      "debt": 79.6,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -4894,9 +4898,9 @@
       "qualityStandard": "rendah"
     },
     "mli": {
-      "debt": 355.0,
+      "debt": 1293.9,
       "taxes": {
-        "income": "rendah",
+        "income": "sangat_rendah",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -4904,11 +4908,11 @@
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -4939,10 +4943,10 @@
       "qualityStandard": "rendah"
     },
     "mlt": {
-      "debt": 200.0,
+      "debt": 124.9,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -4963,7 +4967,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -4984,10 +4988,10 @@
       "qualityStandard": "sedang"
     },
     "mhl": {
-      "debt": 200.0,
+      "debt": 94.6,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -5029,10 +5033,10 @@
       "qualityStandard": "rendah"
     },
     "mrt": {
-      "debt": 200.0,
+      "debt": 319.8,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -5074,10 +5078,10 @@
       "qualityStandard": "rendah"
     },
     "mus": {
-      "debt": 200.0,
+      "debt": 129.5,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -5119,7 +5123,7 @@
       "qualityStandard": "rendah"
     },
     "mex": {
-      "debt": 4088.2,
+      "debt": 5670.7,
       "taxes": {
         "income": "rendah",
         "consumption": "rendah",
@@ -5164,10 +5168,10 @@
       "qualityStandard": "sedang"
     },
     "fsm": {
-      "debt": 200.0,
+      "debt": 92.6,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -5209,10 +5213,10 @@
       "qualityStandard": "rendah"
     },
     "mda": {
-      "debt": 200.0,
+      "debt": 690.0,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -5254,21 +5258,21 @@
       "qualityStandard": "rendah"
     },
     "mco": {
-      "debt": 201.5,
+      "debt": 116.6,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "normal"
       },
       "military": {
@@ -5278,7 +5282,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -5299,10 +5303,10 @@
       "qualityStandard": "tinggi"
     },
     "mng": {
-      "debt": 200.0,
+      "debt": 529.9,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -5344,10 +5348,10 @@
       "qualityStandard": "rendah"
     },
     "mar": {
-      "debt": 1831.0,
+      "debt": 4790.5,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -5389,10 +5393,10 @@
       "qualityStandard": "rendah"
     },
     "moz": {
-      "debt": 556.7,
+      "debt": 2208.2,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -5434,21 +5438,21 @@
       "qualityStandard": "rendah"
     },
     "mmr": {
-      "debt": 1390.7,
+      "debt": 6753.1,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "normal"
       },
       "military": {
@@ -5479,10 +5483,10 @@
       "qualityStandard": "rendah"
     },
     "nam": {
-      "debt": 200.0,
+      "debt": 229.0,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -5524,10 +5528,10 @@
       "qualityStandard": "rendah"
     },
     "nru": {
-      "debt": 200.0,
+      "debt": 105.5,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -5569,10 +5573,10 @@
       "qualityStandard": "rendah"
     },
     "npl": {
-      "debt": 973.4,
+      "debt": 4216.8,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -5614,21 +5618,21 @@
       "qualityStandard": "rendah"
     },
     "nld": {
-      "debt": 3065.3,
+      "debt": 2838.3,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -5638,7 +5642,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -5659,10 +5663,10 @@
       "qualityStandard": "tinggi"
     },
     "nzl": {
-      "debt": 369.9,
+      "debt": 431.4,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -5683,7 +5687,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -5704,10 +5708,10 @@
       "qualityStandard": "sedang"
     },
     "nic": {
-      "debt": 246.9,
+      "debt": 671.0,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -5749,10 +5753,10 @@
       "qualityStandard": "rendah"
     },
     "ner": {
-      "debt": 353.4,
+      "debt": 1296.2,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -5794,10 +5798,10 @@
       "qualityStandard": "rendah"
     },
     "nga": {
-      "debt": 4789.3,
+      "debt": 13492.4,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -5839,21 +5843,21 @@
       "qualityStandard": "rendah"
     },
     "nor": {
-      "debt": 1010.0,
+      "debt": 614.4,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "normal"
       },
       "military": {
@@ -5863,7 +5867,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -5884,21 +5888,21 @@
       "qualityStandard": "tinggi"
     },
     "omn": {
-      "debt": 289.9,
+      "debt": 286.4,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "sangat_rendah",
+        "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "sangat_tinggi"
       },
       "military": {
@@ -5908,7 +5912,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -5929,9 +5933,9 @@
       "qualityStandard": "sedang"
     },
     "pak": {
-      "debt": 6909.1,
+      "debt": 21447.1,
       "taxes": {
-        "income": "rendah",
+        "income": "sangat_rendah",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -5939,11 +5943,11 @@
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "tinggi"
       },
       "military": {
@@ -5974,10 +5978,10 @@
       "qualityStandard": "rendah"
     },
     "plw": {
-      "debt": 200.0,
+      "debt": 128.5,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -6019,10 +6023,10 @@
       "qualityStandard": "sedang"
     },
     "pan": {
-      "debt": 262.4,
+      "debt": 464.2,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -6064,10 +6068,10 @@
       "qualityStandard": "rendah"
     },
     "png": {
-      "debt": 258.1,
+      "debt": 902.2,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -6109,10 +6113,10 @@
       "qualityStandard": "rendah"
     },
     "pry": {
-      "debt": 313.9,
+      "debt": 588.6,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -6154,10 +6158,10 @@
       "qualityStandard": "rendah"
     },
     "per": {
-      "debt": 1717.0,
+      "debt": 4032.0,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -6199,9 +6203,9 @@
       "qualityStandard": "rendah"
     },
     "phl": {
-      "debt": 4650.8,
+      "debt": 13857.1,
       "taxes": {
-        "income": "rendah",
+        "income": "normal",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -6244,7 +6248,7 @@
       "qualityStandard": "rendah"
     },
     "pol": {
-      "debt": 3519.1,
+      "debt": 6835.3,
       "taxes": {
         "income": "rendah",
         "consumption": "rendah",
@@ -6289,10 +6293,10 @@
       "qualityStandard": "sedang"
     },
     "prt": {
-      "debt": 1402.3,
+      "debt": 1818.4,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -6313,7 +6317,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -6334,21 +6338,21 @@
       "qualityStandard": "sedang"
     },
     "qat": {
-      "debt": 200.0,
+      "debt": 121.0,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "sangat_tinggi"
       },
       "military": {
@@ -6358,7 +6362,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -6379,10 +6383,10 @@
       "qualityStandard": "tinggi"
     },
     "rou": {
-      "debt": 1355.3,
+      "debt": 3956.8,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -6424,21 +6428,21 @@
       "qualityStandard": "rendah"
     },
     "rus": {
-      "debt": 11308.9,
+      "debt": 25859.0,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "tinggi"
       },
       "military": {
@@ -6469,10 +6473,10 @@
       "qualityStandard": "rendah"
     },
     "rwa": {
-      "debt": 252.2,
+      "debt": 987.6,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -6514,10 +6518,10 @@
       "qualityStandard": "rendah"
     },
     "kna": {
-      "debt": 200.0,
+      "debt": 179.6,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -6538,7 +6542,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -6559,10 +6563,10 @@
       "qualityStandard": "sedang"
     },
     "lca": {
-      "debt": 200.0,
+      "debt": 67.8,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -6604,10 +6608,10 @@
       "qualityStandard": "sedang"
     },
     "vct": {
-      "debt": 200.0,
+      "debt": 105.3,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -6649,10 +6653,10 @@
       "qualityStandard": "rendah"
     },
     "wsm": {
-      "debt": 200.0,
+      "debt": 95.1,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -6694,21 +6698,21 @@
       "qualityStandard": "rendah"
     },
     "smr": {
-      "debt": 200.0,
+      "debt": 32.7,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "normal"
       },
       "military": {
@@ -6718,7 +6722,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -6739,10 +6743,10 @@
       "qualityStandard": "tinggi"
     },
     "stp": {
-      "debt": 200.0,
+      "debt": 90.0,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -6784,21 +6788,21 @@
       "qualityStandard": "rendah"
     },
     "sau": {
-      "debt": 2219.8,
+      "debt": 1844.8,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "sangat_tinggi"
       },
       "military": {
@@ -6808,7 +6812,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -6829,10 +6833,10 @@
       "qualityStandard": "sedang"
     },
     "sen": {
-      "debt": 393.5,
+      "debt": 1250.0,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -6874,10 +6878,10 @@
       "qualityStandard": "rendah"
     },
     "syc": {
-      "debt": 200.0,
+      "debt": 118.0,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -6898,7 +6902,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -6919,10 +6923,10 @@
       "qualityStandard": "sedang"
     },
     "sle": {
-      "debt": 200.0,
+      "debt": 543.9,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -6964,21 +6968,21 @@
       "qualityStandard": "rendah"
     },
     "sgp": {
-      "debt": 1249.2,
+      "debt": 1308.1,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "sangat_tinggi"
       },
       "military": {
@@ -6988,7 +6992,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -7009,9 +7013,9 @@
       "qualityStandard": "tinggi"
     },
     "svk": {
-      "debt": 462.2,
+      "debt": 968.6,
       "taxes": {
-        "income": "rendah",
+        "income": "sangat_rendah",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -7054,7 +7058,7 @@
       "qualityStandard": "rendah"
     },
     "svn": {
-      "debt": 256.8,
+      "debt": 361.0,
       "taxes": {
         "income": "normal",
         "consumption": "normal",
@@ -7078,7 +7082,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -7099,10 +7103,10 @@
       "qualityStandard": "sedang"
     },
     "slb": {
-      "debt": 200.0,
+      "debt": 88.3,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -7144,10 +7148,10 @@
       "qualityStandard": "rendah"
     },
     "som": {
-      "debt": 289.3,
+      "debt": 1034.4,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -7189,10 +7193,10 @@
       "qualityStandard": "rendah"
     },
     "zaf": {
-      "debt": 2981.4,
+      "debt": 5557.2,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -7234,21 +7238,21 @@
       "qualityStandard": "rendah"
     },
     "esp": {
-      "debt": 6922.8,
+      "debt": 8285.8,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "sangat_rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "normal"
       },
       "military": {
@@ -7258,7 +7262,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -7279,9 +7283,9 @@
       "qualityStandard": "sedang"
     },
     "lka": {
-      "debt": 1713.3,
+      "debt": 6470.2,
       "taxes": {
-        "income": "rendah",
+        "income": "sangat_rendah",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -7289,11 +7293,11 @@
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "sangat_tinggi"
       },
       "military": {
@@ -7324,21 +7328,21 @@
       "qualityStandard": "rendah"
     },
     "sdn": {
-      "debt": 3882.3,
+      "debt": 11036.8,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "sangat_rendah",
+        "investasi": "sangat_rendah",
         "militer": "tinggi"
       },
       "military": {
@@ -7369,10 +7373,10 @@
       "qualityStandard": "rendah"
     },
     "sur": {
-      "debt": 200.0,
+      "debt": 105.8,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -7414,10 +7418,10 @@
       "qualityStandard": "rendah"
     },
     "swz": {
-      "debt": 200.0,
+      "debt": 60.6,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -7459,7 +7463,7 @@
       "qualityStandard": "rendah"
     },
     "swe": {
-      "debt": 1797.6,
+      "debt": 1480.5,
       "taxes": {
         "income": "normal",
         "consumption": "normal",
@@ -7469,11 +7473,11 @@
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "normal"
       },
       "military": {
@@ -7483,7 +7487,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -7504,10 +7508,10 @@
       "qualityStandard": "tinggi"
     },
     "syr": {
-      "debt": 857.5,
+      "debt": 1798.6,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -7549,9 +7553,9 @@
       "qualityStandard": "rendah"
     },
     "tjk": {
-      "debt": 440.3,
+      "debt": 1851.1,
       "taxes": {
-        "income": "rendah",
+        "income": "normal",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -7559,11 +7563,11 @@
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -7594,7 +7598,7 @@
       "qualityStandard": "rendah"
     },
     "tha": {
-      "debt": 1809.9,
+      "debt": 5075.0,
       "taxes": {
         "income": "rendah",
         "consumption": "rendah",
@@ -7639,10 +7643,10 @@
       "qualityStandard": "rendah"
     },
     "tgo": {
-      "debt": 200.0,
+      "debt": 617.1,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -7684,10 +7688,10 @@
       "qualityStandard": "rendah"
     },
     "ton": {
-      "debt": 200.0,
+      "debt": 96.5,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -7729,10 +7733,10 @@
       "qualityStandard": "rendah"
     },
     "tto": {
-      "debt": 200.0,
+      "debt": 199.3,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -7774,10 +7778,10 @@
       "qualityStandard": "sedang"
     },
     "tun": {
-      "debt": 752.8,
+      "debt": 1784.7,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -7819,10 +7823,10 @@
       "qualityStandard": "rendah"
     },
     "tur": {
-      "debt": 3534.2,
+      "debt": 6482.5,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -7864,10 +7868,10 @@
       "qualityStandard": "sedang"
     },
     "tkm": {
-      "debt": 200.0,
+      "debt": 554.3,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -7909,10 +7913,10 @@
       "qualityStandard": "rendah"
     },
     "tuv": {
-      "debt": 200.0,
+      "debt": 94.4,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -7954,10 +7958,10 @@
       "qualityStandard": "rendah"
     },
     "uga": {
-      "debt": 737.0,
+      "debt": 2632.4,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -7999,10 +8003,10 @@
       "qualityStandard": "rendah"
     },
     "ukr": {
-      "debt": 1769.2,
+      "debt": 7485.5,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -8044,21 +8048,21 @@
       "qualityStandard": "rendah"
     },
     "are": {
-      "debt": 710.2,
+      "debt": 552.9,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "sangat_rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "sangat_rendah",
+        "investasi": "sangat_rendah",
         "militer": "sangat_tinggi"
       },
       "military": {
@@ -8068,7 +8072,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -8089,21 +8093,21 @@
       "qualityStandard": "tinggi"
     },
     "gbr": {
-      "debt": 20456.8,
+      "debt": 17304.5,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "normal"
       },
       "military": {
@@ -8113,7 +8117,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -8134,10 +8138,10 @@
       "qualityStandard": "tinggi"
     },
     "tza": {
-      "debt": 1126.4,
+      "debt": 4212.8,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -8179,21 +8183,21 @@
       "qualityStandard": "rendah"
     },
     "usa": {
-      "debt": 41436.5,
+      "debt": 31711.8,
       "taxes": {
         "income": "normal",
-        "consumption": "normal",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "tinggi"
       },
       "military": {
@@ -8203,7 +8207,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -8224,10 +8228,10 @@
       "qualityStandard": "tinggi"
     },
     "ury": {
-      "debt": 293.2,
+      "debt": 418.0,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -8269,10 +8273,10 @@
       "qualityStandard": "sedang"
     },
     "uzb": {
-      "debt": 944.9,
+      "debt": 3509.8,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -8314,10 +8318,10 @@
       "qualityStandard": "rendah"
     },
     "vut": {
-      "debt": 200.0,
+      "debt": 47.4,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "normal",
+        "consumption": "normal",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -8359,10 +8363,10 @@
       "qualityStandard": "rendah"
     },
     "ven": {
-      "debt": 2308.8,
+      "debt": 3464.6,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -8404,9 +8408,9 @@
       "qualityStandard": "sedang"
     },
     "vnm": {
-      "debt": 2573.8,
+      "debt": 12175.3,
       "taxes": {
-        "income": "rendah",
+        "income": "normal",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -8449,9 +8453,9 @@
       "qualityStandard": "rendah"
     },
     "yem": {
-      "debt": 711.9,
+      "debt": 1867.5,
       "taxes": {
-        "income": "rendah",
+        "income": "normal",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
@@ -8459,11 +8463,11 @@
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "sangat_tinggi"
       },
       "military": {
@@ -8494,10 +8498,10 @@
       "qualityStandard": "rendah"
     },
     "yug": {
-      "debt": 449.6,
+      "debt": 1649.8,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -8539,21 +8543,21 @@
       "qualityStandard": "rendah"
     },
     "zmb": {
-      "debt": 1025.9,
+      "debt": 3433.2,
       "taxes": {
         "income": "rendah",
-        "consumption": "rendah",
+        "consumption": "sangat_tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "rendah",
-        "kesehatan": "rendah",
-        "pendidikan": "rendah",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "sangat_rendah",
+        "kesehatan": "sangat_rendah",
+        "pendidikan": "sangat_rendah",
+        "infrastruktur": "sangat_rendah",
+        "investasi": "sangat_rendah",
         "militer": "normal"
       },
       "military": {
@@ -8584,7 +8588,7 @@
       "qualityStandard": "rendah"
     },
     "zwe": {
-      "debt": 456.0,
+      "debt": 1530.8,
       "taxes": {
         "income": "rendah",
         "consumption": "rendah",
@@ -8629,21 +8633,21 @@
       "qualityStandard": "rendah"
     },
     "che": {
-      "debt": 835.6,
+      "debt": 651.4,
       "taxes": {
-        "income": "normal",
-        "consumption": "normal",
+        "income": "sangat_rendah",
+        "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
         }
       },
       "budget": {
-        "kesejahteraan": "normal",
-        "kesehatan": "normal",
-        "pendidikan": "normal",
-        "infrastruktur": "normal",
-        "investasi": "normal",
+        "kesejahteraan": "rendah",
+        "kesehatan": "rendah",
+        "pendidikan": "rendah",
+        "infrastruktur": "rendah",
+        "investasi": "rendah",
         "militer": "rendah"
       },
       "military": {
@@ -8653,7 +8657,7 @@
       "trade": {
         "tariff": {
           "pangan": "rendah",
-          "barang_industri": "normal",
+          "barang_industri": "rendah",
           "cip": "rendah"
         },
         "reserve": {
@@ -8674,10 +8678,10 @@
       "qualityStandard": "tinggi"
     },
     "vat": {
-      "debt": 200.0,
+      "debt": 107.7,
       "taxes": {
-        "income": "rendah",
-        "consumption": "rendah",
+        "income": "sangat_rendah",
+        "consumption": "tinggi",
         "corporate": {
           "tambang": 0.3,
           "pabrik": 0.12
@@ -8719,9 +8723,9 @@
       "qualityStandard": "rendah"
     },
     "twn": {
-      "debt": 1833.2,
+      "debt": 4068.9,
       "taxes": {
-        "income": "rendah",
+        "income": "normal",
         "consumption": "rendah",
         "corporate": {
           "tambang": 0.3,

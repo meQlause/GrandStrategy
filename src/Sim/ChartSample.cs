@@ -37,24 +37,25 @@ namespace GS.Sim
             }
         }
 
-        public static IEnumerable<(string Metric, double Value)> Flows(CountrySnapshot snap)
+        public static IEnumerable<(string Metric, double Value)> Flows(CountrySnapshot snap, DollarDesk dollars)
         {
+            double money = dollars.Year(snap, 1.0);
             yield return (ChartKeys.Living, snap.Finance.LivingStandard);
-            yield return (ChartKeys.Output, snap.Finance.Output);
-            yield return (ChartKeys.Revenue, snap.Finance.Revenue);
-            yield return (ChartKeys.Spending, snap.Finance.Revenue + snap.Finance.Deficit);
-            yield return (ChartKeys.Deficit, snap.Finance.Deficit);
+            yield return (ChartKeys.Output, money * snap.Finance.Output);
+            yield return (ChartKeys.Revenue, money * snap.Finance.Revenue);
+            yield return (ChartKeys.Spending, money * (snap.Finance.Revenue + snap.Finance.Deficit));
+            yield return (ChartKeys.Deficit, money * snap.Finance.Deficit);
             yield return (ChartKeys.DebtRatio, snap.Finance.DebtToOutput);
-            yield return (ChartKeys.Exports, snap.Trade.Exports);
-            yield return (ChartKeys.Imports, snap.Trade.Imports);
+            yield return (ChartKeys.Exports, money * snap.Trade.Exports);
+            yield return (ChartKeys.Imports, money * snap.Trade.Imports);
             foreach (KeyValuePair<string, double> item in snap.Finance.Spending)
             {
-                yield return (ChartKeys.Spend(item.Key), item.Value);
+                yield return (ChartKeys.Spend(item.Key), money * item.Value);
             }
 
             foreach (var item in snap.Trade.Stocks)
             {
-                yield return (ChartKeys.Net(item.Key), item.Value.Exports - item.Value.Imports);
+                yield return (ChartKeys.Net(item.Key), money * (item.Value.Exports - item.Value.Imports));
                 yield return (ChartKeys.Price(item.Key), item.Value.Parts.World);
             }
         }

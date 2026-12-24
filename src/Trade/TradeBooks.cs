@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace GS.Trade
 {
@@ -8,7 +9,15 @@ namespace GS.Trade
 
         public Dictionary<string, double> Exports { get; } = new Dictionary<string, double>();
 
+        public Dictionary<string, double> Shipped { get; } = new Dictionary<string, double>();
+
         public double Customs { get; private set; }
+
+        public double Duty { get; private set; }
+
+        public double Turnover => Imports.Values.Sum() + Exports.Values.Sum();
+
+        public void Levy(double amount) => Duty += amount;
 
         public void Buy(string stockId, double value, double customs)
         {
@@ -16,8 +25,9 @@ namespace GS.Trade
             Customs += customs;
         }
 
-        public void Sell(string stockId, double value)
+        public void Sell(string stockId, double value, double amount)
         {
+            Shipped[stockId] = ValueOf(Shipped, stockId) + amount;
             Exports[stockId] = ValueOf(Exports, stockId) + value;
         }
 
@@ -25,7 +35,9 @@ namespace GS.Trade
         {
             Imports.Clear();
             Exports.Clear();
+            Shipped.Clear();
             Customs = 0.0;
+            Duty = 0.0;
         }
 
         public void Add(TradeBooks other)
@@ -58,6 +70,11 @@ namespace GS.Trade
         public double ExportOf(string stockId)
         {
             return ValueOf(Exports, stockId);
+        }
+
+        public double ShippedOf(string stockId)
+        {
+            return ValueOf(Shipped, stockId);
         }
 
         private static double ValueOf(Dictionary<string, double> values, string stockId)

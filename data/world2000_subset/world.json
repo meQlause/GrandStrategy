@@ -60,7 +60,12 @@
   },
   "capitalScaling": {
     "stock": "modal",
-    "elasticity": 0.5
+    "elasticity": 0.25,
+    "natural": [
+      "pertanian",
+      "tambang",
+      "pembangkit"
+    ]
   },
   "society": {
     "adaptationRate": 0.03,

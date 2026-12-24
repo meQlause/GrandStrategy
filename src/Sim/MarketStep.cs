@@ -46,11 +46,7 @@ namespace GS.Sim
             _models.Trade.Settle(all);
             for (int index = 0; index < _seatsBuffer.Count; index++)
             {
-                Participant seat = _seatsBuffer[index];
-                string id = seat.CountryId;
-                _models.Finance.Credit(id, _models.Trade.Customs(id));
-                _models.Finance.SetMarket(id, _models.Trade.Quote(seat));
-                _models.Finance.SetContagion(id, _models.Trade.ContagionExposure(id, _models.Finance.IsInCrisis));
+                Report(_seatsBuffer[index], live[index]);
             }
         }
 
@@ -69,12 +65,22 @@ namespace GS.Sim
             _models.Trade.CloseYear();
         }
 
+        private void Report(Participant seat, Country country)
+        {
+            string id = seat.CountryId;
+            _models.Trade.Respond(seat, country);
+            _models.Finance.Credit(id, _models.Trade.Customs(id), _models.Trade.Duty(id));
+            _models.Finance.SetMarket(id, _models.Trade.Quote(seat));
+            _models.Finance.SetContagion(id, _models.Trade.ContagionExposure(id, _models.Finance.IsInCrisis));
+        }
+
         private Participant Seat(Country country)
         {
             string id = country.CountryId;
             double level = _models.Finance.Level(id);
             var seat = new Participant(id, country.Ledger, _models.Finance.Policy(id).Trade, level);
             seat.SetIdentity(country.Identity);
+            seat.SetOrders(_models.Finance.Flow(id));
             double access = Access(id);
             return access < 1.0 ? seat.WithTradeAccess(access) : seat;
         }

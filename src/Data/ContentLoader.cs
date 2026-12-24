@@ -106,6 +106,8 @@ namespace GS.Data
             CheckResearch(content, ranges);
             JToken? focus = ContentFiles.ReadOptional(path, ContentFiles.ProvinceFocus);
             content.ProvinceFocus = ProvinceFocusLoader.Load(focus, content, refs);
+            content.Dollars = DollarLoader.Load(ContentFiles.ReadOptional(path, ContentFiles.Dollars), refs.CountryIds);
+            content.Growth = GrowthLoader.Load(ContentFiles.ReadOptional(path, ContentFiles.Growth), refs.CountryIds);
             JToken? rankings = ContentFiles.ReadOptional(path, ContentFiles.Rankings);
             content.Rankings = RankingLoader.Load(rankings, refs.StockIds);
             JToken? diplomacy = ContentFiles.ReadOptional(path, ContentFiles.Diplomacy);

@@ -20,7 +20,7 @@ namespace GS.Sim
         {
             foreach (CountrySnapshot snap in args.Countries)
             {
-                RecordCountry(args.Year, snap);
+                RecordCountry(args.Year, snap, models.Dollars);
             }
 
             foreach (Country country in live)
@@ -51,12 +51,12 @@ namespace GS.Sim
             }
         }
 
-        private void RecordCountry(int year, CountrySnapshot snap)
+        private void RecordCountry(int year, CountrySnapshot snap, DollarDesk dollars)
         {
             IEnumerable<(string Metric, double Value)> values = ChartSample.Values(snap);
             if (snap.Finance.Output > 0.0)
             {
-                values = values.Concat(ChartSample.Flows(snap));
+                values = values.Concat(ChartSample.Flows(snap, dollars));
             }
 
             foreach ((string metric, double value) in values)

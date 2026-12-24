@@ -60,7 +60,7 @@
       "pekerja": 1,
       "modal": 0.1
     },
-    "priority": 4
+    "priority": 7
   },
   {
     "id": "investasi_modal",
@@ -73,7 +73,8 @@
     "outputs": {
       "modal": 1
     },
-    "requires": {}
+    "requires": {},
+    "priority": 0
   },
   {
     "id": "amunisi",

@@ -35,6 +35,11 @@ namespace GS.Trade
         {
             double people = who.Ledger.Get(_populationId);
             double household = _perCapita.TryGetValue(stockId, out double rate) ? rate * people : 0.0;
+            if (who.Orders.Count > 0)
+            {
+                return household + (who.Orders.TryGetValue(stockId, out double wanted) ? wanted : 0.0);
+            }
+
             return household + (_industry.TryGetValue((who.CountryId, stockId), out double use) ? use : 0.0);
         }
 

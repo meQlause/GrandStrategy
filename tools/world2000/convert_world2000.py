@@ -5,6 +5,9 @@ import re
 import shutil
 from pathlib import Path
 
+from dollar_table import write_dollars, write_growth
+from economy_balance import Balance, level_table
+
 SUBSET_ISO3 = [
     "USA", "CHN", "IND", "IDN", "RUS", "DEU", "JPN", "BRA",
     "NGA", "SAU", "ZAF", "GBR", "FRA", "KOR", "AUS", "TUR",
@@ -44,6 +47,10 @@ REGION_MAP = {
     "KOR": ("pasifik", "sedang", "gunung"),
     "AUS": ("pasifik", "sedang", "dataran"),
 }
+
+
+TUNING = Path(__file__).with_name("economy_tuning.json")
+GROWTH = Path(__file__).with_name("growth_tuning.json")
 
 
 def val(section, key, default):
@@ -276,7 +283,7 @@ def convert_country(raw):
             "quality": "unggul" if gdp_pc > 10000 else "massal",
         },
         "trade": {
-            "tariff": {"pangan": "rendah", "barang_industri": "normal", "cip": "rendah"},
+            "tariff": {"pangan": "rendah", "barang_industri": "rendah" if gdp_pc > 8000 else "normal", "cip": "rendah"},
             "reserve": {"pangan": "sedang", "energi": "sedang", "mineral": "sedang", "cip": "sedang"},
         },
         "informal": informal,
@@ -346,8 +353,22 @@ def link_regional_neighbours(countries_list, sea_by_iso):
 
 def build_scenario(raw_countries, base_data_dir, out_dir):
     out_dir.mkdir(parents=True, exist_ok=True)
+    tuning = json.loads(TUNING.read_text(encoding="utf-8"))
     for name in SHARED_FILES:
         shutil.copy2(base_data_dir / name, out_dir / name)
+    recipes = json.loads((base_data_dir / "recipes.json").read_text(encoding="utf-8"))
+    for recipe in recipes:
+        recipe["priority"] = tuning["priority"].get(recipe["id"], recipe.get("priority", 0))
+    (out_dir / "recipes.json").write_text(json.dumps(recipes, indent=2), encoding="utf-8")
+    research = json.loads((base_data_dir / "research.json").read_text(encoding="utf-8"))
+    for branch in research["branches"]:
+        for tier in branch["tiers"]:
+            tier["threshold"] = tuning["thresholds"].get(tier.get("name"), tier["threshold"])
+    (out_dir / "research.json").write_text(json.dumps(research, indent=2, ensure_ascii=False), encoding="utf-8")
+    world = json.loads((base_data_dir / "world.json").read_text(encoding="utf-8"))
+    world["capitalScaling"]["natural"] = ["pertanian", "tambang", "pembangkit"]
+    world["capitalScaling"]["elasticity"] = tuning["capitalElasticity"]
+    (out_dir / "world.json").write_text(json.dumps(world, indent=2), encoding="utf-8")
 
     countries = []
     fin_countries = {}
@@ -359,11 +380,23 @@ def build_scenario(raw_countries, base_data_dir, out_dir):
         sea_by_iso[iso] = sea
 
     link_regional_neighbours(countries, sea_by_iso)
+    shared = [json.loads((base_data_dir / name).read_text(encoding="utf-8")) for name in ("actors.json", "ai.json")]
+    tuning.update(level_table(*shared))
+    recipes = json.loads((base_data_dir / "recipes.json").read_text(encoding="utf-8"))
+    balance = Balance(raw_countries, countries, fin_countries, recipes, tuning)
+    balance.run()
+    write_dollars(raw_countries, out_dir)
+    write_growth(raw_countries, json.loads(GROWTH.read_text(encoding="utf-8")), out_dir)
 
     (out_dir / "countries.json").write_text(json.dumps(countries, indent=2), encoding="utf-8")
 
     fin_base = json.loads((base_data_dir / "finance.json").read_text(encoding="utf-8"))
     fin_base["countries"] = fin_countries
+    fin_base["income"]["retainShare"] = tuning["retain"]
+    fin_base["income"]["household"]["servicesShare"] = tuning["services"]
+    fin_base["income"]["household"]["comfort"] = tuning["comfort"]
+    fin_base["lender"]["trust"]["debtWeight"] = tuning["debtWeight"]
+    fin_base["spending"]["purchases"] = {"stock": "barang_industri", "share": tuning["purchases"]}
     (out_dir / "finance.json").write_text(json.dumps(fin_base, indent=2), encoding="utf-8")
 
     act_base = json.loads((base_data_dir / "actors.json").read_text(encoding="utf-8"))
@@ -379,6 +412,8 @@ def build_scenario(raw_countries, base_data_dir, out_dir):
         })
     act_base["policy"]["levers"] = levers
     if len(countries) > 30:
+        spot = next(i for i, lv in enumerate(levers) if lv["id"] == "pajak_konsumsi") + 1
+        levers[spot:spot] = tuning["levers"]
         act_base["forecast"]["horizonYears"] = 3
         scale = act_base["forecast"]["scale"]
         scale["activeTrade"] = 2
@@ -393,10 +428,17 @@ def build_scenario(raw_countries, base_data_dir, out_dir):
     ids = {c["id"] for c in countries}
     write_relations(ids, out_dir)
     trade_base["relations"]["pairs"] = {}
+    trade_base["response"] = tuning["response"]
+    trade_base["reserve"]["cheapBelow"] = tuning["cheapBelow"]
+    openness = {country["id"]: balance.openness(country) for country in countries}
+    trade_base["exchange"] = dict(tuning["exchange"], offers=balance.offers(), openness=openness)
     (out_dir / "trade.json").write_text(json.dumps(trade_base, indent=2), encoding="utf-8")
 
     war_base = json.loads((base_data_dir / "war.json").read_text(encoding="utf-8"))
     war_base["naval"]["zones"] = SEA_ZONES
+    for item in war_base["upkeep"]["items"]:
+        item["moneyPerUnit"] = round(item["moneyPerUnit"] * tuning["upkeep"], 4)
+        item["energyPerUnit"] = round(item["energyPerUnit"] * tuning["upkeep"], 4)
     (out_dir / "war.json").write_text(json.dumps(war_base, indent=2), encoding="utf-8")
 
     climate_base = json.loads((base_data_dir / "climate.json").read_text(encoding="utf-8"))

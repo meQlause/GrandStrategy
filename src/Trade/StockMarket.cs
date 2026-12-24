@@ -180,7 +180,7 @@ namespace GS.Trade
             buying.Ledger.Add(stockId, amount);
             _context.Books[buying.CountryId].Buy(stockId, amount * cif, amount * cif * tariff);
             _context.Flows.Record(buying.CountryId, quote.Seller.CountryId, stockId, amount * cif);
-            _context.Books[quote.Seller.CountryId].Sell(stockId, amount * quote.Ask);
+            _context.Books[quote.Seller.CountryId].Sell(stockId, amount * quote.Ask, amount);
             buyer.Want -= amount;
             quote.Remaining -= amount;
             return amount;

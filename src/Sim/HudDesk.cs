@@ -29,16 +29,24 @@ namespace GS.Sim
         internal HudDesk(ModelSet models, ActorStep actors, PlayerDesk player, RankingBook rankings)
         {
             _rankings = rankings;
+            Dollars = models.Dollars;
             _models = models;
             _actors = actors;
             _player = player;
         }
+
+        public DollarDesk Dollars { get; }
 
         public IReadOnlyList<double> Series(string metric) =>
             _series.TryGetValue(metric, out List<double>? found) ? found : Array.Empty<double>();
 
         public double Value(string metric) =>
             _player.PlayerCountryId == null ? 0.0 : Reading(_player.PlayerCountryId, metric);
+
+        public CauseReport Explain(string id, string topic) =>
+            RankingBook.IsTopic(topic)
+                ? _rankings.Explain(id)
+                : Dollars.Convert(CausalExplainer.Explain(_models, _actors, id, topic));
 
         public PolicyProjection? Project(Steps changes)
         {
@@ -92,9 +100,16 @@ namespace GS.Sim
             }
         }
 
-        private double Reading(string id, string metric) =>
-            metric == HudMetricIds.Rank
-                ? _rankings.Latest.GetValueOrDefault(id, PowerRanking.Empty).Rank
-                : HudMetricReader.Read(_models, _actors, id, metric);
+        private double Reading(string id, string metric)
+        {
+            if (metric == HudMetricIds.Rank)
+            {
+                return _rankings.Latest.GetValueOrDefault(id, PowerRanking.Empty).Rank;
+            }
+
+            double value = HudMetricReader.Read(_models, _actors, id, metric);
+            bool isMoney = metric == HudMetricIds.Output || metric == HudMetricIds.Budget;
+            return isMoney ? Dollars.Now(id, value) : value;
+        }
     }
 }

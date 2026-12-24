@@ -72,5 +72,44 @@
       "baseline": 0.0
     },
     "pairs": {}
+  },
+  "response": {
+    "recipes": {
+      "pangan": "pertanian",
+      "energi": "pembangkit",
+      "mineral": "tambang"
+    },
+    "cut": 1.0,
+    "rise": 0.2,
+    "min": 0.3,
+    "max": 1.8
+  },
+  "exchange": {
+    "stock": "barang_industri",
+    "partners": 12,
+    "tariffDrag": 1.0,
+    "offers": {
+      "nga": "energi",
+      "rus": "energi",
+      "sau": "energi"
+    },
+    "openness": {
+      "aus": 0.1378,
+      "bra": 0.0902,
+      "chn": 0.1803,
+      "fra": 0.2604,
+      "deu": 0.2634,
+      "ind": 0.113,
+      "idn": 0.2757,
+      "jpn": 0.0925,
+      "kor": 0.2797,
+      "nga": 0.27,
+      "rus": 0.3965,
+      "sau": 0.3906,
+      "zaf": 0.1974,
+      "tur": 0.1775,
+      "gbr": 0.2109,
+      "usa": 0.0945
+    }
   }
 }

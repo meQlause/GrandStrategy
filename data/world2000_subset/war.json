@@ -352,43 +352,43 @@
         "stock": "hulu_ledak",
         "decayPerYear": 0.1,
         "unfundedDecay": 0.25,
-        "moneyPerUnit": 1.5,
-        "energyPerUnit": 0.5
+        "moneyPerUnit": 0.375,
+        "energyPerUnit": 0.125
       },
       {
         "stock": "rudal",
         "decayPerYear": 0.05,
         "unfundedDecay": 0.12,
-        "moneyPerUnit": 0.12,
-        "energyPerUnit": 0.04
+        "moneyPerUnit": 0.03,
+        "energyPerUnit": 0.01
       },
       {
         "stock": "pesawat",
         "decayPerYear": 0.06,
         "unfundedDecay": 0.12,
-        "moneyPerUnit": 0.12,
-        "energyPerUnit": 0.04
+        "moneyPerUnit": 0.03,
+        "energyPerUnit": 0.01
       },
       {
         "stock": "armada",
         "decayPerYear": 0.04,
         "unfundedDecay": 0.1,
-        "moneyPerUnit": 0.18,
-        "energyPerUnit": 0.06
+        "moneyPerUnit": 0.045,
+        "energyPerUnit": 0.015
       },
       {
         "stock": "pertahanan_udara",
         "decayPerYear": 0.05,
         "unfundedDecay": 0.12,
-        "moneyPerUnit": 0.08,
-        "energyPerUnit": 0.03
+        "moneyPerUnit": 0.02,
+        "energyPerUnit": 0.0075
       },
       {
         "stock": "peralatan",
         "decayPerYear": 0.02,
         "unfundedDecay": 0.06,
-        "moneyPerUnit": 0.02,
-        "energyPerUnit": 0.005
+        "moneyPerUnit": 0.005,
+        "energyPerUnit": 0.0013
       }
     ]
   },

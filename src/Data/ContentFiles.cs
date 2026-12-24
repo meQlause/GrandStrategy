@@ -23,6 +23,8 @@ namespace GS.Data
         public const string AiConfig = "ai.json";
         public const string Diplomacy = "diplomacy.json";
         public const string Identity = "identity.json";
+        public const string Dollars = "dollars.json";
+        public const string Growth = "growth.json";
 
         public static JToken? ReadOptional(string directory, string name)
         {

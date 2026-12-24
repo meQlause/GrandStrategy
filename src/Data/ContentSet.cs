@@ -30,6 +30,10 @@ namespace GS.Data
 
         public IdentityRules Identity { get; internal set; } = IdentityRules.None;
 
+        public DollarRules Dollars { get; internal set; } = DollarRules.None;
+
+        public GrowthRules Growth { get; internal set; } = GrowthRules.None;
+
         public Stocks Stocks { get; }
 
         public Recipes Recipes { get; }
@@ -49,6 +53,8 @@ namespace GS.Data
                 AiRules = AiRules,
                 Diplomacy = Diplomacy,
                 Identity = Identity,
+                Dollars = Dollars,
+                Growth = Growth,
             };
         }
     }

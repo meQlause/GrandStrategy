@@ -26,6 +26,8 @@ namespace GS.Trade
             TradeAccess = source.TradeAccess;
             HasSanctions = source.HasSanctions;
             Identity = source.Identity;
+            Orders = source.Orders;
+            Output = source.Output;
         }
 
         public string CountryId { get; }
@@ -41,6 +43,17 @@ namespace GS.Trade
         public bool HasSanctions { get; }
 
         public IdentityProfile Identity { get; private set; } = IdentityProfile.Empty;
+
+        public Amounts Orders { get; private set; } = new Dictionary<string, double>();
+
+        public double Output { get; private set; }
+
+        public void SetOrders(TradeFlow flow)
+        {
+            TradeFlow found = flow ?? throw new ArgumentNullException(nameof(flow));
+            Orders = found.Orders;
+            Output = found.Output;
+        }
 
         public void SetIdentity(IdentityProfile identity)
         {

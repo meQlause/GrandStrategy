@@ -11,6 +11,7 @@ namespace GS.Economy
             FlowBooks year = state.Year;
             Revenue = year.Revenue * scale;
             Output = year.Output * scale;
+            ConstantOutput = year.ConstantOutput * scale;
             Interest = year.Interest * scale;
             Bureaucracy = year.Bureaucracy * scale;
             AgingBurden = year.AgingBurden * scale;
@@ -40,6 +41,10 @@ namespace GS.Economy
         public double Revenue { get; }
 
         public double Output { get; }
+
+        public double ConstantOutput { get; }
+
+        public double Deflator => ConstantOutput > 0.0 && Output > 0.0 ? Output / ConstantOutput : 1.0;
 
         public double Interest { get; }
 

@@ -1,0 +1,87 @@
+{
+  "frontier": {
+    "incomePerCapita": 36330,
+    "yearlyGrowth": 0.014
+  },
+  "catchUp": {
+    "rate": 0.006,
+    "fadeYears": 30
+  },
+  "policy": {
+    "gain": 0.12,
+    "reference": 0.5,
+    "drivers": [
+      {
+        "id": "pendidikan",
+        "weight": 0.25,
+        "half": 0.3
+      },
+      {
+        "id": "infrastruktur",
+        "weight": 0.15,
+        "half": 0.6
+      },
+      {
+        "id": "modal",
+        "weight": 0.15,
+        "half": 0.045
+      },
+      {
+        "id": "stabilitas",
+        "weight": 0.2,
+        "half": 0.72
+      },
+      {
+        "id": "kebersihan",
+        "weight": 0.1,
+        "half": 0.9
+      },
+      {
+        "id": "dagang",
+        "weight": 0.1,
+        "half": 0.35
+      },
+      {
+        "id": "riset",
+        "weight": 0.05,
+        "half": 1.5
+      }
+    ]
+  },
+  "shocks": {
+    "war": 0.02,
+    "crisis": 0.01,
+    "min": -0.06,
+    "max": 0.1
+  },
+  "trend": {
+    "spans": [
+      [
+        1995,
+        2000,
+        0.5
+      ],
+      [
+        2000,
+        2005,
+        0.5
+      ]
+    ],
+    "leaderGrowth": 0.022,
+    "keepUp": 1.0,
+    "keepDown": 0.5,
+    "limit": 0.06
+  },
+  "spills": [
+    {
+      "target": "riset_kecepatan",
+      "elasticity": 0.35,
+      "scale": 1.0
+    },
+    {
+      "target": "militer",
+      "elasticity": 0.35,
+      "scale": 1.6
+    }
+  ]
+}

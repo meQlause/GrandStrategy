@@ -16,5 +16,10 @@ namespace GS.Core
         public double ReserveMonths { get; }
 
         public double NotableDeficit { get; }
+
+        public PurchaseRules Purchases { get; private set; } = PurchaseRules.None;
+
+        public SpendingPlan WithPurchases(PurchaseRules purchases) =>
+            new SpendingPlan(Categories, ReserveMonths, NotableDeficit) { Purchases = purchases ?? PurchaseRules.None };
     }
 }

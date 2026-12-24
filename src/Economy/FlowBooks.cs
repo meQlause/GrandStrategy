@@ -7,6 +7,8 @@ namespace GS.Economy
     {
         public double Output { get; set; }
 
+        public double ConstantOutput { get; set; }
+
         public double IncomeTax { get; set; }
 
         public double Corporate { get; set; }
@@ -67,6 +69,7 @@ namespace GS.Economy
         public void Add(FlowBooks other)
         {
             Output += other.Output;
+            ConstantOutput += other.ConstantOutput;
             IncomeTax += other.IncomeTax;
             Corporate += other.Corporate;
             Customs += other.Customs;

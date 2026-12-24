@@ -22,6 +22,7 @@ namespace GS.Sim
             _population = content.World.Population;
             _scaledIds = content
                 .Recipes.Where(r => r.Flows.Requirements.ContainsKey(_scaling.StockId))
+                .Where(r => !_scaling.Natural.Contains(r.RecipeId))
                 .Select(r => r.RecipeId)
                 .ToHashSet();
             _aiTargets = content.AiRules.IsActive

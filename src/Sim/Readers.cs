@@ -21,6 +21,7 @@ namespace GS.Sim
             Relations = models.Trade.Relations;
             Diplomacy = models.Diplomacy;
             Depletion = models.Depletion;
+            Dollars = models.Dollars;
             PopulationId = models.Content.World.Population.PopulationStockId;
         }
 
@@ -47,6 +48,8 @@ namespace GS.Sim
         public DiplomacyStep Diplomacy { get; }
 
         public DepletionStep Depletion { get; }
+
+        public DollarDesk Dollars { get; }
 
         public string PopulationId { get; }
 

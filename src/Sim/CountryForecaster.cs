@@ -70,6 +70,7 @@ namespace GS.Sim
             string id = other.CountryId;
             var ghost = new Participant(id, other.Ledger.Clone(), finance.Policy(id).Trade, finance.Level(id));
             ghost.SetIdentity(other.Identity);
+            ghost.SetOrders(finance.Flow(id));
             return ghost;
         }
 
