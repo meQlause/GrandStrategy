@@ -9,6 +9,8 @@ namespace GS.Unity.UI
         private const float Inset = 0.2f;
 
         private readonly Image _image;
+        private readonly FlagBook _book = FlagBook.Load();
+        private string _painted;
 
         public NationFlagSwatch(Transform parent)
         {
@@ -21,9 +23,19 @@ namespace GS.Unity.UI
             _image.sprite = UiSkin.Load("topeng_bulat");
         }
 
-        public void Show(CountryColors colors, string countryId)
+        public bool Show(CountryColors colors, string countryId)
         {
-            _image.color = colors.Of(countryId);
+            FlagDef flag = _book.flags.Find(entry => entry.id == countryId);
+            _image.color = flag != null ? Color.white : colors.Of(countryId);
+            if (flag != null && _painted != countryId)
+            {
+                Mask mask = _image.gameObject.AddComponent<Mask>();
+                mask.showMaskGraphic = false;
+                FlagStripes.Paint(_image.transform, flag);
+                _painted = countryId;
+            }
+
+            return flag != null;
         }
     }
 }

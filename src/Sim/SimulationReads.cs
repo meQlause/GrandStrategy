@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using GS.Core;
 using GS.Data;
+using GS.Economy;
 using Offers = System.Collections.Generic.IReadOnlyList<GS.Core.PactOffer>;
 using Profile = GS.Sim.ProvinceProfileReading;
 using Ranges = System.Collections.Generic.IReadOnlyDictionary<string, GS.Core.LeverRange>;
@@ -50,6 +51,8 @@ namespace GS.Sim
         public Offers PendingDiplomacyOffers(string id) => _models.Diplomacy.PendingOffers(id);
 
         public IReadOnlyList<ChartPoint> Chart(string countryId, string metric) => _charts.Read(countryId, metric);
+
+        public FinanceReading FinanceNow(string countryId) => _models.Finance.ReadNow(countryId);
 
         public IReadOnlyList<string> ProvincesOf(string countryId) => _models.War.Map.HeldBy(countryId).ToList();
 

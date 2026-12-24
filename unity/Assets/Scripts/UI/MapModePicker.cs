@@ -32,12 +32,10 @@ namespace GS.Unity.UI
             _rows = new Button[map.Modes.All.Length];
         }
 
-        public Button BuildButton(Transform parent, Transform root)
+        public void Build(Transform root)
         {
-            Button button = HudMedal.Button(parent, "MapMode", "mode_peta", Toggle);
             BuildPanel(root);
             Apply(Saved(), false);
-            return button;
         }
 
         public void Refresh()
@@ -60,7 +58,7 @@ namespace GS.Unity.UI
             return Enum.IsDefined(typeof(MapOverlayMode), stored) ? (MapOverlayMode)stored : MapOverlayMode.Politik;
         }
 
-        private void Toggle()
+        public void Toggle()
         {
             _onClick();
             SetOpen(!_panel.activeSelf);

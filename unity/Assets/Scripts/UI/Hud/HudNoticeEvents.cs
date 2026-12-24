@@ -8,6 +8,8 @@ namespace GS.Unity.UI
 
         public Action Peace { get; set; }
 
+        public Action Research { get; set; }
+
         public Action Offers { get; set; }
 
         public Action Debt { get; set; }

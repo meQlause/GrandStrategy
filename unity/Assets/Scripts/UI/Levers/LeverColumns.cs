@@ -40,7 +40,6 @@ namespace GS.Unity.UI
                     EffectText.Mark(row);
                 }
 
-                SectionKit.Heading(column, LeverNames.Label(shown));
                 ImpactTable.Add(column, context, shown);
             }
         }

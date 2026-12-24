@@ -1,0 +1,13 @@
+{
+  "flags": [
+    { "id": "idn", "upright": false, "stripes": ["#ce1126", "#ffffff"] },
+    { "id": "deu", "upright": false, "stripes": ["#000000", "#dd0000", "#ffce00"] },
+    { "id": "rus", "upright": false, "stripes": ["#ffffff", "#0039a6", "#d52b1e"] },
+    { "id": "nga", "upright": true, "stripes": ["#008751", "#ffffff", "#008751"] },
+    { "id": "fra", "upright": true, "stripes": ["#002395", "#ffffff", "#ed2939"] },
+    { "id": "ita", "upright": true, "stripes": ["#009246", "#ffffff", "#ce2b37"] },
+    { "id": "nld", "upright": false, "stripes": ["#ae1c28", "#ffffff", "#21468b"] },
+    { "id": "pol", "upright": false, "stripes": ["#ffffff", "#dc143c"] },
+    { "id": "ukr", "upright": false, "stripes": ["#0057b7", "#ffd700"] }
+  ]
+}

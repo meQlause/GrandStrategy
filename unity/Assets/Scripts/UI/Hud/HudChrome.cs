@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace GS.Unity.UI
 {
@@ -19,10 +18,10 @@ namespace GS.Unity.UI
             _notices.Build(root);
             _watch = new HudWatch(setup.Context, setup.Watch);
             _watch.Build(root);
-            RectTransform tools = BuildTools(root, setup);
+            ModePicker = setup.CreatePicker();
+            ModePicker.Build(root);
             HideWhile.Attach(_notices.Root, setup.IsBusy);
             HideWhile.Attach(_watch.Root, setup.IsBusy);
-            HideWhile.Attach(tools, setup.IsBusy);
         }
 
         public MapModePicker ModePicker { get; private set; }
@@ -34,22 +33,5 @@ namespace GS.Unity.UI
             _watch.Refresh();
             ModePicker.Refresh();
         }
-
-        private RectTransform BuildTools(Transform root, HudChromeSetup setup)
-        {
-            var corner = new Vector4(1f, 0f, 1f, 0f);
-            float bottom = UiMetrics.BottomBarHeight + 8f;
-            float right = UiMetrics.IsWide ? -HudWatch.WideWidth : 0f;
-            var box = new Vector4(right - 96f, bottom, right - 8f, bottom + 40f);
-            RectTransform tools = SectionKit.Area(root, "Tools", corner, box);
-            ModePicker = setup.CreatePicker();
-            Button map = ModePicker.BuildButton(tools, root);
-            Place(map, 0f);
-            Place(HudMedal.Button(tools, "More", "menu", setup.OpenMore), 46f);
-            return tools;
-        }
-
-        private static void Place(Button button, float left) =>
-            UiPlace.Set(button.GetComponent<RectTransform>(), Vector4.zero, new Vector4(left, 0f, left + 40f, 40f));
     }
 }

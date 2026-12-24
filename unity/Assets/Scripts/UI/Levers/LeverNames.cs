@@ -31,7 +31,23 @@ namespace GS.Unity.UI
             { "ai:program", ("Program AI", "program_ai") },
         };
 
+        private static readonly Dictionary<string, string> About = new Dictionary<string, string>
+        {
+            { "tax:income", "Makin tinggi, penerimaan naik dan beban warga bertambah." },
+            { "tax:consumption", "Pajak belanja warga, menambah penerimaan negara." },
+            { "tax:corporate", "Pajak laba perusahaan, memengaruhi penerimaan dan modal." },
+            { "budget:kesehatan", "Belanja layanan kesehatan." },
+            { "budget:pendidikan", "Belanja sekolah dan pelatihan." },
+            { "budget:kesejahteraan", "Bantuan untuk warga, menambah belanja." },
+            { "budget:infrastruktur", "Belanja jalan, pelabuhan, dan jaringan." },
+            { "budget:investasi", "Belanja untuk menambah modal produksi." },
+            { "budget:militer", "Belanja angkatan bersenjata." },
+        };
+
         private const string Sanction = "sanction:";
+
+        public static string Describe(string target) =>
+            About.TryGetValue(target, out string line) ? line : "Bandingkan tiap tingkat sebelum menerapkan.";
 
         public static string Label(string target)
         {

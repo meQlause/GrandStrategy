@@ -7,5 +7,7 @@ namespace GS.Unity.UI
         public Action<HudIndicatorDef> Tapped { get; set; }
 
         public Action<HudIndicatorDef> Held { get; set; }
+
+        public Action Emblem { get; set; }
     }
 }

@@ -105,6 +105,17 @@ namespace GS.Unity.UI
                 }
             );
             Stability(column, context);
+            Lenders(column, context);
+        }
+
+        private static void Lenders(RectTransform column, SectionContext context)
+        {
+            var spec = new ChartSpec("Kepercayaan pemberi pinjaman", ChartUnit.Percent)
+            {
+                Marker = context.Sim.CrisisTrust,
+                MarkerText = "Krisis di bawah " + ChartFormat.Value(ChartUnit.Percent, context.Sim.CrisisTrust),
+            };
+            LineChart.Add(column, spec, new[] { ChartData.Series(context, ChartKeys.Trust, "Kepercayaan") });
         }
 
         private static void Direction(RectTransform column, SectionContext context)
@@ -113,13 +124,9 @@ namespace GS.Unity.UI
             double now = context.Snapshot?.Society.Direction ?? direction.Last;
             SectionKit.Heading(column, "Demokratis – Otoriter");
             DirectionGauge.Add(column, now);
-            var trust = ChartData.Series(context, ChartKeys.Trust, "Kepercayaan");
-            var spec = new ChartSpec("Kepercayaan pemberi pinjaman", ChartUnit.Percent)
-            {
-                Marker = context.Sim.CrisisTrust,
-                MarkerText = "Krisis di bawah " + ChartFormat.Value(ChartUnit.Percent, context.Sim.CrisisTrust),
-            };
-            LineChart.Add(column, spec, new[] { trust });
+            Lenders(column, context);
+            var steady = ChartData.Series(context, ChartKeys.Stability, "Stabilitas");
+            LineChart.Add(column, new ChartSpec("Stabilitas", ChartUnit.Percent), new[] { steady });
         }
     }
 }

@@ -15,6 +15,7 @@ namespace GS.Unity.UI
             new[]
             {
                 ChartSections.Left(Screen, 0, Diplomacy),
+                new SectionEntry(new SectionSlot(Screen, 1, ColumnSide.Left, 1), Membership),
                 ChartSections.Left(Screen, 2, Intelligence),
                 ChartSections.Left(Screen, 3, Climate),
                 ChartSections.Right(Screen, 3, Effects),
@@ -26,12 +27,20 @@ namespace GS.Unity.UI
         {
             SectionKit.Heading(column, "Hubungan dan kekuatan");
             Targets(column, context, new[] { Relation(context), Military(context), Trend() });
+            Trade(column, context, "Dagang dengan semua negara");
+        }
+
+        private static void Membership(RectTransform column, SectionContext context) =>
+            Trade(column, context, "Ekspor dan impor");
+
+        private static void Trade(RectTransform column, SectionContext context, string title)
+        {
             var trade = new[]
             {
                 ChartData.Series(context, ChartKeys.Exports, "Ekspor"),
                 ChartData.Series(context, ChartKeys.Imports, "Impor"),
             };
-            LineChart.Add(column, new ChartSpec("Dagang kita", ChartUnit.Amount), trade);
+            LineChart.Add(column, new ChartSpec(title, ChartUnit.Amount), trade);
         }
 
         private static void Intelligence(RectTransform column, SectionContext context)

@@ -19,7 +19,12 @@ namespace GS.Unity.UI
             };
 
         private HudTopBarEvents TopBarEvents() =>
-            new HudTopBarEvents { Tapped = OpenKenapa, Held = def => _summary.Show(QuickText(def)) };
+            new HudTopBarEvents
+            {
+                Tapped = OpenKenapa,
+                Held = def => _summary.Show(QuickText(def)),
+                Emblem = () => _drawer.Toggle(),
+            };
 
         private HudBottomBarEvents BottomBarEvents() =>
             new HudBottomBarEvents
@@ -37,7 +42,6 @@ namespace GS.Unity.UI
                 Notices = NoticeEvents(),
                 Watch = WatchEvents(),
                 CreatePicker = () => new MapModePicker(_map, new MapModeColors(_session, _map.Modes), () => { }),
-                OpenMore = () => _drawer.Toggle(),
                 IsBusy = () =>
                     !UiMetrics.IsWide && (_screens.IsOpen || _sheets.IsAnyOpen || _drawer.IsOpen || _panels.IsAnyOpen),
             };
@@ -47,6 +51,7 @@ namespace GS.Unity.UI
             {
                 Event = () => _sheets.OpenEvent(),
                 Peace = () => OpenLevers(2, 3),
+                Research = () => OpenLevers(3, 0),
                 Offers = () => OpenLevers(4, 0),
                 Debt = () => OpenLevers(1, 1),
                 War = () => OpenLevers(2, 2),

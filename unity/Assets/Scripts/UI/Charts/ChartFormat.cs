@@ -44,7 +44,7 @@ namespace GS.Unity.UI
             return sign + text;
         }
 
-        public static string Magnitude(ChartUnit unit, double delta) => Signed(unit, delta).Substring(1);
+        public static string Magnitude(ChartUnit unit, double delta) => Signed(unit, delta).TrimStart('+', '−', '-');
 
         private static string Amount(double value)
         {

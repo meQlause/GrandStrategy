@@ -12,8 +12,6 @@ namespace GS.Unity.UI
 
         public Func<MapModePicker> CreatePicker { get; set; }
 
-        public Action OpenMore { get; set; }
-
         public Func<bool> IsBusy { get; set; }
     }
 }

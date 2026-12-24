@@ -25,6 +25,7 @@ namespace GS.Unity.UI
         public void Build(Transform root)
         {
             _window = new SheetWindow(root, true);
+            Add("mode_peta", "MapMode", "Mode peta", () => _panels.MapMode?.Invoke());
             Add("cari", "Search", "Cari negara", () => _panels.World.OpenSearch());
             Add("daftar", "Log", "Log kejadian", () => _panels.World.OpenLog());
             Add("kronik", "Chronicle", "Kronik dunia", () => _panels.Chronicle.Open());

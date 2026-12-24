@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using GS.Economy;
 using GS.Sim;
 using UnityEngine;
 
@@ -21,11 +22,16 @@ namespace GS.Unity.UI
 
         private static void Budget(RectTransform column, SectionContext context)
         {
-            var saldo = ChartData.Stat(context, "Saldo", ChartKeys.Deficit, ChartUnit.Amount);
-            var balance = new BarValue("Saldo", -saldo.Value, 0f) { Unit = ChartUnit.Amount, Change = -saldo.Change };
-            var spending = ChartData.Stat(context, "Belanja", ChartKeys.Spending, ChartUnit.Amount);
+            FinanceReading now = context.Sim.FinanceNow(context.Country);
+            var revenue = Live(context, ("Pendapatan", ChartKeys.Revenue), now.Revenue);
+            var spending = Live(context, ("Belanja", ChartKeys.Spending), now.Revenue + now.Deficit);
             spending.IsInverse = true;
-            var revenue = ChartData.Stat(context, "Pendapatan", ChartKeys.Revenue, ChartUnit.Amount);
+            double last = ChartData.Latest(context, context.Country, ChartKeys.Deficit);
+            var balance = new BarValue("Saldo", -now.Deficit, 0f)
+            {
+                Unit = ChartUnit.Amount,
+                Change = last - now.Deficit,
+            };
             StatBoxes.Add(column, new[] { revenue, spending, balance });
             var spec = new ChartSpec("Output dibanding tetangga", ChartUnit.Amount);
             LineChart.Add(column, spec, ChartData.Compare(context, ChartKeys.Output));
@@ -36,6 +42,12 @@ namespace GS.Unity.UI
                 .ToList();
             var shares = new ChartSpec("Belanja negara", ChartUnit.Amount) { IsStacked = true };
             LineChart.Add(column, shares, series);
+        }
+
+        private static BarValue Live(SectionContext context, (string Name, string Metric) spec, double value)
+        {
+            double last = ChartData.Latest(context, context.Country, spec.Metric);
+            return new BarValue(spec.Name, value, 0f) { Unit = ChartUnit.Amount, Change = value - last };
         }
 
         private static void Debt(RectTransform column, SectionContext context)

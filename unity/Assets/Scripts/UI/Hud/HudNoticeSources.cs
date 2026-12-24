@@ -41,6 +41,13 @@ namespace GS.Unity.UI
                 found.Add(Urgent("damai", "Tawaran damai", events.Peace));
             }
 
+            var open = context.Sim.ResearchDirections(context.Player).FirstOrDefault(item => item.Chosen.Length == 0);
+            if (open != null)
+            {
+                string branch = ChartData.Name(open.BranchId) + " selesai";
+                found.Add(new HudNotice("riset", branch, "Pilih arah rancangan") { Open = events.Research });
+            }
+
             if (context.Sim.PendingDiplomacyOffers(context.Player).Count > 0)
             {
                 found.Add(Urgent("pakta_dagang", "Tawaran pakta", events.Offers));

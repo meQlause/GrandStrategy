@@ -49,12 +49,12 @@ namespace GS.Unity.UI
         {
             float tall = Mathf.Max(spec.Height - 26f, 1f);
             float used = float.MaxValue;
-            foreach (
-                ChartSeries item in series.Where(line => line.Points.Count > 0).OrderByDescending(line => line.Last)
-            )
+            var ordered = series
+                .Where(line => line.Points.Count > 0)
+                .OrderByDescending(line => Level(scale, spec, line.Last));
+            foreach (ChartSeries item in ordered)
             {
-                float height = scale.Height(item.Last);
-                float wanted = (spec.Unit == ChartUnit.Rank ? 1f - height : height) * tall;
+                float wanted = Level(scale, spec, item.Last) * tall;
                 used = Mathf.Min(wanted, used - Gap);
                 var box = new Vector4(5f, used - 8f, 40f, used + 8f);
                 RectTransform area = SectionKit.Area(plot, "End", new Vector4(1f, 0f, 1f, 0f), box);
@@ -63,6 +63,9 @@ namespace GS.Unity.UI
                 text.horizontalOverflow = HorizontalWrapMode.Overflow;
             }
         }
+
+        private static float Level(ChartScale scale, ChartSpec spec, double value) =>
+            spec.Unit == ChartUnit.Rank ? 1f - scale.Height(value) : scale.Height(value);
 
         private static TextAnchor Anchor(int index, int count)
         {

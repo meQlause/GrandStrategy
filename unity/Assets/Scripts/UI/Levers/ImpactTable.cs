@@ -27,6 +27,7 @@ namespace GS.Unity.UI
                 return;
             }
 
+            ImpactHead.Add(column, target);
             Row(column, Heads, null);
             for (int level = 0; level < range.Levels.Count; level++)
             {
@@ -42,7 +43,7 @@ namespace GS.Unity.UI
 
         private static string[] Cells(SectionContext context, string target, LeverRange range, int level)
         {
-            var cells = new[] { LeverNames.Level(range, level), "–", "–", "–", "–", "kini" };
+            var cells = new[] { LeverNames.Level(range, level), "·", "·", "·", "·", "sekarang" };
             if (level != context.Draft.Current(target))
             {
                 LeverEffects.ForLevel(context, target, level).CopyTo(cells, 1);

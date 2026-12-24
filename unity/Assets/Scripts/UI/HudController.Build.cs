@@ -54,6 +54,7 @@ namespace GS.Unity.UI
             _bottomBar = new HudBottomBar();
             _bottomBar.Build(root, BottomBarEvents());
             _chrome = new HudChrome(root, ChromeSetup(root));
+            _panels.MapMode = () => _chrome.ModePicker.Toggle();
             _screens = new HudScreens(root, ScreensSetup());
             _tooltip = new HudTooltipPanel(_session);
             _drawer = new HudDrawer(_session, _panels, CloseEverything, ShowAdvisor);

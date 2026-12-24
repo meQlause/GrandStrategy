@@ -47,7 +47,9 @@ namespace GS.Unity.UI
                 HudUi.Size(chips.GetChild(index).gameObject, 0f, 0f, 1f);
             }
 
-            BuildNation(bar);
+            Image emblem = BuildNation(bar);
+            Button more = LeverArt.Hit(emblem.transform, "More", events.Emblem);
+            UiFactory.Stretch(more.GetComponent<RectTransform>());
         }
 
         public void Select(string indicatorId)
@@ -69,14 +71,15 @@ namespace GS.Unity.UI
             _nationName.text = name;
             _nationSub.text = subtitle;
             _code.text = _session.PlayerCountryId.ToUpperInvariant();
-            _flag.Show(_map.Colors, _session.PlayerCountryId);
+            bool hasFlag = _flag.Show(_map.Colors, _session.PlayerCountryId);
+            _code.enabled = !hasFlag;
             foreach (HudIndicatorChip chip in _chips)
             {
                 chip.Show(_readings);
             }
         }
 
-        private void BuildNation(RectTransform bar)
+        private Image BuildNation(RectTransform bar)
         {
             var corner = new Vector4(0f, 1f, 0f, 1f);
             float size = UiMetrics.IsWide ? 74f : 58f;
@@ -95,6 +98,8 @@ namespace GS.Unity.UI
             _nationName.resizeTextForBestFit = true;
             _nationSub = Line(bar, 11.5f, new Vector4(left, -42f - (lift * 1.5f), NationWidth, -25f - (lift * 1.5f)));
             _nationSub.color = UiPalette.Muted;
+            emblem.raycastTarget = true;
+            return emblem;
         }
 
         private static Text Line(RectTransform bar, float size, Vector4 box)

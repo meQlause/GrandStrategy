@@ -61,9 +61,10 @@ namespace GS.Unity.UI
             }
 
             double delta = (after - projection.Baseline[metric]) * 100.0;
-            return Math.Abs(delta) < 0.05
+            double size = Math.Abs(delta);
+            return size < 0.005
                 ? "·"
-                : (delta > 0.0 ? "+" : "−") + Math.Abs(delta).ToString("0.0", ChartFormat.Culture);
+                : (delta > 0.0 ? "+" : "−") + size.ToString(size < 0.05 ? "0.00" : "0.0", ChartFormat.Culture);
         }
     }
 }

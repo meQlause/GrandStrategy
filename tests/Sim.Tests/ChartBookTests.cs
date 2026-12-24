@@ -41,6 +41,7 @@ namespace GS.Sim.Tests
             Simulation sim = Run(1);
             Assert.That(sim.CrisisTrust, Is.InRange(0.0, 1.0));
             Assert.That(sim.SafeDebtRatio, Is.GreaterThan(0.0));
+            Assert.That(sim.FinanceNow(Home).Output, Is.GreaterThan(0.0));
             Assert.That(sim.EmissionsOf(Home), Is.GreaterThanOrEqualTo(0.0));
             Assert.That(sim.NeighborsOf(Home), Does.Not.Contain(Home));
             string target = sim.Countries.Select(country => country.CountryId).First(id => id != Home);

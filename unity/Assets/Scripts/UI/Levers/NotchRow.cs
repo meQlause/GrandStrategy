@@ -52,6 +52,10 @@ namespace GS.Unity.UI
             Text label = LeverArt.Write(name.transform, LeverNames.Label(target), 14f, new Vector4(28f, 0f, 0f, 0f));
             label.horizontalOverflow = HorizontalWrapMode.Overflow;
             label.font = UiFactory.FontOf(UiFontRole.Label);
+            if (target == "tax:corporate")
+            {
+                NewBadge.Add(name.transform, 34f + (label.preferredWidth / UiMetrics.Scale));
+            }
         }
 
         private static void Notches(RectTransform row, SectionContext context, string target, float width)

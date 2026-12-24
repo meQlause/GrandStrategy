@@ -47,7 +47,7 @@ namespace GS.Unity.UI
             var shown = _filter == 0 ? LeverGroups.All : new[] { LeverGroups.All[_filter - 1] };
             foreach ((string name, IReadOnlyList<string> targets) in shown)
             {
-                SectionKit.Heading(_window.Body, name);
+                Band(name);
                 foreach (string target in targets)
                 {
                     LeverTableRow.Add(_window.Body, _context, target);
@@ -56,6 +56,15 @@ namespace GS.Unity.UI
 
             _window.ShowFoot(_foot, UiMetrics.IsWide || _context.Draft.Staged.Count > 0);
             LeverFooter.Show(_foot, _context);
+        }
+
+        private void Band(string name)
+        {
+            RectTransform block = SectionKit.Block(_window.Body, "Band", 28f);
+            RectTransform well = SectionKit.Well(block, new Vector4(0f, 0f, 1f, 1f), Vector4.zero);
+            Text title = LeverArt.Write(well, name, 14f, new Vector4(8f, 0f, 0f, 0f));
+            title.font = UiFactory.FontOf(UiFontRole.Heading);
+            title.color = UiPalette.BronzeLight;
         }
 
         private void Choose(int filter)

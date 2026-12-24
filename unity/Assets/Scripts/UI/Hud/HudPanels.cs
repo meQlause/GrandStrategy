@@ -8,6 +8,8 @@ namespace GS.Unity.UI
 
         public ChroniclePanelController Chronicle { get; set; }
 
+        public System.Action MapMode { get; set; }
+
         public bool IsAnyOpen => World.IsOpen || Campaign.IsOpen || Chronicle.IsOpen;
 
         public void HideAll()
