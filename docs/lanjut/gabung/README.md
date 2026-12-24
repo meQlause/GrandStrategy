@@ -30,7 +30,8 @@ Handoff 22 masih menulis bahwa NUnit asli, linter, dan CSharpier belum dijalanka
 - **`StateChanged`** sekarang datang beberapa kali per detik. Pendengar yang berat harus memeriksa tahunnya dulu.
 - **Berkas data baru** harus ada di `AndroidDataUnpacker.cs` dan punya `.meta` di dua folder `StreamingAssets/data_*`. `assets.py` memeriksanya.
 - Beberapa berkas memakai akhir baris CRLF, misalnya `AtlasTerrainHD.shader` dan `MoverAnimator.cs`. Untuk patch, pakai `git am -3 --keep-cr --whitespace=nowarn`.
-- Animasi 4 dan 5 ditulis dengan nomor D-168. Harus jadi D-169, handoff 26.
+- **`lanjut/ekonomi`** memuat salinan tiga commit tuas yang sudah ada di `main`. Jangan merge seluruhnya, ambil hanya commit sesudah `957b0d5`. Dengan cara itu bentroknya hanya di `01-decisions.md`.
+- **`lanjut/animasi`** memuat salinan tiga commit yang sudah ada di branch ini. Ambil hanya commit sesudah `9a98270`. Bentroknya juga hanya di `01-decisions.md`. Kode gabungan keduanya belum dikompilasi.
 
 ## Nomor
 
