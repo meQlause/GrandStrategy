@@ -119,10 +119,16 @@ namespace GS.Unity.UI
                 case MapOverlayMode.Hubungan:
                     return PlayerRelation(snap.CountryId);
                 case MapOverlayMode.Perang:
-                    return snap.War.AtWar ? 1f : 0f;
+                    return WarLevel(snap.War);
                 default:
                     return 0f;
             }
+        }
+
+        private static float WarLevel(CountryWar war)
+        {
+            float held = string.IsNullOrEmpty(war.OccupierId) ? 0f : 0.5f;
+            return war.AtWar ? 1f : held;
         }
 
         private float PlayerRelation(string id) =>

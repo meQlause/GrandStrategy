@@ -39,6 +39,10 @@ namespace GS.Unity.UI
                         "Pukulan ke pusat lawan",
                         "Butuh hulu ledak"
                     );
+                case WarMoveKind.AnnexOccupied:
+                    return New("sasaran", "Caplok", "Jadi bagian negaramu, dunia marah", "Belum menduduki negara");
+                case WarMoveKind.LeaveOccupied:
+                    return New("damai", "Tinggalkan", "Pendudukan berakhir sekarang", "Belum menduduki negara");
                 default:
                     return Proposal(move);
             }
