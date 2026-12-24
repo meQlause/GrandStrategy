@@ -14,7 +14,7 @@ Terkait: [handoff 29](../../handoff/29-pohon-riset.md) · D-172 di [keputusan](.
 | `uji/` | Pengganti NUnit, pemeriksa aturan, dan alat ukur |
 | `layar/` | Penggambar layar tiruan dari bacaan simulasi (PIL) |
 
-Semua skrip berisi jalur mutlak (`/home/user/grandstrategy`, `/root/work`, `~/work`) dari komputer lama. Sesuaikan dulu. Di komputer lama folder `uji/` tersebar: `nunit`, `runner`, dan `*.sh` di `~/work/shim`, `lab` di `~/work/lab`, `drone` di `~/work/dlab`, `fokus` di `~/work/flab`, `aturan` di `~/work/rr`.
+Semua skrip berisi jalur mutlak (`/home/user/grandstrategy`, `/root/work`, `~/work`) dari komputer lama. Sesuaikan dulu. Di komputer lama folder `uji/` tersebar: `nunit`, `runner`, dan `*.sh` di `~/work/shim`, `lab` di `~/work/lab`, `drone` di `~/work/dlab`, `fokus` di `~/work/flab`, `aturan` di `~/work/rr`. Berkas C# dan proyeknya diberi akhiran `.txt` supaya tidak ikut diperiksa linter repo; hapus akhiran itu saat dipakai.
 
 ## Mengubah teknologi
 
@@ -37,12 +37,14 @@ Yang perlu dilihat pada uji 2500: tidak ada dekade tanpa penemuan, tidak ada cab
 
 ## Bentrok saat digabung
 
+Branch ini berdiri di atas `fde9a05`. `main` sudah maju ke `7132b30` (tuas ekonomi). Dari gabungan percobaan, berkas yang bentrok: dengan `main` `01-decisions.md` dan `ClimateStep.cs`; dengan `lanjut/gabung` ditambah `GrowthStep.cs`; dengan `lanjut/aset` `01-decisions.md`, `09-research-tech.md`, `docs/handoff/README.md`, dan `Tech.meta`; dengan `lanjut/ekonomi` `01-decisions.md`, `docs/handoff/README.md`, dan `ClimateStep.cs`. Berkas lain di tabel ini tergabung sendiri tetapi tetap perlu diperiksa.
+
 | Dengan | Berkas | Yang benar |
 |---|---|---|
-| Tuas (`lanjut/gabung`) | `PlayerCommandKind.cs`, `PlayerDesk.cs`, `ClimateStep.cs`, `LeverSections.cs`, `convert_world2000.py`, dokumen | Simpan keduanya. Jenis perintah baru selalu di akhir enum, karena simpanan menyimpan nomornya |
+| Tuas (sudah di `main`) | `PlayerCommandKind.cs`, `PlayerDesk.cs`, `ClimateStep.cs`, `LeverSections.cs`, `convert_world2000.py`, dokumen | Simpan keduanya. Jenis perintah baru selalu di akhir enum, karena simpanan menyimpan nomornya |
 | Realtime (`lanjut/gabung`) | `ModelSet.cs`, `Simulation.cs`, `TechWindow.cs`, `TechDetail.cs` | `TechDesk` memegang keadaan dunia (`_month`, `_world`), jadi harus ikut aturan `Forkable` dan disambung ulang di `Simulation.Rewire`. `Fork` untuk ramalan berbagi `_world` lewat `Watch()`; salinan dunia penuh harus memakai `TechWorld.Clone()`. `TechState.Clone` menyalin semua, `_start` sengaja dipakai bersama. Perintah pemain di layar harus lewat `context.Order(...)`, bukan `context.Sim.Player`. Jalankan `WorldForkTests` |
 | Ekonomi (`lanjut/ekonomi`) | `growth.json`, umur, kematian | Pohon menurunkan `mortalitas` lewat saluran `mati`, paling banyak 18%, mulai dari nol di tahun 2000. Batasnya boleh disetel |
-| Aset (`lanjut/aset`) | `map_assets.json`, `TechIcons.cs` | Simpan sumber syarat `tech`. Pasang logo seperti di bawah |
+| Aset (`lanjut/aset`) | `map_assets.json`, `Tech.meta`, `TechIcons.cs` | Simpan sumber syarat `tech`. Untuk `unity/Assets/Scripts/UI/Tech.meta` simpan satu guid saja. Pasang logo seperti di bawah |
 
 ## Logo
 
@@ -53,7 +55,7 @@ TechLogos.Show(target, node.TechId);
 TechLogos.Show(target, branch.BranchId);
 ```
 
-Sebelum itu simpul memakai ikon cabang atau lajur.
+Baris pertama untuk fungsi yang menerima `TechNode`, baris kedua untuk yang menerima `TechBranch` (ubah dulu badan `=>` menjadi blok). Sebelum itu simpul memakai ikon cabang atau lajur.
 
 ## Yang sudah dicoba dan tidak dipakai
 
