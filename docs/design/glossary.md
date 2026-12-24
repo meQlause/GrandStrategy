@@ -21,6 +21,9 @@ Urut abjad berdasarkan istilah Indonesia (atau istilah utama).
 | Biaya hidup | Cost of living | Porsi pendapatan rumah tangga yang habis untuk kebutuhan pokok (pangan, energi; daftar = data); menekan kelahiran dan konsumsi lain (D-115) |
 | Brain drain | Brain drain | Orang terdidik pindah ke negara lebih kaya/bebas; bagian dari migrasi antarnegara (D-127) |
 | Cabang riset | Research branch | Satu rumpun teknologi dengan stok pengetahuan sendiri; ada 18 cabang, tiap cabang sekitar 20 teknologi tetap 2000–2100 dalam beberapa lajur (D-134, [09a](../catalog/09a-katalog-teknologi.md)) |
+| Fokus cabang | Branch focus | Tiga takik (Rendah / Normal / Utama) yang membagi waktu peneliti antar cabang tanpa menambah peneliti (D-172) |
+| Tujuan riset | Research goal | Satu teknologi yang ditunjuk pemain; syaratnya di semua cabang dikerjakan lebih dulu (D-172) |
+| Drone | Drone | Stok militer yang habis dipakai, dibuka lewat riset; ditahan pasukan, pertahanan udara, dan pengacau sinyal (D-172) |
 | Jatah berpikir AI | AI thinking budget | Batas tetap per giliran: kandidat disaring, hanya beberapa terbaik diramal penuh, keputusan negara digilir (D-135) |
 | Kebijakan imigrasi | Immigration policy | Satu tuas per negara dengan tiga tingkat Tertutup / Selektif / Terbuka (D-124; Selektif mengutamakan migran terdidik); dipakai AI juga lewat mesin keputusan biasa (D-127) |
 | Building block | Building block | Salah satu dari 8 elemen fondasi simulasi |

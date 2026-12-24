@@ -180,6 +180,15 @@ Menambah teknologi tahun 2300 = menambah satu data seperti ini. Data ini adalah 
 - Tanpa riset, tanpa tampilan, bahkan di tahun 2500. Per negara: negara yang meneliti lebih dulu tampak maju, tetangganya bisa tetap tradisional. Varian (3.11, D-76) memengaruhi rupa bangunan; difusi/lisensi (3.3) memungkinkan negara lain ikut memiliki dan menampilkannya.
 - Hanya presentasi di atas state; tanpa mekanik baru. Lihat [ui/01-menus](../ui/01-menus.md) 10.2.2.
 
+### 3.13 Pohon di simulasi **[DISEPAKATI bagian a D-172; sisanya USULAN]**
+
+- **Isi pohon** ada di `data/world2000/technologies.json`: cabang, lajur, teknologi tetap, dan keluarga prosedural. Aturannya ada di bagian `tree` pada `research.json`. Menambah teknologi = menambah satu baris data.
+- **Tiap seed punya masa depan sendiri.** Sampai 2035 tahun acuannya sama di semua dunia, lalu bergeser sedikit. Sesudah 2100 keluarga mana yang hidup, urutannya, dan jalan buntunya ditentukan seed. Mulainya keluarga diratakan per cabang, supaya tidak ada satu abad tanpa penemuan.
+- **Peneliti dibagi, bukan ditambah.** Fokus cabang hanya memindahkan waktu peneliti. Mengutamakan militer berarti energi dan kedokteran berjalan lebih pelan. Cabang utama yang tertahan syarat meminjamkan waktunya ke cabang yang memegang syarat itu, jadi negara yang mengejar jet generasi berikut ikut mendorong cip dan materialnya.
+- **Mengejar lebih murah daripada memimpin** karena harga turun bersama banyaknya negara yang sudah punya. Tidak ada bonus khusus negara miskin.
+- **Delapan cabang lama tetap ada sebagai tingkat turunan.** Menyelesaikan teknologi tertentu menaikkan tingkat transportasi, rel, reaktor, hulu ledak, rudal, pertanian, kedokteran, dan AI, sehingga perang, peta, dan ekonomi lama membaca angka yang sama seperti sebelumnya.
+- **Yang belum dikerjakan:** opsi hukum per teknologi (3.8), kecelakaan teknologi berisiko (3.7), dan lisensi varian (3.11).
+
 ## 4. Bagaimana dibangun dari building block
 
 | Building block | Peran dalam riset & tech |

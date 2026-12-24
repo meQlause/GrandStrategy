@@ -311,11 +311,20 @@ Dari 20 tab di D-95, dua tidak punya tab sendiri: **Kelompok & Stabilitas** masu
 
 | Tab | Kiri | Kanan |
 |---|---|---|
-| Riset | Pengetahuan dibanding dunia, tingkat tiap cabang | Pilih arah rancangan 1 dari 3 (baru), anggaran riset |
+| Riset | Pengetahuan dibanding dunia, bagian pohon yang dikuasai per cabang | Tombol Buka pohon riset, penelitian yang berjalan, anggaran riset |
 | Program AI | Tingkat AI, otomasi kerja, stok cip, kapasitas komputasi, dampak otomasi | Anggaran riset, program AI |
 
 ![Tab Riset](gambar/tab-riset-1-riset.webp)
 ![Tab Program AI](gambar/tab-riset-2-program-ai.webp)
+
+**Pohon riset [USULAN, D-172]** adalah jendela penuh di atas bilah bawah. Dibuka dari tab Riset atau dari Pantauan.
+
+- **Kepala:** Semua cabang, nama cabang, dan fokus tiga takik (Rendah, Normal, Utama).
+- **Kiri:** daftar cabang. Batang kecilnya menunjukkan bagian yang sudah dikuasai, dan panah menandai cabang utama.
+- **Tengah:** pohon satu cabang, digeser mendatar, satu baris per lajur. Perunggu = dikuasai, biru = sedang diteliti, tepi terang = siap diteliti, abu-abu = terkunci, tanda tanya = belum terbayang.
+- **Kanan (setelah satu teknologi diketuk):** syarat yang bisa diketuk, dua atau tiga rancangan dengan untung hijau dan rugi merah, lalu tombol Jadikan tujuan.
+- **Semua cabang:** 18 cabang sekaligus, lengkap dengan yang sedang diteliti dan takik fokusnya.
+- Tiap teknologi punya tempat logo di dalam medali. Sekarang berisi ikon cabang atau lajur.
 
 ### 10.5 Dunia
 

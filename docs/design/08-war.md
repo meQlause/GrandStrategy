@@ -143,6 +143,8 @@ Hasil per minggu:
 - Perlombaan rudal vs pertahanan adalah dinamika data (recipe & modifier), bukan skrip.
 - Rudal diriset bertingkat (D-132): tingkat riset lebih tinggi menaikkan daya, kecepatan, dan jangkauan sebagai atribut data; arah varian (D-76) menentukan penekanannya.
 
+**Drone [USULAN, D-172]:** drone adalah stok seperti rudal, baru bisa dibuat setelah negara menguasai drone pengintai. Tiap minggu di garis depan sebagian stok terbang. Yang lolos melukai pasukan, menghancurkan peralatan, dan merusak provinsi. Yang tertahan hilang percuma. Penahannya ada tiga: pasukan yang padat, pertahanan udara yang ikut terkuras, dan teknologi pengacau sinyal. Jadi drone murah melawan pasukan sedikit tanpa pertahanan udara, dan boros melawan yang siap. Tidak ada aturan "abad berapa drone menang": hasilnya mengikuti stok dan teknologi kedua pihak.
+
 ### 3.8 Tangga eskalasi nuklir dan kaitannya dengan iklim **[DISEPAKATI, D-35]**
 
 Tangga: konvensional → ancaman nuklir → nuklir taktis → nuklir strategis.

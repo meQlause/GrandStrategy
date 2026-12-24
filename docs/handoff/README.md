@@ -36,3 +36,4 @@ DLL `GS.*.dll` di `unity/Assets/Plugins/GS/` dan JSON skenario di `unity/Assets/
 21. [Keruntuhan negara karena bangkrut](21-keruntuhan.md)
 23. [Semua nilai simulasi tampil di layar](23-nilai-simulasi-di-layar.md)
 25. [Kota prosedural per provinsi](25-kota-prosedural.md)
+29. [Pohon riset besar](29-pohon-riset.md)
