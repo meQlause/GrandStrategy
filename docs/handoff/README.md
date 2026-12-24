@@ -27,3 +27,5 @@ DLL `GS.*.dll` di `unity/Assets/Plugins/GS/` dan JSON skenario di `unity/Assets/
 12. [APK v16–v17](12-apk-v16-v17.md)
 13. [Irisan 2 peta HD (2a, 2b, 2c)](13-irisan-2-peta-hd.md)
 14. [Model peta sipil bertekstur (CivilKit)](14-model-sipil-bertekstur.md)
+15. [Musik dan efek suara](15-musik-dan-efek-suara.md)
+16. [Ekonomi dolar](16-ekonomi-dolar.md)

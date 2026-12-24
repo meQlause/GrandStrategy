@@ -250,6 +250,14 @@ Organisasi internasional berjenis ekonomi (rincian di [11](11-actors-decisions.m
 - Istilah: "reparasi" = ganti rugi perang yang dibayar pihak kalah ([08](08-war.md) 3.9); "rekonstruksi/pemulihan" = perbaikan kerusakan. Keduanya berbeda.
 - Pemain hanya memilih lewat pop-up kejadian (bangun cepat berutang / bertahap / minta bantuan asing); tanpa tuas permanen (D-66).
 
+### 3.16 Dolar nyata dan produktivitas **[DISEPAKATI, D-161; rincian USULAN]**
+
+- **Dolar hanya cara membaca.** Simulasi tetap menghitung dalam satuan internal. Nilai uang ditampilkan dalam dolar AS harga tahun 2000, dengan faktor tiap negara yang berasal dari PDB aslinya dan ikut provinsi yang dimiliki.
+- **Produktivitas** adalah tingkat per provinsi. Pertumbuhannya datang dari kemajuan negara terdepan, jarak ke negara terdepan, tren awal yang memudar, dan kebijakan (pendidikan, infrastruktur, modal, stabilitas, kebersihan pemerintah, dagang, riset). Perang dan krisis utang menahannya.
+- **Permintaan menggerakkan produksi.** Belanja negara membeli barang, dan produksi pangan, energi, serta mineral menyesuaikan diri dengan stok dan pesanan.
+- **Dagang dua arah.** Negara saling menukar barang menurut ukuran, jarak, dan keterbukaan, di samping impor karena kekurangan (3.3, 3.12). Sanksi, blokade, larangan, dan tarif memotongnya.
+- **Utang dan cadangan** tetap dalam dolar saat produktivitas naik, jadi pertumbuhan meringankan utang lama.
+
 ## 4. Bagaimana dibangun dari building block
 
 | Konsep ekonomi | Building block | Bagaimana |
