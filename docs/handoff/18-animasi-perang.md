@@ -62,6 +62,6 @@ Uji gabung dengan `ekonomi-dolar` dan `perbatasan-tahun-2000` pada 2026-12-24: y
 - Arah hadap: 31 model unit dicek satu per satu, semuanya maju ke +X. Menara, laras, rotor, dan antena sudah tampil. Menara tidak berputar sendiri dan rotor tidak berputar, karena semua bagian digabung jadi satu mesh.
 - Perang darat (Papua) dan laut (Semenanjung Malaysia) tampil: garis depan, arsiran, panah, pasukan, kapal, ledakan.
 - Kecepatan: saat animasi berjalan rata-rata 16,9 ms per bingkai, terburuk 50 ms. Membaca keadaan perang 0,02 ms.
-- Jeda saat maju waktu berasal dari hitungan simulasi di utas utama: sekitar 1 detik untuk 1 minggu dan 1,5 sampai 4 detik untuk 1 bulan di PC ini. Itu terjadi juga tanpa animasi, dan di ponsel kemungkinan lebih lama.
+- Jeda saat maju waktu berasal dari hitungan simulasi di utas utama: sekitar 1 detik untuk 1 minggu dan 1,5 sampai 4 detik untuk 1 bulan di PC ini. Itu terjadi juga tanpa animasi, dan di ponsel kemungkinan lebih lama. Sudah ditangani di [handoff 20](20-kecepatan-simulasi.md), tinggal diukur lagi di PC.
 - Bunyi perang memakai sakelar efek suara. `sfx_perang_wilayah_direbut` hanya diputar oleh animasi, dan dengung front hanya diputar oleh animasi.
 - Belum dicek: ponsel, memori, pendaratan dari dekat, rudal dan nuklir.
