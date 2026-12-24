@@ -32,6 +32,7 @@ Shader "GrandStrategy/AtlasUnitLit"
             #pragma fragment frag
             #pragma target 3.5
             #pragma multi_compile_instancing
+            #pragma multi_compile_local _ _UNIT_FREE
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Assets/Shaders/Include/AtlasCommon.hlsl"
             #include "Assets/Shaders/Include/AtlasPropHeight.hlsl"
@@ -163,7 +164,9 @@ Shader "GrandStrategy/AtlasUnitLit"
                 }
                 else
                 {
+#if !defined(_UNIT_FREE)
                     ws = PlaceOnGround(ws);
+#endif
                 }
                 output.positionWS = ws;
                 output.positionCS = shown > 0.5 ? TransformWorldToHClip(ws) : float4(0, 0, 0, 0);

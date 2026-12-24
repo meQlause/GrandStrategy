@@ -7,7 +7,8 @@ namespace GS.Unity.Audio
         public static string Name(WarEvent entry, string player)
         {
             bool isOwn = entry.CountryId == player || entry.OtherId == player;
-            if (!isOwn && !IsWorldWide(entry.Kind))
+            bool isStaged = entry.Kind == WarEventKind.Captured;
+            if (isStaged || (!isOwn && !IsWorldWide(entry.Kind)))
             {
                 return string.Empty;
             }

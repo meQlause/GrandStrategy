@@ -25,6 +25,13 @@ namespace GS.Unity.Map
         private Camera _camera;
 
         public bool LowGraphicsMode { get; set; }
+        public bool HasWarBeacons { get; private set; } = true;
+
+        public void HideWarBeacons()
+        {
+            HasWarBeacons = false;
+            RefreshMarkers();
+        }
 
         public void Initialize(WorldMap25D map, GameSession session, Light sun)
         {
@@ -124,7 +131,7 @@ namespace GS.Unity.Map
 
                 Vector3 pos = _map.UvToWorld(entry.uvX, entry.uvY);
                 pos.y = Mathf.Max(pos.y, TerrainSurface.WaterLevel);
-                if (snap.War.AtWar)
+                if (snap.War.AtWar && HasWarBeacons)
                 {
                     GameObject beacon = GetOrCreateWarBeacon(snap.CountryId);
                     _beaconGround[snap.CountryId] = pos;

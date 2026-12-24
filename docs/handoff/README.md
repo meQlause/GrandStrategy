@@ -29,3 +29,4 @@ DLL `GS.*.dll` di `unity/Assets/Plugins/GS/` dan JSON skenario di `unity/Assets/
 14. [Model peta sipil bertekstur (CivilKit)](14-model-sipil-bertekstur.md)
 15. [Musik dan efek suara](15-musik-dan-efek-suara.md)
 16. [Ekonomi dolar](16-ekonomi-dolar.md)
+18. [Animasi perang dan invasi](18-animasi-perang.md)

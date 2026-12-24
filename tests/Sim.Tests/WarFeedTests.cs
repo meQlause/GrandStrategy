@@ -19,6 +19,8 @@ namespace GS.Tests.Sim
             var first = sim.PendingWarEvents();
             Assert.That(first.Any(item => item.Kind == WarEventKind.Declared), Is.True);
             Assert.That(sim.PendingWarEvents(), Is.EqualTo(first));
+            Assert.That(sim.ReadFronts().Count, Is.EqualTo(1));
+            Assert.That(sim.ReadMovedGround(), Is.Empty);
         }
     }
 }

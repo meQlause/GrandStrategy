@@ -22,16 +22,11 @@ namespace GS.Unity.Audio
             }
         }
 
-        public string Read(bool isAtWar)
+        public string Read()
         {
             if (_camera.Zoom > _rules.farZoom)
             {
                 return "peta:zoom_jauh";
-            }
-
-            if (isAtWar)
-            {
-                return "peta:zoom_front";
             }
 
             Vector3 focus = _camera.Target;

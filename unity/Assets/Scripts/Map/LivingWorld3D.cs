@@ -25,6 +25,8 @@ namespace GS.Unity.Map
 
         public bool LowGraphicsMode { get; set; }
 
+        internal UnitLibrary Units => _props.Plan.Units;
+
         public string Describe()
         {
             int tiles = _forests != null ? _forests.TileCount : 0;

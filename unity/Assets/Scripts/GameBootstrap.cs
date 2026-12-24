@@ -98,6 +98,7 @@ namespace GS.Unity
                 living.Initialize(_map, _cameraRig, _session);
                 _hud = gameObject.AddComponent<HudController>();
                 _hud.Initialize(_session, _map, _cameraRig, markers, living, () => SceneManager.LoadScene(0));
+                WarStageSetup.Attach(gameObject, _map, _cameraRig, _session);
                 _cameraRig.CountryTapped += _hud.ShowCountryCard;
                 _cameraRig.CountryLongPressed += entry => _hud.ShowExplainTooltip(entry.id, "stabilitas");
                 if (_map.Table != null && _map.Table.TryById(_session.PlayerCountryId, out WorldCountryEntry start))

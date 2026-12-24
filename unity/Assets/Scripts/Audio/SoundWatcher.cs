@@ -42,8 +42,7 @@ namespace GS.Unity.Audio
             _nextAt = Time.unscaledTime + Interval;
             string mood = _mood.Read(_isEconomyOpen());
             SoundBoard.Current.Mood(mood, mood.StartsWith("suasana:perang", StringComparison.Ordinal));
-            bool isAtWar = _session.Sim.ReadWarNow(_session.PlayerCountryId).AtWar;
-            SoundBoard.Current.Surround(_ambience.Read(isAtWar));
+            SoundBoard.Current.Surround(_ambience.Read());
         }
 
         private void OnDestroy()
