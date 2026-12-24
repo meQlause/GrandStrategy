@@ -29,6 +29,19 @@ namespace GS.Unity.UI
             { "military:mobilization", ("Rekrutmen", "rekrutmen") },
             { "military:quality", ("Kualitas produksi", "kualitas_produksi") },
             { "ai:program", ("Program AI", "program_ai") },
+            { "subsidy:pangan", ("Subsidi pangan", "pangan") },
+            { "subsidy:energi", ("Subsidi BBM dan listrik", "energi") },
+            { "sector:pertanian", ("Subsidi pertanian", "benih") },
+            { "sector:industri", ("Subsidi industri", "barang_industri") },
+            { "sector:cip", ("Subsidi cip", "cip") },
+            { "sector:energi_bersih", ("Subsidi energi bersih", "iklim") },
+            { "stimulus:proyek", ("Proyek stimulus", "infrastruktur") },
+            { "stimulus:pajak", ("Potongan pajak", "kepercayaan") },
+            { "stimulus:kredit", ("Kredit murah", "investasi") },
+            { "ownership:state", ("Kepemilikan negara", "negara") },
+            { "price:control", ("Kontrol harga", "terkunci") },
+            { "labor:minimum_wage", ("Upah minimum", "anggaran") },
+            { "labor:law", ("Hukum perburuhan", "kepuasan") },
         };
 
         private static readonly Dictionary<string, string> About = new Dictionary<string, string>
@@ -42,6 +55,21 @@ namespace GS.Unity.UI
             { "budget:infrastruktur", "Belanja jalan, pelabuhan, dan jaringan." },
             { "budget:investasi", "Belanja untuk menambah modal produksi." },
             { "budget:militer", "Belanja angkatan bersenjata." },
+            { "ban:pangan", "Pangan ditahan di dalam negeri, tetapi uang ekspor hilang." },
+            { "ban:energi", "Energi ditahan di dalam negeri, tetapi uang ekspor hilang." },
+            { "subsidy:pangan", "Harga pangan warga turun, dibayar anggaran. Warga marah bila dicabut." },
+            { "subsidy:energi", "Harga energi warga turun, dibayar anggaran. Warga marah bila dicabut." },
+            { "sector:pertanian", "Petani menghasilkan lebih banyak, dibayar anggaran." },
+            { "sector:industri", "Pabrik menghasilkan lebih banyak, dibayar anggaran." },
+            { "sector:cip", "Pabrik cip dan pusat data tumbuh, dibayar anggaran." },
+            { "sector:energi_bersih", "Emisi turun, listrik butuh lebih banyak pekerja, dibayar anggaran." },
+            { "stimulus:proyek", "Menghidupkan ekonomi yang lesu. Saat ekonomi penuh, harga yang naik." },
+            { "stimulus:pajak", "Uang warga bertambah, utang ikut naik. Paling berguna saat ekonomi lesu." },
+            { "stimulus:kredit", "Modal usaha bertambah, tabungan warga tergerus dan harga naik." },
+            { "ownership:state", "Laba masuk kas dan kerja lebih aman, tetapi produksi turun dan elite marah." },
+            { "price:control", "Harga ditahan paksa, lama-lama produksi turun. Hanya bisa dinaikkan saat darurat." },
+            { "labor:minimum_wage", "Pekerja lebih puas, tetapi laba dan lowongan kerja turun." },
+            { "labor:law", "Ketat: pekerja lebih aman. Longgar: produksi lebih besar." },
         };
 
         private const string Sanction = "sanction:";

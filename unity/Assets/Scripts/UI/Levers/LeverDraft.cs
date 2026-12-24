@@ -45,8 +45,16 @@ namespace GS.Unity.UI
 
         public int Shown(string target) => _staged.TryGetValue(target, out int step) ? step : Current(target);
 
+        public bool IsLocked(string target, int step) =>
+            step > Current(target) && !_context.Sim.Player.IsLeverOpen(_context.Player, target);
+
         public void Pick(string target, int step)
         {
+            if (IsLocked(target, step))
+            {
+                return;
+            }
+
             bool isSanction = step > 0 && target.StartsWith("sanction:", StringComparison.Ordinal);
             UiSound.Cue(isSanction ? "tuas:sanksi" : "tuas:takik");
             if (step == Current(target))
