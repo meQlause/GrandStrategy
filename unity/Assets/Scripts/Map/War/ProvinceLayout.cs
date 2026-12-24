@@ -9,6 +9,8 @@ namespace GS.Unity.Map
     internal sealed class ProvinceLayout
     {
         private const int BorderReach = 2;
+        private const float MajorShare = 0.2f;
+        private const float GateWeight = 5f;
 
         private readonly WarGrid _grid;
         private readonly WorldIdTable _table;
@@ -88,15 +90,35 @@ namespace GS.Unity.Map
                 return;
             }
 
-            int[][] parts = ProvinceSplitter.Split(_grid, cells, ids.Count, out Vector2[] centers);
+            Vector2[] centers = ProvinceSplitter.Centers(_grid, LandParts.Major(_grid, cells, MajorShare), ids.Count);
             Dictionary<int, Vector2> borders = Borders(country, cells);
             List<Vector2>[] pulls = ids.Select(id => Pulls(id, country, borders)).ToArray();
             List<int>[] links = ids.Select(id => Links(id, ids)).ToArray();
             int[] seats = ProvinceSeats.Assign(centers, pulls, links);
+            List<(Vector2 Spot, float Weight, int Seat)> anchors = Gates(ids, borders);
+            anchors.AddRange(seats.Select((seat, index) => (centers[seat], 1f, index)));
+            int[][] parts = ProvinceSplitter.Share(_grid, cells, anchors, ids.Count);
             for (int index = 0; index < ids.Count; index++)
             {
-                _cells[ids[index]] = parts[seats[index]];
+                _cells[ids[index]] = parts[index];
             }
+        }
+
+        private List<(Vector2 Spot, float Weight, int Seat)> Gates(List<string> ids, Dictionary<int, Vector2> borders)
+        {
+            var gates = new List<(Vector2 Spot, float Weight, int Seat)>();
+            foreach (KeyValuePair<int, Vector2> border in borders)
+            {
+                List<string> keepers = ids.FindAll(id =>
+                    _provinces[id].Source.NeighbourIds.Any(next => CountryOf(next) == border.Key)
+                );
+                if (keepers.Count == 1)
+                {
+                    gates.Add((border.Value, GateWeight, ids.IndexOf(keepers[0])));
+                }
+            }
+
+            return gates;
         }
 
         private List<Vector2> Pulls(string provinceId, int country, Dictionary<int, Vector2> borders)

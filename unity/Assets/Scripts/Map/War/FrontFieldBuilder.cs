@@ -9,7 +9,6 @@ namespace GS.Unity.Map
         private const int ShoreSamples = 320;
         private const int SmoothPasses = 2;
         private const int SpreadPasses = 2;
-        private const float EdgeInset = 0.02f;
 
         private readonly WarGrid _grid;
         private readonly ProvinceLayout _layout;
@@ -39,13 +38,13 @@ namespace GS.Unity.Map
             int[] main = LandParts.Largest(_grid, cells);
             List<int> seeds = Contact(main);
             seeds = seeds.Count > 0 ? seeds : Contact(cells);
-            bool isLanding = seeds.Count == 0;
-            if (isLanding)
+            bool isLanding = seeds.Count == 0 && !HasBorder(defenderHeld);
+            if (seeds.Count == 0)
             {
                 seeds.Add(Beach(main));
             }
 
-            float[] depths = Normalize(_reach.Measure(cells, seeds));
+            float[] depths = _reach.Measure(cells, seeds);
             var window = new FrontWindow(_grid, cells);
             Fill(window, defenderHeld, 1f);
             Fill(window, attackerHeld, 0f);
@@ -84,6 +83,19 @@ namespace GS.Unity.Map
             }
 
             return seeds;
+        }
+
+        private bool HasBorder(IReadOnlyList<string> provinces)
+        {
+            foreach (string province in provinces)
+            {
+                if (Array.Exists(_layout.CellsOf(province), TouchesHeld))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private bool TouchesHeld(int cell)
@@ -164,17 +176,6 @@ namespace GS.Unity.Map
             }
 
             return false;
-        }
-
-        private static float[] Normalize(float[] reach)
-        {
-            float top = Mathf.Max(0.001f, Mathf.Max(reach));
-            for (int slot = 0; slot < reach.Length; slot++)
-            {
-                reach[slot] = EdgeInset + (1f - 2f * EdgeInset) * reach[slot] / top;
-            }
-
-            return reach;
         }
 
         private void Fill(FrontWindow window, IReadOnlyList<string> provinces, float value)

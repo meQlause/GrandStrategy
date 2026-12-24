@@ -11,7 +11,7 @@ Cabang `animasi-perang`, dibuat dari `main` 171c0d2 pada 2026-12-24. Gaya yang d
 ## Alur kode
 1. `src/Sim/SimulationWarReads.cs`: `ReadFronts()` dan `ReadMovedGround()`, hanya membaca. Provinsi tujuan diambil dari `FrontLine.Target`, jadi perbaikan data tetangga provinsi langsung terpakai.
 2. `GameSession.WeekPassed` lalu `WarReplay` merekam satu `WarFrame` per minggu; `WarMomentFinder` mencari kejadian di antara dua frame.
-3. `ProvinceLayout` membagi piksel negara di `world_z0_id` menjadi provinsi. Batas provinsi ini perkiraan, karena belum ada peta provinsi.
+3. `ProvinceLayout` membagi piksel negara di `world_z0_id` menjadi provinsi. Tiap provinsi diberi wilayah di dekat negara tetangganya menurut data. Batasnya perkiraan, karena belum ada peta provinsi.
 4. `FrontFieldBuilder` menghitung kedalaman 0 sampai 1 di provinsi tujuan; garis depan adalah garis setinggi kemajuan perang. Kalau tidak ada sentuhan darat, serangan menjadi pendaratan laut.
 5. `WarPaint` dan `WarUniforms` mengirim data ke `AtlasWarLib.hlsl`; `FrontRibbon`, `WarArrows`, `FxPool`, `WarBanners`, dan `WarUnits` menggambar sisanya.
 6. Semua angka ada di `unity/Assets/Resources/Map/war_stage.json`.
@@ -29,12 +29,13 @@ Cabang `animasi-perang`, dibuat dari `main` 171c0d2 pada 2026-12-24. Gaya yang d
 | `unity/Assets/Resources/Map/AtlasUnitLit.shader` | varian `_UNIT_FREE` supaya pesawat dan kapal tidak ditempelkan ke tanah |
 | `docs/design/01-decisions.md`, `docs/design/08-war.md`, `docs/handoff/README.md` | D-162, satu kalimat, satu baris indeks |
 
-Benturan yang mungkin saat digabung: baris terakhir `01-decisions.md` (cabang ekonomi menambah D-161), indeks README, dan model unit kalau antrean model peta mengubah `UnitModel.cs` atau `unit_style.json`. Tidak ada data atau aturan perang yang diubah.
+Uji gabung dengan `ekonomi-dolar` dan `perbatasan-tahun-2000` pada 2026-12-24: yang bentrok hanya baris terakhir `01-decisions.md` dan indeks README; simpan semua barisnya. Nomor D-161 serta handoff 16 dan 17 sudah dipakai cabang itu. Model unit bisa bentrok kalau antrean model peta mengubah `UnitModel.cs` atau `unit_style.json`. Tidak ada data atau aturan perang yang diubah.
 
 ## Yang sudah dicek
 - Semua skrip Unity lolos kompilasi C# 9 terhadap DLL referensi UnityEngine 2021.3 dengan tiruan UGUI, bukan terhadap Unity 6000.6.
 - Shader baru dan dua shader yang diubah lolos kompilasi glslang dengan tiruan `Core.hlsl`.
 - Panggung perang dijalankan di luar Unity dengan simulasi `world2000` dan mesin tiruan: Korea Selatan ke Korea Utara, Indonesia ke Malaysia, Tiongkok ke Taiwan, Rusia ke Ukraina, dan Haiti ke Guyana. Gambarnya dirender dengan shader asli; unit hanya berupa balok.
+- Dijalankan 14 tahun simulasi dengan data `main` dan dengan data cabang `perbatasan-tahun-2000`, termasuk simpan dan muat ulang, tanpa galat.
 - `tests/Sim.Tests/FrontReaderTests.cs`: tiga tes lolos dengan pengganti NUnit.
 
 ## Yang belum dicek
@@ -50,7 +51,7 @@ Benturan yang mungkin saat digabung: baris terakhir `01-decisions.md` (cabang ek
 5. Di ponsel, cek jeda saat perang dimulai dan saat provinsi jatuh: dua tekstur 2048×1024 diunggah ulang pada saat itu. Turunkan `particlesMobile` dan `liveFrontsMobile` kalau berat.
 
 ## Catatan
-- Data tetangga di `main` banyak yang salah, jadi sebagian perang memakai panah laut jauh. Ini mengikuti data dan akan membaik setelah cabang perbatasan digabung.
+- Data tetangga di `main` banyak yang salah, jadi sebagian perang memakai panah laut jauh. Dengan data cabang perbatasan, hampir semua tetangga sudah tersambung lewat darat.
 - Di simulasi, perang yang lewat laut sering macet karena armada atau amunisi habis; garis depannya diam dan panahnya memudar. Itu perilaku simulasi, bukan animasi.
 - Hanya 15 front yang digambar penuh sekaligus; perang pemain didahulukan. Wilayah yang sudah direbut tetap diarsir.
 - Suara `sfx_perang_wilayah_direbut` bisa terdengar dua kali kalau pekerjaan musik juga memutarnya untuk kejadian yang sama; pilih salah satu.

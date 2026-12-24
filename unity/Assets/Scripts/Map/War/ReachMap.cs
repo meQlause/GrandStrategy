@@ -8,6 +8,7 @@ namespace GS.Unity.Map
     {
         private const float Diagonal = 1.41421f;
         private const float WaterFactor = 1.6f;
+        private const float EdgeInset = 0.02f;
 
         private readonly WarGrid _grid;
         private readonly Func<Vector2, float> _heightOf;
@@ -44,6 +45,17 @@ namespace GS.Unity.Map
             Flood(costs, reach);
             FillIslands(cells, reach, _grid.Center(seeds[0]));
             Array.ForEach(cells, cell => _slots[cell] = 0);
+            return Normalize(reach);
+        }
+
+        private static float[] Normalize(float[] reach)
+        {
+            float top = Mathf.Max(0.001f, Mathf.Max(reach));
+            for (int slot = 0; slot < reach.Length; slot++)
+            {
+                reach[slot] = EdgeInset + (1f - 2f * EdgeInset) * reach[slot] / top;
+            }
+
             return reach;
         }
 

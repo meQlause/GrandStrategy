@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,9 +8,9 @@ namespace GS.Unity.Map
     {
         private const int Rounds = 10;
 
-        public static int[][] Split(WarGrid grid, int[] cells, int count, out Vector2[] centers)
+        public static Vector2[] Centers(WarGrid grid, int[] cells, int count)
         {
-            centers = Seeds(grid, cells, count);
+            Vector2[] centers = Seeds(grid, cells, count);
             var owner = new int[cells.Length];
             for (int round = 0; round < Rounds; round++)
             {
@@ -17,8 +18,38 @@ namespace GS.Unity.Map
                 Recenter(grid, cells, centers, owner);
             }
 
-            Assign(grid, cells, centers, owner);
-            return Group(cells, owner, count);
+            return centers;
+        }
+
+        public static int[][] Share(
+            WarGrid grid,
+            int[] cells,
+            List<(Vector2 Spot, float Weight, int Seat)> anchors,
+            int count
+        )
+        {
+            var groups = new List<int>[count];
+            for (int seat = 0; seat < count; seat++)
+            {
+                groups[seat] = new List<int>();
+            }
+
+            foreach (int cell in cells)
+            {
+                Vector2 point = grid.Center(cell);
+                float best = float.MaxValue;
+                int owner = 0;
+                foreach ((Vector2 spot, float weight, int seat) in anchors)
+                {
+                    float gap = (spot - point).sqrMagnitude * weight;
+                    owner = gap < best ? seat : owner;
+                    best = gap < best ? gap : best;
+                }
+
+                groups[owner].Add(cell);
+            }
+
+            return Array.ConvertAll(groups, group => group.ToArray());
         }
 
         private static Vector2[] Seeds(WarGrid grid, int[] cells, int count)
@@ -92,28 +123,6 @@ namespace GS.Unity.Map
             {
                 centers[seat] = counts[seat] > 0 ? sums[seat] / counts[seat] : centers[seat];
             }
-        }
-
-        private static int[][] Group(int[] cells, int[] owner, int count)
-        {
-            var groups = new List<int>[count];
-            for (int seat = 0; seat < count; seat++)
-            {
-                groups[seat] = new List<int>();
-            }
-
-            for (int index = 0; index < cells.Length; index++)
-            {
-                groups[owner[index]].Add(cells[index]);
-            }
-
-            var parts = new int[count][];
-            for (int seat = 0; seat < count; seat++)
-            {
-                parts[seat] = groups[seat].ToArray();
-            }
-
-            return parts;
         }
     }
 }
