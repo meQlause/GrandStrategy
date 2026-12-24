@@ -19,5 +19,7 @@ namespace GS.Unity.UI
         public string MarkerText { get; set; } = string.Empty;
 
         public bool IsWeekly { get; set; }
+
+        public bool IsStacked { get; set; }
     }
 }

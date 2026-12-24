@@ -43,6 +43,12 @@ namespace GS.Unity.UI
             _shade.gameObject.SetActive(false);
         }
 
+        public void Reopen()
+        {
+            _seen.Clear();
+            Offer();
+        }
+
         public void Offer()
         {
             PendingChoice fresh = _context
@@ -68,7 +74,7 @@ namespace GS.Unity.UI
 
             _shade.gameObject.SetActive(true);
             _shade.SetAsLastSibling();
-            Play(CampaignPanelsController.MatchClipForText(pending.Label));
+            Play(ClipCatalog.Match(pending.Label));
         }
 
         private void Pick(PendingChoice pending, string choiceId)

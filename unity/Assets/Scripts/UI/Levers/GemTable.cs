@@ -6,9 +6,11 @@ namespace GS.Unity.UI
 {
     internal static class GemTable
     {
-        private const float RowHeight = 44f;
         private const float NameShare = 0.34f;
-        private const float Gem = 25f;
+
+        private static float RowHeight => UiMetrics.IsWide ? 33f : 44f;
+
+        private static float Gem => UiMetrics.IsWide ? 21f : 25f;
 
         public static void Add(RectTransform column, SectionContext context, string prefix, string[] goods)
         {

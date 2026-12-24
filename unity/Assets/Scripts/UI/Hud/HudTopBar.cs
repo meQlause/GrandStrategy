@@ -7,8 +7,7 @@ namespace GS.Unity.UI
 {
     internal sealed class HudTopBar
     {
-        private static readonly string[] TurnNames = { "+1 Minggu", "+1 Bulan", "+1 Tahun" };
-        private static readonly int[] TurnWeeks = { 1, 4, 52 };
+        private static float NationWidth => UiMetrics.IsWide ? 204f : 184f;
 
         private readonly GameSession _session;
         private readonly WorldMap25D _map;
@@ -16,8 +15,7 @@ namespace GS.Unity.UI
         private readonly HudIndicatorChip[] _chips;
         private Text _nationName;
         private Text _nationSub;
-        private Text _dateText;
-        private Text _weekText;
+        private Text _code;
         private NationFlagSwatch _flag;
 
         public HudTopBar(GameSession session, WorldMap25D map, HudReadings readings)
@@ -28,27 +26,28 @@ namespace GS.Unity.UI
             _chips = new HudIndicatorChip[HudStyle.Current.indicators.Length];
         }
 
-        public MapModePicker ModePicker { get; private set; }
-
-        public void Build(Transform root, HudTopBarEvents events, EraThemeAndAudio theme)
+        public void Build(Transform root, HudTopBarEvents events)
         {
-            HudStyle style = HudStyle.Current;
-            RectTransform bar = HudUi.Block(root, "TopBar", style.colors.panel);
-            HudUi.Anchor(bar, 0.004f, style.sizes.topBarMinY, 0.996f, style.sizes.topBarMaxY);
-            HudUi.Row(bar.gameObject, 8f, 8).childAlignment = TextAnchor.MiddleCenter;
-            BuildNation(bar);
-            BuildDate(bar);
-            BuildTurns(bar, events.Advance);
+            RectTransform bar = UiFactory.Panel(root, "TopBar", UiPalette.Panel);
+            var top = new Vector4(0f, 1f, 1f, 1f);
+            UiPlace.Set(bar, top, new Vector4(0f, -UiMetrics.TopBarHeight, 0f, 0f));
+            UiFrame.AddRule(
+                bar,
+                Vector4.zero + new Vector4(0f, 0f, 1f, 0f),
+                new Vector4(0f, -2f, 0f, 0f),
+                UiPalette.BronzeFill
+            );
+            RectTransform chips = SectionKit.Area(bar, "Chips", new Vector4(0f, 0f, 1f, 1f), Vector4.zero);
+            chips.offsetMin = new Vector2(UiMetrics.Units(NationWidth), 0f);
+            HudUi.Row(chips.gameObject, UiMetrics.Units(2f), 0).childForceExpandWidth = true;
             for (int index = 0; index < _chips.Length; index++)
             {
-                HudIndicatorDef def = style.indicators[index];
-                _chips[index] = new HudIndicatorChip(bar, def, () => events.Tapped(def), () => events.Held(def));
+                HudIndicatorDef def = HudStyle.Current.indicators[index];
+                _chips[index] = new HudIndicatorChip(chips, def, () => events.Tapped(def), () => events.Held(def));
+                HudUi.Size(chips.GetChild(index).gameObject, 0f, 0f, 1f);
             }
 
-            var colors = new MapModeColors(_session, _map.Modes);
-            ModePicker = new MapModePicker(_map, colors, () => theme?.PlayClick());
-            ModePicker.BuildButton(bar, root);
-            BuildMore(bar, events.OpenMore);
+            BuildNation(bar);
         }
 
         public void Select(string indicatorId)
@@ -69,70 +68,41 @@ namespace GS.Unity.UI
         {
             _nationName.text = name;
             _nationSub.text = subtitle;
+            _code.text = _session.PlayerCountryId.ToUpperInvariant();
             _flag.Show(_map.Colors, _session.PlayerCountryId);
-            _dateText.text = _session.YearText();
-            _weekText.text = string.Format(HudStyle.Current.texts.week, _session.WeekOfYear());
             foreach (HudIndicatorChip chip in _chips)
             {
                 chip.Show(_readings);
             }
         }
 
-        private void BuildNation(Transform bar)
+        private void BuildNation(RectTransform bar)
         {
-            HudStyle style = HudStyle.Current;
-            RectTransform nat = UiFactory.Panel(bar, "NationBox", new Color(0f, 0f, 0f, 0f));
-            HudUi.Size(nat.gameObject, 210f, 0f);
-            _flag = new NationFlagSwatch(nat);
-            _nationName = HudUi.Txt(nat, string.Empty, style.sizes.bodyFont + 2, style.colors.text, true);
-            HudUi.Anchor(_nationName.rectTransform, 0.18f, 0.46f, 1f, 1f);
-            _nationSub = HudUi.Txt(nat, string.Empty, style.sizes.labelFont, style.colors.muted);
-            HudUi.Anchor(_nationSub.rectTransform, 0.18f, 0f, 1f, 0.48f);
+            var corner = new Vector4(0f, 1f, 0f, 1f);
+            float size = UiMetrics.IsWide ? 74f : 58f;
+            Image emblem = LeverArt.Piece(bar, "emblem");
+            UiPlace.Set(emblem.rectTransform, corner, new Vector4(3f, -size - 2f, size + 3f, -2f));
+            _flag = new NationFlagSwatch(emblem.transform);
+            RectTransform face = SectionKit.Area(emblem.transform, "Code", new Vector4(0f, 0f, 1f, 1f), Vector4.zero);
+            _code = SectionKit.Write(face, string.Empty, 13f, TextAnchor.MiddleCenter);
+            _code.font = UiFactory.FontOf(UiFontRole.Title);
+            float left = size + 8f;
+            float lift = UiMetrics.IsWide ? 4f : 0f;
+            _nationName = Line(bar, 15.5f + (lift / 3f), new Vector4(left, -26f - lift, NationWidth, -4f - lift));
+            _nationName.font = UiFactory.FontOf(UiFontRole.Title);
+            _nationName.resizeTextMaxSize = _nationName.fontSize;
+            _nationName.resizeTextMinSize = UiMetrics.Font(12f);
+            _nationName.resizeTextForBestFit = true;
+            _nationSub = Line(bar, 11.5f, new Vector4(left, -42f - (lift * 1.5f), NationWidth, -25f - (lift * 1.5f)));
+            _nationSub.color = UiPalette.Muted;
         }
 
-        private void BuildDate(Transform bar)
+        private static Text Line(RectTransform bar, float size, Vector4 box)
         {
-            HudStyle style = HudStyle.Current;
-            RectTransform box = UiFactory.Panel(bar, "DateBox", new Color(0f, 0f, 0f, 0f));
-            HudUi.Size(box.gameObject, 120f, 0f);
-            _dateText = HudUi.Txt(box, string.Empty, style.sizes.titleFont - 4, style.colors.text, true);
-            HudUi.Anchor(_dateText.rectTransform, 0f, 0.42f, 1f, 1f);
-            _weekText = HudUi.Txt(box, string.Empty, style.sizes.labelFont, style.colors.muted);
-            HudUi.Anchor(_weekText.rectTransform, 0f, 0f, 1f, 0.46f);
-        }
-
-        private void BuildTurns(Transform bar, System.Action<int> advance)
-        {
-            HudStyle style = HudStyle.Current;
-            for (int index = 0; index < TurnNames.Length; index++)
-            {
-                int weeks = TurnWeeks[index];
-                Button turn = UiFactory.ActionButton(
-                    bar,
-                    "Turn" + weeks,
-                    TurnNames[index],
-                    () => advance(weeks),
-                    null,
-                    style.Of(style.colors.turnText),
-                    style.sizes.labelFont + 1
-                );
-                HudUi.Size(turn.gameObject, style.sizes.turnWidth, 0f);
-            }
-        }
-
-        private void BuildMore(Transform bar, System.Action openMore)
-        {
-            HudStyle style = HudStyle.Current;
-            Button more = UiFactory.ActionButton(
-                bar,
-                "More",
-                style.texts.lainnya,
-                openMore,
-                null,
-                style.Of(style.colors.text),
-                style.sizes.bodyFont
-            );
-            HudUi.Size(more.gameObject, 112f, 0f);
+            Text text = UiFactory.Label(bar, "Nation", string.Empty, UiMetrics.Font(size));
+            UiPlace.Set(text.rectTransform, new Vector4(0f, 1f, 0f, 1f), box);
+            text.raycastTarget = false;
+            return text;
         }
     }
 }

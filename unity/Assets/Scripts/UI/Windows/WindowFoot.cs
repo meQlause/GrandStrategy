@@ -7,6 +7,7 @@ namespace GS.Unity.UI
     {
         private readonly Text _message;
         private readonly Text _note;
+        private readonly FootEffects _effects;
 
         public WindowFoot(RectTransform foot)
         {
@@ -19,6 +20,7 @@ namespace GS.Unity.UI
             _note.color = UiPalette.Muted;
             Cancel = BuildButton(foot, "Batal", null, new Vector4(-185f, 8f, -125f, -2f));
             Apply = BuildButton(foot, "Terapkan", UiPalette.Accent, new Vector4(-117f, 8f, -12f, -2f));
+            _effects = new FootEffects(foot);
         }
 
         public GameObject Root { get; }
@@ -27,8 +29,11 @@ namespace GS.Unity.UI
 
         public Button Apply { get; }
 
+        public void Effects(string[] values) => _effects.Show(values);
+
         public void Say(string message, string note)
         {
+            _effects.Show(System.Array.Empty<string>());
             _message.text = message;
             _note.text = note;
             float bottom = note.Length > 0 ? 24f : 8f;

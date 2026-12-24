@@ -23,7 +23,9 @@ namespace GS.Unity.UI
                     null,
                     UiMetrics.Font(13f)
                 );
-                UiFactory.SetButtonActive(chip, index == chosen);
+                UiButtonSkin.Bare(chip);
+                UiSkin.Sliced(chip.GetComponent<Image>(), index == chosen ? "ceruk_pilih" : "ceruk");
+                chip.GetComponentInChildren<Text>().color = index == chosen ? UiPalette.BronzeLight : UiPalette.Text;
                 float width = chip.GetComponentInChildren<Text>().preferredWidth + UiMetrics.Units(24f);
                 HudUi.Size(chip.gameObject, width, UiMetrics.Units(40f));
             }

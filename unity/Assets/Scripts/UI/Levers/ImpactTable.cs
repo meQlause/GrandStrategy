@@ -35,7 +35,7 @@ namespace GS.Unity.UI
                 Button row = Row(column, cells, () => context.Draft.Pick(target, picked));
                 if (level == context.Draft.Shown(target))
                 {
-                    row.GetComponentInChildren<Text>().color = UiPalette.BronzeLight;
+                    EffectText.Mark((RectTransform)row.transform.parent);
                 }
             }
         }
@@ -61,11 +61,22 @@ namespace GS.Unity.UI
             float left = 0f;
             for (int index = 0; index < cells.Length; index++)
             {
-                float width = index == 0 ? 0.25f : 0.15f;
+                float width =
+                    index == 0 ? 0.23f
+                    : index == 3 ? 0.19f
+                    : 0.145f;
                 var slot = new Vector4(left, 0f, left + width, 1f);
                 RectTransform area = SectionKit.Area(hit.transform, "Cell", slot, Vector4.zero);
                 Text text = SectionKit.Write(area, cells[index], 12f);
                 text.color = onPick == null ? UiPalette.Muted : UiPalette.Text;
+                text.resizeTextMaxSize = text.fontSize;
+                text.resizeTextMinSize = text.fontSize - 3;
+                text.resizeTextForBestFit = true;
+                text.verticalOverflow = VerticalWrapMode.Truncate;
+                if (onPick != null && index > 0 && index < cells.Length - 1)
+                {
+                    EffectText.Show(text, cells[index], index == cells.Length - 2);
+                }
                 left += width;
             }
 

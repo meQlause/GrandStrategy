@@ -31,30 +31,44 @@ namespace GS.Unity.UI
 
         public Action Closed { get; set; }
 
-        public Action<string> OpenProvince { get; set; }
-
         public int Active { get; private set; } = -1;
 
         public bool IsOpen => _window.Root.gameObject.activeSelf;
 
-        public void Build(Transform root, Action<string> showWhy, Action onApplied)
+        public bool IsDragged => _window.Frame.IsDragged;
+
+        public int Order => _window.Root.GetSiblingIndex();
+
+        public void Build(Transform root, SectionContext context, HudScreensSetup setup)
         {
             _window = new ScreenWindow(root);
-            _window.Head.Why.onClick.AddListener(() => showWhy(_session.SelectedCountryId));
+            _window.Head.Why.onClick.AddListener(() => setup.ShowWhy(_session.SelectedCountryId));
             _window.Head.Automation.onClick.AddListener(ToggleAutomation);
             _window.Head.Close.onClick.AddListener(Close);
-            _window.Root.gameObject.AddComponent<WindowBackKey>().Pressed = Close;
-            var context = new SectionContext(_session, _map, RefreshBody)
-            {
-                OpenProvince = id => OpenProvince?.Invoke(id),
-            };
-            _policy = new LeverPanel(context, _window, onApplied);
+            _window.Frame.Close = Close;
+            _policy = new LeverPanel(context, _window, setup.Applied);
             _window.Root.gameObject.SetActive(false);
+        }
+
+        public void Settle(float offset)
+        {
+            WindowPlace.Main(_window.Root);
+            _window.Root.anchoredPosition += new Vector2(UiMetrics.Units(offset), -UiMetrics.Units(offset));
+        }
+
+        public bool IsAt(float offset)
+        {
+            Vector2 now = _window.Root.anchoredPosition;
+            _window.Root.anchoredPosition = now;
+            float left = UiMetrics.Units(offset + 12f);
+            float low = now.x - (_window.Root.rect.width * _window.Root.pivot.x);
+            return UiMetrics.IsWide && Mathf.Abs(low - left) < UiMetrics.Units(5f);
         }
 
         public void Open(int index)
         {
             _window.Root.gameObject.SetActive(true);
+            _window.Root.SetAsLastSibling();
             if (Active != index)
             {
                 Active = index;
@@ -68,7 +82,11 @@ namespace GS.Unity.UI
 
         public void Close()
         {
-            _policy.Discard();
+            if (!IsOpen)
+            {
+                return;
+            }
+
             _window.Root.gameObject.SetActive(false);
             Active = -1;
             Closed?.Invoke();

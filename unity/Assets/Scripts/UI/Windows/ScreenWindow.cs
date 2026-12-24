@@ -5,25 +5,33 @@ namespace GS.Unity.UI
 {
     internal sealed class ScreenWindow
     {
-        private const float HeadHeight = 46f;
-        private const float FootHeight = 48f;
+        private const float BarHeight = 46f;
+        private const float TabRow = 33f;
 
         private RectTransform _body;
         private ScrollRect _leftScroll;
         private ScrollRect _rightScroll;
 
+        private static float HeadHeight => UiMetrics.IsWide ? BarHeight + TabRow : BarHeight;
+
+        private static float FootHeight => UiMetrics.IsWide ? 56f : 48f;
+
         public ScreenWindow(Transform parent)
         {
             Root = UiFactory.Panel(parent, "ScreenWindow", UiPalette.Panel);
-            HudUi.Anchor(Root, 0f, HudStyle.Current.sizes.bottomBarMaxY, 1f, 1f);
+            WindowPlace.Main(Root);
+            Fade.Attach(Root);
             UiFrame.AddGloss(Root);
-            Head = new WindowHead(BuildBand("Head", 1f, new Vector4(0f, -HeadHeight, 0f, 0f)));
+            Head = new WindowHead(BuildBand("Head", 1f, new Vector4(0f, -BarHeight, 0f, 0f)));
             BuildColumns();
             AddRules();
             Foot = new WindowFoot(BuildBand("Foot", 0f, new Vector4(0f, 0f, 0f, FootHeight)));
             UiFrame.AddBorder(Root);
             HideFoot();
+            Frame = UiWindow.Attach(Root, null);
         }
+
+        public UiWindow Frame { get; }
 
         public RectTransform Root { get; }
 

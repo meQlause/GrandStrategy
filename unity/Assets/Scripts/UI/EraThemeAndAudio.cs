@@ -15,8 +15,9 @@ namespace GS.Unity.UI
         {
             _audio = gameObject.AddComponent<AudioSource>();
             _audio.playOnAwake = false;
-            _clickClip = BuildToneClip("Click", 540f, 0.045f, 0.14f);
-            _sealClip = BuildToneClip("Seal", 260f, 0.11f, 0.22f);
+            _clickClip = BuildToneClip("Click", new[] { 1900f, 3100f, 4700f }, 0.04f, 0.1f);
+            _sealClip = BuildToneClip("Seal", new[] { 220f, 331f, 440f }, 0.45f, 0.22f);
+            UiSound.Pressed = PlayClick;
         }
 
         public void PlayClick()
@@ -35,16 +36,22 @@ namespace GS.Unity.UI
             }
         }
 
-        private static AudioClip BuildToneClip(string name, float freq, float seconds, float volume)
+        private static AudioClip BuildToneClip(string name, float[] tones, float seconds, float volume)
         {
             int rate = 22050;
             int samples = Mathf.Max(64, Mathf.RoundToInt(rate * seconds));
             var data = new float[samples];
-            for (int i = 0; i < samples; i++)
+            for (int index = 0; index < samples; index++)
             {
-                float t = (float)i / rate;
-                float env = 1f - ((float)i / samples);
-                data[i] = Mathf.Sin(2f * Mathf.PI * freq * t) * env * env * volume;
+                float time = (float)index / rate;
+                float fade = 1f - ((float)index / samples);
+                float mix = 0f;
+                foreach (float tone in tones)
+                {
+                    mix += Mathf.Sin(2f * Mathf.PI * tone * time);
+                }
+
+                data[index] = mix / tones.Length * fade * fade * volume;
             }
 
             AudioClip clip = AudioClip.Create(name, samples, 1, rate, false);

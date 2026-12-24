@@ -7,5 +7,14 @@ namespace GS.Unity.UI
         public CampaignPanelsController Campaign { get; set; }
 
         public ChroniclePanelController Chronicle { get; set; }
+
+        public bool IsAnyOpen => World.IsOpen || Campaign.IsOpen || Chronicle.IsOpen;
+
+        public void HideAll()
+        {
+            World.Hide();
+            Campaign.Hide();
+            Chronicle.Hide();
+        }
     }
 }

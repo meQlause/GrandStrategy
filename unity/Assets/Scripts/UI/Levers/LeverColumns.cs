@@ -20,6 +20,29 @@ namespace GS.Unity.UI
             {
                 NotchRow.Add(column, context, target);
             }
+
+            if (UiMetrics.IsWide)
+            {
+                Pinned(column, context, targets);
+            }
+        }
+
+        private static void Pinned(RectTransform column, SectionContext context, string[] targets)
+        {
+            string shown =
+                System.Array.IndexOf(targets, context.Draft.Opened) >= 0
+                    ? context.Draft.Opened
+                    : System.Array.Find(targets, target => context.Draft.TryRange(target, out _));
+            if (shown != null)
+            {
+                if (column.Find("Lever_" + shown) is RectTransform row)
+                {
+                    EffectText.Mark(row);
+                }
+
+                SectionKit.Heading(column, LeverNames.Label(shown));
+                ImpactTable.Add(column, context, shown);
+            }
         }
 
         public static void Reserves(RectTransform column, SectionContext context)

@@ -10,7 +10,7 @@ namespace GS.Unity.Map
         public List<WorldCityEntry> cities;
     }
 
-    internal static class WorldCityTable
+    public static class WorldCityTable
     {
         public static List<WorldCityEntry> Load()
         {

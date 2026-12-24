@@ -16,6 +16,7 @@ namespace GS.Unity.UI
         private readonly ChartSpec _spec;
         private readonly IReadOnlyList<ChartSeries> _series;
         private readonly ChartScale _scale;
+        private readonly IReadOnlyList<ChartSeries> _drawn;
         private RectTransform _well;
         private bool _isTable;
 
@@ -23,7 +24,8 @@ namespace GS.Unity.UI
         {
             _spec = spec;
             _series = series.Take(ChartColors.Count).ToList();
-            _scale = ChartScale.Fit(_series, spec.Marker);
+            _drawn = spec.IsStacked ? ChartStack.Sum(_series) : _series;
+            _scale = ChartScale.Fit(_drawn, spec.IsStacked ? 0.0 : spec.Marker);
         }
 
         public static void Add(RectTransform column, ChartSpec spec, IReadOnlyList<ChartSeries> series) =>
@@ -88,8 +90,14 @@ namespace GS.Unity.UI
             var lines = new GameObject("Lines", typeof(RectTransform), typeof(LineGraphic));
             lines.transform.SetParent(plot, false);
             UiFactory.Stretch(lines.GetComponent<RectTransform>());
-            lines.GetComponent<LineGraphic>().Show(_series, _scale, _spec.Unit == ChartUnit.Rank);
-            ChartLabels.Ends(plot, _scale, _spec, _series);
+            var graphic = lines.GetComponent<LineGraphic>();
+            graphic.IsStacked = _spec.IsStacked;
+            graphic.Show(_drawn, _scale, _spec.Unit == ChartUnit.Rank);
+            if (!_spec.IsStacked)
+            {
+                ChartLabels.Ends(plot, _scale, _spec, _series);
+            }
+
             ChartLabels.Times(plot, _scale, _spec);
         }
     }

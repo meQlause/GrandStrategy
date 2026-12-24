@@ -8,6 +8,7 @@ namespace GS.Unity.UI
     internal static class CauseBars
     {
         private const int Most = 4;
+        private const string Money = "defisit";
 
         public static void Add(RectTransform column, SectionContext context, string topic, string title)
         {
@@ -27,7 +28,7 @@ namespace GS.Unity.UI
             foreach (CauseFactor factor in factors)
             {
                 var row = new BarValue(ChartData.Name(factor.Label), factor.Impact, (float)(factor.Impact / peak));
-                row.Unit = ChartUnit.Percent;
+                row.Unit = topic == Money ? ChartUnit.Amount : ChartUnit.Percent;
                 BarRows.Diverge(column, row);
             }
         }

@@ -63,6 +63,13 @@ namespace GS.Unity.UI
                 new Vector4(TitleLeft, 0f, TitleLeft + width, 0f)
             );
             var box = new Vector4(TitleLeft + width + TitleGap, 0f, right, TabsTop);
+            if (UiMetrics.IsWide)
+            {
+                var below = new Vector4(0f, 0f, 1f, 0f);
+                UiPlace.Set(Tabs.View, below, new Vector4(16f, -33f, -16f, -2f));
+                return;
+            }
+
             UiPlace.Set(Tabs.View, new Vector4(0f, 0f, 1f, 1f), box);
         }
 

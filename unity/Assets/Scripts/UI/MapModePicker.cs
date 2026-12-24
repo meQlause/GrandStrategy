@@ -16,7 +16,6 @@ namespace GS.Unity.UI
         private readonly Action _onClick;
         private readonly MapPickerLayout _layout;
         private readonly Button[] _rows;
-        private Text _buttonText;
         private GameObject _panel;
         private GameObject _blocker;
         private Text _hintText;
@@ -33,14 +32,12 @@ namespace GS.Unity.UI
             _rows = new Button[map.Modes.All.Length];
         }
 
-        public void BuildButton(Transform bar, Transform root)
+        public Button BuildButton(Transform parent, Transform root)
         {
-            Button button = UiFactory.ActionButton(bar, "MapMode", string.Empty, Toggle, null, null, 16);
-            button.gameObject.AddComponent<LayoutElement>().preferredWidth = 175f;
-            UiTouchSettings.Current.Widen(button.GetComponent<Image>());
-            _buttonText = button.GetComponentInChildren<Text>();
+            Button button = HudMedal.Button(parent, "MapMode", "mode_peta", Toggle);
             BuildPanel(root);
             Apply(Saved(), false);
+            return button;
         }
 
         public void Refresh()
@@ -79,7 +76,6 @@ namespace GS.Unity.UI
         {
             Paint(mode);
             MapModeDef def = _map.Modes.Of(mode);
-            _buttonText.text = "Peta: " + def.label;
             ShowLegend(def);
             for (int i = 0; i < _rows.Length; i++)
             {

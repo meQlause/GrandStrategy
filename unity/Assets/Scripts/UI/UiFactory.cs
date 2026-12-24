@@ -70,6 +70,7 @@ namespace GS.Unity.UI
         {
             RectTransform rt = Panel(parent, name, Color.white);
             var btn = rt.gameObject.AddComponent<Button>();
+            btn.onClick.AddListener(UiSound.Click);
             btn.onClick.AddListener(() => onClick?.Invoke());
             UiButtonSkin.Apply(btn, bg == UiPalette.Accent);
             Text label = Label(rt, "Label", caption, fontSize, TextAnchor.MiddleCenter, fg ?? UiPalette.Text);

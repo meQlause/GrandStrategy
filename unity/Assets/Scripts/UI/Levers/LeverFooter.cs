@@ -19,6 +19,11 @@ namespace GS.Unity.UI
             string cost = preview.TotalCost.ToString("0.0", ChartFormat.Culture);
             foot.Say($"{preview.ChangedCount} ubahan, {cost} MP", Note(context, preview));
             foot.Apply.interactable = preview.CanAfford && preview.ChangedCount > 0;
+            if (UiMetrics.IsWide && preview.CanAfford)
+            {
+                foot.Say($"{preview.ChangedCount} ubahan, {cost} MP", "Berlaku bertahap");
+                foot.Effects(LeverEffects.Read(context, context.Draft.Staged));
+            }
         }
 
         private static string Note(SectionContext context, PolicyPreview preview)

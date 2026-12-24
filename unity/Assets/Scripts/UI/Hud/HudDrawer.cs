@@ -10,7 +10,7 @@ namespace GS.Unity.UI
         private readonly HudPanels _panels;
         private readonly Action _closeOverlays;
         private readonly Action _showAdvisor;
-        private GameObject _panel;
+        private SheetWindow _window;
 
         public HudDrawer(GameSession session, HudPanels panels, Action closeOverlays, Action showAdvisor)
         {
@@ -20,51 +20,48 @@ namespace GS.Unity.UI
             _showAdvisor = showAdvisor;
         }
 
-        public bool IsOpen => _panel.activeSelf;
+        public bool IsOpen => _window.IsOpen;
 
         public void Build(Transform root)
         {
-            RectTransform drawer = UiFactory.BorderedPanel(root, "Drawer", UiPalette.Panel);
-            HudUi.Anchor(drawer, 0.76f, 0.115f, 0.996f, 0.9f);
-            HudUi.Column(drawer.gameObject, 8f, 12).childForceExpandHeight = true;
-            Add(drawer, "Search", "Cari Negara (192)", () => _panels.World.OpenSearch());
-            Add(drawer, "Log", "Log Kejadian", () => _panels.World.OpenLog());
-            Add(drawer, "Chronicle", "Kronik Dunia", () => _panels.Chronicle.Open());
-            Add(drawer, "Stats", "Statistik & Peringkat", () => _panels.Campaign.OpenStats());
-            Add(drawer, "Gallery", "Animasi Kejadian (43)", () => _panels.Campaign.OpenClipGallery());
-            UiFactory.ActionButton(drawer, "Advisor", "Saran Penasihat", _showAdvisor);
-            Add(drawer, "PauseMenu", "Menu Jeda & Setelan", () => _panels.Campaign.OpenPauseMenu());
-            UiFactory.ActionButton(drawer, "Save", "Simpan Cepat", () => _session.QuickSave());
-            UiFactory.ActionButton(drawer, "Load", "Muat Cepat", () => _session.QuickLoad());
-            UiFactory.ActionButton(drawer, "CloseDrawer", "Tutup", Hide);
-            _panel = drawer.gameObject;
-            _panel.SetActive(false);
+            _window = new SheetWindow(root, true);
+            Add("cari", "Search", "Cari negara", () => _panels.World.OpenSearch());
+            Add("daftar", "Log", "Log kejadian", () => _panels.World.OpenLog());
+            Add("kronik", "Chronicle", "Kronik dunia", () => _panels.Chronicle.Open());
+            Add("peringkat", "Stats", "Statistik & peringkat", () => _panels.Campaign.OpenStats());
+            Add("kejadian", "Gallery", "Animasi kejadian", () => _panels.Campaign.OpenClipGallery());
+            Add("peringatan", "Advisor", "Saran penasihat", _showAdvisor);
+            Add("menu", "PauseMenu", "Menu jeda & setelan", () => _panels.Campaign.OpenPauseMenu());
+            Add("kargo", "Save", "Simpan cepat", () => _session.QuickSave());
+            Add("buka_tutup", "Load", "Muat cepat", () => _session.QuickLoad());
         }
 
         public void Toggle()
         {
-            bool next = !_panel.activeSelf;
+            bool isOpening = !_window.IsOpen;
             _closeOverlays();
-            _panel.SetActive(next);
+            if (isOpening)
+            {
+                _window.Open("menu", "Lainnya");
+            }
         }
 
         public void Hide()
         {
-            _panel.SetActive(false);
+            _window.Hide();
         }
 
-        private void Add(Transform drawer, string name, string caption, Action open)
+        private void Add(string icon, string name, string caption, Action open)
         {
-            UiFactory.ActionButton(
-                drawer,
-                name,
-                caption,
-                () =>
+            var spec = new ActionSpec(icon, caption, string.Empty)
+            {
+                Run = () =>
                 {
                     _closeOverlays();
                     open();
-                }
-            );
+                },
+            };
+            ActionRow.Add(_window.Body, spec, name);
         }
     }
 }

@@ -14,6 +14,8 @@ namespace GS.Unity.UI
         private float _width = 3f;
         private bool _isInverted;
 
+        public bool IsStacked { get; set; }
+
         public void Show(IReadOnlyList<ChartSeries> series, ChartScale scale, bool isInverted)
         {
             _lines.Clear();
@@ -33,6 +35,12 @@ namespace GS.Unity.UI
         {
             helper.Clear();
             Rect rect = GetPixelAdjustedRect();
+            if (IsStacked)
+            {
+                Bands(helper, rect);
+                return;
+            }
+
             foreach ((Vector2[] path, Color tone) in _lines)
             {
                 for (int index = 1; index < path.Length; index++)
@@ -49,6 +57,27 @@ namespace GS.Unity.UI
                 }
             }
         }
+
+        private void Bands(VertexHelper helper, Rect rect)
+        {
+            for (int line = 0; line < _lines.Count; line++)
+            {
+                (Vector2[] path, Color tone) = _lines[line];
+                for (int index = 1; index < path.Length; index++)
+                {
+                    Vector2 from = PointAt(rect, path[index - 1]);
+                    Vector2 next = PointAt(rect, path[index]);
+                    var floor = new Vector2(from.x, Floor(rect, line, index - 1));
+                    var end = new Vector2(next.x, Floor(rect, line, index));
+                    Quad(helper, new[] { floor, from, next, end }, new[] { tone, tone, tone, tone });
+                }
+            }
+        }
+
+        private float Floor(Rect rect, int line, int index) =>
+            line == 0 || index >= _lines[line - 1].Path.Length
+                ? rect.yMin
+                : PointAt(rect, _lines[line - 1].Path[index]).y;
 
         private static Vector2 PointAt(Rect rect, Vector2 unit) =>
             new Vector2(rect.xMin + unit.x * rect.width, rect.yMin + unit.y * rect.height);

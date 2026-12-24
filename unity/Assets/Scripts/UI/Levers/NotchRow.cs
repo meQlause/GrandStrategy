@@ -6,8 +6,10 @@ namespace GS.Unity.UI
 {
     internal static class NotchRow
     {
-        private const float Height = 44f;
-        private const float NotchWidth = 172f;
+        private static float Height => UiMetrics.IsWide ? 33f : 44f;
+
+        private static float NotchWidth => UiMetrics.IsWide ? 106f : 172f;
+
         private const float NameWidth = 76f;
 
         public static void Add(RectTransform column, SectionContext context, string target)
@@ -27,7 +29,12 @@ namespace GS.Unity.UI
             level.alignment = TextAnchor.MiddleRight;
             level.font = UiFactory.FontOf(UiFontRole.Strong);
             SectionKit.Divider(row);
-            if (context.Draft.Opened == target)
+            if (!UiMetrics.IsWide && context.Draft.Opened == target)
+            {
+                EffectText.Mark(row);
+            }
+            bool isPinned = UiMetrics.IsWide && !target.StartsWith("sanction:", System.StringComparison.Ordinal);
+            if (!isPinned && context.Draft.Opened == target)
             {
                 ImpactTable.Add(column, context, target);
             }

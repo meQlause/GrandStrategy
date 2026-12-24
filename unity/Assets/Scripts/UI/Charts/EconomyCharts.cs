@@ -34,7 +34,8 @@ namespace GS.Unity.UI
                 .Select(id => ChartData.Series(context, ChartKeys.Spend(id), ChartData.Name(id)))
                 .OrderByDescending(item => item.Last)
                 .ToList();
-            LineChart.Add(column, new ChartSpec("Belanja negara", ChartUnit.Amount), series);
+            var shares = new ChartSpec("Belanja negara", ChartUnit.Amount) { IsStacked = true };
+            LineChart.Add(column, shares, series);
         }
 
         private static void Debt(RectTransform column, SectionContext context)

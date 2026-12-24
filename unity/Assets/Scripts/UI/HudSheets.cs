@@ -27,6 +27,11 @@ namespace GS.Unity.UI
 
         public KenapaWindow Kenapa => _kenapa;
 
+        public bool IsAnyOpen =>
+            _kenapa.IsOpen || _compare.IsOpen || _levers.IsOpen || _country.IsOpen || _province.IsOpen;
+
+        public void OpenEvent() => _events.Reopen();
+
         public void OpenCompare()
         {
             HideAll();

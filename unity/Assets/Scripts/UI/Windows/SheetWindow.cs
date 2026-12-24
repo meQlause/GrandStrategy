@@ -7,7 +7,7 @@ namespace GS.Unity.UI
     internal sealed class SheetWindow
     {
         private const float HeadHeight = 46f;
-        private const float SideWidth = 352f;
+        private const float FootHeight = 48f;
 
         private readonly RectTransform _root;
         private readonly Image _icon;
@@ -17,9 +17,16 @@ namespace GS.Unity.UI
         public SheetWindow(Transform parent, bool isSide)
         {
             _root = UiFactory.Panel(parent, "SheetWindow", UiPalette.Panel);
-            float bottom = HudStyle.Current.sizes.bottomBarMaxY;
-            HudUi.Anchor(_root, isSide ? 1f : 0f, bottom, 1f, 1f);
-            _root.offsetMin = new Vector2(isSide ? -UiMetrics.Units(SideWidth) : 0f, 0f);
+            if (isSide)
+            {
+                WindowPlace.Side(_root);
+            }
+            else
+            {
+                WindowPlace.Main(_root);
+            }
+
+            Fade.Attach(_root);
             UiFrame.AddGloss(_root);
             _icon = BuildMedal();
             _title = BuildTitle();
@@ -31,7 +38,7 @@ namespace GS.Unity.UI
             UiFrame.AddRule(_root, new Vector4(0f, 1f, 1f, 1f), rule, UiPalette.BronzeFill);
             BuildClose();
             UiFrame.AddBorder(_root);
-            _root.gameObject.AddComponent<WindowBackKey>().Pressed = Hide;
+            UiWindow.Attach(_root, Hide);
             _root.gameObject.SetActive(false);
         }
 
@@ -41,13 +48,17 @@ namespace GS.Unity.UI
 
         public WindowFoot AddFoot()
         {
-            const float footHeight = 48f;
             RectTransform foot = UiFactory.Panel(_root, "Foot", UiPalette.Panel);
             var bottom = new Vector4(0f, 0f, 1f, 0f);
-            UiPlace.Set(foot, bottom, new Vector4(3f, 3f, -3f, footHeight));
-            var area = _scroll.GetComponent<RectTransform>();
-            UiPlace.Set(area, new Vector4(0f, 0f, 1f, 1f), new Vector4(15f, footHeight + 4f, -15f, -HeadHeight - 6f));
+            UiPlace.Set(foot, bottom, new Vector4(3f, 3f, -3f, FootHeight));
+            PlaceBody(FootHeight + 4f);
             return new WindowFoot(foot);
+        }
+
+        public void ShowFoot(WindowFoot foot, bool isShown)
+        {
+            foot.Root.SetActive(isShown);
+            PlaceBody(isShown ? FootHeight + 4f : 10f);
         }
 
         public bool IsOpen => _root.gameObject.activeSelf;
@@ -74,6 +85,13 @@ namespace GS.Unity.UI
 
             _root.gameObject.SetActive(false);
             Closed?.Invoke();
+        }
+
+        private void PlaceBody(float low)
+        {
+            var area = _scroll.GetComponent<RectTransform>();
+            var box = new Vector4(15f, low, -15f, -HeadHeight - 6f);
+            UiPlace.Set(area, new Vector4(0f, 0f, 1f, 1f), box);
         }
 
         private static void Tighten(RectTransform column)

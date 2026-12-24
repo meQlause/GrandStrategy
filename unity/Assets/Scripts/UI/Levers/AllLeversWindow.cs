@@ -54,6 +54,7 @@ namespace GS.Unity.UI
                 }
             }
 
+            _window.ShowFoot(_foot, UiMetrics.IsWide || _context.Draft.Staged.Count > 0);
             LeverFooter.Show(_foot, _context);
         }
 

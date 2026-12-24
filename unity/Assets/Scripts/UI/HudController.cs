@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace GS.Unity.UI
 {
-    public sealed class HudController : MonoBehaviour
+    public sealed partial class HudController : MonoBehaviour
     {
         private GameSession _session;
         private WorldMap25D _map;
@@ -18,13 +18,12 @@ namespace GS.Unity.UI
         private HudReadings _readings;
         private HudTopBar _topBar;
         private HudBottomBar _bottomBar;
-        private HudScreenCard _screenCard;
+        private HudScreens _screens;
         private HudDrawer _drawer;
         private HudTooltipPanel _tooltip;
-        private HudAdvisorCard _advisor;
+        private HudChrome _chrome;
         private HudSheets _sheets;
         private QuickSummary _summary;
-        private ChronicleToast _toast;
         private readonly HudPanels _panels = new HudPanels();
 
         public void Initialize(
@@ -55,7 +54,7 @@ namespace GS.Unity.UI
             _map.SetSelected(entry.id);
             if (entry.id == _session.PlayerCountryId)
             {
-                OpenScreen(_screenCard.Active < 0 ? 0 : _screenCard.Active);
+                OpenScreen(_screens.Active < 0 ? 0 : _screens.Active);
                 return;
             }
 
@@ -67,82 +66,6 @@ namespace GS.Unity.UI
         {
             CloseOverlays();
             _tooltip.ShowTopic(countryId, topic);
-        }
-
-        private void BuildCanvas()
-        {
-            var canvasGo = new GameObject("HudCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            canvasGo.transform.SetParent(transform, false);
-            canvasGo.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
-            var scaler = canvasGo.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
-            scaler.matchWidthOrHeight = 0.5f;
-            Transform root = SafeRoot(canvasGo.transform);
-            _readings = new HudReadings(_session);
-            _summary = new QuickSummary(root);
-            BuildPanels(root);
-            _tooltip.Build(root);
-            _panels.World = new WorldPanelsController(root, _session, _map, _camera, ShowCountryCard);
-            _panels.Campaign = new CampaignPanelsController(
-                root,
-                _session,
-                _map,
-                _theme,
-                _markers,
-                _livingWorld,
-                _onReturnToMenu
-            );
-            _panels.Chronicle = new ChroniclePanelController(root, _session);
-        }
-
-        private static Transform SafeRoot(Transform canvas)
-        {
-            var go = new GameObject("SafeRoot", typeof(RectTransform));
-            go.transform.SetParent(canvas, false);
-            Rect area = Screen.safeArea;
-            RectTransform rect = go.GetComponent<RectTransform>();
-            rect.anchorMin = new Vector2(area.xMin / Screen.width, area.yMin / Screen.height);
-            rect.anchorMax = new Vector2(area.xMax / Screen.width, area.yMax / Screen.height);
-            rect.offsetMin = Vector2.zero;
-            rect.offsetMax = Vector2.zero;
-            return go.transform;
-        }
-
-        private void BuildPanels(Transform root)
-        {
-            _topBar = new HudTopBar(_session, _map, _readings);
-            _topBar.Build(root, TopBarEvents(), _theme);
-            _toast = new ChronicleToast();
-            _toast.Build(root, OpenChronicle);
-            _advisor = new HudAdvisorCard();
-            _advisor.Build(root, ShowAdvisor);
-            _bottomBar = new HudBottomBar();
-            _bottomBar.Build(root, ToggleScreen, OpenCompare, OpenAllLevers);
-            _screenCard = new HudScreenCard(_session, _map)
-            {
-                Closed = () => _bottomBar.SetActive(-1),
-                OpenProvince = id => _sheets.OpenProvince(id),
-            };
-            _screenCard.Build(root, id => ShowExplainTooltip(id, "stabilitas"), OnPolicyApplied);
-            _tooltip = new HudTooltipPanel(_session);
-            _drawer = new HudDrawer(_session, _panels, CloseOverlays, ShowAdvisor);
-            _drawer.Build(root);
-            BuildSheets(root);
-        }
-
-        private void BuildSheets(Transform root)
-        {
-            var setup = new HudSheetsSetup
-            {
-                Session = _session,
-                Map = _map,
-                Readings = _readings,
-                Refresh = Refresh,
-            };
-            _sheets = new HudSheets(root, setup);
-            _sheets.Kenapa.Closed = () => _topBar.Select(string.Empty);
-            _sheets.Kenapa.OpenLevers = OpenLevers;
         }
 
         private void OpenCompare()
@@ -159,57 +82,28 @@ namespace GS.Unity.UI
 
         private void PrepareSheet()
         {
-            _theme?.PlayClick();
             CloseOverlays();
-            _screenCard.Close();
+            if (!UiMetrics.IsWide)
+            {
+                _screens.Close();
+                _panels.HideAll();
+            }
         }
 
         private void OpenLevers(int screen, int tab)
         {
             OpenScreen(screen);
-            _screenCard.PickTab(tab);
+            _screens.PickTab(tab);
         }
 
-        private HudTopBarEvents TopBarEvents() =>
-            new HudTopBarEvents
-            {
-                Advance = weeks =>
-                {
-                    _theme?.PlayClick();
-                    _session.AdvanceWeeks(weeks);
-                },
-                Tapped = OpenKenapa,
-                Held = def => _summary.Show(QuickText(def)),
-                OpenMore = () =>
-                {
-                    _theme?.PlayClick();
-                    _drawer.Toggle();
-                },
-            };
-
-        private string QuickText(HudIndicatorDef def)
+        private void Advance(int weeks)
         {
-            string head = _topBar.SummaryOf(def);
-            System.Collections.Generic.IReadOnlyList<CauseRow> rows = _readings.Rows(def);
-            var lines = new System.Text.StringBuilder(head);
-            foreach (
-                CauseRow row in System.Linq.Enumerable.Take(
-                    System.Linq.Enumerable.OrderByDescending(rows, item => System.Math.Abs(item.Impact)),
-                    3
-                )
-            )
-            {
-                lines.Append("\n").Append(row.Label).Append("  ").Append(HudNumbers.Delta(def.format, row.Impact));
-            }
-
-            return lines.ToString();
+            _session.AdvanceWeeks(weeks);
         }
 
         private void OpenKenapa(HudIndicatorDef def)
         {
-            _theme?.PlayClick();
-            CloseOverlays();
-            _screenCard.Close();
+            PrepareSheet();
             _sheets.HideAll();
             _topBar.Select(def.id);
             _sheets.Kenapa.Show(def);
@@ -227,6 +121,17 @@ namespace GS.Unity.UI
             Refresh();
         }
 
+        private void CloseEverything()
+        {
+            CloseOverlays();
+            PrepareSheet();
+            if (!UiMetrics.IsWide)
+            {
+                _sheets.HideAll();
+                _panels.HideAll();
+            }
+        }
+
         private void CloseOverlays()
         {
             _drawer?.Hide();
@@ -236,10 +141,9 @@ namespace GS.Unity.UI
 
         private void ToggleScreen(int index)
         {
-            _theme?.PlayClick();
-            if (_screenCard.IsOpen && _screenCard.Active == index)
+            if (_screens.IsOpen && _screens.Active == index)
             {
-                _screenCard.Close();
+                _screens.CloseFront();
                 return;
             }
 
@@ -248,24 +152,14 @@ namespace GS.Unity.UI
 
         private void OpenScreen(int index)
         {
-            _sheets.HideAll();
-            _screenCard.Open(index);
-            _bottomBar.SetActive(index);
-        }
+            if (!UiMetrics.IsWide)
+            {
+                _sheets.HideAll();
+                _panels.HideAll();
+            }
 
-        private void ShowAdvisor()
-        {
-            AdvisorSuggestion suggestion = _session.Sim?.Player.Advise(_session.PlayerCountryId);
-            _drawer.Hide();
-            _tooltip.ShowText(AdvisorText(suggestion));
+            _screens.Open(index);
         }
-
-        private static string AdvisorText(AdvisorSuggestion suggestion) =>
-            suggestion == null
-                ? "PENASIHAT: Tidak ada tindakan mendesak saat ini."
-                : $"PENASIHAT ({suggestion.Domain})\nSaran: {suggestion.ActionLabel}\n"
-                    + $"Biaya Modal Politik: {suggestion.Cost:F2}\nPerkiraan Dampak: {suggestion.ScoreGain:+0.000;-0.000}\n"
-                    + $"Horizon: {suggestion.HorizonYears} tahun";
 
         private void Refresh()
         {
@@ -277,20 +171,17 @@ namespace GS.Unity.UI
             string subtitle = "Anda";
             if (player != null)
             {
-                subtitle = $"Anda · #{player.Ranking.Rank}";
-                _advisor.Show(player);
-                _toast.Show(_session.LatestYear, player);
+                subtitle = $"Peringkat {player.Ranking.Rank} dunia";
             }
 
             _topBar.Refresh(name, subtitle);
+            _bottomBar.Show(_session);
+            Fade.IsEnabled = !_theme.LowGraphicsMode;
             _sheets?.Refresh();
 
-            if (_screenCard.IsOpen)
-            {
-                _screenCard.RefreshBody();
-            }
+            _screens.RefreshBody();
 
-            _topBar.ModePicker.Refresh();
+            _chrome.Refresh();
         }
     }
 }

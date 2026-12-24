@@ -6,6 +6,8 @@ namespace GS.Unity.UI
 {
     internal static class NotchTrack
     {
+        private const float FillSeconds = 0.1f;
+
         public static void Add(RectTransform track, SectionContext context, string target, LeverRange range)
         {
             int current = context.Draft.Current(target);
@@ -19,11 +21,31 @@ namespace GS.Unity.UI
                 UiPlace.Set(hit.GetComponent<RectTransform>(), slot, Vector4.zero);
                 Image notch = LeverArt.Piece(hit.transform, Sprite(index, current, shown));
                 var middle = new Vector4(0f, 0.5f, 1f, 0.5f);
-                UiPlace.Set(notch.rectTransform, middle, new Vector4(1f, -11.2f, -1f, 11.2f));
+                float half = UiMetrics.IsWide ? 8.4f : 11.2f;
+                UiPlace.Set(notch.rectTransform, middle, new Vector4(1f, -half, -1f, half));
+                if (UiMetrics.IsWide)
+                {
+                    notch.pixelsPerUnitMultiplier = 5f / UiMetrics.Scale;
+                }
+
+                if (index == shown && shown != current)
+                {
+                    Fill(notch);
+                }
+
                 if (index == current)
                 {
                     Marker(hit.transform);
                 }
+            }
+        }
+
+        private static void Fill(Image notch)
+        {
+            if (Fade.IsEnabled)
+            {
+                notch.canvasRenderer.SetAlpha(0f);
+                notch.CrossFadeAlpha(1f, FillSeconds, true);
             }
         }
 

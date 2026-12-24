@@ -7,10 +7,10 @@ namespace GS.Unity.UI
     {
         private const float Height = 47f;
 
-        public static void Add(RectTransform column, ActionSpec spec)
+        public static void Add(RectTransform column, ActionSpec spec, string name = "")
         {
             RectTransform block = SectionKit.Block(column, "Action_" + spec.Title, Height);
-            Button row = LeverArt.Hit(block, "Act_" + spec.Title, spec.Run);
+            Button row = LeverArt.Hit(block, name.Length > 0 ? name : "Act_" + spec.Title, spec.Run);
             UiFactory.Stretch(row.GetComponent<RectTransform>());
             Image face = row.GetComponent<Image>();
             UiSkin.Sliced(face, spec.IsLocked ? "baris_aksi_mati" : "baris_aksi");
@@ -18,7 +18,9 @@ namespace GS.Unity.UI
             Medal(row.transform, spec);
             Color tone = spec.IsLocked ? UiPalette.Muted : UiPalette.Text;
             float right = spec.Cost.Length > 0 ? -70f : -8f;
-            Text title = Line(row.transform, spec.Title, 14f, new Vector4(50f, 21f, right, -3f));
+            float low = spec.Line.Length > 0 || spec.Lock.Length > 0 ? 21f : 4f;
+            float high = low > 4f ? -3f : -4f;
+            Text title = Line(row.transform, spec.Title, 14f, new Vector4(50f, low, right, high));
             title.font = UiFactory.FontOf(UiFontRole.Strong);
             title.color = tone;
             string under = spec.Lock.Length > 0 ? spec.Lock : spec.Line;
