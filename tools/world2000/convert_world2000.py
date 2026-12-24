@@ -22,35 +22,36 @@ SHARED_FILES = [
 ]
 
 REGION_MAP = {
-    "USA": ("atlantik", "sedang", "dataran"),
-    "CAN": ("atlantik", "tinggi", "hutan"),
-    "MEX": ("pasifik", "sedang", "gunung"),
-    "BRA": ("atlantik", "tropis", "hutan"),
-    "ARG": ("atlantik", "sedang", "dataran"),
-    "GBR": ("atlantik", "sedang", "dataran"),
-    "FRA": ("atlantik", "sedang", "dataran"),
-    "DEU": ("atlantik", "sedang", "dataran"),
-    "ITA": ("mediterania", "sedang", "gunung"),
-    "ESP": ("mediterania", "sedang", "gunung"),
-    "RUS": ("pasifik", "tinggi", "hutan"),
-    "TUR": ("mediterania", "sedang", "gunung"),
-    "EGY": ("mediterania", "tropis", "dataran"),
-    "SAU": ("hindia", "tropis", "dataran"),
-    "IRN": ("hindia", "sedang", "gunung"),
-    "NGA": ("atlantik", "tropis", "hutan"),
-    "ZAF": ("hindia", "sedang", "dataran"),
-    "IND": ("hindia", "tropis", "dataran"),
-    "PAK": ("hindia", "sedang", "gunung"),
-    "IDN": ("hindia", "tropis", "hutan"),
-    "CHN": ("pasifik", "sedang", "dataran"),
-    "JPN": ("pasifik", "sedang", "gunung"),
-    "KOR": ("pasifik", "sedang", "gunung"),
-    "AUS": ("pasifik", "sedang", "dataran"),
+    "USA": ("sedang", "dataran"),
+    "CAN": ("tinggi", "hutan"),
+    "MEX": ("sedang", "gunung"),
+    "BRA": ("tropis", "hutan"),
+    "ARG": ("sedang", "dataran"),
+    "GBR": ("sedang", "dataran"),
+    "FRA": ("sedang", "dataran"),
+    "DEU": ("sedang", "dataran"),
+    "ITA": ("sedang", "gunung"),
+    "ESP": ("sedang", "gunung"),
+    "RUS": ("tinggi", "hutan"),
+    "TUR": ("sedang", "gunung"),
+    "EGY": ("tropis", "dataran"),
+    "SAU": ("tropis", "dataran"),
+    "IRN": ("sedang", "gunung"),
+    "NGA": ("tropis", "hutan"),
+    "ZAF": ("sedang", "dataran"),
+    "IND": ("tropis", "dataran"),
+    "PAK": ("sedang", "gunung"),
+    "IDN": ("tropis", "hutan"),
+    "CHN": ("sedang", "dataran"),
+    "JPN": ("sedang", "gunung"),
+    "KOR": ("sedang", "gunung"),
+    "AUS": ("sedang", "dataran"),
 }
 
 
 TUNING = Path(__file__).with_name("economy_tuning.json")
 GROWTH = Path(__file__).with_name("growth_tuning.json")
+BORDERS = Path("sources/world2000/normalized/borders_2000.json")
 
 
 def val(section, key, default):
@@ -76,16 +77,16 @@ def region_traits(iso, mem):
     if iso in REGION_MAP:
         return REGION_MAP[iso]
     if mem.get("eu") or mem.get("nato") or mem.get("nafta") or mem.get("mercosur"):
-        return ("atlantik", "sedang", "dataran")
+        return ("sedang", "dataran")
     if mem.get("asean"):
-        return ("hindia", "tropis", "hutan")
+        return ("tropis", "hutan")
     if mem.get("arab_league") or mem.get("opec"):
-        return ("mediterania", "tropis", "dataran")
+        return ("tropis", "dataran")
     if mem.get("african_union_oau"):
-        return ("hindia", "tropis", "hutan")
+        return ("tropis", "hutan")
     if mem.get("cis"):
-        return ("pasifik", "tinggi", "dataran")
-    return ("pasifik", "sedang", "dataran")
+        return ("tinggi", "dataran")
+    return ("sedang", "dataran")
 
 
 def build_identity(raw_etnis, iso):
@@ -232,29 +233,21 @@ def convert_country(raw):
     elite = 0.08
     worker = round(1.0 - mid - mil_g - elite, 3)
 
-    sea, lat, terrain = region_traits(raw["iso3"], mem)
+    lat, terrain = region_traits(raw["iso3"], mem)
     ident = build_identity(etn, iso)
     prov_count = 3 if pop > 90_000_000 else (2 if pop > 18_000_000 else 1)
     provinces = []
     for idx in range(prov_count):
         pid = f"{iso}_p{idx + 1}"
-        neigh = []
-        if idx > 0:
-            neigh.append(f"{iso}_p{idx}")
-        if idx + 1 < prov_count:
-            neigh.append(f"{iso}_p{idx + 2}")
-        p = {
+        provinces.append({
             "id": pid,
             "latitude": lat,
             "terrain": terrain,
             "populationShare": round(1.0 / prov_count, 4),
             "resourceShare": round(1.0 / prov_count, 4),
             "identity": ident,
-            "neighbours": neigh,
-        }
-        if idx == 0:
-            p["seaZone"] = sea
-        provinces.append(p)
+            "neighbours": [],
+        })
 
     debt_pct = clamp(val(keu, "gov_debt_pct_gdp", 50.0) / 100.0, 0.05, 1.8)
     debt = round(max(200.0, 9500.0 * econ_scale * (debt_pct / 0.55)), 1)
@@ -307,48 +300,23 @@ def convert_country(raw):
         "groups": {"pekerja": worker, "kelas_menengah": round(mid, 3), "elite_bisnis": elite, "militer": round(mil_g, 3)},
         "provinces": provinces,
     }
-    return iso, country_obj, fin, sea, mem
+    return iso, country_obj, fin
 
 
-ISLAND_ISO3 = {
-    "AUS", "JPN", "GBR", "IDN", "NZL", "PHL", "MDG", "CUB", "ISL", "TWN", "LKA",
-    "SGP", "IRL", "JAM", "BHS", "CYP", "MLT", "FJI", "MUS", "CPV", "COM", "MDV",
-}
-
-REAL_BORDERS = [
-    ("chn", "rus"), ("chn", "ind"), ("deu", "fra"), ("usa", "can"), ("usa", "mex"),
-    ("bra", "arg"), ("bra", "col"), ("bra", "per"), ("ind", "pak"), ("ind", "bgd"),
-    ("rus", "ukr"), ("rus", "kaz"), ("rus", "pol"), ("tur", "irn"), ("tur", "irq"),
-    ("tur", "syr"), ("sau", "irq"), ("sau", "yem"), ("sau", "jor"), ("nga", "cmr"),
-    ("nga", "ner"), ("zaf", "bwa"), ("zaf", "nam"), ("zaf", "zwe"), ("fra", "esp"),
-    ("fra", "ita"), ("fra", "bel"), ("deu", "pol"), ("deu", "aut"), ("deu", "nld"),
-    ("kor", "prk"), ("egy", "sdn"), ("egy", "lby"), ("irn", "pak"), ("irn", "irq"),
-]
-
-
-def link_regional_neighbours(countries_list, sea_by_iso):
-    by_id = {c["id"]: c for c in countries_list}
-    linked = set()
-    for a, b in REAL_BORDERS:
-        if a in by_id and b in by_id:
-            pa, pb = by_id[a]["provinces"][0], by_id[b]["provinces"][0]
-            if pb["id"] not in pa["neighbours"]:
-                pa["neighbours"].append(pb["id"])
-            if pa["id"] not in pb["neighbours"]:
-                pb["neighbours"].append(pa["id"])
-            linked.add(a)
-            linked.add(b)
-    if len(countries_list) <= 30:
-        return
-    by_sea = {}
-    for c in countries_list:
-        if c["id"].upper() not in ISLAND_ISO3 and c["id"] not in linked:
-            by_sea.setdefault(sea_by_iso[c["id"]], []).append(c)
-    for group in by_sea.values():
-        for i in range(0, len(group) - 1, 2):
-            pa, pb = group[i]["provinces"][0], group[i + 1]["provinces"][0]
-            pa["neighbours"].append(pb["id"])
-            pb["neighbours"].append(pa["id"])
+def link_provinces(countries, borders):
+    places = {p["id"]: p for c in countries for p in c["provinces"]}
+    unknown = sorted(set(places) - set(borders["provinces"]))
+    if unknown:
+        raise ValueError(f"provinces without a place on the map: {unknown}")
+    for first, second, *_ in borders["land"] + borders["ferries"]:
+        if first in places and second in places:
+            places[first]["neighbours"].append(second)
+            places[second]["neighbours"].append(first)
+    for pid, province in places.items():
+        province["neighbours"].sort(key=lambda other: (other[:3] != pid[:3], other))
+        zone = borders["provinces"][pid]["seaZone"]
+        if zone:
+            province["seaZone"] = zone
 
 
 def build_scenario(raw_countries, base_data_dir, out_dir):
@@ -372,14 +340,12 @@ def build_scenario(raw_countries, base_data_dir, out_dir):
 
     countries = []
     fin_countries = {}
-    sea_by_iso = {}
     for raw in raw_countries:
-        iso, c_obj, f_obj, sea, _ = convert_country(raw)
+        iso, c_obj, f_obj = convert_country(raw)
         countries.append(c_obj)
         fin_countries[iso] = f_obj
-        sea_by_iso[iso] = sea
 
-    link_regional_neighbours(countries, sea_by_iso)
+    link_provinces(countries, json.loads(BORDERS.read_text(encoding="utf-8")))
     shared = [json.loads((base_data_dir / name).read_text(encoding="utf-8")) for name in ("actors.json", "ai.json")]
     tuning.update(level_table(*shared))
     recipes = json.loads((base_data_dir / "recipes.json").read_text(encoding="utf-8"))

@@ -68,9 +68,13 @@
         },
         "neighbours": [
           "afg_p2",
-          "alb_p1"
-        ],
-        "seaZone": "pasifik"
+          "chn_p3",
+          "pak_p1",
+          "pak_p3",
+          "tjk_p1",
+          "tkm_p1",
+          "uzb_p1"
+        ]
       },
       {
         "id": "afg_p2",
@@ -88,7 +92,10 @@
           }
         },
         "neighbours": [
-          "afg_p1"
+          "afg_p1",
+          "irn_p2",
+          "pak_p3",
+          "tkm_p1"
         ]
       }
     ]
@@ -161,9 +168,11 @@
           }
         },
         "neighbours": [
-          "afg_p1"
+          "grc_p1",
+          "mkd_p1",
+          "yug_p1"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -236,7 +245,8 @@
         },
         "neighbours": [
           "dza_p2",
-          "bhr_p1"
+          "mar_p1",
+          "tun_p1"
         ],
         "seaZone": "mediterania"
       },
@@ -256,7 +266,14 @@
           }
         },
         "neighbours": [
-          "dza_p1"
+          "dza_p1",
+          "lby_p1",
+          "mar_p1",
+          "mar_p2",
+          "mli_p1",
+          "mrt_p1",
+          "ner_p1",
+          "tun_p1"
         ]
       }
     ]
@@ -329,9 +346,9 @@
           }
         },
         "neighbours": [
-          "atg_p1"
-        ],
-        "seaZone": "pasifik"
+          "esp_p2",
+          "fra_p2"
+        ]
       }
     ]
   },
@@ -403,9 +420,13 @@
           }
         },
         "neighbours": [
-          "ben_p1"
+          "cod_p1",
+          "cod_p2",
+          "cog_p1",
+          "nam_p1",
+          "zmb_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -476,10 +497,8 @@
             "atg_rel": 0.75
           }
         },
-        "neighbours": [
-          "and_p1"
-        ],
-        "seaZone": "pasifik"
+        "neighbours": [],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -552,7 +571,11 @@
         },
         "neighbours": [
           "arg_p2",
-          "bra_p1"
+          "bol_p1",
+          "bra_p1",
+          "chl_p1",
+          "pry_p1",
+          "ury_p1"
         ],
         "seaZone": "atlantik"
       },
@@ -572,8 +595,10 @@
           }
         },
         "neighbours": [
-          "arg_p1"
-        ]
+          "arg_p1",
+          "chl_p1"
+        ],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -645,9 +670,11 @@
           }
         },
         "neighbours": [
-          "aze_p1"
-        ],
-        "seaZone": "pasifik"
+          "aze_p1",
+          "geo_p1",
+          "irn_p1",
+          "tur_p2"
+        ]
       }
     ]
   },
@@ -740,7 +767,8 @@
         },
         "neighbours": [
           "aus_p1"
-        ]
+        ],
+        "seaZone": "hindia"
       }
     ]
   },
@@ -812,9 +840,15 @@
           }
         },
         "neighbours": [
-          "deu_p1"
-        ],
-        "seaZone": "atlantik"
+          "che_p1",
+          "cze_p1",
+          "deu_p2",
+          "hun_p1",
+          "ita_p2",
+          "lie_p1",
+          "svk_p1",
+          "svn_p1"
+        ]
       }
     ]
   },
@@ -886,9 +920,12 @@
           }
         },
         "neighbours": [
-          "arm_p1"
-        ],
-        "seaZone": "pasifik"
+          "arm_p1",
+          "geo_p1",
+          "irn_p1",
+          "rus_p1",
+          "tur_p2"
+        ]
       }
     ]
   },
@@ -960,7 +997,7 @@
           }
         },
         "neighbours": [],
-        "seaZone": "pasifik"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -1031,10 +1068,8 @@
             "bhr_rel": 0.75
           }
         },
-        "neighbours": [
-          "dza_p1"
-        ],
-        "seaZone": "mediterania"
+        "neighbours": [],
+        "seaZone": "hindia"
       }
     ]
   },
@@ -1107,9 +1142,10 @@
         },
         "neighbours": [
           "bgd_p2",
-          "ind_p1"
+          "bgd_p3",
+          "ind_p3"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "hindia"
       },
       {
         "id": "bgd_p2",
@@ -1128,8 +1164,9 @@
         },
         "neighbours": [
           "bgd_p1",
-          "bgd_p3"
-        ]
+          "ind_p3"
+        ],
+        "seaZone": "hindia"
       },
       {
         "id": "bgd_p3",
@@ -1147,8 +1184,12 @@
           }
         },
         "neighbours": [
-          "bgd_p2"
-        ]
+          "bgd_p1",
+          "ind_p3",
+          "mmr_p1",
+          "mmr_p2"
+        ],
+        "seaZone": "hindia"
       }
     ]
   },
@@ -1219,10 +1260,8 @@
             "brb_rel": 0.75
           }
         },
-        "neighbours": [
-          "blr_p1"
-        ],
-        "seaZone": "pasifik"
+        "neighbours": [],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -1294,9 +1333,12 @@
           }
         },
         "neighbours": [
-          "brb_p1"
-        ],
-        "seaZone": "pasifik"
+          "ltu_p1",
+          "lva_p1",
+          "pol_p1",
+          "rus_p1",
+          "ukr_p1"
+        ]
       }
     ]
   },
@@ -1368,7 +1410,10 @@
           }
         },
         "neighbours": [
-          "fra_p1"
+          "deu_p2",
+          "fra_p1",
+          "lux_p1",
+          "nld_p1"
         ],
         "seaZone": "atlantik"
       }
@@ -1442,9 +1487,10 @@
           }
         },
         "neighbours": [
-          "btn_p1"
+          "gtm_p1",
+          "mex_p3"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -1516,9 +1562,13 @@
           }
         },
         "neighbours": [
-          "ago_p1"
+          "bfa_p1",
+          "ner_p1",
+          "nga_p1",
+          "nga_p2",
+          "tgo_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -1590,9 +1640,9 @@
           }
         },
         "neighbours": [
-          "blz_p1"
-        ],
-        "seaZone": "pasifik"
+          "chn_p3",
+          "ind_p3"
+        ]
       }
     ]
   },
@@ -1664,9 +1714,13 @@
           }
         },
         "neighbours": [
-          "bgr_p1"
-        ],
-        "seaZone": "atlantik"
+          "arg_p1",
+          "bra_p1",
+          "bra_p3",
+          "chl_p1",
+          "per_p2",
+          "pry_p1"
+        ]
       }
     ]
   },
@@ -1738,9 +1792,10 @@
           }
         },
         "neighbours": [
-          "cri_p1"
+          "hrv_p1",
+          "yug_p1"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -1812,9 +1867,11 @@
           }
         },
         "neighbours": [
-          "zaf_p1"
-        ],
-        "seaZone": "hindia"
+          "nam_p1",
+          "zaf_p1",
+          "zaf_p2",
+          "zwe_p1"
+        ]
       }
     ]
   },
@@ -1887,9 +1944,11 @@
         },
         "neighbours": [
           "bra_p2",
+          "bra_p3",
           "arg_p1",
-          "col_p1",
-          "per_p1"
+          "bol_p1",
+          "pry_p1",
+          "ury_p1"
         ],
         "seaZone": "atlantik"
       },
@@ -1911,7 +1970,8 @@
         "neighbours": [
           "bra_p1",
           "bra_p3"
-        ]
+        ],
+        "seaZone": "atlantik"
       },
       {
         "id": "bra_p3",
@@ -1929,8 +1989,17 @@
           }
         },
         "neighbours": [
-          "bra_p2"
-        ]
+          "bra_p1",
+          "bra_p2",
+          "bol_p1",
+          "col_p1",
+          "guy_p1",
+          "per_p1",
+          "per_p2",
+          "sur_p1",
+          "ven_p2"
+        ],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -2002,9 +2071,9 @@
           }
         },
         "neighbours": [
-          "bfa_p1"
+          "mys_p2"
         ],
-        "seaZone": "hindia"
+        "seaZone": "pasifik"
       }
     ]
   },
@@ -2076,9 +2145,14 @@
           }
         },
         "neighbours": [
-          "bol_p1"
+          "grc_p1",
+          "mkd_p1",
+          "rou_p1",
+          "rou_p2",
+          "tur_p1",
+          "yug_p1"
         ],
-        "seaZone": "atlantik"
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -2150,9 +2224,13 @@
           }
         },
         "neighbours": [
-          "brn_p1"
-        ],
-        "seaZone": "hindia"
+          "ben_p1",
+          "civ_p1",
+          "gha_p2",
+          "mli_p1",
+          "ner_p1",
+          "tgo_p1"
+        ]
       }
     ]
   },
@@ -2224,9 +2302,10 @@
           }
         },
         "neighbours": [
-          "khm_p1"
-        ],
-        "seaZone": "hindia"
+          "cod_p2",
+          "rwa_p1",
+          "tza_p2"
+        ]
       }
     ]
   },
@@ -2298,9 +2377,12 @@
           }
         },
         "neighbours": [
-          "bdi_p1"
+          "lao_p1",
+          "tha_p1",
+          "tha_p2",
+          "vnm_p2"
         ],
-        "seaZone": "hindia"
+        "seaZone": "pasifik"
       }
     ]
   },
@@ -2372,9 +2454,15 @@
           }
         },
         "neighbours": [
-          "nga_p1"
+          "caf_p1",
+          "cog_p1",
+          "gab_p1",
+          "gnq_p1",
+          "nga_p1",
+          "nga_p3",
+          "tcd_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -2447,7 +2535,8 @@
         },
         "neighbours": [
           "can_p2",
-          "usa_p1"
+          "usa_p1",
+          "usa_p2"
         ],
         "seaZone": "atlantik"
       },
@@ -2467,8 +2556,11 @@
           }
         },
         "neighbours": [
-          "can_p1"
-        ]
+          "can_p1",
+          "usa_p2",
+          "usa_p3"
+        ],
+        "seaZone": "pasifik"
       }
     ]
   },
@@ -2540,7 +2632,7 @@
           }
         },
         "neighbours": [],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -2612,9 +2704,14 @@
           }
         },
         "neighbours": [
+          "cmr_p1",
+          "cod_p1",
+          "cod_p2",
+          "cog_p1",
+          "sdn_p1",
+          "sdn_p2",
           "tcd_p1"
-        ],
-        "seaZone": "hindia"
+        ]
       }
     ]
   },
@@ -2686,9 +2783,13 @@
           }
         },
         "neighbours": [
-          "caf_p1"
-        ],
-        "seaZone": "hindia"
+          "caf_p1",
+          "cmr_p1",
+          "lby_p1",
+          "ner_p1",
+          "nga_p1",
+          "sdn_p1"
+        ]
       }
     ]
   },
@@ -2760,9 +2861,12 @@
           }
         },
         "neighbours": [
-          "cze_p1"
+          "arg_p1",
+          "arg_p2",
+          "bol_p1",
+          "per_p2"
         ],
-        "seaZone": "atlantik"
+        "seaZone": "pasifik"
       }
     ]
   },
@@ -2837,8 +2941,11 @@
         },
         "neighbours": [
           "chn_p2",
-          "rus_p1",
-          "ind_p1"
+          "chn_p3",
+          "mng_p1",
+          "prk_p1",
+          "prk_p2",
+          "rus_p3"
         ],
         "seaZone": "pasifik"
       },
@@ -2859,8 +2966,12 @@
         },
         "neighbours": [
           "chn_p1",
-          "chn_p3"
-        ]
+          "chn_p3",
+          "lao_p1",
+          "mmr_p2",
+          "vnm_p1"
+        ],
+        "seaZone": "pasifik"
       },
       {
         "id": "chn_p3",
@@ -2878,7 +2989,21 @@
           }
         },
         "neighbours": [
-          "chn_p2"
+          "chn_p1",
+          "chn_p2",
+          "afg_p1",
+          "btn_p1",
+          "ind_p1",
+          "ind_p3",
+          "kaz_p1",
+          "kgz_p1",
+          "mmr_p2",
+          "mng_p1",
+          "npl_p1",
+          "npl_p2",
+          "pak_p1",
+          "rus_p2",
+          "tjk_p1"
         ]
       }
     ]
@@ -2952,7 +3077,12 @@
         },
         "neighbours": [
           "col_p2",
-          "bra_p1"
+          "bra_p3",
+          "ecu_p1",
+          "pan_p1",
+          "per_p1",
+          "ven_p1",
+          "ven_p2"
         ],
         "seaZone": "pasifik"
       },
@@ -2972,8 +3102,10 @@
           }
         },
         "neighbours": [
-          "col_p1"
-        ]
+          "col_p1",
+          "ven_p1"
+        ],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -3045,7 +3177,7 @@
           }
         },
         "neighbours": [],
-        "seaZone": "mediterania"
+        "seaZone": "hindia"
       }
     ]
   },
@@ -3117,9 +3249,13 @@
           }
         },
         "neighbours": [
-          "cod_p1"
+          "ago_p1",
+          "caf_p1",
+          "cmr_p1",
+          "cod_p1",
+          "gab_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -3192,9 +3328,11 @@
         },
         "neighbours": [
           "cod_p2",
+          "ago_p1",
+          "caf_p1",
           "cog_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       },
       {
         "id": "cod_p2",
@@ -3212,7 +3350,16 @@
           }
         },
         "neighbours": [
-          "cod_p1"
+          "cod_p1",
+          "ago_p1",
+          "bdi_p1",
+          "caf_p1",
+          "rwa_p1",
+          "sdn_p2",
+          "tza_p2",
+          "uga_p1",
+          "uga_p2",
+          "zmb_p1"
         ]
       }
     ]
@@ -3285,7 +3432,8 @@
           }
         },
         "neighbours": [
-          "bih_p1"
+          "nic_p1",
+          "pan_p1"
         ],
         "seaZone": "pasifik"
       }
@@ -3359,9 +3507,14 @@
           }
         },
         "neighbours": [
-          "gnq_p1"
+          "bfa_p1",
+          "gha_p1",
+          "gha_p2",
+          "gin_p1",
+          "lbr_p1",
+          "mli_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -3433,9 +3586,12 @@
           }
         },
         "neighbours": [
-          "dma_p1"
+          "bih_p1",
+          "hun_p1",
+          "svn_p1",
+          "yug_p1"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -3507,7 +3663,7 @@
           }
         },
         "neighbours": [],
-        "seaZone": "pasifik"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -3579,7 +3735,7 @@
           }
         },
         "neighbours": [],
-        "seaZone": "atlantik"
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -3651,9 +3807,12 @@
           }
         },
         "neighbours": [
-          "chl_p1"
-        ],
-        "seaZone": "atlantik"
+          "aut_p1",
+          "deu_p1",
+          "deu_p2",
+          "pol_p2",
+          "svk_p1"
+        ]
       }
     ]
   },
@@ -3725,7 +3884,7 @@
           }
         },
         "neighbours": [
-          "est_p1"
+          "deu_p1"
         ],
         "seaZone": "atlantik"
       }
@@ -3799,9 +3958,12 @@
           }
         },
         "neighbours": [
-          "kwt_p1"
+          "eri_p1",
+          "eth_p1",
+          "eth_p2",
+          "som_p1"
         ],
-        "seaZone": "mediterania"
+        "seaZone": "hindia"
       }
     ]
   },
@@ -3872,10 +4034,8 @@
             "dma_rel": 0.75
           }
         },
-        "neighbours": [
-          "hrv_p1"
-        ],
-        "seaZone": "pasifik"
+        "neighbours": [],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -3947,9 +4107,9 @@
           }
         },
         "neighbours": [
-          "ecu_p1"
+          "hti_p1"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -4021,7 +4181,8 @@
           }
         },
         "neighbours": [
-          "dom_p1"
+          "col_p1",
+          "per_p1"
         ],
         "seaZone": "pasifik"
       }
@@ -4096,7 +4257,7 @@
         },
         "neighbours": [
           "egy_p2",
-          "sdn_p1",
+          "isr_p1",
           "lby_p1"
         ],
         "seaZone": "mediterania"
@@ -4117,8 +4278,11 @@
           }
         },
         "neighbours": [
-          "egy_p1"
-        ]
+          "egy_p1",
+          "lby_p1",
+          "sdn_p1"
+        ],
+        "seaZone": "hindia"
       }
     ]
   },
@@ -4190,7 +4354,8 @@
           }
         },
         "neighbours": [
-          "geo_p1"
+          "gtm_p1",
+          "hnd_p1"
         ],
         "seaZone": "pasifik"
       }
@@ -4264,9 +4429,10 @@
           }
         },
         "neighbours": [
-          "civ_p1"
+          "cmr_p1",
+          "gab_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -4338,7 +4504,9 @@
           }
         },
         "neighbours": [
-          "eth_p1"
+          "dji_p1",
+          "eth_p1",
+          "sdn_p1"
         ],
         "seaZone": "hindia"
       }
@@ -4412,7 +4580,8 @@
           }
         },
         "neighbours": [
-          "dnk_p1"
+          "lva_p1",
+          "rus_p1"
         ],
         "seaZone": "atlantik"
       }
@@ -4487,9 +4656,13 @@
         },
         "neighbours": [
           "eth_p2",
-          "eri_p1"
-        ],
-        "seaZone": "hindia"
+          "dji_p1",
+          "eri_p1",
+          "ken_p1",
+          "ken_p2",
+          "sdn_p1",
+          "sdn_p2"
+        ]
       },
       {
         "id": "eth_p2",
@@ -4507,7 +4680,10 @@
           }
         },
         "neighbours": [
-          "eth_p1"
+          "eth_p1",
+          "dji_p1",
+          "ken_p2",
+          "som_p1"
         ]
       }
     ]
@@ -4652,7 +4828,9 @@
           }
         },
         "neighbours": [
-          "grc_p1"
+          "nor_p1",
+          "rus_p1",
+          "swe_p1"
         ],
         "seaZone": "atlantik"
       }
@@ -4729,10 +4907,10 @@
         },
         "neighbours": [
           "fra_p2",
-          "deu_p1",
-          "esp_p1",
-          "ita_p1",
-          "bel_p1"
+          "bel_p1",
+          "che_p1",
+          "deu_p2",
+          "lux_p1"
         ],
         "seaZone": "atlantik"
       },
@@ -4752,8 +4930,14 @@
           }
         },
         "neighbours": [
-          "fra_p1"
-        ]
+          "fra_p1",
+          "and_p1",
+          "che_p1",
+          "esp_p2",
+          "ita_p2",
+          "mco_p1"
+        ],
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -4825,9 +5009,11 @@
           }
         },
         "neighbours": [
-          "gmb_p1"
+          "cmr_p1",
+          "cog_p1",
+          "gnq_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -4899,9 +5085,9 @@
           }
         },
         "neighbours": [
-          "gab_p1"
+          "sen_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -4973,9 +5159,12 @@
           }
         },
         "neighbours": [
-          "slv_p1"
+          "arm_p1",
+          "aze_p1",
+          "rus_p1",
+          "tur_p2"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -5048,10 +5237,10 @@
         },
         "neighbours": [
           "deu_p2",
-          "fra_p1",
-          "pol_p1",
-          "aut_p1",
-          "nld_p1"
+          "cze_p1",
+          "dnk_p1",
+          "nld_p1",
+          "pol_p2"
         ],
         "seaZone": "atlantik"
       },
@@ -5071,7 +5260,14 @@
           }
         },
         "neighbours": [
-          "deu_p1"
+          "deu_p1",
+          "aut_p1",
+          "bel_p1",
+          "che_p1",
+          "cze_p1",
+          "fra_p1",
+          "lux_p1",
+          "nld_p1"
         ]
       }
     ]
@@ -5145,9 +5341,10 @@
         },
         "neighbours": [
           "gha_p2",
-          "gin_p1"
+          "civ_p1",
+          "tgo_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       },
       {
         "id": "gha_p2",
@@ -5165,7 +5362,10 @@
           }
         },
         "neighbours": [
-          "gha_p1"
+          "gha_p1",
+          "bfa_p1",
+          "civ_p1",
+          "tgo_p1"
         ]
       }
     ]
@@ -5238,9 +5438,12 @@
           }
         },
         "neighbours": [
-          "fin_p1"
+          "alb_p1",
+          "bgr_p1",
+          "mkd_p1",
+          "tur_p1"
         ],
-        "seaZone": "atlantik"
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -5311,10 +5514,8 @@
             "grd_rel": 0.75
           }
         },
-        "neighbours": [
-          "gtm_p1"
-        ],
-        "seaZone": "pasifik"
+        "neighbours": [],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -5386,7 +5587,10 @@
           }
         },
         "neighbours": [
-          "grd_p1"
+          "blz_p1",
+          "hnd_p1",
+          "mex_p3",
+          "slv_p1"
         ],
         "seaZone": "pasifik"
       }
@@ -5460,9 +5664,14 @@
           }
         },
         "neighbours": [
-          "gha_p1"
+          "civ_p1",
+          "gnb_p1",
+          "lbr_p1",
+          "mli_p1",
+          "sen_p1",
+          "sle_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -5534,9 +5743,10 @@
           }
         },
         "neighbours": [
-          "ken_p1"
+          "gin_p1",
+          "sen_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -5608,9 +5818,11 @@
           }
         },
         "neighbours": [
-          "hti_p1"
+          "bra_p3",
+          "sur_p1",
+          "ven_p2"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -5682,9 +5894,9 @@
           }
         },
         "neighbours": [
-          "guy_p1"
+          "dom_p1"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -5756,9 +5968,11 @@
           }
         },
         "neighbours": [
-          "isr_p1"
+          "gtm_p1",
+          "nic_p1",
+          "slv_p1"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -5830,9 +6044,14 @@
           }
         },
         "neighbours": [
-          "lva_p1"
-        ],
-        "seaZone": "atlantik"
+          "aut_p1",
+          "hrv_p1",
+          "rou_p2",
+          "svk_p1",
+          "svn_p1",
+          "ukr_p1",
+          "yug_p1"
+        ]
       }
     ]
   },
@@ -5979,9 +6198,11 @@
         },
         "neighbours": [
           "ind_p2",
-          "chn_p1",
+          "ind_p3",
+          "chn_p3",
+          "npl_p2",
           "pak_p1",
-          "bgd_p1"
+          "pak_p2"
         ],
         "seaZone": "hindia"
       },
@@ -6003,7 +6224,8 @@
         "neighbours": [
           "ind_p1",
           "ind_p3"
-        ]
+        ],
+        "seaZone": "hindia"
       },
       {
         "id": "ind_p3",
@@ -6021,8 +6243,18 @@
           }
         },
         "neighbours": [
-          "ind_p2"
-        ]
+          "ind_p1",
+          "ind_p2",
+          "bgd_p1",
+          "bgd_p2",
+          "bgd_p3",
+          "btn_p1",
+          "chn_p3",
+          "mmr_p2",
+          "npl_p1",
+          "npl_p2"
+        ],
+        "seaZone": "hindia"
       }
     ]
   },
@@ -6094,9 +6326,10 @@
           }
         },
         "neighbours": [
-          "idn_p2"
+          "idn_p2",
+          "idn_p3"
         ],
-        "seaZone": "hindia"
+        "seaZone": "pasifik"
       },
       {
         "id": "idn_p2",
@@ -6114,9 +6347,9 @@
           }
         },
         "neighbours": [
-          "idn_p1",
-          "idn_p3"
-        ]
+          "idn_p1"
+        ],
+        "seaZone": "hindia"
       },
       {
         "id": "idn_p3",
@@ -6134,8 +6367,11 @@
           }
         },
         "neighbours": [
-          "idn_p2"
-        ]
+          "idn_p1",
+          "mys_p2",
+          "png_p1"
+        ],
+        "seaZone": "pasifik"
       }
     ]
   },
@@ -6208,9 +6444,12 @@
         },
         "neighbours": [
           "irn_p2",
-          "tur_p1",
-          "pak_p1",
-          "irq_p1"
+          "arm_p1",
+          "aze_p1",
+          "irq_p1",
+          "irq_p2",
+          "tkm_p1",
+          "tur_p2"
         ],
         "seaZone": "hindia"
       },
@@ -6230,8 +6469,12 @@
           }
         },
         "neighbours": [
-          "irn_p1"
-        ]
+          "irn_p1",
+          "afg_p2",
+          "pak_p3",
+          "tkm_p1"
+        ],
+        "seaZone": "hindia"
       }
     ]
   },
@@ -6304,11 +6547,13 @@
         },
         "neighbours": [
           "irq_p2",
-          "tur_p1",
+          "irn_p1",
+          "jor_p1",
+          "kwt_p1",
           "sau_p1",
-          "irn_p1"
+          "syr_p1"
         ],
-        "seaZone": "mediterania"
+        "seaZone": "hindia"
       },
       {
         "id": "irq_p2",
@@ -6326,7 +6571,10 @@
           }
         },
         "neighbours": [
-          "irq_p1"
+          "irq_p1",
+          "irn_p1",
+          "syr_p1",
+          "tur_p2"
         ]
       }
     ]
@@ -6398,7 +6646,9 @@
             "irl_rel": 0.75
           }
         },
-        "neighbours": [],
+        "neighbours": [
+          "gbr_p2"
+        ],
         "seaZone": "atlantik"
       }
     ]
@@ -6473,9 +6723,12 @@
           }
         },
         "neighbours": [
-          "hnd_p1"
+          "egy_p1",
+          "jor_p1",
+          "lbn_p1",
+          "syr_p1"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -6548,7 +6801,7 @@
         },
         "neighbours": [
           "ita_p2",
-          "fra_p1"
+          "vat_p1"
         ],
         "seaZone": "mediterania"
       },
@@ -6568,8 +6821,14 @@
           }
         },
         "neighbours": [
-          "ita_p1"
-        ]
+          "ita_p1",
+          "aut_p1",
+          "che_p1",
+          "fra_p2",
+          "smr_p1",
+          "svn_p1"
+        ],
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -6641,7 +6900,7 @@
           }
         },
         "neighbours": [],
-        "seaZone": "pasifik"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -6713,7 +6972,8 @@
           }
         },
         "neighbours": [
-          "jpn_p2"
+          "jpn_p2",
+          "jpn_p3"
         ],
         "seaZone": "pasifik"
       },
@@ -6733,9 +6993,9 @@
           }
         },
         "neighbours": [
-          "jpn_p1",
-          "jpn_p3"
-        ]
+          "jpn_p1"
+        ],
+        "seaZone": "pasifik"
       },
       {
         "id": "jpn_p3",
@@ -6753,8 +7013,9 @@
           }
         },
         "neighbours": [
-          "jpn_p2"
-        ]
+          "jpn_p1"
+        ],
+        "seaZone": "pasifik"
       }
     ]
   },
@@ -6826,9 +7087,12 @@
           }
         },
         "neighbours": [
-          "sau_p1"
+          "irq_p1",
+          "isr_p1",
+          "sau_p1",
+          "syr_p1"
         ],
-        "seaZone": "mediterania"
+        "seaZone": "hindia"
       }
     ]
   },
@@ -6900,9 +7164,14 @@
           }
         },
         "neighbours": [
-          "rus_p1"
-        ],
-        "seaZone": "pasifik"
+          "chn_p3",
+          "kgz_p1",
+          "rus_p1",
+          "rus_p2",
+          "tkm_p1",
+          "uzb_p1",
+          "uzb_p2"
+        ]
       }
     ]
   },
@@ -6975,7 +7244,13 @@
         },
         "neighbours": [
           "ken_p2",
-          "gnb_p1"
+          "eth_p1",
+          "sdn_p2",
+          "som_p1",
+          "tza_p1",
+          "tza_p2",
+          "uga_p1",
+          "uga_p2"
         ],
         "seaZone": "hindia"
       },
@@ -6995,7 +7270,10 @@
           }
         },
         "neighbours": [
-          "ken_p1"
+          "ken_p1",
+          "eth_p1",
+          "eth_p2",
+          "som_p1"
         ]
       }
     ]
@@ -7067,9 +7345,7 @@
             "kir_rel": 0.75
           }
         },
-        "neighbours": [
-          "kgz_p1"
-        ],
+        "neighbours": [],
         "seaZone": "pasifik"
       }
     ]
@@ -7143,6 +7419,7 @@
         },
         "neighbours": [
           "prk_p2",
+          "chn_p1",
           "kor_p1"
         ],
         "seaZone": "pasifik"
@@ -7163,8 +7440,11 @@
           }
         },
         "neighbours": [
-          "prk_p1"
-        ]
+          "prk_p1",
+          "chn_p1",
+          "rus_p3"
+        ],
+        "seaZone": "pasifik"
       }
     ]
   },
@@ -7258,7 +7538,8 @@
         },
         "neighbours": [
           "kor_p1"
-        ]
+        ],
+        "seaZone": "pasifik"
       }
     ]
   },
@@ -7330,9 +7611,10 @@
           }
         },
         "neighbours": [
-          "dji_p1"
+          "irq_p1",
+          "sau_p1"
         ],
-        "seaZone": "mediterania"
+        "seaZone": "hindia"
       }
     ]
   },
@@ -7404,9 +7686,11 @@
           }
         },
         "neighbours": [
-          "kir_p1"
-        ],
-        "seaZone": "pasifik"
+          "chn_p3",
+          "kaz_p1",
+          "tjk_p1",
+          "uzb_p1"
+        ]
       }
     ]
   },
@@ -7478,9 +7762,13 @@
           }
         },
         "neighbours": [
-          "lso_p1"
-        ],
-        "seaZone": "hindia"
+          "chn_p2",
+          "khm_p1",
+          "mmr_p2",
+          "tha_p2",
+          "vnm_p1",
+          "vnm_p2"
+        ]
       }
     ]
   },
@@ -7552,7 +7840,10 @@
           }
         },
         "neighbours": [
-          "hun_p1"
+          "blr_p1",
+          "est_p1",
+          "ltu_p1",
+          "rus_p1"
         ],
         "seaZone": "atlantik"
       }
@@ -7626,7 +7917,8 @@
           }
         },
         "neighbours": [
-          "mrt_p1"
+          "isr_p1",
+          "syr_p1"
         ],
         "seaZone": "mediterania"
       }
@@ -7700,9 +7992,9 @@
           }
         },
         "neighbours": [
-          "lao_p1"
-        ],
-        "seaZone": "hindia"
+          "zaf_p1",
+          "zaf_p2"
+        ]
       }
     ]
   },
@@ -7774,9 +8066,11 @@
           }
         },
         "neighbours": [
-          "mwi_p1"
+          "civ_p1",
+          "gin_p1",
+          "sle_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -7848,7 +8142,13 @@
           }
         },
         "neighbours": [
-          "egy_p1"
+          "dza_p2",
+          "egy_p1",
+          "egy_p2",
+          "ner_p1",
+          "sdn_p1",
+          "tcd_p1",
+          "tun_p1"
         ],
         "seaZone": "mediterania"
       }
@@ -7922,9 +8222,9 @@
           }
         },
         "neighbours": [
-          "mkd_p1"
-        ],
-        "seaZone": "pasifik"
+          "aut_p1",
+          "che_p1"
+        ]
       }
     ]
   },
@@ -7996,7 +8296,10 @@
           }
         },
         "neighbours": [
-          "lux_p1"
+          "blr_p1",
+          "lva_p1",
+          "pol_p1",
+          "rus_p1"
         ],
         "seaZone": "atlantik"
       }
@@ -8070,9 +8373,10 @@
           }
         },
         "neighbours": [
-          "ltu_p1"
-        ],
-        "seaZone": "atlantik"
+          "bel_p1",
+          "deu_p2",
+          "fra_p1"
+        ]
       }
     ]
   },
@@ -8144,9 +8448,11 @@
           }
         },
         "neighbours": [
-          "lie_p1"
-        ],
-        "seaZone": "pasifik"
+          "alb_p1",
+          "bgr_p1",
+          "grc_p1",
+          "yug_p1"
+        ]
       }
     ]
   },
@@ -8290,9 +8596,11 @@
           }
         },
         "neighbours": [
-          "lbr_p1"
-        ],
-        "seaZone": "hindia"
+          "moz_p2",
+          "tza_p1",
+          "tza_p2",
+          "zmb_p1"
+        ]
       }
     ]
   },
@@ -8365,7 +8673,7 @@
         },
         "neighbours": [
           "mys_p2",
-          "mli_p1"
+          "tha_p1"
         ],
         "seaZone": "hindia"
       },
@@ -8385,8 +8693,11 @@
           }
         },
         "neighbours": [
-          "mys_p1"
-        ]
+          "mys_p1",
+          "brn_p1",
+          "idn_p3"
+        ],
+        "seaZone": "pasifik"
       }
     ]
   },
@@ -8458,7 +8769,7 @@
           }
         },
         "neighbours": [],
-        "seaZone": "pasifik"
+        "seaZone": "hindia"
       }
     ]
   },
@@ -8530,9 +8841,14 @@
           }
         },
         "neighbours": [
-          "mys_p1"
-        ],
-        "seaZone": "hindia"
+          "bfa_p1",
+          "civ_p1",
+          "dza_p2",
+          "gin_p1",
+          "mrt_p1",
+          "ner_p1",
+          "sen_p1"
+        ]
       }
     ]
   },
@@ -8604,7 +8920,7 @@
           }
         },
         "neighbours": [],
-        "seaZone": "atlantik"
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -8675,9 +8991,7 @@
             "mhl_rel": 0.75
           }
         },
-        "neighbours": [
-          "fsm_p1"
-        ],
+        "neighbours": [],
         "seaZone": "pasifik"
       }
     ]
@@ -8750,9 +9064,11 @@
           }
         },
         "neighbours": [
-          "lbn_p1"
+          "dza_p2",
+          "mli_p1",
+          "sen_p1"
         ],
-        "seaZone": "mediterania"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -8897,9 +9213,10 @@
         },
         "neighbours": [
           "mex_p2",
-          "usa_p1"
+          "mex_p3",
+          "usa_p2"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "atlantik"
       },
       {
         "id": "mex_p2",
@@ -8918,8 +9235,10 @@
         },
         "neighbours": [
           "mex_p1",
-          "mex_p3"
-        ]
+          "usa_p2",
+          "usa_p3"
+        ],
+        "seaZone": "pasifik"
       },
       {
         "id": "mex_p3",
@@ -8937,8 +9256,11 @@
           }
         },
         "neighbours": [
-          "mex_p2"
-        ]
+          "mex_p1",
+          "blz_p1",
+          "gtm_p1"
+        ],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -9009,9 +9331,7 @@
             "fsm_rel": 0.75
           }
         },
-        "neighbours": [
-          "mhl_p1"
-        ],
+        "neighbours": [],
         "seaZone": "pasifik"
       }
     ]
@@ -9084,9 +9404,10 @@
           }
         },
         "neighbours": [
-          "mco_p1"
-        ],
-        "seaZone": "pasifik"
+          "rou_p1",
+          "rou_p2",
+          "ukr_p1"
+        ]
       }
     ]
   },
@@ -9158,9 +9479,9 @@
           }
         },
         "neighbours": [
-          "mda_p1"
+          "fra_p2"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -9232,9 +9553,11 @@
           }
         },
         "neighbours": [
-          "moz_p1"
-        ],
-        "seaZone": "hindia"
+          "chn_p1",
+          "chn_p3",
+          "rus_p2",
+          "rus_p3"
+        ]
       }
     ]
   },
@@ -9307,7 +9630,8 @@
         },
         "neighbours": [
           "mar_p2",
-          "omn_p1"
+          "dza_p1",
+          "dza_p2"
         ],
         "seaZone": "mediterania"
       },
@@ -9327,8 +9651,10 @@
           }
         },
         "neighbours": [
-          "mar_p1"
-        ]
+          "mar_p1",
+          "dza_p2"
+        ],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -9401,7 +9727,9 @@
         },
         "neighbours": [
           "moz_p2",
-          "mng_p1"
+          "swz_p1",
+          "zaf_p1",
+          "zwe_p1"
         ],
         "seaZone": "hindia"
       },
@@ -9421,8 +9749,13 @@
           }
         },
         "neighbours": [
-          "moz_p1"
-        ]
+          "moz_p1",
+          "mwi_p1",
+          "tza_p1",
+          "zmb_p1",
+          "zwe_p1"
+        ],
+        "seaZone": "hindia"
       }
     ]
   },
@@ -9495,7 +9828,9 @@
         },
         "neighbours": [
           "mmr_p2",
-          "png_p1"
+          "bgd_p3",
+          "tha_p1",
+          "tha_p2"
         ],
         "seaZone": "hindia"
       },
@@ -9515,7 +9850,13 @@
           }
         },
         "neighbours": [
-          "mmr_p1"
+          "mmr_p1",
+          "bgd_p3",
+          "chn_p2",
+          "chn_p3",
+          "ind_p3",
+          "lao_p1",
+          "tha_p2"
         ]
       }
     ]
@@ -9588,9 +9929,12 @@
           }
         },
         "neighbours": [
-          "zaf_p1"
+          "ago_p1",
+          "bwa_p1",
+          "zaf_p2",
+          "zmb_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -9661,9 +10005,7 @@
             "nru_rel": 0.75
           }
         },
-        "neighbours": [
-          "npl_p1"
-        ],
+        "neighbours": [],
         "seaZone": "pasifik"
       }
     ]
@@ -9737,9 +10079,9 @@
         },
         "neighbours": [
           "npl_p2",
-          "nru_p1"
-        ],
-        "seaZone": "pasifik"
+          "chn_p3",
+          "ind_p3"
+        ]
       },
       {
         "id": "npl_p2",
@@ -9757,7 +10099,10 @@
           }
         },
         "neighbours": [
-          "npl_p1"
+          "npl_p1",
+          "chn_p3",
+          "ind_p1",
+          "ind_p3"
         ]
       }
     ]
@@ -9830,7 +10175,9 @@
           }
         },
         "neighbours": [
-          "deu_p1"
+          "bel_p1",
+          "deu_p1",
+          "deu_p2"
         ],
         "seaZone": "atlantik"
       }
@@ -9976,9 +10323,10 @@
           }
         },
         "neighbours": [
-          "plw_p1"
+          "cri_p1",
+          "hnd_p1"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -10050,9 +10398,14 @@
           }
         },
         "neighbours": [
-          "nga_p1"
-        ],
-        "seaZone": "hindia"
+          "ben_p1",
+          "bfa_p1",
+          "dza_p2",
+          "lby_p1",
+          "mli_p1",
+          "nga_p1",
+          "tcd_p1"
+        ]
       }
     ]
   },
@@ -10125,10 +10478,12 @@
         },
         "neighbours": [
           "nga_p2",
+          "nga_p3",
+          "ben_p1",
           "cmr_p1",
-          "ner_p1"
-        ],
-        "seaZone": "atlantik"
+          "ner_p1",
+          "tcd_p1"
+        ]
       },
       {
         "id": "nga_p2",
@@ -10147,8 +10502,10 @@
         },
         "neighbours": [
           "nga_p1",
-          "nga_p3"
-        ]
+          "nga_p3",
+          "ben_p1"
+        ],
+        "seaZone": "atlantik"
       },
       {
         "id": "nga_p3",
@@ -10166,8 +10523,11 @@
           }
         },
         "neighbours": [
-          "nga_p2"
-        ]
+          "nga_p1",
+          "nga_p2",
+          "cmr_p1"
+        ],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -10239,7 +10599,9 @@
           }
         },
         "neighbours": [
-          "pry_p1"
+          "fin_p1",
+          "rus_p1",
+          "swe_p1"
         ],
         "seaZone": "atlantik"
       }
@@ -10313,9 +10675,11 @@
           }
         },
         "neighbours": [
-          "mar_p1"
+          "are_p1",
+          "sau_p1",
+          "yem_p2"
         ],
-        "seaZone": "mediterania"
+        "seaZone": "hindia"
       }
     ]
   },
@@ -10390,10 +10754,11 @@
         },
         "neighbours": [
           "pak_p2",
-          "ind_p1",
-          "irn_p1"
-        ],
-        "seaZone": "hindia"
+          "pak_p3",
+          "afg_p1",
+          "chn_p3",
+          "ind_p1"
+        ]
       },
       {
         "id": "pak_p2",
@@ -10412,8 +10777,10 @@
         },
         "neighbours": [
           "pak_p1",
-          "pak_p3"
-        ]
+          "pak_p3",
+          "ind_p1"
+        ],
+        "seaZone": "hindia"
       },
       {
         "id": "pak_p3",
@@ -10431,8 +10798,13 @@
           }
         },
         "neighbours": [
-          "pak_p2"
-        ]
+          "pak_p1",
+          "pak_p2",
+          "afg_p1",
+          "afg_p2",
+          "irn_p2"
+        ],
+        "seaZone": "hindia"
       }
     ]
   },
@@ -10503,9 +10875,7 @@
             "plw_rel": 0.75
           }
         },
-        "neighbours": [
-          "nic_p1"
-        ],
+        "neighbours": [],
         "seaZone": "pasifik"
       }
     ]
@@ -10578,7 +10948,8 @@
           }
         },
         "neighbours": [
-          "kna_p1"
+          "col_p1",
+          "cri_p1"
         ],
         "seaZone": "pasifik"
       }
@@ -10652,9 +11023,9 @@
           }
         },
         "neighbours": [
-          "mmr_p1"
+          "idn_p3"
         ],
-        "seaZone": "hindia"
+        "seaZone": "pasifik"
       }
     ]
   },
@@ -10726,9 +11097,10 @@
           }
         },
         "neighbours": [
-          "nor_p1"
-        ],
-        "seaZone": "atlantik"
+          "arg_p1",
+          "bol_p1",
+          "bra_p1"
+        ]
       }
     ]
   },
@@ -10801,7 +11173,9 @@
         },
         "neighbours": [
           "per_p2",
-          "bra_p1"
+          "bra_p3",
+          "col_p1",
+          "ecu_p1"
         ],
         "seaZone": "pasifik"
       },
@@ -10821,8 +11195,12 @@
           }
         },
         "neighbours": [
-          "per_p1"
-        ]
+          "per_p1",
+          "bol_p1",
+          "bra_p3",
+          "chl_p1"
+        ],
+        "seaZone": "pasifik"
       }
     ]
   },
@@ -10896,7 +11274,7 @@
         "neighbours": [
           "phl_p2"
         ],
-        "seaZone": "hindia"
+        "seaZone": "pasifik"
       },
       {
         "id": "phl_p2",
@@ -10915,7 +11293,8 @@
         },
         "neighbours": [
           "phl_p1"
-        ]
+        ],
+        "seaZone": "pasifik"
       }
     ]
   },
@@ -10988,10 +11367,12 @@
         },
         "neighbours": [
           "pol_p2",
+          "blr_p1",
+          "ltu_p1",
           "rus_p1",
-          "deu_p1"
-        ],
-        "seaZone": "atlantik"
+          "svk_p1",
+          "ukr_p1"
+        ]
       },
       {
         "id": "pol_p2",
@@ -11009,8 +11390,13 @@
           }
         },
         "neighbours": [
-          "pol_p1"
-        ]
+          "pol_p1",
+          "cze_p1",
+          "deu_p1",
+          "rus_p1",
+          "svk_p1"
+        ],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -11082,7 +11468,7 @@
           }
         },
         "neighbours": [
-          "rou_p1"
+          "esp_p1"
         ],
         "seaZone": "atlantik"
       }
@@ -11156,9 +11542,9 @@
           }
         },
         "neighbours": [
-          "som_p1"
+          "sau_p1"
         ],
-        "seaZone": "mediterania"
+        "seaZone": "hindia"
       }
     ]
   },
@@ -11231,9 +11617,11 @@
         },
         "neighbours": [
           "rou_p2",
-          "prt_p1"
+          "bgr_p1",
+          "mda_p1",
+          "ukr_p1"
         ],
-        "seaZone": "atlantik"
+        "seaZone": "mediterania"
       },
       {
         "id": "rou_p2",
@@ -11251,7 +11639,12 @@
           }
         },
         "neighbours": [
-          "rou_p1"
+          "rou_p1",
+          "bgr_p1",
+          "hun_p1",
+          "mda_p1",
+          "ukr_p1",
+          "yug_p1"
         ]
       }
     ]
@@ -11327,12 +11720,21 @@
         },
         "neighbours": [
           "rus_p2",
-          "chn_p1",
-          "ukr_p1",
+          "aze_p1",
+          "blr_p1",
+          "est_p1",
+          "fin_p1",
+          "geo_p1",
           "kaz_p1",
-          "pol_p1"
+          "ltu_p1",
+          "lva_p1",
+          "nor_p1",
+          "pol_p1",
+          "pol_p2",
+          "ukr_p1",
+          "ukr_p2"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "atlantik"
       },
       {
         "id": "rus_p2",
@@ -11351,8 +11753,12 @@
         },
         "neighbours": [
           "rus_p1",
-          "rus_p3"
-        ]
+          "rus_p3",
+          "chn_p3",
+          "kaz_p1",
+          "mng_p1"
+        ],
+        "seaZone": "atlantik"
       },
       {
         "id": "rus_p3",
@@ -11370,8 +11776,12 @@
           }
         },
         "neighbours": [
-          "rus_p2"
-        ]
+          "rus_p2",
+          "chn_p1",
+          "mng_p1",
+          "prk_p2"
+        ],
+        "seaZone": "pasifik"
       }
     ]
   },
@@ -11443,9 +11853,11 @@
           }
         },
         "neighbours": [
-          "stp_p1"
-        ],
-        "seaZone": "hindia"
+          "bdi_p1",
+          "cod_p2",
+          "tza_p2",
+          "uga_p1"
+        ]
       }
     ]
   },
@@ -11516,10 +11928,8 @@
             "kna_rel": 0.75
           }
         },
-        "neighbours": [
-          "pan_p1"
-        ],
-        "seaZone": "pasifik"
+        "neighbours": [],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -11590,10 +12000,8 @@
             "lca_rel": 0.75
           }
         },
-        "neighbours": [
-          "vct_p1"
-        ],
-        "seaZone": "pasifik"
+        "neighbours": [],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -11664,10 +12072,8 @@
             "vct_rel": 0.75
           }
         },
-        "neighbours": [
-          "lca_p1"
-        ],
-        "seaZone": "pasifik"
+        "neighbours": [],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -11738,9 +12144,7 @@
             "wsm_rel": 0.75
           }
         },
-        "neighbours": [
-          "smr_p1"
-        ],
+        "neighbours": [],
         "seaZone": "pasifik"
       }
     ]
@@ -11813,9 +12217,8 @@
           }
         },
         "neighbours": [
-          "wsm_p1"
-        ],
-        "seaZone": "pasifik"
+          "ita_p2"
+        ]
       }
     ]
   },
@@ -11886,10 +12289,8 @@
             "stp_rel": 0.75
           }
         },
-        "neighbours": [
-          "rwa_p1"
-        ],
-        "seaZone": "hindia"
+        "neighbours": [],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -11961,9 +12362,14 @@
           }
         },
         "neighbours": [
+          "are_p1",
           "irq_p1",
+          "jor_p1",
+          "kwt_p1",
+          "omn_p1",
+          "qat_p1",
           "yem_p1",
-          "jor_p1"
+          "yem_p2"
         ],
         "seaZone": "hindia"
       }
@@ -12037,9 +12443,13 @@
           }
         },
         "neighbours": [
-          "syc_p1"
+          "gin_p1",
+          "gmb_p1",
+          "gnb_p1",
+          "mli_p1",
+          "mrt_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -12110,9 +12520,7 @@
             "syc_rel": 0.75
           }
         },
-        "neighbours": [
-          "sen_p1"
-        ],
+        "neighbours": [],
         "seaZone": "hindia"
       }
     ]
@@ -12185,9 +12593,10 @@
           }
         },
         "neighbours": [
-          "swz_p1"
+          "gin_p1",
+          "lbr_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -12259,7 +12668,7 @@
           }
         },
         "neighbours": [],
-        "seaZone": "hindia"
+        "seaZone": "pasifik"
       }
     ]
   },
@@ -12331,9 +12740,13 @@
           }
         },
         "neighbours": [
-          "svn_p1"
-        ],
-        "seaZone": "atlantik"
+          "aut_p1",
+          "cze_p1",
+          "hun_p1",
+          "pol_p1",
+          "pol_p2",
+          "ukr_p1"
+        ]
       }
     ]
   },
@@ -12405,9 +12818,12 @@
           }
         },
         "neighbours": [
-          "svk_p1"
+          "aut_p1",
+          "hrv_p1",
+          "hun_p1",
+          "ita_p2"
         ],
-        "seaZone": "atlantik"
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -12478,9 +12894,7 @@
             "slb_rel": 0.75
           }
         },
-        "neighbours": [
-          "sur_p1"
-        ],
+        "neighbours": [],
         "seaZone": "pasifik"
       }
     ]
@@ -12553,9 +12967,12 @@
           }
         },
         "neighbours": [
-          "qat_p1"
+          "dji_p1",
+          "eth_p2",
+          "ken_p1",
+          "ken_p2"
         ],
-        "seaZone": "mediterania"
+        "seaZone": "hindia"
       }
     ]
   },
@@ -12629,7 +13046,9 @@
         "neighbours": [
           "zaf_p2",
           "bwa_p1",
-          "nam_p1",
+          "lso_p1",
+          "moz_p1",
+          "swz_p1",
           "zwe_p1"
         ],
         "seaZone": "hindia"
@@ -12650,8 +13069,12 @@
           }
         },
         "neighbours": [
-          "zaf_p1"
-        ]
+          "zaf_p1",
+          "bwa_p1",
+          "lso_p1",
+          "nam_p1"
+        ],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -12724,9 +13147,9 @@
         },
         "neighbours": [
           "esp_p2",
-          "fra_p1"
+          "prt_p1"
         ],
-        "seaZone": "mediterania"
+        "seaZone": "atlantik"
       },
       {
         "id": "esp_p2",
@@ -12744,8 +13167,11 @@
           }
         },
         "neighbours": [
-          "esp_p1"
-        ]
+          "esp_p1",
+          "and_p1",
+          "fra_p2"
+        ],
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -12819,7 +13245,7 @@
         "neighbours": [
           "lka_p2"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "hindia"
       },
       {
         "id": "lka_p2",
@@ -12838,7 +13264,8 @@
         },
         "neighbours": [
           "lka_p1"
-        ]
+        ],
+        "seaZone": "hindia"
       }
     ]
   },
@@ -12911,9 +13338,14 @@
         },
         "neighbours": [
           "sdn_p2",
-          "egy_p1"
+          "caf_p1",
+          "egy_p2",
+          "eri_p1",
+          "eth_p1",
+          "lby_p1",
+          "tcd_p1"
         ],
-        "seaZone": "mediterania"
+        "seaZone": "hindia"
       },
       {
         "id": "sdn_p2",
@@ -12931,7 +13363,12 @@
           }
         },
         "neighbours": [
-          "sdn_p1"
+          "sdn_p1",
+          "caf_p1",
+          "cod_p2",
+          "eth_p1",
+          "ken_p1",
+          "uga_p2"
         ]
       }
     ]
@@ -13004,9 +13441,10 @@
           }
         },
         "neighbours": [
-          "slb_p1"
+          "bra_p3",
+          "guy_p1"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -13078,9 +13516,9 @@
           }
         },
         "neighbours": [
-          "sle_p1"
-        ],
-        "seaZone": "hindia"
+          "moz_p1",
+          "zaf_p1"
+        ]
       }
     ]
   },
@@ -13152,7 +13590,8 @@
           }
         },
         "neighbours": [
-          "ury_p1"
+          "fin_p1",
+          "nor_p1"
         ],
         "seaZone": "atlantik"
       }
@@ -13226,7 +13665,12 @@
           }
         },
         "neighbours": [
-          "tur_p1"
+          "irq_p1",
+          "irq_p2",
+          "isr_p1",
+          "jor_p1",
+          "lbn_p1",
+          "tur_p2"
         ],
         "seaZone": "mediterania"
       }
@@ -13300,9 +13744,11 @@
           }
         },
         "neighbours": [
-          "ton_p1"
-        ],
-        "seaZone": "pasifik"
+          "afg_p1",
+          "chn_p3",
+          "kgz_p1",
+          "uzb_p1"
+        ]
       }
     ]
   },
@@ -13375,9 +13821,11 @@
         },
         "neighbours": [
           "tha_p2",
-          "tgo_p1"
+          "khm_p1",
+          "mmr_p1",
+          "mys_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "pasifik"
       },
       {
         "id": "tha_p2",
@@ -13395,7 +13843,11 @@
           }
         },
         "neighbours": [
-          "tha_p1"
+          "tha_p1",
+          "khm_p1",
+          "lao_p1",
+          "mmr_p1",
+          "mmr_p2"
         ]
       }
     ]
@@ -13468,9 +13920,12 @@
           }
         },
         "neighbours": [
-          "tha_p1"
+          "ben_p1",
+          "bfa_p1",
+          "gha_p1",
+          "gha_p2"
         ],
-        "seaZone": "hindia"
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -13541,9 +13996,7 @@
             "ton_rel": 0.75
           }
         },
-        "neighbours": [
-          "tjk_p1"
-        ],
+        "neighbours": [],
         "seaZone": "pasifik"
       }
     ]
@@ -13615,10 +14068,8 @@
             "tto_rel": 0.75
           }
         },
-        "neighbours": [
-          "tkm_p1"
-        ],
-        "seaZone": "pasifik"
+        "neighbours": [],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -13690,7 +14141,9 @@
           }
         },
         "neighbours": [
-          "are_p1"
+          "dza_p1",
+          "dza_p2",
+          "lby_p1"
         ],
         "seaZone": "mediterania"
       }
@@ -13765,9 +14218,8 @@
         },
         "neighbours": [
           "tur_p2",
-          "irn_p1",
-          "irq_p1",
-          "syr_p1"
+          "bgr_p1",
+          "grc_p1"
         ],
         "seaZone": "mediterania"
       },
@@ -13787,8 +14239,15 @@
           }
         },
         "neighbours": [
-          "tur_p1"
-        ]
+          "tur_p1",
+          "arm_p1",
+          "aze_p1",
+          "geo_p1",
+          "irn_p1",
+          "irq_p2",
+          "syr_p1"
+        ],
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -13860,9 +14319,14 @@
           }
         },
         "neighbours": [
-          "tto_p1"
-        ],
-        "seaZone": "pasifik"
+          "afg_p1",
+          "afg_p2",
+          "irn_p1",
+          "irn_p2",
+          "kaz_p1",
+          "uzb_p1",
+          "uzb_p2"
+        ]
       }
     ]
   },
@@ -13933,9 +14397,7 @@
             "tuv_rel": 0.75
           }
         },
-        "neighbours": [
-          "uzb_p1"
-        ],
+        "neighbours": [],
         "seaZone": "pasifik"
       }
     ]
@@ -14009,9 +14471,11 @@
         },
         "neighbours": [
           "uga_p2",
-          "tza_p1"
-        ],
-        "seaZone": "hindia"
+          "cod_p2",
+          "ken_p1",
+          "rwa_p1",
+          "tza_p2"
+        ]
       },
       {
         "id": "uga_p2",
@@ -14029,7 +14493,10 @@
           }
         },
         "neighbours": [
-          "uga_p1"
+          "uga_p1",
+          "cod_p2",
+          "ken_p1",
+          "sdn_p2"
         ]
       }
     ]
@@ -14103,9 +14570,16 @@
         },
         "neighbours": [
           "ukr_p2",
-          "rus_p1"
+          "blr_p1",
+          "hun_p1",
+          "mda_p1",
+          "pol_p1",
+          "rou_p1",
+          "rou_p2",
+          "rus_p1",
+          "svk_p1"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "mediterania"
       },
       {
         "id": "ukr_p2",
@@ -14123,8 +14597,10 @@
           }
         },
         "neighbours": [
-          "ukr_p1"
-        ]
+          "ukr_p1",
+          "rus_p1"
+        ],
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -14196,9 +14672,10 @@
           }
         },
         "neighbours": [
-          "tun_p1"
+          "omn_p1",
+          "sau_p1"
         ],
-        "seaZone": "mediterania"
+        "seaZone": "hindia"
       }
     ]
   },
@@ -14292,8 +14769,10 @@
           }
         },
         "neighbours": [
-          "gbr_p1"
-        ]
+          "gbr_p1",
+          "irl_p1"
+        ],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -14366,7 +14845,9 @@
         },
         "neighbours": [
           "tza_p2",
-          "uga_p1"
+          "ken_p1",
+          "moz_p2",
+          "mwi_p1"
         ],
         "seaZone": "hindia"
       },
@@ -14386,7 +14867,14 @@
           }
         },
         "neighbours": [
-          "tza_p1"
+          "tza_p1",
+          "bdi_p1",
+          "cod_p2",
+          "ken_p1",
+          "mwi_p1",
+          "rwa_p1",
+          "uga_p1",
+          "zmb_p1"
         ]
       }
     ]
@@ -14462,8 +14950,7 @@
         },
         "neighbours": [
           "usa_p2",
-          "can_p1",
-          "mex_p1"
+          "can_p1"
         ],
         "seaZone": "atlantik"
       },
@@ -14484,8 +14971,13 @@
         },
         "neighbours": [
           "usa_p1",
-          "usa_p3"
-        ]
+          "usa_p3",
+          "can_p1",
+          "can_p2",
+          "mex_p1",
+          "mex_p2"
+        ],
+        "seaZone": "atlantik"
       },
       {
         "id": "usa_p3",
@@ -14503,8 +14995,11 @@
           }
         },
         "neighbours": [
-          "usa_p2"
-        ]
+          "usa_p2",
+          "can_p2",
+          "mex_p2"
+        ],
+        "seaZone": "pasifik"
       }
     ]
   },
@@ -14576,7 +15071,8 @@
           }
         },
         "neighbours": [
-          "swe_p1"
+          "arg_p1",
+          "bra_p1"
         ],
         "seaZone": "atlantik"
       }
@@ -14651,9 +15147,12 @@
         },
         "neighbours": [
           "uzb_p2",
-          "tuv_p1"
-        ],
-        "seaZone": "pasifik"
+          "afg_p1",
+          "kaz_p1",
+          "kgz_p1",
+          "tjk_p1",
+          "tkm_p1"
+        ]
       },
       {
         "id": "uzb_p2",
@@ -14671,7 +15170,9 @@
           }
         },
         "neighbours": [
-          "uzb_p1"
+          "uzb_p1",
+          "kaz_p1",
+          "tkm_p1"
         ]
       }
     ]
@@ -14743,9 +15244,7 @@
             "vut_rel": 0.75
           }
         },
-        "neighbours": [
-          "yug_p1"
-        ],
+        "neighbours": [],
         "seaZone": "pasifik"
       }
     ]
@@ -14818,9 +15317,11 @@
           }
         },
         "neighbours": [
-          "ven_p2"
+          "ven_p2",
+          "col_p1",
+          "col_p2"
         ],
-        "seaZone": "mediterania"
+        "seaZone": "atlantik"
       },
       {
         "id": "ven_p2",
@@ -14838,8 +15339,12 @@
           }
         },
         "neighbours": [
-          "ven_p1"
-        ]
+          "ven_p1",
+          "bra_p3",
+          "col_p1",
+          "guy_p1"
+        ],
+        "seaZone": "atlantik"
       }
     ]
   },
@@ -14912,9 +15417,10 @@
         },
         "neighbours": [
           "vnm_p2",
-          "zmb_p1"
+          "chn_p2",
+          "lao_p1"
         ],
-        "seaZone": "hindia"
+        "seaZone": "pasifik"
       },
       {
         "id": "vnm_p2",
@@ -14932,8 +15438,11 @@
           }
         },
         "neighbours": [
-          "vnm_p1"
-        ]
+          "vnm_p1",
+          "khm_p1",
+          "lao_p1"
+        ],
+        "seaZone": "pasifik"
       }
     ]
   },
@@ -15008,7 +15517,7 @@
           "yem_p2",
           "sau_p1"
         ],
-        "seaZone": "mediterania"
+        "seaZone": "hindia"
       },
       {
         "id": "yem_p2",
@@ -15026,8 +15535,11 @@
           }
         },
         "neighbours": [
-          "yem_p1"
-        ]
+          "yem_p1",
+          "omn_p1",
+          "sau_p1"
+        ],
+        "seaZone": "hindia"
       }
     ]
   },
@@ -15099,9 +15611,15 @@
           }
         },
         "neighbours": [
-          "vut_p1"
+          "alb_p1",
+          "bgr_p1",
+          "bih_p1",
+          "hrv_p1",
+          "hun_p1",
+          "mkd_p1",
+          "rou_p2"
         ],
-        "seaZone": "pasifik"
+        "seaZone": "mediterania"
       }
     ]
   },
@@ -15173,9 +15691,14 @@
           }
         },
         "neighbours": [
-          "vnm_p1"
-        ],
-        "seaZone": "hindia"
+          "ago_p1",
+          "cod_p2",
+          "moz_p2",
+          "mwi_p1",
+          "nam_p1",
+          "tza_p2",
+          "zwe_p1"
+        ]
       }
     ]
   },
@@ -15247,9 +15770,12 @@
           }
         },
         "neighbours": [
-          "zaf_p1"
-        ],
-        "seaZone": "hindia"
+          "bwa_p1",
+          "moz_p1",
+          "moz_p2",
+          "zaf_p1",
+          "zmb_p1"
+        ]
       }
     ]
   },
@@ -15321,9 +15847,13 @@
           }
         },
         "neighbours": [
-          "vat_p1"
-        ],
-        "seaZone": "pasifik"
+          "aut_p1",
+          "deu_p2",
+          "fra_p1",
+          "fra_p2",
+          "ita_p2",
+          "lie_p1"
+        ]
       }
     ]
   },
@@ -15395,9 +15925,8 @@
           }
         },
         "neighbours": [
-          "che_p1"
-        ],
-        "seaZone": "pasifik"
+          "ita_p1"
+        ]
       }
     ]
   },
@@ -15490,7 +16019,8 @@
         },
         "neighbours": [
           "twn_p1"
-        ]
+        ],
+        "seaZone": "pasifik"
       }
     ]
   }
