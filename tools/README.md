@@ -17,6 +17,7 @@
 
 Langkah ini menyalin:
 - `GS.*.dll` dari `src/Sim/bin/Release/netstandard2.1` ke `unity/Assets/Plugins/GS/` (DLL tidak di-track git; file `.meta` tetap di-track).
+- `GS.Land.dll` dan `GS.Shapes.dll` dari folder build masing-masing ke tempat yang sama.
 - `data/world2000` ke `unity/Assets/StreamingAssets/data_world2000` dan `data/world2000_subset` ke `unity/Assets/StreamingAssets/data_world2000_subset` (nama folder StreamingAssets tidak berubah; JSON-nya tidak di-track git).
 - klip `art/events_sample/*.mp4` ke `unity/Assets/StreamingAssets/events`.
 

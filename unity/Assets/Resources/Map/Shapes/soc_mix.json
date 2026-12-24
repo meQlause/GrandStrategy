@@ -1,0 +1,406 @@
+{
+"s_x_litografi_canggih": {"parts": [
+  {"use": "s_wafer", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_litho", "at": [0.5, 0.0, 0.42], "scale": 0.62}
+]},
+"s_x_ai_generatif": {"parts": [
+  {"use": "s_robot_head", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_spark", "at": [0.75, 0.55, -0.52], "scale": 0.55}
+]},
+"s_x_akselerator_ai": {"parts": [
+  {"use": "s_chip", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_brain", "at": [0.4, -0.1, 0.12], "scale": 0.48}
+]},
+"s_x_kuantum_terukur": {"parts": [
+  {"use": "s_racks", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_quantum", "at": [0.95, 0.05, -0.1], "scale": 0.72}
+]},
+"s_x_komputasi_tepi": {"parts": [
+  {"use": "s_cell", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_chip", "at": [0.7, 0.35, -0.45], "scale": 0.55}
+]},
+"s_x_perangkat_lunak_ai": {"parts": [
+  {"use": "s_code", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_robot_head", "at": [0.75, 0.55, -0.52], "scale": 0.5}
+]},
+"s_x_komputer_kuantum_toleran_galat": {"parts": [
+  {"use": "s_quantum", "at": [-0.1, -0.14, 0.12], "scale": 0.98},
+  {"use": "s_shield_check", "at": [0.9, 0.5, -0.42], "scale": 0.5}
+]},
+"s_x_komputer_dna": {"parts": [
+  {"use": "s_chip", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_dna", "at": [0.55, -0.05, 0.12], "scale": 0.72}
+]},
+"s_x_agi_tersertifikasi": {"parts": [
+  {"use": "s_brain", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_seal", "at": [0.75, 0.55, -0.52], "scale": 0.62}
+]},
+"s_x_penasihat_kognitif": {"parts": [
+  {"use": "s_robot_head", "at": [-0.1, -0.14, 0.12], "scale": 0.82},
+  {"use": "s_bubble_plain", "at": [0.4, 0.55, 0.55], "scale": 0.48}
+]},
+"s_x_memori_eksternal": {"parts": [
+  {"use": "s_head_profile", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_drive", "at": [0.4, 0.5, -0.25], "scale": 0.55}
+]},
+"s_x_bahasa_pikiran": {"parts": [
+  {"use": "s_brain", "at": [-0.1, -0.14, 0.12], "scale": 0.85},
+  {"use": "s_bubble", "at": [0.6, 0.5, 0.5], "scale": 0.5}
+]},
+"s_x_simulasi_planet": {"parts": [
+  {"use": "s_monitor", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_planet", "at": [0.35, -0.1, 0.27], "scale": 0.55}
+]},
+"s_x_simulasi_sosial": {"parts": [
+  {"use": "s_monitor", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_crowd", "at": [0.35, -0.1, 0.2], "scale": 0.62}
+]},
+"s_x_model_iklim_penuh": {"parts": [
+  {"use": "s_earth", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_cloud", "at": [0.85, 0.35, -0.3], "scale": 0.62}
+]},
+"s_x_verifikasi_formal_ai": {"parts": [
+  {"use": "s_robot_head", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_check", "at": [0.75, 0.55, -0.52], "scale": 0.58}
+]},
+"s_x_pengawas_ai": {"parts": [
+  {"use": "s_robot_head", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_eye", "at": [0.75, 0.55, -0.52], "scale": 0.6}
+]},
+"s_x_penjaga_nilai": {"parts": [
+  {"use": "s_shield", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_heart", "at": [0.4, -0.1, 0.16], "scale": 0.5}
+]},
+"s_x_robot_humanoid_serbaguna": {"parts": [
+  {"use": "s_robot", "at": [-0.1, -0.14, 0.12], "scale": 0.98},
+  {"use": "s_gear", "at": [0.4, 0.62, -0.5], "scale": 0.38}
+]},
+"s_x_robot_tak_tertembak": {"parts": [
+  {"use": "s_robot", "at": [-0.1, -0.14, 0.12], "scale": 0.98},
+  {"use": "s_shield", "at": [0.5, 0.38, -0.12], "scale": 0.62}
+]},
+"s_x_basis_pengetahuan_planet": {"parts": [
+  {"use": "s_earth", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_books", "at": [0.75, 0.55, -0.52], "scale": 0.56}
+]},
+"s_x_arsip_hidup": {"parts": [
+  {"use": "s_drive", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_leaf", "at": [0.75, 0.55, -0.52], "scale": 0.6}
+]},
+"s_x_penjaga_data": {"parts": [
+  {"use": "s_drive", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_shield", "at": [0.75, 0.55, -0.52], "scale": 0.6}
+]},
+"s_x_ingatan_bersama_dunia": {"parts": [
+  {"use": "s_brain", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_earth", "at": [0.7, 0.5, -0.45], "scale": 0.52}
+]},
+"s_x_ai_berhak": {"parts": [
+  {"use": "s_robot_head", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_scales", "at": [0.75, 0.55, -0.52], "scale": 0.6}
+]},
+"s_x_ponsel_pintar_4g": {"parts": [
+  {"use": "s_phone", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_waves", "at": [0.3, 0.5, 0.35], "scale": 0.75}
+]},
+"s_x_media_sosial": {"parts": [
+  {"use": "s_bubble", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_heart", "at": [0.5, 0.5, -0.45], "scale": 0.52}
+]},
+"s_x_pengawasan_jaringan": {"parts": [
+  {"use": "s_globe", "at": [-0.1, -0.14, 0.12], "scale": 0.92},
+  {"use": "s_eye", "at": [0.75, 0.55, -0.52], "scale": 0.62}
+]},
+"s_x_internet_kuantum": {"parts": [
+  {"use": "s_globe", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_atom", "at": [0.75, 0.55, -0.52], "scale": 0.62}
+]},
+"s_x_rangkaian_tanpa_sadap": {"parts": [
+  {"use": "s_link", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_lock", "at": [0.6, 0, -0.45], "scale": 0.6}
+]},
+"s_x_jaringan_tahan_jeda": {"parts": [
+  {"use": "s_sat", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_hourglass", "at": [0.8, 0.5, -0.5], "scale": 0.55}
+]},
+"s_x_komunikasi_saraf": {"parts": [
+  {"use": "s_head_profile", "at": [-0.1, -0.14, 0.12], "scale": 0.9},
+  {"use": "s_waves", "at": [0.2, 0.35, 0.2], "scale": 0.95}
+]},
+"s_x_sensor_global": {"parts": [
+  {"use": "s_earth", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_probe", "at": [0.7, 0.5, -0.3], "scale": 0.7}
+]},
+"s_x_lembaga_fakta_ai": {"parts": [
+  {"use": "s_bank", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_check", "at": [0.75, 0.55, -0.52], "scale": 0.6}
+]},
+"s_x_platform_terverifikasi": {"parts": [
+  {"use": "s_phone", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_shield_check", "at": [0.4, 0.35, -0.35], "scale": 0.7}
+]},
+"s_x_dompet_privasi": {"parts": [
+  {"use": "s_wallet", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_lock", "at": [0.75, 0.55, -0.52], "scale": 0.55}
+]},
+"s_x_mesh_swa_pulih": {"parts": [
+  {"use": "s_mesh", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_cycle", "at": [0.75, 0.55, -0.52], "scale": 0.62}
+]},
+"s_x_sinyal_tak_pernah_putus": {"parts": [
+  {"use": "s_infinity", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_wifi", "at": [0.2, 0, 0.5], "scale": 0.55}
+]},
+"s_x_pemerintahan_elektronik": {"parts": [
+  {"use": "s_monitor", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_capitol", "at": [0.38, -0.1, 0.2], "scale": 0.52}
+]},
+"s_x_bank_daring": {"parts": [
+  {"use": "s_bank", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_card", "at": [0.75, 0.55, -0.52], "scale": 0.6}
+]},
+"s_x_bursa_elektronik": {"parts": [
+  {"use": "s_monitor", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_trend", "at": [0.36, -0.1, 0.27], "scale": 0.48}
+]},
+"s_x_statistik_nasional": {"parts": [
+  {"use": "s_pie", "at": [-0.1, -0.14, 0.12], "scale": 0.92},
+  {"use": "s_crowd", "at": [0.75, 0.55, -0.52], "scale": 0.62}
+]},
+"s_x_pembayaran_seluler": {"parts": [
+  {"use": "s_phone", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_coin", "at": [0.4, 0.42, -0.45], "scale": 0.55}
+]},
+"s_x_dagang_algoritmik": {"parts": [
+  {"use": "s_candles", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_chip", "at": [0.75, 0.55, -0.52], "scale": 0.5}
+]},
+"s_x_lacak_pasok": {"parts": [
+  {"use": "s_box", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_mappin", "at": [0.6, 0.5, 0.45], "scale": 0.62}
+]},
+"s_x_audit_otomatis": {"parts": [
+  {"use": "s_doc", "at": [-0.1, -0.14, 0.12], "scale": 0.98},
+  {"use": "s_lens", "at": [0.4, 0.42, -0.3], "scale": 0.72}
+]},
+"s_x_simulasi_ekonomi": {"parts": [
+  {"use": "s_monitor", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_bars", "at": [0.4, -0.1, 0.27], "scale": 0.46}
+]},
+"s_x_arbitrase_otomatis": {"parts": [
+  {"use": "s_scales", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_gear", "at": [0.75, 0.55, -0.52], "scale": 0.45}
+]},
+"s_x_perencanaan_ai": {"parts": [
+  {"use": "s_clipboard", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_robot_head", "at": [0.75, 0.55, -0.52], "scale": 0.58}
+]},
+"s_x_bank_ai": {"parts": [
+  {"use": "s_bank", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_robot_head", "at": [0.75, 0.55, -0.52], "scale": 0.6}
+]},
+"s_x_hakim_algoritmik": {"parts": [
+  {"use": "s_gavel", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_chip", "at": [0.75, 0.55, -0.52], "scale": 0.55}
+]},
+"s_x_negara_tanpa_antrean": {"parts": [
+  {"use": "s_queue", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_check", "at": [0.6, 0, 0.55], "scale": 0.62}
+]},
+"s_x_pasar_ai": {"parts": [
+  {"use": "s_storefront", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_robot_head", "at": [0.75, 0.55, -0.52], "scale": 0.6}
+]},
+"s_x_perdagangan_lintas_planet": {"parts": [
+  {"use": "s_planet", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_box", "at": [0.75, 0.55, -0.52], "scale": 0.58}
+]},
+"s_x_bursa_otomatis": {"parts": [
+  {"use": "s_bell", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_gear", "at": [0.75, 0.55, -0.52], "scale": 0.5}
+]},
+"s_x_pasar_lintas_dunia": {"parts": [
+  {"use": "s_globe", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_storefront", "at": [0.75, 0.55, -0.52], "scale": 0.68}
+]},
+"s_x_kontrak_otonom": {"parts": [
+  {"use": "s_charter", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_robot_head", "at": [0.6, 0.62, 0.5], "scale": 0.55}
+]},
+"s_x_registri_global_lanjut": {"parts": [
+  {"use": "s_cabinet", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_earth", "at": [0.75, 0.55, -0.52], "scale": 0.52}
+]},
+"s_x_pengadilan_sekejap": {"parts": [
+  {"use": "s_gavel", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_bolt", "at": [0.6, 0.62, 0.35], "scale": 0.6}
+]},
+"s_x_kepemilikan_kolektif": {"parts": [
+  {"use": "s_crowd", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_key", "at": [0.8, 0.1, -0.72], "scale": 0.6}
+]},
+"s_x_hak_atas_data": {"parts": [
+  {"use": "s_drive", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_key", "at": [0.8, 0.35, -0.45], "scale": 0.68}
+]},
+"s_x_konstitusi_antarplanet": {"parts": [
+  {"use": "s_scroll", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_planet", "at": [0.75, 0.55, -0.52], "scale": 0.62}
+]},
+"s_x_dewan_bulan": {"parts": [
+  {"use": "s_moon", "at": [-0.1, -0.14, 0.12], "scale": 0.98},
+  {"use": "s_capitol", "at": [0.8, 0.2, -0.4], "scale": 0.68}
+]},
+"s_x_piagam_planet": {"parts": [
+  {"use": "s_earth", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_charter", "at": [0.75, 0.55, -0.52], "scale": 0.6}
+]},
+"s_x_statistik_ai": {"parts": [
+  {"use": "s_bars", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_brain", "at": [0.6, -0.4, 0.6], "scale": 0.55}
+]},
+"s_x_sekolah_kejuruan": {"parts": [
+  {"use": "s_tools", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_cap", "at": [0.6, 0, 0.7], "scale": 0.55}
+]},
+"s_x_universitas_riset": {"parts": [
+  {"use": "s_bank", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_cap", "at": [0.75, 0.55, -0.52], "scale": 0.62}
+]},
+"s_x_pendidikan_daring": {"parts": [
+  {"use": "s_laptop", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_cap", "at": [0.35, -0.1, 0.3], "scale": 0.5}
+]},
+"s_x_vokasi_digital": {"parts": [
+  {"use": "s_tablet", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_tools", "at": [0.3, 0, 0.1], "scale": 0.6}
+]},
+"s_x_layanan_sosial_digital": {"parts": [
+  {"use": "s_phone", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_heart", "at": [0.35, 0.4, -0.4], "scale": 0.5}
+]},
+"s_x_tutor_ai": {"parts": [
+  {"use": "s_robot_head", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_book_open", "at": [0.8, 0.1, -0.62], "scale": 0.7}
+]},
+"s_x_pendidikan_imersif": {"parts": [
+  {"use": "s_vr", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_cap", "at": [0.1, 0, 0.75], "scale": 0.6}
+]},
+"s_x_ilmu_sosial_komputasi": {"parts": [
+  {"use": "s_crowd", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_lens", "at": [0.6, 0.3, -0.1], "scale": 0.85}
+]},
+"s_x_kerja_usia_lanjut": {"parts": [
+  {"use": "s_elder", "at": [-0.1, -0.14, 0.12], "scale": 1.02},
+  {"use": "s_briefcase", "at": [0.5, -0.5, -0.6], "scale": 0.48}
+]},
+"s_x_belajar_sepanjang_hayat": {"parts": [
+  {"use": "s_book_open", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_infinity", "at": [0.1, 0, 0.72], "scale": 0.7}
+]},
+"s_x_pendapatan_dasar": {"parts": [
+  {"use": "s_calendar", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_coin", "at": [0.75, 0.55, -0.52], "scale": 0.55}
+]},
+"s_x_guru_di_setiap_telinga": {"parts": [
+  {"use": "s_ear", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_bubble", "at": [0.3, 0.6, 0.45], "scale": 0.6}
+]},
+"s_x_pelatihan_ulang_instan": {"parts": [
+  {"use": "s_tools", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_bolt", "at": [0.5, 0.1, 0.0], "scale": 0.7}
+]},
+"s_x_karier_sepanjang_hayat": {"parts": [
+  {"use": "s_briefcase", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_infinity", "at": [0.55, 0, -0.12], "scale": 0.62}
+]},
+"s_x_magang_virtual": {"parts": [
+  {"use": "s_vr", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_briefcase", "at": [0.75, 0.55, -0.52], "scale": 0.55}
+]},
+"s_x_keahlian_dalam_sepekan": {"parts": [
+  {"use": "s_calendar", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_star", "at": [0.75, 0.55, -0.52], "scale": 0.6}
+]},
+"s_x_jaminan_sosial_ai": {"parts": [
+  {"use": "s_umbrella", "at": [-0.1, -0.14, 0.12], "scale": 1.02},
+  {"use": "s_robot_head", "at": [0.3, 0.0, -0.4], "scale": 0.55}
+]},
+"s_x_layanan_lansia_ai": {"parts": [
+  {"use": "s_wheelchair", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_robot_head", "at": [0.4, 0.6, 0.55], "scale": 0.45}
+]},
+"s_x_karier_abadi": {"parts": [
+  {"use": "s_briefcase", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_hourglass", "at": [0.75, 0.55, -0.52], "scale": 0.58}
+]},
+"s_x_penerjemah_neural": {"parts": [
+  {"use": "s_head_profile", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_translate", "at": [0.4, 0.5, 0.4], "scale": 0.62}
+]},
+"s_x_arsip_budaya": {"parts": [
+  {"use": "s_bank", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_mask", "at": [0.75, 0.55, -0.52], "scale": 0.55}
+]},
+"s_x_bahasa_bersama": {"parts": [
+  {"use": "s_bubble_big", "at": [-0.1, -0.14, 0.12], "scale": 1.05},
+  {"use": "s_earth", "at": [0.35, -0.1, 0.2], "scale": 0.42}
+]},
+"s_x_penasihat_kebijakan_ai": {"parts": [
+  {"use": "s_robot_head", "at": [-0.1, -0.14, 0.12], "scale": 0.88},
+  {"use": "s_scroll", "at": [0.75, 0.55, -0.52], "scale": 0.58}
+]},
+"s_x_rumah_bersama": {"parts": [
+  {"use": "s_house", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_crowd", "at": [0.8, 0.3, -0.55], "scale": 0.62}
+]},
+"s_x_hak_ai": {"parts": [
+  {"use": "s_scroll", "at": [-0.1, -0.14, 0.12], "scale": 1.05},
+  {"use": "s_robot_head", "at": [0.4, -0.1, 0.12], "scale": 0.6}
+]},
+"s_x_paduan_suara_pikiran": {"parts": [
+  {"use": "s_brain", "at": [-0.1, -0.14, 0.12], "scale": 0.92},
+  {"use": "s_note", "at": [0.6, 0.5, -0.3], "scale": 0.62}
+]},
+"s_x_tubuh_adaptif_planet": {"parts": [
+  {"use": "s_planet", "at": [-0.1, -0.14, 0.12], "scale": 1.02},
+  {"use": "s_walker", "at": [0.75, 0.2, -0.15], "scale": 0.85}
+]},
+"s_x_umur_ribuan_tahun": {"parts": [
+  {"use": "s_hourglass", "at": [-0.1, -0.14, 0.12], "scale": 1.05},
+  {"use": "s_infinity", "at": [0.55, 0.1, 0], "scale": 0.6}
+]},
+"s_x_pabrik_atom": {"parts": [
+  {"use": "s_factory", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_atom", "at": [0.6, -0.35, 0.55], "scale": 0.62}
+]},
+"s_x_sinyal_antarbintang": {"parts": [
+  {"use": "s_dish", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_star", "at": [0.2, 0.75, 0.75], "scale": 0.36}
+]},
+"s_x_jawaban_kejauhan": {"parts": [
+  {"use": "s_galaxy", "at": [-0.1, -0.14, 0.12], "scale": 0.98},
+  {"use": "s_bubble_plain", "at": [0.5, 0.45, 0.5], "scale": 0.6}
+]},
+"s_x_hibernasi_panjang": {"parts": [
+  {"use": "s_pod", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_snow", "at": [0.5, -0.68, 0.62], "scale": 0.42}
+]},
+"s_x_bahtera_ingatan": {"parts": [
+  {"use": "s_ark", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_brain", "at": [0.2, 0.1, 0.62], "scale": 0.6}
+]},
+"s_x_pemulihan_teknologi_lama": {"parts": [
+  {"use": "s_gramophone", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_wrench", "at": [0.75, 0.55, -0.52], "scale": 0.55}
+]},
+"s_x_arkeologi_ilmu": {"parts": [
+  {"use": "s_books", "at": [-0.1, -0.14, 0.12], "scale": 0.95},
+  {"use": "s_shovel", "at": [0.6, 0.5, -0.1], "scale": 0.85}
+]},
+"s_x_pusat_pemulihan": {"parts": [
+  {"use": "s_bank", "at": [-0.1, -0.14, 0.12], "scale": 1},
+  {"use": "s_wrench", "at": [0.85, 0.5, -0.3], "scale": 0.68}
+]}
+}

@@ -1,0 +1,258 @@
+{
+ "branch": {
+  "shape": "c_t_branch",
+  "yaw": -30,
+  "pitch": 18
+ },
+ "lanes": {
+  "rel": {
+   "shape": "c_t_lane_rail",
+   "yaw": -52,
+   "pitch": 20
+  },
+  "darat": {
+   "shape": "c_t_lane_road"
+  },
+  "laut": {
+   "shape": "c_t_lane_sea",
+   "yaw": -20,
+   "pitch": 14
+  },
+  "udara": {
+   "shape": "c_t_lane_air",
+   "yaw": -50,
+   "pitch": 40
+  }
+ },
+ "looks": {
+  "kereta_listrik": {
+   "shape": "c_t_electric"
+  },
+  "kereta_cepat": {
+   "shape": "c_t_rail"
+  },
+  "kendaraan_listrik": {
+   "shape": "c_t_evcar"
+  },
+  "kendaraan_otonom": {
+   "shape": "c_t_autocar"
+  },
+  "truk_otonom": {
+   "shape": "c_t_convoy",
+   "squash": 0.7
+  },
+  "kapal_kontainer": {
+   "shape": "c_t_boxship"
+  },
+  "pelabuhan_otomatis": {
+   "shape": "c_t_port"
+  },
+  "jet_lorong_lebar": {
+   "shape": "c_t_widejet"
+  },
+  "pesawat_hidrogen": {
+   "shape": "c_t_h2plane"
+  },
+  "taksi_udara": {
+   "shape": "c_t_taxi"
+  },
+  "supersonik_sipil": {
+   "shape": "c_t_supersonic"
+  },
+  "kapal_bersih": {
+   "shape": "c_t_cleanship"
+  },
+  "kereta_maglev": {
+   "shape": "c_t_maglev"
+  },
+  "hipersonik_sipil": {
+   "shape": "c_t_hyper"
+  },
+  "vactrain": {
+   "shape": "c_t_vactrain"
+  },
+  "jalan_tol": {
+   "shape": "c_t_highway"
+  },
+  "bus_raya_cepat": {
+   "shape": "c_t_brt"
+  },
+  "terusan_dan_alur": {
+   "shape": "c_t_canal"
+  },
+  "bandara_hub": {
+   "shape": "c_t_airhub"
+  },
+  "kereta_barang_berat": {
+   "shape": "c_t_freight"
+  },
+  "bus_truk_listrik": {
+   "shape": "c_t_etruck"
+  },
+  "mobilitas_layanan": {
+   "shape": "c_t_app",
+   "yaw": -14,
+   "pitch": 10
+  },
+  "gudang_dan_kirim_drone": {
+   "shape": "c_t_dronehub"
+  },
+  "jaringan_vactrain_benua": {
+   "shape": "c_t_continent",
+   "yaw": -20,
+   "pitch": 18
+  },
+  "terowongan_antar_pulau": {
+   "shape": "c_t_islands",
+   "yaw": -14,
+   "pitch": 14
+  },
+  "kapsul_hampa_kota": {
+   "shape": "c_t_citypod",
+   "yaw": -20,
+   "pitch": 14
+  },
+  "kota_dalam_satu_jam": {
+   "shape": "c_t_onehour",
+   "yaw": -14,
+   "pitch": 8
+  },
+  "pesawat_hipersonik_massal": {
+   "shape": "c_t_hypermass"
+  },
+  "pesawat_sub_orbital": {
+   "shape": "c_t_suborbital",
+   "yaw": -16,
+   "pitch": 14
+  },
+  "pesawat_tanpa_awak_berpenumpang": {
+   "shape": "c_t_paxdrone"
+  },
+  "sayap_bahan_bakar_hidrogen": {
+   "shape": "c_t_h2wing",
+   "yaw": -40,
+   "pitch": 45
+  },
+  "kapal_udara_raksasa_hening": {
+   "shape": "c_t_bigairship",
+   "yaw": -30,
+   "pitch": 10
+  },
+  "armada_tanpa_awak_kota": {
+   "shape": "c_t_podcity"
+  },
+  "kendaraan_swarm": {
+   "shape": "c_t_swarmcar",
+   "yaw": -40,
+   "pitch": 48
+  },
+  "kendaraan_segala_medan_otonom": {
+   "shape": "c_t_rover",
+   "yaw": -32,
+   "pitch": 14
+  },
+  "jalan_mengemudi_sendiri": {
+   "shape": "c_t_smartroad"
+  },
+  "jaringan_logistik_planet": {
+   "shape": "c_t_planetlog",
+   "yaw": -20,
+   "pitch": 10
+  },
+  "gudang_kendali_ai": {
+   "shape": "c_t_aiware",
+   "yaw": -28,
+   "pitch": 24
+  },
+  "pengiriman_jarak_akhir_drone": {
+   "shape": "c_t_dronehouse",
+   "yaw": -35,
+   "pitch": 16
+  },
+  "rantai_pasok_tanpa_gudang": {
+   "shape": "c_t_nostore",
+   "yaw": -12,
+   "pitch": 10
+  },
+  "kapal_kontainer_otonom": {
+   "shape": "c_t_autoship",
+   "yaw": -35,
+   "pitch": 20
+  },
+  "kapal_sayap_dasar_laut": {
+   "shape": "c_t_ekranoplan",
+   "yaw": -30,
+   "pitch": 22
+  },
+  "kapal_layar_cerdas": {
+   "shape": "c_t_sailship",
+   "yaw": -22,
+   "pitch": 12
+  },
+  "terminal_laut_dalam": {
+   "shape": "c_t_deepterminal",
+   "yaw": -20,
+   "pitch": 8
+  },
+  "kapal_kota_pelayar": {
+   "shape": "c_t_cityship",
+   "yaw": -32,
+   "pitch": 18
+  },
+  "transportasi_kota_vertikal": {
+   "shape": "c_t_vertical",
+   "yaw": -40,
+   "pitch": 16
+  },
+  "jaringan_koridor_udara": {
+   "shape": "c_t_corridor",
+   "yaw": -48,
+   "pitch": 18
+  },
+  "kereta_dalam_gedung": {
+   "shape": "c_t_trainbuilding",
+   "yaw": -36,
+   "pitch": 16
+  },
+  "trotoar_udara": {
+   "shape": "c_t_skywalk",
+   "yaw": -16,
+   "pitch": 14
+  },
+  "elevator_antariksa": {
+   "shape": "c_t_spacelift",
+   "yaw": -20,
+   "pitch": 12
+  },
+  "transportasi_bulan_bumi": {
+   "shape": "c_t_moonrun",
+   "yaw": -12,
+   "pitch": 10
+  },
+  "pesawat_antar_orbit": {
+   "shape": "c_t_orbiter",
+   "yaw": -30,
+   "pitch": 20
+  },
+  "pelabuhan_langit": {
+   "shape": "c_t_skyport",
+   "yaw": -30,
+   "pitch": 20
+  },
+  "teleportasi_materi_kecil": {
+   "shape": "c_t_teleport",
+   "yaw": -18,
+   "pitch": 14
+  },
+  "transpor_lubang_cacing_mikro": {
+   "shape": "c_t_wormhole",
+   "yaw": -30,
+   "pitch": 18
+  },
+  "pintu_jarak_nol": {
+   "shape": "c_t_door",
+   "yaw": -20,
+   "pitch": 10
+  }
+ }
+}

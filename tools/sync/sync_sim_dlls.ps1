@@ -9,6 +9,7 @@ Get-ChildItem -Path $simBin -Filter 'GS.*.dll' | ForEach-Object {
     Copy-Item $_.FullName -Destination $pluginDir -Force
 }
 Copy-Item (Join-Path $root 'src\Land\bin\Release\netstandard2.1\GS.Land.dll') -Destination $pluginDir -Force
+Copy-Item (Join-Path $root 'src\Shapes\bin\Release\netstandard2.1\GS.Shapes.dll') -Destination $pluginDir -Force
 
 $scenarios = @{ 'data_world2000' = 'data\world2000'; 'data_world2000_subset' = 'data\world2000_subset' }
 foreach ($scenario in $scenarios.Keys) {

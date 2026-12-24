@@ -1,0 +1,157 @@
+{
+"rail_gun": {
+  "let": {"gap": "cal*1.1"},
+  "parts": [
+  {"prism": [[0,"-cal*1.6"],["len*0.3","-cal*1.45"],["len*0.36","-cal*1.05"],["len*0.36","cal*1.05"],["len*0.3","cal*1.45"],[0,"cal*1.6"]], "plane": "side", "thick": "cal*2.6", "bevel": "cal*0.25"},
+  {"mirror": "y", "prism": [["len*0.2","-cal*0.75"],["len","-cal*0.42"],["len","cal*0.42"],["len*0.2","cal*0.75"]], "plane": "side", "thick": "cal*0.72", "bevel": "cal*0.12", "at": [0,"gap*0.72",0], "mat": "trim"},
+  {"box": ["len*0.76","cal*0.7","cal*0.36"], "at": ["len*0.6",0,"-cal*0.18"], "mat": "glow", "if": "power"},
+  {"count": 4, "box": ["cal*0.5","cal*2.7","cal*1.9"], "at": ["len*(0.44+0.15*i)",0,"-cal*(0.95-0.1*i)"], "scale": [1,"1-0.06*i","1-0.12*i"], "bevel": "cal*0.12", "mat": "steel", "lod": 1}
+]},
+"energy_lance": {
+  "parts": [
+  {"loft": [[0,0,"cal*1.9","cal*1.7","cal*1.7",3],["len*0.25",0,"cal*1.7","cal*1.5","cal*1.5",3],["len*0.42",0,"cal*0.8","cal*0.8","cal*0.8",2]], "sides": 12},
+  {"mirror": "y", "prism": [["len*0.12","-cal*0.5"],["len*0.55","-cal*0.42"],["len","-cal*0.06"],["len","cal*0.06"],["len*0.55","cal*0.6"],["len*0.12","cal*0.9"]], "plane": "side", "thick": "cal*0.4", "bevel": "cal*0.1", "at": [0,"cal*1.15",0], "mat": "trim"},
+  {"loft": [["len*0.36",0,"cal*0.45","cal*0.45"],["len*0.9",0,"cal*0.22","cal*0.22"],["len*0.96",0,"cal*0.03","cal*0.03"]], "sides": 8, "mat": "glow"},
+  {"count": 3, "tube": [[0,"cos(360*u)*cal*(1.55-0.22*i)","sin(360*u)*cal*(1.55-0.22*i)"]], "steps": 16, "sides": 4, "radius": "cal*0.2", "at": ["len*(0.5+0.14*i)",0,0], "mat": "steel", "lod": 1}
+]},
+"track_pod": {"parts": [
+  {"belt": [["pl*0.5","rad*1.45","rad*0.55"],["-pl*0.5","rad*1.45","rad*0.55"],["pl*0.32","rad*0.62","rad*0.6"],["-pl*0.32","rad*0.62","rad*0.6"],[0,"rad*2.1","rad*0.5"]], "width": "tw", "thick": 0.08, "links": 24, "cleat": 0.05, "mat": "rubber"},
+  {"count": 3, "at": ["pl*0.34*(i-1)",0,"rad*0.66"], "use": "wheel", "let": {"r": "rad*0.52", "w": "tw*0.8"}},
+  {"at": [0,0,"rad*2.02"], "use": "wheel", "let": {"r": "rad*0.44", "w": "tw*0.8"}, "lod": 1},
+  {"prism": [["-pl*0.52","rad*1.2"],["pl*0.52","rad*1.2"],["pl*0.36","rad*2.35"],["-pl*0.36","rad*2.35"]], "plane": "side", "thick": 0.09, "bevel": 0.02, "corner": 0.12, "at": [0,"tw*0.55",0]},
+  {"box": ["pl*0.3",0.03,0.05], "at": [0,"tw*0.55+0.06","rad*1.75"], "mat": "glow", "lod": 1}
+]},
+"tank_robot": {
+  "let": {
+    "len": "6.3 + 0.9*berat - 0.9*ringan", "wide": "3.7 + 0.35*berat - 0.4*ringan", "tw": "0.62 + 0.12*berat - 0.1*ringan",
+    "pl": "len*0.36", "rad": "0.42 + 0.05*berat", "top": "1.55 + 0.12*berat - 0.1*ringan", "cal": "0.13 + 0.035*berat - 0.02*ringan"
+  },
+  "parts": [
+  {"hull": [
+    ["len*0.52", 0.12,0.86, 0.5,0.84, 0.55,0.72, 0.12,0.66],
+    ["len*0.2", 0.4,"top*0.93", "wide*0.30","top*0.86", "wide*0.32",0.8, 0.4,0.48],
+    ["-len*0.3", 0.5,"top", "wide*0.31","top*0.93", "wide*0.33",0.85, 0.4,0.5],
+    ["-len*0.5", 0.35,"top*0.86", "wide*0.24","top*0.8", "wide*0.26",0.9, 0.35,0.66]]},
+  {"mirror": "y", "count": 2, "at": ["len*(0.29-0.58*i)","wide*0.5-tw*0.5",0], "use": "track_pod"},
+  {"mirror": "y", "count": 2, "box": [0.5,"wide*0.2",0.28], "at": ["len*(0.29-0.58*i)","wide*0.31","rad*1.6"], "bevel": 0.05, "mat": "steel"},
+  {"mirror": "y", "count": "2+round(berat)", "prism": [["-len*0.1",0],["len*0.1",0],["len*0.085",0.34],["-len*0.085",0.34]], "plane": "side", "thick": "0.12+0.08*berat", "bevel": 0.03, "at": ["len*(0.2*i-0.14)","wide*0.34","top*0.62"], "turn": [-16,0,0]},
+  {"count": 6, "box": [0.09,"wide*0.36",0.05], "at": ["-len*0.27-0.17*i",0,"top-0.03-0.012*i"], "mat": "steel", "lod": 0},
+  {"mirror": "y", "box": ["len*0.3",0.05,0.05], "at": ["len*0.33","wide*0.215","top*0.66"], "turn": [0,17,-10], "mat": "glow"},
+  {"at": ["-len*0.05",0,"top*0.95"], "parts": [
+    {"lathe": [["wide*0.25",0],["wide*0.25",0.12]], "sides": 14, "mat": "steel"},
+    {"hull": [
+      ["1.35+0.2*berat", 0.1,0.42, 0.34,0.36, 0.4,0.24, 0.1,0.2],
+      [0.35, 0.2,"0.66+0.1*berat", "wide*0.2",0.56, "wide*0.25",0.3, 0.2,0.1],
+      ["-0.9-0.3*berat", 0.2,"0.68+0.1*berat", "wide*0.2",0.6, "wide*0.24",0.32, 0.2,0.12],
+      ["-1.35-0.3*berat", 0.15,0.56, "wide*0.13",0.5, "wide*0.15",0.34, 0.15,0.26]]},
+    {"at": [0.9,0,0.33], "use": "rail_gun", "let": {"len": "4.3+0.5*berat-0.7*ringan", "power": 1}},
+    {"mirror": "y", "at": [-0.1,"wide*0.27",0.42], "parts": [
+      {"box": [1.0,0.34,0.36], "bevel": 0.05, "corner": 0.05}, {"count": 4, "lathe": [[0.06,0],[0.06,0.08]], "at": [0.48,"0.08*(1-2*mod(i,2))","0.1+0.16*floor(i/2)"], "turn": [0,90,0], "sides": 6, "mat": "steel", "lod": 0}]},
+    {"at": [-0.55,0,"0.64+0.1*berat"], "use": "sensor_dome", "let": {"s": "0.3+0.14*cerdas"}},
+    {"box": [0.6,"wide*0.2",0.035], "at": [-0.05,0,"0.64+0.1*berat"], "team": 1, "lod": 1}
+  ]},
+  {"if": "cerdas", "mirror": "y", "count": 2, "at": ["-len*(0.24+0.15*i)","wide*0.2","top*0.95"], "use": "quad_folded", "lod": 1},
+  {"mirror": "y", "at": ["-len*0.44","wide*0.2","top*0.8"], "use": "antenna", "let": {"h": 1.3}, "lod": 0}
+]},
+"sensor_dome": {"parts": [
+  {"lathe": [["s*0.75",0],["s*0.75","s*0.35"],["s","s*0.4"],["s","s*0.7"]], "sides": 12, "mat": "steel"},
+  {"lathe": [["s*0.96","s*0.7"],["s*0.86","s*1.05"],["s*0.55","s*1.35"],[0,"s*1.48"]], "sides": 12, "mat": "glass"}
+]},
+"quad_folded": {"parts": [
+  {"box": [0.42,0.3,0.1], "bevel": 0.03, "corner": 0.05, "mat": "trim"},
+  {"mirror": "y", "count": 2, "lathe": [[0.16,0],[0.19,0.03],[0.19,0.07],[0.16,0.08]], "at": ["0.3-0.6*i",0.22,0.03], "sides": 8, "mat": "steel"}
+]},
+"tank_hover": {
+  "let": {
+    "len": "7.0 + 1.1*berat - 0.9*ringan", "wide": "4.0 + 0.5*berat - 0.6*ringan", "lift": "0.55 + 0.1*ringan",
+    "top": "1.25 + 0.22*berat - 0.16*ringan", "cal": "0.16 + 0.05*berat - 0.03*ringan", "nose": "len*0.55"
+  },
+  "parts": [ {"at": [0,0,"lift"], "parts": [
+  {"hull": [
+    ["nose", 0.06,0.42, 0.22,0.4, 0.26,0.33, 0.06,0.3],
+    ["len*0.22", 0.3,"top*0.8", "wide*0.26","top*0.66", "wide*0.36",0.36, 0.3,0.1],
+    ["-len*0.12", 0.4,"top", "wide*0.28","top*0.88", "wide*0.40",0.42, 0.4,0.06],
+    ["-len*0.40", 0.4,"top*0.92", "wide*0.26","top*0.8", "wide*0.36",0.45, 0.4,0.12],
+    ["-len*0.48", 0.3,"top*0.74", "wide*0.2","top*0.66", "wide*0.28",0.48, 0.3,0.26]]},
+  {"mirror": "y", "at": [0,"wide*0.41",0.3], "parts": [
+    {"loft": [["len*0.36",0.02,0.05,0.05,0.05,3],["len*0.24",0.04,"wide*0.085",0.22,0.2,4],["-len*0.3",0.04,"wide*0.1",0.27,0.24,4],["-len*0.42",0.06,"wide*0.07",0.18,0.16,4]], "sides": 12},
+    {"box": ["len*0.5","wide*0.09",0.05], "at": ["-len*0.04",0,-0.24], "mat": "glow"},
+    {"count": 3, "box": ["len*0.12",0.05,0.2], "at": ["len*(0.14-0.17*i)","wide*0.095",-0.03], "mat": "trim", "bevel": 0.015, "lod": 1},
+    {"lathe": [[0.13,0],[0.17,0.02],[0.17,0.22],[0.12,0.24]], "turn": [0,-90,0], "at": ["-len*0.40",0,0.06], "sides": 10, "mat": "steel"},
+    {"lathe": [[0.12,0],[0.12,0.02]], "turn": [0,-90,0], "at": ["-len*0.40-0.225",0,0.06], "sides": 10, "mat": "glow", "lod": 1}
+  ]},
+  {"if": "berat", "mirror": "y", "count": 3, "prism": [["-len*0.085",-0.05],["len*0.085",-0.05],["len*0.06",0.42],["-len*0.07",0.42]], "plane": "side", "thick": 0.14, "bevel": 0.035, "at": ["len*(0.17-0.19*i)","wide*0.53",0.3], "turn": [-8,0,0], "mat": "trim"},
+  {"mirror": "y", "prism": [[0,0],["-len*0.16",0],["-len*0.2",0.7],["-len*0.13",0.7]], "plane": "side", "thick": 0.07, "bevel": 0.02, "at": ["-len*0.3","wide*0.27","top*0.6"], "turn": [-28,0,0], "if": "ringan"},
+  {"mirror": "y", "tube": [["nose-0.1",0.2,0.38],["len*0.22","wide*0.33",0.42],["-len*0.1","wide*0.365",0.48]], "radius": 0.028, "sides": 4, "mat": "glow"},
+  {"count": 5, "box": [0.1,"wide*0.3",0.05], "at": ["-len*0.25-0.2*i",0,"top*(0.985-0.012*i)-0.02"], "mat": "steel", "lod": 0},
+  {"at": ["-len*0.03",0,"top*0.93"], "parts": [
+    {"lathe": [["wide*0.22",0],["wide*0.22",0.1]], "sides": 16, "mat": "glow"},
+    {"at": [0,0,0.08], "parts": [
+      {"hull": [
+        ["1.5+0.3*berat", 0.05,0.32, 0.2,0.3, 0.24,0.22, 0.05,0.18],
+        [0.3, 0.15,"0.6+0.1*berat", "wide*0.19",0.46, "wide*0.24",0.2, 0.15,0],
+        ["-1.0-0.3*berat", 0.15,"0.6+0.1*berat", "wide*0.18",0.5, "wide*0.22",0.24, 0.15,0.04],
+        ["-1.7-0.3*berat", 0.08,0.42, "wide*0.08",0.38, "wide*0.1",0.3, 0.08,0.26]]},
+      {"count": "1+round(berat)", "at": [0.95,"(i-0.5)*0.62*berat",0.28], "use": "rail_gun", "let": {"len": "4.6+0.8*berat-0.8*ringan", "power": 1, "cal": "cal*(1-0.25*berat)"}},
+      {"at": [-0.6,0,"0.58+0.1*berat"], "use": "sensor_dome", "let": {"s": "0.24+0.16*cerdas"}},
+      {"mirror": "y", "box": [0.7,0.05,0.2], "at": [-0.5,"wide*0.215",0.26], "turn": [-22,0,0], "team": 1, "lod": 1},
+      {"box": [0.55,"wide*0.17",0.03], "at": [0.05,0,"0.575+0.1*berat"], "team": 1, "lod": 1}
+    ]}
+  ]},
+  {"if": "cerdas", "mirror": "y", "count": 2, "at": ["-len*(0.2+0.13*i)","wide*0.2","top*0.93"], "use": "quad_folded", "lod": 1}
+  ]} ]
+},
+"tank_apex": {
+  "let": {
+    "late": "ramp(gen,5,6)", "len": "7.4 + 1.8*berat - 1.2*ringan", "wide": "4.6 + 1.0*berat - 1.1*ringan", "lift": "0.9 + 0.2*ringan + 0.35*late",
+    "top": "1.5 + 0.35*berat - 0.25*ringan", "cal": "0.24 + 0.06*berat - 0.05*ringan", "split": "0.03 + 0.20*late", "pads": "3 + round(berat)"
+  },
+  "parts": [ {"at": [0,0,"lift"], "parts": [
+  {"hull": [
+    ["len*0.56", 0.05,0.40, "wide*0.05",0.38, "wide*0.07",0.32, 0.05,0.28],
+    ["len*0.32", 0.2,"top*0.62", "wide*0.15","top*0.52", "wide*0.23",0.36, 0.2,0.14],
+    ["len*0.12", 0.3,"top*0.86", "wide*0.20","top*0.70", "wide*0.29",0.42, 0.3,0.06]], "smooth": 0.75},
+  {"at": ["-split",0,0], "hull": [
+    ["len*0.10", 0.3,"top*0.88", "wide*0.205","top*0.72", "wide*0.295",0.42, 0.3,0.06],
+    ["-len*0.08", 0.3,"top*0.96", "wide*0.21","top*0.78", "wide*0.31",0.44, 0.3,0.04],
+    ["-len*0.18", 0.3,"top*0.92", "wide*0.20","top*0.76", "wide*0.30",0.46, 0.3,0.06]], "smooth": 0.75},
+  {"at": ["-2*split",0,0], "hull": [
+    ["-len*0.20", 0.3,"top*0.90", "wide*0.20","top*0.74", "wide*0.30",0.46, 0.3,0.06],
+    ["-len*0.34", 0.25,"top*0.76", "wide*0.16","top*0.64", "wide*0.24",0.48, 0.25,0.14],
+    ["-len*0.44", 0.1,"top*0.5", "wide*0.06",0.6, "wide*0.09",0.5, 0.1,0.34]], "smooth": 0.75},
+  {"loft": [["len*0.34",0.45,0.05,0.05],["len*0.2",0.5,"wide*0.17",0.24],["-len*0.3",0.52,"wide*0.15",0.22],["-len*0.4",0.5,0.05,0.05]], "sides": 10, "mat": "glow"},
+  {"mirror": "y", "count": "pads", "at": ["mix(len*0.27,-len*0.34,k)","wide*(0.38+0.06*sin(180*k))",0.36], "turn": [-16,0,"mix(-12,9,k)"], "let": {"half": "len*0.33/pads"}, "parts": [
+    {"prism": [["-half",-0.34],["half*0.8",-0.34],["half",0.02],["half*0.62",0.46],["-half*0.7",0.46],["-half*0.95",0.1]], "plane": "side", "thick": "0.2+0.12*berat", "bevel": 0.05, "mat": "trim"},
+    {"prism": [["-half*0.5",-0.02],["half*0.6",-0.02],["half*0.45",0.09],["-half*0.45",0.09]], "plane": "side", "thick": 0.04, "at": [0,"0.115+0.06*berat",0], "mat": "glow", "lod": 1},
+    {"box": ["half*1.3",0.12,0.07], "at": [0,-0.02,-0.42], "mat": "glow"}
+  ]},
+  {"count": 3, "at": ["len*(0.2-0.23*i)",0,-0.12], "parts": [
+    {"lathe": [["wide*0.10",0],["wide*0.13",0.05],["wide*0.13",0.14],["wide*0.09",0.22]], "sides": 14, "mat": "steel"}, {"lathe": [["wide*0.09",-0.015],["wide*0.09",0.02]], "sides": 14, "mat": "glow"}]},
+  {"at": ["-len*0.02",0,"top*0.94+0.12+0.14*late"], "parts": [
+    {"tube": [["cos(360*u)*wide*0.24","sin(360*u)*wide*0.24",0.02]], "steps": 24, "radius": "0.07+0.03*late", "sides": 6, "mat": "trim"},
+    {"lathe": [["wide*0.2",-0.03],["wide*0.2",0.03]], "sides": 16, "mat": "glow"},
+    {"hull": [
+      ["1.7+0.4*berat", 0.04,0.24, 0.16,0.22, 0.2,0.14, 0.04,0.08],
+      [0.5, 0.12,"0.46+0.1*berat", "wide*0.13",0.34, "wide*0.17",0.16, 0.12,0.02],
+      ["-0.6", 0.12,"0.52+0.12*berat", "wide*0.13",0.38, "wide*0.16",0.18, 0.12,0.04],
+      ["-1.6-0.3*berat", 0.06,0.34, "wide*0.05",0.3, "wide*0.06",0.22, 0.06,0.16]], "smooth": 0.75},
+    {"count": "1+round(berat)", "at": [1.1,"(i-0.5)*0.9*berat",0.18], "use": "energy_lance", "let": {"len": "4.2+0.9*berat-0.9*ringan"}},
+    {"at": [-0.45,0,"0.48+0.1*berat"], "use": "sensor_dome", "let": {"s": "0.16+0.2*cerdas"}},
+    {"mirror": "y", "box": [0.8,0.04,0.17], "at": [-0.1,"wide*0.15",0.2], "turn": [-14,0,0], "team": 1, "lod": 1},
+    {"box": [0.7,"wide*0.12",0.03], "at": [0.25,0,"0.45+0.09*berat"], "turn": [0,4,0], "team": 1, "lod": 1}
+  ]},
+  {"if": "cerdas + late > 0.9", "count": "3 + round(3*cerdas)", "let": {"a": "115+250*(i+0.5)/(3+round(3*cerdas))-0"}, "at": ["cos(a)*len*0.42-0.3","sin(a)*wide*0.7","1.75+0.25*sin(a*3)"], "turn": [0,0,"a"], "scale": "1.4", "use": "orbital_shard"},
+  {"if": "ringan", "mirror": "y", "wing": [["-len*0.08","wide*0.2",0.7,2.0,0.14],["-len*0.40","wide*0.5",1.5,0.6,0.05]], "mat": "trim"}
+  ]} ]
+},
+"orbital_shard": {"parts": [
+  {"prism": [[0.42,0],[-0.1,0.26],[-0.34,0.14],[-0.26,0],[-0.34,-0.14],[-0.1,-0.26]], "rows": [[-0.06,0.08],[0,0],[0.05,0.03],[0.09,0.1]], "mat": "trim"},
+  {"lathe": [[0.1,0.08],[0.08,0.13],[0,0.15]], "sides": 8, "mat": "glow", "lod": 1}
+]},
+"tank": {"parts": [
+  {"if": "gen < 1.5", "use": "tank_track", "let": {"lone": "gen > 0.5"}},
+  {"if": "(gen > 1.499) * (gen < 2.5)", "use": "tank_robot"},
+  {"if": "(gen > 2.499) * (gen < 4.5)", "use": "tank_hover"},
+  {"if": "gen > 4.499", "use": "tank_apex"}
+]}
+}

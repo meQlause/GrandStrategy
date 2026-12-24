@@ -1,0 +1,786 @@
+{
+  "budgets": [2600, 900, 300],
+  "doctrine": [
+    {"trait": "berat", "over": "peralatan", "under": "pasukan", "low": 1.6, "high": 2.7},
+    {"trait": "massal", "over": "pasukan", "under": "pekerja", "low": 0.006, "high": 0.03},
+    {"trait": "cerdas", "over": "komputasi", "under": "pasukan", "low": 0.03, "high": 0.2},
+    {"trait": "ringan", "over": "pesawat", "under": "peralatan", "low": 0.15, "high": 0.5, "against": "berat"}
+  ],
+  "futureFrom": 2.4,
+  "futureShare": 0.8,
+  "facet": {"low": 0.1, "high": 0.9},
+  "paint": {
+    "fadeFrom": 1.4,
+    "fadeTo": 3.2,
+    "hue": 0.02,
+    "tone": 0.09,
+    "futurePattern": 0.55,
+    "future": {"land": 1, "air": 1, "sea": 0.45, "deep": 0.35},
+    "scale": {"land": 1.7, "air": 5.0, "sea": 34.0, "deep": 60.0, "civil": 10.0}
+  },
+  "deep": ["#30363b", "#262c31", "#3a4147"],
+  "fallback": {"kecerdasan_buatan": [0, 0.5, 1.5, 2.6, 4, 5.2]},
+  "ladders": {
+    "lapis_baja": {
+      "known": {"perlindungan_aktif": 0.6, "tank_generasi_4": 1.2},
+      "future": ["tank_antigravitasi", "tank_swarm", "kendaraan_siluman_darat", "benteng_berjalan"]
+    },
+    "infanteri": {
+      "known": {"perlindungan_prajurit": 0.9, "eksoskeleton": 1.5},
+      "future": ["zirah_aktif", "prajurit_hasil_rekayasa", "penguat_saraf", "prajurit_bayangan"]
+    },
+    "artileri": {
+      "known": {"artileri_presisi": 0.6, "energi_darat": 2.1},
+      "future": [
+        "meriam_plasma",
+        "laser_medan",
+        "rel_jarak_jauh",
+        "tombak_cahaya",
+        "pengacau_medan",
+        "perisai_emp",
+        "penolak_sensor",
+        "kubah_sunyi",
+        "bunker_adaptif",
+        "perisai_kota",
+        "zona_penolak",
+        "tembok_tak_terlihat"
+      ]
+    },
+    "logistik": {
+      "known": {"infanteri_digital": 0.4, "komando_ai": 1.6},
+      "future": [
+        "pangkalan_cetak_sendiri",
+        "konvoi_otonom",
+        "pasokan_drone",
+        "pangkalan_menanam_dirinya",
+        "jenderal_ai",
+        "komando_swarm",
+        "koordinasi_pasukan_kota",
+        "panglima_seribu_mata"
+      ]
+    },
+    "jet": {
+      "known": {"jet_siluman": 0.3, "jet_generasi_6": 1.3},
+      "future": ["jet_generasi_7", "pesawat_hipersonik_tempur", "jet_tanpa_pilot", "jet_tanpa_langit"]
+    },
+    "sayap_besar": {
+      "known": {},
+      "future": [
+        "angkut_hipersonik",
+        "tanker_otonom_lanjut",
+        "pesawat_orbital",
+        "jembatan_udara_dunia",
+        "pesawat_orbit_militer",
+        "pesawat_antarsatelit",
+        "pesawat_sub_orbital_lanjut",
+        "pencegat_tepi_langit"
+      ]
+    },
+    "drone": {
+      "known": {"drone_bersenjata": 0.3, "pendamping_nirawak": 0.8, "kawanan_drone": 1.5},
+      "future": ["swarm_drone_mikro", "drone_penyerang_cerdas", "kawanan_pembunuh", "lebah_baja"]
+    },
+    "tameng_udara": {
+      "known": {"pertahanan_berlapis": 0.6, "energi_pertahanan_udara": 1.9},
+      "future": [
+        "perisai_laser_nasional",
+        "pencegat_hipersonik",
+        "perisai_kota_lanjut",
+        "atap_langit",
+        "pengacau_kuantum",
+        "peredam_radar",
+        "penolak_sensor_lanjut",
+        "kabut_elektronik",
+        "pencegat_orbit",
+        "pertahanan_satelit",
+        "pembersih_puing_militer",
+        "jala_orbit"
+      ]
+    },
+    "rudal": {
+      "known": {
+        "balistik_taktis": 0.6,
+        "jelajah_nuklir": 0.6,
+        "mesin_scramjet": 1.1,
+        "rudal_hipersonik": 1.2,
+        "luncur_hipersonik": 1.3
+      },
+      "future": [
+        "rudal_hipersonik_multi_lintasan",
+        "rudal_siluman",
+        "rudal_swarm",
+        "panah_lima_mach",
+        "kendaraan_luncur_multi_lintasan",
+        "rudal_antarbenua_baru",
+        "peluncur_orbit",
+        "peluncur_tanpa_jejak",
+        "kapal_selam_strategis_baru",
+        "silo_dalam",
+        "peluncur_tersembunyi",
+        "balasan_dasar_laut"
+      ]
+    },
+    "armada": {
+      "known": {"kapal_siluman": 0.6},
+      "future": ["kapal_induk_drone", "kapal_siluman_besar", "kapal_layang", "kapal_tanpa_bayangan"]
+    },
+    "patroli": {
+      "known": {"sensor_dasar_laut": 1.1},
+      "future": [
+        "jaring_dasar_laut_penuh",
+        "sonar_kuantum",
+        "penyapu_otonom",
+        "telinga_samudra",
+        "pangkalan_apung",
+        "tanker_otonom",
+        "galangan_lepas_pantai",
+        "pulau_pangkalan",
+        "pelindung_selat",
+        "blokade_cerdas",
+        "armada_penjaga",
+        "koridor_laut_aman"
+      ]
+    },
+    "kapal_selam": {
+      "known": {"propulsi_tanpa_udara": 0.3, "sonar_modern": 0.3},
+      "future": [
+        "kapal_selam_supercepat",
+        "kapal_selam_nirawak_raksasa",
+        "kapal_selam_jaringan",
+        "paus_hening",
+        "sabotase_kabel",
+        "ranjau_cerdas",
+        "tambang_dasar_laut_bersenjata",
+        "penjaga_palung"
+      ]
+    },
+    "perisai": {
+      "known": {"perisai_rudal": 0.4, "deteksi_selam": 1.2, "perisai_orbit": 1.9},
+      "future": [
+        "perisai_laser_orbit",
+        "pencegat_orbit_lanjut",
+        "pertahanan_kota",
+        "payung_benua",
+        "peringatan_neutrino",
+        "jaringan_orbit",
+        "radar_kuantum",
+        "mata_di_atas_kutub"
+      ]
+    },
+    "jalan": {
+      "known": {
+        "kendaraan_listrik": 0.4,
+        "mobilitas_layanan": 0.6,
+        "bus_truk_listrik": 0.8,
+        "kendaraan_otonom": 0.8,
+        "truk_otonom": 1.0
+      },
+      "future": [
+        "armada_tanpa_awak_kota",
+        "kendaraan_swarm",
+        "kendaraan_segala_medan_otonom",
+        "jalan_mengemudi_sendiri",
+        "jaringan_logistik_planet",
+        "gudang_kendali_ai",
+        "pengiriman_jarak_akhir_drone",
+        "rantai_pasok_tanpa_gudang"
+      ]
+    },
+    "rel": {
+      "known": {"kereta_barang_berat": 0.3, "kereta_maglev": 1.8, "vactrain": 2.3},
+      "future": [
+        "jaringan_vactrain_benua",
+        "terowongan_antar_pulau",
+        "kapsul_hampa_kota",
+        "kota_dalam_satu_jam",
+        "teleportasi_materi_kecil",
+        "transpor_lubang_cacing_mikro",
+        "pintu_jarak_nol"
+      ]
+    },
+    "pelayaran": {
+      "known": {"pelabuhan_otomatis": 0.5, "kapal_bersih": 1.1},
+      "future": [
+        "kapal_kontainer_otonom",
+        "kapal_sayap_dasar_laut",
+        "kapal_layar_cerdas",
+        "terminal_laut_dalam",
+        "kapal_kota_pelayar"
+      ]
+    },
+    "penerbangan": {
+      "known": {
+        "gudang_dan_kirim_drone": 0.9,
+        "pesawat_hidrogen": 1.1,
+        "taksi_udara": 1.2,
+        "supersonik_sipil": 1.3,
+        "hipersonik_sipil": 2.1
+      },
+      "future": [
+        "pesawat_hipersonik_massal",
+        "pesawat_sub_orbital",
+        "pesawat_tanpa_awak_berpenumpang",
+        "sayap_bahan_bakar_hidrogen",
+        "kapal_udara_raksasa_hening",
+        "transportasi_kota_vertikal",
+        "jaringan_koridor_udara",
+        "kereta_dalam_gedung",
+        "trotoar_udara",
+        "elevator_antariksa",
+        "transportasi_bulan_bumi",
+        "pesawat_antar_orbit",
+        "pelabuhan_langit"
+      ]
+    },
+    "nuklir": {
+      "known": {"reaktor_modular": 0.8, "fisi_generasi_4": 1.4, "fusi_eksperimental": 1.6, "fusi_komersial": 2.0},
+      "future": [
+        "fusi_bahan_bakar_bersih",
+        "reaktor_fusi_kapal",
+        "fusi_mikro",
+        "pembangkit_fusi_orbital",
+        "bintang_mini_terkendali",
+        "penahan_antimateri",
+        "pembangkit_vakum",
+        "pemanen_zero_point",
+        "sel_antimateri_portabel",
+        "reaktor_pembakar_limbah",
+        "reaktor_termorekayasa",
+        "baterai_nuklir",
+        "fisi_dalam_bumi",
+        "pil_energi_abadi"
+      ]
+    },
+    "termal": {
+      "known": {"panas_bumi_lanjut": 0.3, "pompa_panas": 0.8},
+      "future": [
+        "bahan_bakar_elektro_sintetik",
+        "bahan_bakar_penerbangan_netral",
+        "hidrokarbon_co2_laut",
+        "kilang_udara_terbuka",
+        "turbin_arus_dalam",
+        "layang_angin_tinggi",
+        "gradien_suhu_laut",
+        "panas_bumi_superdalam",
+        "pemanen_kilat"
+      ]
+    },
+    "terbarukan": {
+      "known": {"surya_tandem": 1.0, "angin_terapung": 1.2, "surya_orbital": 2.3},
+      "future": [
+        "surya_orbital_berskala",
+        "cermin_penyuluh",
+        "pemanen_angin_surya",
+        "satelit_relay_energi",
+        "kawanan_panel_orbit_matahari"
+      ]
+    },
+    "jaringan": {
+      "known": {
+        "baterai_litium": 0.3,
+        "jaringan_pintar": 0.4,
+        "hidrogen_hijau": 0.8,
+        "kendaraan_ke_jaringan": 0.9,
+        "penyimpanan_panjang": 1.1
+      },
+      "future": [
+        "baterai_zat_padat_generasi_akhir",
+        "penyimpan_gravitasi_dasar_laut",
+        "penyimpan_panas_batuan",
+        "superkapasitor_skala_kota",
+        "lumbung_energi_bawah_tanah",
+        "jaringan_superkonduktor_global",
+        "mikrojaringan_swa_pulih",
+        "pasar_energi_lintas_planet",
+        "jaringan_listrik_antarbenua",
+        "penyeimbang_beban_ai",
+        "pasar_listrik_otonom",
+        "jaringan_swa_pulih",
+        "jaringan_menata_diri"
+      ]
+    },
+    "pabrik": {
+      "known": {"cetak_3d": 0.4, "aditif_logam": 0.6, "robot_kolaboratif": 0.6, "pabrik_lampu_mati": 1.8},
+      "future": [
+        "perakit_molekuler",
+        "pabrik_pribadi",
+        "mesin_atom",
+        "pabrik_seukuran_meja",
+        "pabrik_tanpa_pekerja",
+        "pabrik_terbang",
+        "perakit_mikro",
+        "pabrik_membangun_pabrik",
+        "galangan_orbit",
+        "kristal_gravitasi_nol",
+        "cetak_3d_luar_angkasa",
+        "bengkel_di_atas_awan"
+      ]
+    },
+    "mikro": {
+      "known": {"sensor_mikro": 0.3, "baterai_padat": 0.8},
+      "future": ["mesin_hampir_tanpa_gesekan", "aktuator_cerdas", "roda_gigi_molekuler", "mesin_sehalus_debu"]
+    },
+    "berat": {
+      "known": {"tanah_jarang": 0.6, "baja_hijau": 0.9, "tambang_otonom": 1.2},
+      "future": ["tambang_dasar_laut", "tambang_asteroid_lanjut", "ekstraksi_mineral_air_laut", "tambang_inti_bumi"]
+    },
+    "ladang": {
+      "known": {"kesuburan_tanah": 0.3, "tani_presisi": 0.5, "tanaman_tahan_iklim": 0.8, "robot_panen": 1.2},
+      "future": [
+        "tanaman_gurun",
+        "padi_air_asin",
+        "gandum_antikarbon",
+        "ladang_garam",
+        "pertanian_tanpa_petani",
+        "drone_panen",
+        "perawatan_tanaman_otomatis",
+        "desa_tanpa_petani"
+      ]
+    },
+    "pangan_buatan": {
+      "known": {"protein_nabati": 0.6, "tani_vertikal": 0.9, "daging_kultur": 1.2, "pangan_sintetis": 2.3},
+      "future": [
+        "pangan_udara",
+        "protein_sel",
+        "karbohidrat_sintetis",
+        "dapur_udara",
+        "kota_pertanian",
+        "pertanian_bawah_tanah",
+        "pertanian_apung",
+        "menara_panen",
+        "pangan_obat",
+        "pangan_cetak_personal",
+        "diet_genomik",
+        "hidangan_mengenal_tubuhmu"
+      ]
+    },
+    "tambak": {
+      "known": {},
+      "future": [
+        "kebun_bulan",
+        "pangan_mars",
+        "daur_ulang_limbah",
+        "kebun_di_orbit",
+        "tanah_buatan",
+        "mikroba_tanah_rancangan",
+        "restorasi_gurun",
+        "tanah_hitam_rekayasa"
+      ]
+    }
+  },
+  "units": {
+    "mbt_gen3": {"shape": "mbt_gen3", "domain": "land", "length": 0.08, "ladder": "lapis_baja"},
+    "ifv": {"shape": "ifv", "domain": "land", "length": 0.075, "ladder": "lapis_baja"},
+    "apc_wheeled": {"shape": "apc_wheeled", "domain": "land", "length": 0.07, "ladder": "lapis_baja"},
+    "recon_light": {"shape": "recon_light", "domain": "land", "length": 0.05, "ladder": "lapis_baja"},
+    "spg": {"shape": "spg", "domain": "land", "length": 0.095, "ladder": "artileri"},
+    "mlrs": {"shape": "mlrs", "domain": "land", "length": 0.085, "ladder": "artileri"},
+    "sam_mobile": {"shape": "sam_mobile", "domain": "land", "length": 0.09, "ladder": "tameng_udara"},
+    "sam_site": {"shape": "sam_site", "domain": "land", "length": 0.02, "ladder": "tameng_udara"},
+    "truck_logistics": {"shape": "truck_logistics", "domain": "land", "length": 0.08, "ladder": "logistik"},
+    "supply_depot": {"shape": "supply_depot", "domain": "land", "length": 0.1, "ladder": "logistik"},
+    "army_base": {"shape": "army_base", "domain": "land", "length": 0.12, "ladder": "logistik"},
+    "infantry_squad": {"shape": "infantry_squad", "domain": "land", "length": 0.04, "ladder": "infanteri"},
+    "field_fort": {"shape": "field_fort", "domain": "land", "length": 0.06, "ladder": "infanteri"},
+    "fighter": {"shape": "fighter", "domain": "air", "length": 0.12, "ladder": "jet"},
+    "strike": {"shape": "strike", "domain": "air", "length": 0.14, "ladder": "jet"},
+    "air_base": {"shape": "air_base", "domain": "land", "length": 0.28, "ladder": "jet"},
+    "transport_air": {"shape": "transport_air", "domain": "air", "length": 0.2, "ladder": "sayap_besar"},
+    "awacs": {"shape": "awacs", "domain": "air", "length": 0.2, "ladder": "sayap_besar"},
+    "heli_attack": {"shape": "heli_attack", "domain": "air", "length": 0.1, "ladder": "sayap_besar"},
+    "heli_transport": {"shape": "heli_transport", "domain": "air", "length": 0.11, "ladder": "sayap_besar"},
+    "uav_male": {"shape": "uav_male", "domain": "air", "length": 0.1, "ladder": "drone"},
+    "frigate": {"shape": "frigate", "domain": "sea", "length": 0.22, "ladder": "armada"},
+    "destroyer": {"shape": "destroyer", "domain": "sea", "length": 0.25, "ladder": "armada"},
+    "carrier": {"shape": "carrier", "domain": "sea", "length": 0.4, "ladder": "armada"},
+    "naval_base": {"shape": "naval_base", "domain": "land", "length": 0.2, "ladder": "armada"},
+    "corvette_patrol": {"shape": "corvette_patrol", "domain": "sea", "length": 0.16, "ladder": "patroli"},
+    "amphibious_ship": {"shape": "amphibious_ship", "domain": "sea", "length": 0.3, "ladder": "patroli"},
+    "landing_craft": {"shape": "landing_craft", "domain": "sea", "length": 0.08, "ladder": "patroli"},
+    "submarine": {"shape": "submarine", "domain": "deep", "length": 0.2, "ladder": "kapal_selam"},
+    "missile_silo": {"shape": "missile_silo", "domain": "land", "length": 0.04, "ladder": "rudal"},
+    "radar_station": {"shape": "radar_station", "domain": "land", "length": 0.02, "ladder": "perisai"},
+    "bomber": {"shape": "bomber", "domain": "air", "length": 0.2, "ladder": "sayap_besar"},
+    "mil_drone_swarm": {"shape": "mil_drone_swarm", "domain": "air", "length": 0.1, "ladder": "drone"},
+    "missile_ballistic": {"shape": "missile_ballistic", "domain": "land", "length": 0.05, "ladder": "rudal"},
+    "missile_cruise": {"shape": "missile_cruise", "domain": "air", "length": 0.04, "ladder": "rudal"},
+    "missile_hypersonic": {"shape": "missile_hypersonic", "domain": "air", "length": 0.05, "ladder": "rudal"},
+    "missile_sam": {"shape": "missile_sam", "domain": "air", "length": 0.03, "ladder": "tameng_udara"}
+  },
+  "civil": {
+    "veh_car": {"shape": "veh_car", "domain": "civil", "length": 0.006, "ladder": "jalan"},
+    "veh_truck": {"shape": "veh_truck", "domain": "civil", "length": 0.011, "ladder": "jalan"},
+    "veh_bus": {"shape": "veh_bus", "domain": "civil", "length": 0.012, "ladder": "jalan"},
+    "train_electric": {"shape": "train_electric", "domain": "civil", "length": 0.06765, "ladder": "rel"},
+    "train_highspeed": {"shape": "train_highspeed", "domain": "civil", "length": 0.086, "ladder": "rel"},
+    "train_maglev": {"shape": "train_maglev", "domain": "civil", "length": 0.09466, "ladder": "rel"},
+    "pod_vactrain": {"shape": "pod_vactrain", "domain": "civil", "length": 0.05064, "ladder": "rel"},
+    "train_freight": {"shape": "train_freight", "domain": "civil", "length": 0.05045, "ladder": "rel"},
+    "ship_container": {"shape": "ship_container", "domain": "civil", "length": 0.09, "ladder": "pelayaran"},
+    "ship_tanker": {"shape": "ship_tanker", "domain": "civil", "length": 0.085, "ladder": "pelayaran"},
+    "ship_bulk": {"shape": "ship_bulk", "domain": "civil", "length": 0.08, "ladder": "pelayaran"},
+    "ship_ferry": {"shape": "ship_ferry", "domain": "civil", "length": 0.05, "ladder": "pelayaran"},
+    "ship_fishing": {"shape": "ship_fishing", "domain": "civil", "length": 0.016, "ladder": "pelayaran"},
+    "hub_port_container": {"shape": "hub_port_container", "domain": "civil", "length": 0.36, "ladder": "pelayaran"},
+    "hub_port_oil": {"shape": "hub_port_oil", "domain": "civil", "length": 0.1925, "ladder": "pelayaran"},
+    "hub_harbour_fishing": {"shape": "hub_harbour_fishing", "domain": "civil", "length": 0.05354, "ladder": "pelayaran"},
+    "part_gantry_crane": {"shape": "part_gantry_crane", "domain": "civil", "length": 0.05, "ladder": "pelayaran"},
+    "plane_wide": {"shape": "plane_wide", "domain": "civil", "length": 0.04368, "ladder": "penerbangan"},
+    "plane_narrow": {"shape": "plane_narrow", "domain": "civil", "length": 0.0312, "ladder": "penerbangan"},
+    "plane_turboprop": {"shape": "plane_turboprop", "domain": "civil", "length": 0.0208, "ladder": "penerbangan"},
+    "plane_supersonic": {"shape": "plane_supersonic", "domain": "civil", "length": 0.03944, "ladder": "penerbangan"},
+    "air_evtol": {"shape": "air_evtol", "domain": "civil", "length": 0.0072, "ladder": "penerbangan"},
+    "air_drone": {"shape": "air_drone", "domain": "civil", "length": 0.00405, "ladder": "penerbangan"},
+    "hub_airport_hub": {"shape": "hub_airport_hub", "domain": "civil", "length": 0.36, "ladder": "penerbangan"},
+    "hub_airport_regional": {"shape": "hub_airport_regional", "domain": "civil", "length": 0.22, "ladder": "penerbangan"},
+    "energy_coal": {"shape": "energy_coal", "domain": "civil", "length": 0.16, "ladder": "termal"},
+    "energy_gas": {"shape": "energy_gas", "domain": "civil", "length": 0.1, "ladder": "termal"},
+    "energy_geothermal": {"shape": "energy_geothermal", "domain": "civil", "length": 0.08, "ladder": "termal"},
+    "energy_nuclear": {"shape": "energy_nuclear", "domain": "civil", "length": 0.18, "ladder": "nuklir"},
+    "energy_fusion": {"shape": "energy_fusion", "domain": "civil", "length": 0.14, "ladder": "nuklir"},
+    "energy_dam": {"shape": "energy_dam", "domain": "civil", "length": 0.1527, "ladder": "terbarukan"},
+    "energy_solar": {"shape": "energy_solar", "domain": "civil", "length": 0.14, "ladder": "terbarukan"},
+    "part_wind_tower": {"shape": "part_wind_tower", "domain": "civil", "length": 0.00429, "ladder": "terbarukan"},
+    "part_wind_rotor": {"shape": "part_wind_rotor", "domain": "civil", "length": 0.02853, "ladder": "terbarukan"},
+    "net_hvdc": {"shape": "net_hvdc", "domain": "civil", "length": 0.1038, "ladder": "jaringan"},
+    "ind_factory": {"shape": "ind_factory", "domain": "civil", "length": 0.1, "ladder": "pabrik"},
+    "ind_chip_fab": {"shape": "ind_chip_fab", "domain": "civil", "length": 0.12, "ladder": "mikro"},
+    "ind_refinery": {"shape": "ind_refinery", "domain": "civil", "length": 0.16, "ladder": "berat"},
+    "ind_steel_mill": {"shape": "ind_steel_mill", "domain": "civil", "length": 0.16, "ladder": "berat"},
+    "ind_open_pit": {"shape": "ind_open_pit", "domain": "civil", "length": 0.169, "ladder": "berat"},
+    "ind_mine_shaft": {"shape": "ind_mine_shaft", "domain": "civil", "length": 0.07, "ladder": "berat"},
+    "rural_greenhouses": {"shape": "rural_greenhouses", "domain": "civil", "length": 0.12, "ladder": "ladang"},
+    "rural_vertical_farm": {"shape": "rural_vertical_farm", "domain": "civil", "length": 0.08488, "ladder": "pangan_buatan"},
+    "rural_aquaculture": {"shape": "rural_aquaculture", "domain": "civil", "length": 0.1, "ladder": "tambak"}
+  },
+  "ages": [
+    {
+      "gen": 0,
+      "military": {
+        "colors": ["#5e6640", "#26282a", "#3f4240", "#9a978e", "#1d3440", "#7a704f", "#ffd9a0", "#8b8a72"],
+        "rough": [0.72, 0.92, 0.55, 0.4, 0.08, 0.95, 0.3, 0.7],
+        "metal": [0, 0, 0.4, 0.8, 0, 0, 0, 0],
+        "emit": 1.0,
+        "edge": 0.22
+      },
+      "civil": {
+        "colors": ["#c9bca4", "#3a3d40", "#7d858b", "#b9c0c4", "#3f7fa6", "#a9a28e", "#ffd9a0", "#ece9e0"],
+        "rough": [0.8, 0.9, 0.5, 0.35, 0.12, 0.95, 0.3, 0.6],
+        "metal": [0, 0, 0.4, 0.8, 0, 0, 0, 0],
+        "emit": 1.0,
+        "edge": 0.2
+      }
+    },
+    {
+      "gen": 1,
+      "military": {
+        "colors": ["#6c757b", "#26282a", "#3f4449", "#a5a7a4", "#3a2f1c", "#5a6064", "#ffb070", "#b9bfc0"],
+        "rough": [0.5, 0.85, 0.45, 0.32, 0.05, 0.8, 0.2, 0.4],
+        "metal": [0.15, 0, 0.5, 0.85, 0, 0, 0, 0.2],
+        "emit": 2.0,
+        "edge": 0.3
+      },
+      "civil": {
+        "colors": ["#c9bca4", "#3a3d40", "#7d858b", "#b9c0c4", "#3f7fa6", "#a9a28e", "#ffd9a0", "#ece9e0"],
+        "rough": [0.8, 0.9, 0.5, 0.35, 0.12, 0.95, 0.3, 0.6],
+        "metal": [0, 0, 0.4, 0.8, 0, 0, 0, 0],
+        "emit": 1.0,
+        "edge": 0.2
+      }
+    },
+    {
+      "gen": 2,
+      "military": {
+        "colors": ["#737d74", "#2a2d31", "#3b4046", "#a7adb3", "#14303f", "#5a6064", "#7fd4f5", "#c4c9cb"],
+        "rough": [0.5, 0.85, 0.45, 0.32, 0.05, 0.8, 0.2, 0.4],
+        "metal": [0.15, 0, 0.5, 0.85, 0, 0, 0, 0.2],
+        "emit": 4.0,
+        "edge": 0.3
+      },
+      "civil": {
+        "colors": ["#d5d9d6", "#33383d", "#6d7a86", "#c0cad0", "#49a3c4", "#9aa88c", "#8af0ff", "#f4f5f2"],
+        "rough": [0.4, 0.8, 0.4, 0.25, 0.06, 0.9, 0.2, 0.35],
+        "metal": [0.05, 0, 0.5, 0.9, 0, 0, 0, 0.05],
+        "emit": 2.5,
+        "edge": 0.2
+      }
+    },
+    {
+      "gen": 3,
+      "military": {
+        "colors": ["#66727c", "#23262c", "#343a43", "#a2abb4", "#10303f", "#50585f", "#7fe3ff", "#cfd5d6"],
+        "rough": [0.4, 0.7, 0.4, 0.25, 0.04, 0.7, 0.2, 0.35],
+        "metal": [0.25, 0, 0.6, 0.9, 0, 0, 0, 0.2],
+        "emit": 3.0,
+        "edge": 0.35
+      },
+      "civil": {
+        "colors": ["#d5d9d6", "#33383d", "#6d7a86", "#c0cad0", "#49a3c4", "#9aa88c", "#8af0ff", "#f4f5f2"],
+        "rough": [0.4, 0.8, 0.4, 0.25, 0.06, 0.9, 0.2, 0.35],
+        "metal": [0.05, 0, 0.5, 0.9, 0, 0, 0, 0.05],
+        "emit": 2.5,
+        "edge": 0.2
+      }
+    },
+    {
+      "gen": 4.5,
+      "military": {
+        "colors": ["#4d5b6b", "#1d2026", "#2b2f38", "#9aa5b2", "#0f2a3a", "#474e58", "#7deaff", "#dfe5ea"],
+        "rough": [0.32, 0.6, 0.3, 0.2, 0.03, 0.5, 0.1, 0.3],
+        "metal": [0.35, 0, 0.7, 0.95, 0, 0, 0, 0.2],
+        "emit": 3.5,
+        "edge": 0.35
+      },
+      "civil": {
+        "colors": ["#d5d9d6", "#33383d", "#6d7a86", "#c0cad0", "#49a3c4", "#9aa88c", "#8af0ff", "#f4f5f2"],
+        "rough": [0.4, 0.8, 0.4, 0.25, 0.06, 0.9, 0.2, 0.35],
+        "metal": [0.05, 0, 0.5, 0.9, 0, 0, 0, 0.05],
+        "emit": 2.5,
+        "edge": 0.2
+      }
+    },
+    {
+      "gen": 6,
+      "military": {
+        "colors": ["#dfe3e2", "#2a2d35", "#3a4150", "#aeb9c6", "#10303f", "#5a616b", "#8af0ff", "#47586e"],
+        "rough": [0.25, 0.6, 0.3, 0.2, 0.03, 0.5, 0.1, 0.3],
+        "metal": [0.1, 0, 0.7, 0.95, 0, 0, 0, 0.45],
+        "emit": 3.5,
+        "edge": 0.2
+      },
+      "civil": {
+        "colors": ["#d5d9d6", "#33383d", "#6d7a86", "#c0cad0", "#49a3c4", "#9aa88c", "#8af0ff", "#f4f5f2"],
+        "rough": [0.4, 0.8, 0.4, 0.25, 0.06, 0.9, 0.2, 0.35],
+        "metal": [0.05, 0, 0.5, 0.9, 0, 0, 0, 0.05],
+        "emit": 2.5,
+        "edge": 0.2
+      }
+    }
+  ],
+  "defaultZone": "hutan_sedang",
+  "zones": [
+    {
+      "id": "hutan_basah",
+      "countries": [
+        "idn",
+        "mys",
+        "brn",
+        "sgp",
+        "phl",
+        "png",
+        "slb",
+        "fji",
+        "vut",
+        "ton",
+        "wsm",
+        "kir",
+        "mhl",
+        "fsm",
+        "plw",
+        "nru",
+        "tuv",
+        "tls",
+        "gab",
+        "gnq",
+        "cog",
+        "cod",
+        "cmr",
+        "lbr",
+        "sle",
+        "civ",
+        "gha",
+        "stp",
+        "ecu",
+        "col",
+        "sur",
+        "guy",
+        "gtm",
+        "hnd",
+        "nic",
+        "cri",
+        "pan",
+        "blz",
+        "slv",
+        "lka"
+      ],
+      "land": [["#4c5a34", "#26301f", "#6b5433"], ["#5b6a3c", "#33402a", "#8a7a4c"], ["#3f5138", "#6f7d4e", "#2a2620"]],
+      "air": [["#8fa0a6", "#6f828b", "#5d6c66"], ["#6c7a5a", "#4b5a42", "#8d9176"]],
+      "sea": [["#8e9ba1", "#75848c", "#a5afb2"], ["#6f8088", "#566870", "#8a989c"]],
+      "future": [["#3f6f63", "#274a45", "#d7e4dc"], ["#dfe6dc", "#a9bfb0", "#2e5a4e"]],
+      "patterns": ["blotch", "stripe"]
+    },
+    {
+      "id": "muson",
+      "countries": ["tha", "vnm", "khm", "lao", "mmr", "bgd", "ind", "npl", "btn"],
+      "land": [["#6b6a3a", "#3d4426", "#9a7d4a"], ["#77703f", "#4b3a26", "#a58f58"], ["#59663a", "#8e7440", "#2f3322"]],
+      "air": [["#93a3a8", "#7b8d95", "#aab5b8"], ["#8a8f7c", "#66705c", "#a5a891"]],
+      "sea": [["#8b98a0", "#6b7b85", "#a3adb2"], ["#7c8b8e", "#5e6f74", "#97a3a5"]],
+      "future": [["#c08a3c", "#7a5324", "#f0e3c4"], ["#e8dcc0", "#c9a45a", "#5a4326"]],
+      "patterns": ["stripe", "blotch"]
+    },
+    {
+      "id": "gurun",
+      "countries": [
+        "sau",
+        "are",
+        "omn",
+        "yem",
+        "qat",
+        "kwt",
+        "bhr",
+        "irq",
+        "jor",
+        "egy",
+        "lby",
+        "dza",
+        "mar",
+        "tun",
+        "mrt",
+        "sdn",
+        "ner",
+        "mli",
+        "tcd",
+        "dji",
+        "eri",
+        "som",
+        "isr",
+        "syr",
+        "irn",
+        "lbn"
+      ],
+      "land": [["#c2a678", "#a5835a", "#8a6c48"], ["#cdb68a", "#b39a6e", "#7e6a4c"], ["#b89a6a", "#8e7a52", "#d8c49c"]],
+      "air": [["#c7b48e", "#a08c66", "#9aa7aa"], ["#a9b4b6", "#8d9a9f", "#bfc6c4"]],
+      "sea": [["#a3aaa8", "#87908f", "#b9bebb"], ["#939c9e", "#7a8588", "#adb4b4"]],
+      "future": [["#e2cfa4", "#b99b62", "#fff6e0"], ["#d6b98a", "#8c6a42", "#f7ecd6"]],
+      "patterns": ["stripe", "plain", "blotch"]
+    },
+    {
+      "id": "stepa",
+      "countries": ["kaz", "uzb", "tkm", "kgz", "tjk", "mng", "afg", "pak", "tur", "aze", "arm", "geo"],
+      "land": [["#8f8455", "#665c38", "#b8a878"], ["#7d7a52", "#55553a", "#a3925f"], ["#a09062", "#6f6a48", "#4a4632"]],
+      "air": [["#9aa3a0", "#7d8886", "#b2b6ae"], ["#8c9896", "#6f7e80", "#a7b0ac"]],
+      "sea": [["#8f9a9c", "#72807f", "#a8b1b0"]],
+      "future": [["#b7a57a", "#6e6248", "#efe6cf"], ["#8c9a86", "#55614f", "#e4e6d6"]],
+      "patterns": ["splinter", "blotch", "stripe"]
+    },
+    {
+      "id": "hutan_sedang",
+      "countries": [
+        "alb",
+        "and",
+        "aut",
+        "bel",
+        "bih",
+        "bgr",
+        "hrv",
+        "cze",
+        "fra",
+        "deu",
+        "hun",
+        "irl",
+        "ita",
+        "lie",
+        "lux",
+        "mkd",
+        "mco",
+        "nld",
+        "prt",
+        "rou",
+        "smr",
+        "svk",
+        "svn",
+        "esp",
+        "che",
+        "gbr",
+        "vat",
+        "yug",
+        "grc",
+        "cyp",
+        "mlt",
+        "pol",
+        "mda"
+      ],
+      "land": [["#5c6644", "#34392c", "#6e5a40"], ["#66704c", "#2e322a", "#8a7c56"], ["#56603f", "#3b3527", "#7b7a55"]],
+      "air": [["#8e9aa2", "#74818b", "#a4aeb4"], ["#7f8c94", "#65737c", "#97a3a9"]],
+      "sea": [["#93a0a8", "#7a8993", "#abb5ba"], ["#87939a", "#6d7b84", "#a0abb0"]],
+      "future": [["#aab4bb", "#65727d", "#f2f5f6"], ["#8b98a5", "#4a5663", "#dfe6ea"]],
+      "patterns": ["blotch", "splinter"]
+    },
+    {
+      "id": "utara",
+      "countries": ["fin", "swe", "nor", "isl", "est", "lva", "ltu", "dnk", "rus", "blr", "ukr", "can"],
+      "land": [["#5a6650", "#353c35", "#a3a58a"], ["#e2e4df", "#9aa49d", "#5c6862"], ["#4e5c48", "#7d8464", "#2c312b"]],
+      "air": [["#7f97ab", "#5f7a92", "#a8bac6"], ["#8ba0ae", "#6b8496", "#b4c2ca"]],
+      "sea": [["#8497a3", "#66798a", "#a3b2ba"], ["#7a8a93", "#5b6c77", "#98a7ae"]],
+      "future": [["#dfe8ee", "#8ea7ba", "#3e5a70"], ["#50667a", "#2f4153", "#d2dfe8"]],
+      "patterns": ["splinter", "digital", "blotch"]
+    },
+    {
+      "id": "timur",
+      "countries": ["chn", "jpn", "kor", "prk", "twn"],
+      "land": [["#6b7551", "#434b39", "#98946a"], ["#5f6f5a", "#3c4a48", "#8f9a82"], ["#7a7a58", "#54543e", "#a6a07c"]],
+      "air": [["#90a0ac", "#76899a", "#a9b6be"], ["#a5afb5", "#8895a0", "#bcc4c8"]],
+      "sea": [["#8f9ea9", "#74858f", "#a9b5bc"], ["#9ba6ad", "#808d96", "#b3bcc1"]],
+      "future": [["#eceeed", "#b8c0c6", "#a8463c"], ["#4a525c", "#2e343c", "#d9dde0"]],
+      "patterns": ["digital", "blotch"]
+    },
+    {
+      "id": "prairi",
+      "countries": ["usa", "mex", "cub", "bra", "bol", "per", "ven", "pry", "arg", "ury", "chl"],
+      "land": [["#8d8762", "#6a6447", "#aca27e"], ["#a4906a", "#80704f", "#c3b28a"], ["#6c7050", "#4a4d38", "#8f8a63"]],
+      "air": [["#8d98a0", "#76838d", "#a3acb2"], ["#99a2a7", "#818c93", "#b0b7ba"]],
+      "sea": [["#8d9aa3", "#72818c", "#a6b1b7"], ["#96a2a9", "#7c8a93", "#afb8bd"]],
+      "future": [["#8fa1b3", "#54677b", "#e6ecf1"], ["#c9cfd2", "#8a959c", "#3d4e60"]],
+      "patterns": ["plain", "digital", "blotch"]
+    },
+    {
+      "id": "sabana",
+      "countries": [
+        "ago",
+        "ben",
+        "bwa",
+        "bfa",
+        "bdi",
+        "cpv",
+        "caf",
+        "com",
+        "gmb",
+        "gin",
+        "gnb",
+        "ken",
+        "lso",
+        "mdg",
+        "mwi",
+        "moz",
+        "mus",
+        "nam",
+        "nga",
+        "rwa",
+        "sen",
+        "syc",
+        "zaf",
+        "swz",
+        "tza",
+        "tgo",
+        "uga",
+        "zmb",
+        "zwe",
+        "eth"
+      ],
+      "land": [["#9c7f4c", "#6d5a34", "#5a5f36"], ["#8a7446", "#55502e", "#b3965e"], ["#a88654", "#7a5a36", "#63683c"]],
+      "air": [["#a39f8a", "#878470", "#bab69f"], ["#929d9c", "#788686", "#a9b1ae"]],
+      "sea": [["#929c9d", "#788586", "#abb3b2"]],
+      "future": [["#c4774a", "#7d4527", "#f3dcc4"], ["#e6cfae", "#b0703f", "#5a3521"]],
+      "patterns": ["blotch", "stripe"]
+    },
+    {
+      "id": "samudra",
+      "countries": ["aus", "nzl", "atg", "bhs", "brb", "dom", "grd", "hti", "jam", "kna", "lca", "vct", "tto", "dma", "mdv"],
+      "land": [["#8f7f52", "#5d6640", "#b59c6a"], ["#7f8258", "#58603f", "#a99a6c"]],
+      "air": [["#8c9ba6", "#72848f", "#a4b0b8"], ["#9aa6ac", "#808e96", "#b2bbc0"]],
+      "sea": [["#8b9ba4", "#6f818c", "#a5b2b9"], ["#7f929d", "#62767f", "#9babb3"]],
+      "future": [["#6fa3ad", "#3c6670", "#eef5f5"], ["#d5dfe0", "#9bb4b8", "#2f5963"]],
+      "patterns": ["blotch", "digital", "plain"]
+    }
+  ]
+}

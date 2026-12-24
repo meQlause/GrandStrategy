@@ -1,0 +1,75 @@
+{
+"c_lorry_dots": {"parts": [{"count": "n", "at": ["gap*(i-(n-1)/2)",0,0], "parts": [{"box": [8,2.8,3.2], "at": [-1.4,0,0.6], "mat": "trim"}, {"box": [2.6,2.7,2.8], "at": [4.2,0,0.5], "team": 1}]}]},
+"ind_factory": {"let": {"late": "gen > 2.5"}, "parts": [
+  {"use": "c_pad", "let": {"px": 190, "py": 144}},
+  {"if": "late < 0.5", "at": [-22,14,1], "use": "c_saw", "let": {"lx": 124, "ly": 84, "h": 22, "n": 6}},
+  {"if": "late < 0.5", "count": 2, "at": ["60",  "22+36*i",1], "use": "c_chimney", "let": {"r": 4.6, "h": "70-10*i"}},
+  {"if": "late < 0.5", "at": [66,-14,1], "box": [40,38,34], "bevel": 0.8, "mat": "steel"},
+  {"if": "late", "at": [-22,14,1], "parts": [{"box": [124,84,20], "bevel": 1.2, "corner": 10}, {"count": 4, "at": ["-45+30*i",0,20], "prism": [[-41,0],[-34,10],[-16,16],[16,16],[34,10],[41,0]], "plane": "front", "thick": 24, "mat": "glass"},
+    {"count": 5, "at": ["-60+30*i",0,19], "prism": [[-42,0],[-35,11.5],[-16,17.6],[16,17.6],[35,11.5],[42,0]], "plane": "front", "thick": 5, "mat": "trim"}, {"box": [124.6,84.6,3], "corner": 10, "at": [0,0,10], "mat": "glow", "lod": 1}]},
+  {"if": "late", "count": 2, "at": [66,"-8+50*i",1], "parts": [{"lathe": [[17,0],[17,30],[14,36],[0,38]], "sides": 14, "mat": "trim"}, {"lathe": [[17.3,22],[17.3,26]], "sides": 14, "mat": "glow", "lod": 1}]},
+  {"at": [-52,-52,1], "use": "c_block", "let": {"lx": 60, "ly": 20, "h": 17, "fl": 4}},
+  {"at": [18,-58,1], "use": "c_lorry_dots", "let": {"n": 4, "gap": 12}, "lod": 0}, {"count": 3, "at": ["24+20*i",-42,1], "box": [14,10,7], "mat": "if(i,2,5)", "lod": 1},
+  {"at": [66,58,1], "use": "c_tank", "let": {"r": 9, "h": 14}, "lod": 1}, {"at": [38,-6,18], "turn": [0,0,0], "tube": [[2,0,0],[16,0,10]], "radius": 3, "sides": 6, "mat": "metal", "lod": 1}
+]},
+"ind_chip_fab_age": {"let": {"late": "ramp(gen,2,5)"}, "parts": [
+  {"use": "c_pad", "let": {"px": 190, "py": 142}},
+  {"at": [-12,12,1], "box": [148,82,24], "bevel": 1, "corner": 6, "mat": "trim"}, {"at": [-12,12,9], "box": [148.6,82.6,6], "corner": 6, "mat": "glass", "lod": 1}, {"at": [-12,12,18.5], "box": [148.6,82.6,"1.2+1.6*late"], "corner": 6, "mat": "if(late > 0.3,6,0)", "team": "late < 0.3", "lod": 1},
+  {"count": 10, "at": ["-72+30*mod(i,5)","-6+36*floor(i/5)",25], "parts": [{"box": [22,24,5.4], "bevel": 0.6, "mat": "steel"}, {"count": 2, "lathe": [[4.4,5],[4.4,7],[3.4,7.4]], "sides": 9, "at": ["-5.5+11*i",0,0], "mat": "trim", "lod": 0}]},
+  {"count": 2, "tube": [[-80,"14+5*i",28],[56,"14+5*i",28]], "radius": 1.6, "sides": 5, "mat": "metal", "lod": 1},
+  {"at": [78,14,1], "count": 3, "parts": [{"at": [0,"-28+28*i",0], "use": "c_tank", "let": {"r": 10, "h": 24}}]},
+  {"at": [-46,-52,1], "box": [76,18,17], "corner": 8, "bevel": 0.6, "mat": "glass"}, {"count": 3, "at": [-46,-52,"4+5*i"], "box": [77,19,1], "corner": 8, "mat": "trim", "lod": 1},
+  {"at": [42,-52,1], "box": [60,22,1], "mat": "rubber", "lod": 1}, {"count": 12, "at": ["17+9.6*mod(i,6)","-57+10*floor(i/6)",2], "box": [4.4,2,1.6], "mat": "if(mod(i*5,3),7,2)", "lod": 0}
+]},
+"ind_refinery_age": {"let": {"late": "gen > 2.5"}, "parts": [
+  {"use": "c_pad", "let": {"px": 190, "py": 142}},
+  {"count": 6, "at": ["-72+31*mod(i,3)","18+34*floor(i/3)",1], "use": "c_tank", "let": {"r": 13.5, "h": 15}},
+  {"count": 4, "at": ["22+17*i","26-10*mod(i,2)",1], "use": "c_column", "let": {"r": "4.6-0.6*mod(i,2)", "h": "58+16*mod(i*3,4)-8*mod(i,2)"}},
+  {"at": [48,48,1], "use": "c_truss", "let": {"w": 12, "top": 1, "h": 44, "t": 1.1, "bays": 2}}, {"count": 3, "at": [48,48,"14+14*i"], "box": [27,27,1.4], "mat": "steel", "lod": 1}, {"at": [48,48,1], "lathe": [[7,0],[7,34],[4,42],[0,43]], "sides": 10, "mat": "metal"},
+  {"at": [-30,-14,0], "use": "c_pipe_rack", "let": {"lx": 124, "h": 11, "t": 1.4, "n": 4}}, {"at": [34,-2,0], "turn": [0,0,90], "use": "c_pipe_rack", "let": {"lx": 40, "h": 9, "t": 1.3, "n": 3}, "lod": 1},
+  {"count": 2, "at": ["12+44*i",-42,1], "parts": [{"box": [30,20,20], "bevel": 0.6, "mat": "steel"}, {"count": 3, "at": ["-9+9*i",0,20], "lathe": [[2.4,0],[1.8,14],[1.8,20]], "sides": 8, "mat": "metal", "lod": 1}]},
+  {"count": 3, "at": ["-74+26*i",-48,1], "use": "c_sphere", "let": {"r": 9}},
+  {"at": [84,-58,1], "use": "c_truss", "let": {"w": 3, "top": 0.4, "h": 98, "t": 0.8, "bays": 4}}, {"at": [84,-58,1], "tube": [[0,0,0],[0,0,103]], "radius": 1.3, "sides": 6, "mat": "metal"},
+  {"if": "late < 0.5", "at": [84,-58,104], "use": "c_flame", "let": {"s": 5}}, {"if": "late", "at": [84,-58,102], "use": "ball", "let": {"r": 4}, "mat": "glow"},
+  {"if": "late", "count": 6, "at": ["-72+31*mod(i,3)","18+34*floor(i/3)",10], "lathe": [[13.8,0],[13.8,2]], "sides": 14, "mat": "glow", "lod": 1}
+]},
+"ind_steel_mill_age": {"let": {"late": "gen > 1.5"}, "parts": [
+  {"use": "c_pad", "let": {"px": 190, "py": 142}},
+  {"at": [12,-38,1], "turn": [0,0,0], "use": "c_hall", "let": {"lx": 158, "ly": 42, "h": 27, "pitch": 0.2}}, {"at": ["-56+27*i",-38,1], "count": 6, "box": [2,43.6,26], "mat": "steel", "lod": 0},
+  {"if": "late < 0.5", "count": 2, "at": ["2+58*i",28,1], "parts": [
+    {"lathe": [[13,0],[13,8],[10,12],[13,26],[8,50],[5,54],[5,66]], "sides": 14, "mat": "steel"}, {"lathe": [[13.5,10],[14.6,11],[14.6,14],[12.5,14]], "sides": 14, "mat": "glow", "lod": 1},
+    {"use": "c_truss", "let": {"w": 14, "top": 0.8, "h": 66, "t": 1.2, "bays": 4}}, {"count": 2, "at": [0,0,"30+24*i"], "box": [27,27,1.4], "mat": "metal", "lod": 1},
+    {"tube": [[5,0,68],[20,0,76],[26,0,40]], "radius": 3, "sides": 6, "mat": "metal"}, {"tube": [[-34,24,2],[-3,0,68]], "radius": 2.4, "sides": 4, "mat": "trim"},
+    {"count": 3, "at": ["26",  "-2+13*i",0], "lathe": [[5,0],[5,34],[3.6,38.5],[0,40]], "sides": 10, "mat": "trim"}]},
+  {"if": "late < 0.5", "count": 2, "at": ["-40-24*i",16,1], "use": "c_chimney", "let": {"r": 4.4, "h": "92-14*i"}},
+  {"if": "late", "at": [14,30,1], "parts": [{"use": "c_truss", "let": {"w": 15, "top": 0.75, "h": 84, "t": 1.3, "bays": 5}}, {"lathe": [[5,20],[10,28],[10,66],[5,74],[5,88]], "sides": 14, "mat": "metal"}, {"count": 3, "at": [0,0,"26+20*i"], "box": [28,28,1.4], "mat": "trim", "lod": 1}, {"tube": [[5,0,86],[26,0,80],[34,0,30],[34,0,0]], "radius": 2.6, "sides": 6, "mat": "metal"}]},
+  {"if": "late", "count": 2, "at": ["66",  "16+34*i",1], "parts": [{"lathe": [[14,0],[14,20],[11,25],[0,26]], "sides": 14, "mat": "trim"}, {"count": 3, "at": ["5*cos(120*i)","5*sin(120*i)",24], "lathe": [[1.4,0],[1.4,18]], "sides": 6, "mat": "if(gen > 3,6,2)"}]},
+  {"if": "late", "count": 4, "at": ["-34-14*mod(i,2)","16+24*floor(i/2)",1], "use": "c_sphere", "let": {"r": 6.4}},
+  {"count": 3, "at": ["-76","-44+20*i",1], "lathe": [[10,0],[0,9]], "sides": 9, "mat": "if(i,5,1)"}, {"at": [-72,42,1], "box": [30,38,18], "bevel": 0.6, "mat": "steel", "lod": 1},
+  {"count": 5, "at": ["-30+16*i",-64,1], "turn": [0,90,0], "lathe": [[2.2,0],[2.2,9]], "sides": 8, "mat": "if(late,3,6)", "lod": 1}
+]},
+"ind_open_pit": {"let": {"robo": "gen > 2.5"}, "parts": [
+  {"scale": [1,0.74,1], "lathe": [[111,0],[108,24],[98,24],[95,18],[85,18],[82,12.5],[71,12.5],[68,7.5],[56,7.5],[53,3],[0,2.4]], "sides": 24, "mat": "cloth"},
+  {"count": 3, "scale": [1,0.74,1], "tube": [["(108-13.4*i)*cos(360*u)","(108-13.4*i)*sin(360*u)","24.2-5.9*i"]], "steps": 24, "radius": 0.9, "sides": 3, "mat": "if(i,2,0)", "lod": 1},
+  {"scale": [1,0.74,1], "at": [-14,-10,2.6], "lathe": [[17,0],[16,0.4],[0,0.5]], "sides": 14, "mat": "glass"},
+  {"tube": [["(98-52*u)*cos(200+440*u)","(98-52*u)*0.74*sin(200+440*u)","25-21*u"]], "steps": 30, "radius": 2.2, "sides": 4, "mat": "cloth", "lod": 1},
+  {"at": [-100,-50,0], "box": [34,26,3], "mat": "cloth"}, {"at": [-104,-50,3], "box": [20,18,14], "bevel": 0.5, "mat": "steel"}, {"at": [-104,-50,10], "box": [20.4,18.4,3], "mat": "glass", "lod": 1}, {"tube": [[-94,-46,14],[-72,-34,26]], "radius": 1.8, "sides": 4, "mat": "trim"},
+  {"count": 3, "let": {"a": "60+100*i", "rr": "90-13.5*i"}, "at": ["rr*cos(a)","rr*0.74*sin(a)","18-5.2*i"], "turn": [0,0,"a+90"], "parts": [{"prism": [[-6,2],[-7,7],[1,7],[2,6],[5,6],[5,2]], "plane": "side", "thick": 6.4, "mat": "if(robo,7,0)", "team": 1}, {"mirror": "y", "count": 2, "at": ["-3.4+6.4*i",2.2,1.8], "use": "c_wheel", "let": {"r": 1.8, "w": 1.4}, "lod": 0}]},
+  {"at": [24,10,2.6], "turn": [0,0,40], "parts": [{"box": [10,8,2.6], "mat": "rubber"}, {"at": [0,0,2.6], "box": [9,7,6], "bevel": 0.4, "team": 1}, {"tube": [[4,0,6],[13,0,15],[20,0,5]], "radius": 1.0, "sides": 4, "mat": "steel"}, {"box": [4,5,4], "at": [20,0,2], "mat": "steel"}]},
+  {"count": 3, "at": ["96+7*mod(i,2)","-56+13*i",0], "lathe": [[13,0],[0,"15-3*i"]], "sides": 9, "mat": "if(i,5,2)"},
+  {"if": "robo", "count": 4, "at": ["-60+38*i","66-26*mod(i,2)",30], "scale": 9, "use": "c_robot_fly", "lod": 1}
+]},
+"c_robot_fly": {"parts": [{"box": [0.5,0.35,0.18], "bevel": 0.05, "mat": "trim"}, {"count": 4, "let": {"a": "45+90*i"}, "at": ["0.45*cos(a)","0.45*sin(a)",0.12], "lathe": [[0.24,0],[0.24,0.05],[0,0.06]], "sides": 7, "mat": "glow"}]},
+"ind_mine_shaft": {"let": {"late": "gen > 2.5"}, "parts": [
+  {"use": "c_pad", "let": {"px": 190, "py": 142}},
+  {"at": [-10,10,1], "parts": [{"use": "c_truss", "let": {"w": 11, "top": 0.55, "h": 74, "t": 1.5, "bays": 5}}, {"tube": [[44,0,14],[3,0,72]], "radius": 1.7, "sides": 5, "mat": "steel"}, {"mirror": "y", "tube": [[46,12,0],[4,5,66]], "radius": 1.6, "sides": 5, "mat": "steel"},
+    {"mirror": "y", "at": [0,3.4,80], "turn": [90,0,0], "parts": [{"tube": [["8*cos(360*u)","8*sin(360*u)",0]], "steps": 14, "radius": 0.9, "sides": 4, "team": 1}, {"count": 3, "turn": [0,0,"60*i"], "box": [15.4,0.7,0.7], "mat": "steel", "lod": 1}]},
+    {"box": [17,15,2], "at": [0,0,73], "mat": "metal"}, {"box": [30,26,17], "bevel": 0.6}, {"at": [0,0,9], "box": [30.4,26.4,3], "mat": "if(late,6,4)", "lod": 1}]},
+  {"at": [54,10,1], "box": [30,26,19], "bevel": 0.6, "mat": "steel"}, {"mirror": "y", "tube": [[42,13,18],[-4,13,85]], "radius": 0.4, "sides": 3, "mat": "rubber", "lod": 1},
+  {"at": [-62,24,1], "parts": [{"box": [34,46,28], "bevel": 0.6}, {"box": [34.4,46.4,4], "at": [0,0,18], "mat": "glass", "lod": 1}, {"count": 3, "at": [0,"-15+15*i",28], "lathe": [[5.6,0],[5.6,9],[0,12]], "sides": 10, "mat": "metal"}]},
+  {"tube": [[-26,14,12],[-46,20,32]], "radius": 2.6, "sides": 4, "mat": "trim"}, {"tube": [[-62,0,20],[-52,-36,20]], "radius": 2.4, "sides": 4, "mat": "trim", "lod": 1},
+  {"count": 3, "at": ["-60+36*i","-44+4*mod(i,2)",1], "lathe": [["19-3*i",0],["2.4",  "17-3*i"],[0,"17.5-3*i"]], "sides": 10, "mat": "if(i,if(i<2,2,5),1)"},
+  {"at": [56,-42,1], "use": "c_hall", "let": {"lx": 58, "ly": 26, "h": 12, "pitch": 0.2}}, {"at": [64,52,1], "use": "c_block", "let": {"lx": 40, "ly": 18, "h": 13, "fl": 3}},
+  {"if": "late", "count": 2, "at": ["12+16*i",54,1], "parts": [{"lathe": [[6,0],[6,14],[0,18]], "sides": 10, "mat": "trim"}, {"lathe": [[6.2,7],[6.2,9]], "sides": 10, "mat": "glow", "lod": 1}]}
+]}
+}

@@ -1,0 +1,104 @@
+{
+"wheel": { "parts": [
+    {"lathe": [["r*0.95","-w/2"],["r","w*0.4"],["r*0.76","w/2"]], "sides": 10, "turn": [-90,0,0], "mat": "rubber"},
+    {"lathe": [["r*0.77","w*0.48"],["r*0.34","w*0.36"],["r*0.28","w*0.6"]], "sides": 7, "turn": [-90,0,0], "mat": "paint", "lod": 0}
+  ]},
+  "machinegun": {"parts": [
+  {"lathe": [[0.09,0],[0.09,0.22],[0.05,0.24]], "sides": 6, "mat": "steel"},
+  {"box": [0.55,0.11,0.13], "at": [0.05,0,0.22], "bevel": 0.02, "mat": "steel"},
+  {"tube": [[0.3,0,0.3],[1.15,0,0.3]], "radius": 0.022, "sides": 6, "mat": "steel"},
+  {"tube": [[0.3,0,0.3],[0.75,0,0.3]], "radius": 0.038, "sides": 6, "mat": "steel", "lod": 0},
+  {"box": [0.24,0.14,0.2], "at": [0.05,0.15,0.18], "mat": "paint", "lod": 0}
+]},
+"sight": {"parts": [
+  {"box": ["s","s*0.9","s*1.15"], "bevel": "s*0.12", "corner": "s*0.15", "mat": "paint"},
+  {"box": ["s*0.1","s*0.6","s*0.55"], "at": ["s*0.48",0,"s*0.38"], "mat": "glass"},
+  {"box": ["s*0.75","s*1.02","s*0.12"], "at": [0,0,"s*1.12"], "bevel": "s*0.04", "mat": "steel", "lod": 0}
+]},
+"antenna": {"parts": [
+  {"lathe": [[0.05,0],[0.05,0.14],[0.025,0.2]], "sides": 6, "mat": "rubber"},
+  {"tube": [[0,0,0.15],["-h*0.03",0,"h*0.5"],["-h*0.12",0,"h"]], "radius": 0.013, "sides": 3, "mat": "rubber"}
+]},
+"cannon": {
+  "let": {"cal": "cal", "len": "len"},
+  "parts": [
+  {"lathe": [["cal*1.75",0],["cal*1.75","len*0.04"],["cal*1.3","len*0.06"],["cal*1.18","len*0.62"],["cal*1.02","len*0.63"],["cal*1.0","len*0.965"],["cal*1.14","len*0.97"],["cal*1.1","len"],["cal*0.62","len"],["cal*0.6","len*0.94"]], "sides": 11, "turn": [0,90,0], "mat": "paint"},
+  {"lathe": [["cal*1.2",0],["cal*1.95","len*0.02"],["cal*1.95","len*0.1"],["cal*1.2","len*0.13"]], "at": ["len*0.36",0,0], "sides": 11, "turn": [0,90,0], "mat": "paint", "if": "evac"},
+  {"lathe": [["cal*1.35",0],["cal*1.35",0.04]], "count": 3, "at": ["len*(0.1+0.075*i)",0,0], "sides": 11, "turn": [0,90,0], "mat": "steel", "lod": 0},
+  {"box": ["cal*1.1","cal*0.7","cal*0.5"], "at": ["len*0.955",0,"cal*1.05"], "mat": "steel", "lod": 0}
+]},
+"smoke_tubes": {"parts": [
+  {"count": 4, "at": ["-0.12*i",0,"0.02*i"], "turn": [0,0,"30+12*i"], "parts": [
+    {"lathe": [[0.055,0],[0.055,0.3],[0.03,0.26]], "sides": 6, "turn": [0,62,0], "mat": "steel"}
+  ]}
+]},
+"tank_track": {
+  "let": {
+    "berat": "berat", "ringan": "ringan",
+    "wheels": "round(6 + 0.9*berat - 1.1*ringan + 0.8*(rnd(3) > 0.55))",
+    "len": "6.9 + 0.7*berat - 1.0*ringan",
+    "wide": "3.55 + 0.32*berat - 0.45*ringan",
+    "tw": "0.6 + 0.08*berat - 0.1*ringan",
+    "rad": "len/(wheels*2.75)",
+    "deck": "1.3 + 0.08*berat - 0.06*ringan",
+    "front": "len/2", "back": "-len/2",
+    "side": "wide/2",
+    "wedge": "facet",
+    "slope": "1.25 + 0.5*facet",
+    "tur": "2.05 + 0.3*berat - 0.25*ringan - 0.35*lone",
+    "tail": "1.55 + 0.5*berat - 0.2*ringan - 0.5*lone",
+    "half": "1.38 + 0.16*berat - 0.2*ringan - 0.42*lone",
+    "high": "0.74 + 0.06*berat - 0.04*ringan - 0.16*lone",
+    "seat": "-0.25 + 0.5*(rnd(5) - 0.5) - 0.2*ringan",
+    "cal": "0.105 + 0.022*berat - 0.018*ringan + 0.01*gen"
+  },
+  "parts": [
+  {"prism": [["back+0.35",0.42],["front-0.95",0.42],["front-0.2",0.85],["front-0.45","deck-0.12"],["back+0.05","deck-0.12"],["back",0.75]], "plane": "side", "thick": "wide-2*tw-0.1"},
+  {"prism": [["back+0.02","deck-0.4"],["front-0.12","deck-0.52"],["front-slope","deck-0.02"],["front-slope-0.25","deck"],["back+0.25","deck"],["back","deck-0.1"]], "plane": "side", "thick": "wide-0.12", "bevel": 0.05},
+  {"prism": [["front-0.06",0.72],["front-0.02",0.86],["front-slope+0.1","deck+0.03"],["front-slope-0.1","deck+0.03"],["front-0.75",0.6]], "plane": "side", "thick": "wide-2*tw-0.06", "bevel": 0.04, "lod": 1},
+  {"mirror": "y", "parts": [
+    {"mat": "rubber", "belt": [["front-0.5",0.74,"rad*0.82"],["back+0.46",0.78,"rad*0.82"],["front-1.25","rad+0.05","rad+0.02"],["back+1.05","rad+0.05","rad+0.02"]], "at": [0,"side-tw/2",0], "width": "tw", "thick": 0.07, "links": "wheels*3", "cleat": 0.045},
+    {"count": "wheels", "at": ["mix(front-1.25,back+1.05,k)","side-tw/2","rad+0.09"], "use": "wheel", "let": {"r": "rad", "w": "tw*0.82"}},
+    {"count": 2, "at": ["if(i,back+0.46,front-0.5)","side-tw/2","if(i,0.78,0.74)"], "use": "wheel", "let": {"r": "rad*0.74", "w": "tw*0.7"}, "lod": 1},
+    {"count": "wheels", "lod": 1, "let": {"plate": "len*0.86/wheels"}, "parts": [
+      {"prism": [["-plate*0.485","-drop"],["plate*0.485","-drop + 0.1*(i<1)"],["plate*0.485",0],["-plate*0.485",0]], "plane": "side", "thick": "0.06+0.07*berat", "bevel": 0.018, "at": ["mix(front-0.62-plate/2,back+0.3+plate/2,k)","side-0.02","deck-0.1"], "let": {"drop": "(0.5+0.12*berat-0.16*ringan)*(1-0.35*(i > 2)*(1-berat))"}}
+    ]},
+    {"box": ["len*0.9","tw*0.98",0.05], "at": [-0.12,"side-tw/2-0.03","deck-0.08"], "bevel": 0.015},
+    {"count": 3, "box": ["len*0.17","tw*0.66",0.2], "at": ["back+0.75+len*0.2*i","side-tw*0.42","deck-0.03"], "bevel": 0.03, "lod": 1},
+    {"box": [0.12,0.2,0.16], "at": ["front-0.62","side-tw*0.62","deck-0.33"], "bevel": 0.03, "mat": "steel", "lod": 0},
+    {"box": [0.05,0.13,0.09], "at": ["front-0.55","side-tw*0.62","deck-0.3"], "mat": "glow", "lod": 0},
+    {"tube": [["back+0.3","side-tw-0.06","deck+0.05"],["back+1.6","side-tw-0.03","deck+0.05"],["back+1.9","side-tw-0.12","deck+0.04"]], "radius": 0.025, "sides": 5, "mat": "metal", "lod": 0}
+  ]},
+  {"box": [1.7,"wide-2*tw-0.15",0.07], "at": ["back+1.05",0,"deck-0.01"], "bevel": 0.02, "lod": 1},
+  {"mirror": "y", "count": 9, "box": [0.075,"(wide-2*tw)*0.4",0.05], "at": ["back+0.42+0.155*i","(wide-2*tw)*0.23","deck+0.045"], "mat": "steel", "lod": 0},
+  {"mirror": "y", "lathe": [[0.25,0],[0.25,0.06],[0.18,0.075]], "at": ["front-slope-0.55",0.62,"deck-0.01"], "sides": 10, "lod": 0},
+  {"at": ["seat",0,"deck"], "parts": [
+    {"lathe": [["half*0.92",-0.02],["half*0.92",0.08]], "sides": 16, "mat": "steel"},
+    {"if": "facet > 0.35", "prism": [["tur","0.34+0.2*(1-facet)"],["tur*0.42","half"],["-tail*0.75","half*0.94"],["-tail","half*0.72"],["-tail","-half*0.72"],["-tail*0.75","-half*0.94"],["tur*0.42","-half"],["tur","-0.34-0.2*(1-facet)"]], "rows": [[0.06,0.16],["high*0.38",0],["high*0.9","0.13+0.08*facet"],["high","0.24+0.08*facet"]]},
+    {"if": "facet < 0.351", "lathe": [["half*0.92",0.05],["half*1.04","high*0.35"],["half*0.92","high*0.72"],["half*0.6","high*0.98"],["half*0.3","high*1.03"]], "sides": 18, "scale": [1.12,1,1]},
+    {"if": "facet < 0.351", "box": ["tail*0.75","half*1.5","high*0.62"], "at": ["-tail*0.72",0,0.1], "bevel": 0.06},
+    {"mirror": "y", "lod": 1, "if": "berat + (gen > 0.5) > 0.5", "count": 4, "box": ["tur*0.19",0.12,"high*0.62"], "at": ["tur*0.33-tur*0.24*i","half*0.985","high*0.16"], "bevel": 0.025, "turn": [-9,0,0]},
+    {"mirror": "y", "lod": 0, "at": ["tur*0.28","half*0.96","high*0.55"], "use": "smoke_tubes"},
+    {"at": ["tur*0.72",0,"high*0.5"], "parts": [
+      {"box": ["0.75","0.62","high*0.62"], "at": [0.1,0,"-high*0.33"], "bevel": 0.06, "corner": 0.1},
+      {"at": [0.42,0,0], "use": "cannon", "let": {"len": "5.0+0.5*berat-0.5*ringan+0.3*gen", "evac": "gen < 0.6"}},
+      {"tube": [[0.4,0.34,0],[0.72,0.34,0]], "radius": 0.035, "mat": "steel", "lod": 0}
+    ]},
+    {"if": "lone < 0.5", "lathe": [[0.36,0],[0.36,0.1],[0.3,0.16],[0.3,0.17],[0.1,0.19]], "at": [-0.2,"half*0.42","high-0.03"], "sides": 12, "lod": 1},
+    {"if": "lone < 0.5", "lathe": [[0.28,0],[0.28,0.08],[0.2,0.1]], "at": [-0.15,"-half*0.42","high-0.02"], "sides": 10, "lod": 1},
+    {"at": [0.15,"-half*0.45","high-0.02"], "use": "machinegun", "lod": 1, "if": "lone < 0.5"},
+    {"at": [0.35,"half*0.5","high-0.04"], "use": "sight", "let": {"s": 0.36}, "lod": 1},
+    {"if": "lone > 0.5", "at": [-0.5,"-half*0.35","high-0.02"], "use": "sight", "let": {"s": 0.46}},
+    {"if": "gen > 0.5", "mirror": "y", "at": ["-tail*0.45","half*0.72","high-0.05"], "turn": [0,0,38], "parts": [
+      {"box": [0.5,0.3,0.3], "bevel": 0.04, "corner": 0.06}, {"count": 2, "box": [0.03,0.2,0.18], "at": [0.24,"0",0.06], "mat": "glass", "lod": 0}
+    ]},
+    {"if": "lone < 0.5", "lod": 1, "at": ["-tail-0.22",0,"high*0.2"], "parts": [
+      {"count": 3, "tube": [["0.25","-half*0.7","0.17*i"],["-0.2","-half*0.7","0.17*i"],["-0.2","half*0.7","0.17*i"],["0.25","half*0.7","0.17*i"]], "radius": 0.02, "sides": 4, "mat": "steel", "lod": 0},
+      {"count": 3, "lathe": [[0.13,0],[0.15,0.04],[0.15,"half*0.4"],[0.13,"half*0.44"]], "at": ["0.0","-half*0.66+half*0.46*i",0.12], "turn": [-90,0,0], "sides": 8, "mat": "cloth"}
+    ]},
+    {"mirror": "y", "at": ["-tail*0.86","half*0.62","high-0.08"], "use": "antenna", "let": {"h": 1.7}, "lod": 0},
+    {"box": ["tail*0.42","half*0.62",0.035], "at": ["-tail*0.52",0,"high-0.005"], "team": 1, "lod": 1},
+    {"mirror": "y", "box": ["tail*0.3",0.04,"high*0.3"], "at": ["-tail*0.4","half*0.955","high*0.34"], "team": 1, "lod": 1}
+  ]}
+]}
+}

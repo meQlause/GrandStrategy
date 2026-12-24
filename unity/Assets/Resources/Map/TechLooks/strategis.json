@@ -1,0 +1,307 @@
+{
+ "branch": {
+  "shape": "m_trefoil",
+  "yaw": -28,
+  "pitch": 20
+ },
+ "lanes": {
+  "hulu": {
+   "shape": "m_warhead",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "kendali": {
+   "shape": "m_button",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "peluncur": {
+   "shape": "c_lajur_peluncur",
+   "yaw": -34,
+   "pitch": 24
+  },
+  "perisai": {
+   "shape": "c_lajur_perisai",
+   "yaw": -24,
+   "pitch": 12
+  }
+ },
+ "looks": {
+  "hulu_ledak_fisi": {
+   "shape": "m_atom",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "pengayaan_uranium": {
+   "shape": "m_centrifuge",
+   "yaw": -34,
+   "pitch": 20
+  },
+  "hulu_ledak_termonuklir": {
+   "shape": "m_mushroom",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "pembom_nuklir": {
+   "shape": "c_pembom_nuklir",
+   "yaw": -40,
+   "pitch": 36
+  },
+  "rudal_jarak_menengah": {
+   "shape": "c_rudal_jarak_menengah",
+   "yaw": -40,
+   "pitch": 20
+  },
+  "rudal_antarbenua": {
+   "shape": "c_rudal_antarbenua",
+   "yaw": -26,
+   "pitch": 16
+  },
+  "selam_balistik": {
+   "shape": "c_selam_balistik",
+   "yaw": -34,
+   "pitch": 16
+  },
+  "silo_dan_peluncur": {
+   "shape": "m_silo_cut",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "peringatan_rudal": {
+   "shape": "c_peringatan_rudal",
+   "yaw": -40,
+   "pitch": 20
+  },
+  "kendali_nuklir": {
+   "shape": "m_case",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "hulu_ledak_taktis": {
+   "shape": "c_hulu_ledak_taktis",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "hulu_ledak_majemuk": {
+   "shape": "c_hulu_ledak_majemuk",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "jelajah_nuklir": {
+   "shape": "c_jelajah_nuklir",
+   "yaw": -40,
+   "pitch": 28
+  },
+  "perisai_rudal": {
+   "shape": "c_perisai_rudal",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "verifikasi_perjanjian": {
+   "shape": "c_verifikasi_perjanjian",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "luncur_hipersonik": {
+   "shape": "missile_hypersonic",
+   "in": {
+    "gen": 2,
+    "berat": 1,
+    "burn": 1
+   },
+   "yaw": -60,
+   "pitch": 34,
+   "squash": 0.8
+  },
+  "deteksi_selam": {
+   "shape": "c_deteksi_selam",
+   "yaw": -32,
+   "pitch": 12
+  },
+  "perisai_orbit": {
+   "shape": "c_perisai_orbit",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "balasan_otomatis": {
+   "shape": "c_balasan_otomatis",
+   "yaw": -28,
+   "pitch": 24
+  },
+  "termonuklir_generasi_lanjut": {
+   "shape": "m_atomic_star",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "hulu_ledak_kompak": {
+   "shape": "c_hulu_ledak_kompak",
+   "yaw": -24,
+   "pitch": 12
+  },
+  "hulu_ledak_adaptif": {
+   "shape": "c_hulu_ledak_adaptif",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "pelindung_emp": {
+   "shape": "c_pelindung_emp",
+   "yaw": -28,
+   "pitch": 18
+  },
+  "hulu_ledak_bersih": {
+   "shape": "c_hulu_ledak_bersih",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "kendaraan_luncur_multi_lintasan": {
+   "shape": "c_kendaraan_luncur_multi_lintasan",
+   "yaw": -28,
+   "pitch": 18
+  },
+  "rudal_antarbenua_baru": {
+   "shape": "missile_ballistic",
+   "in": {
+    "gen": 3,
+    "berat": 1
+   },
+   "yaw": -44,
+   "pitch": 28,
+   "squash": 0.75
+  },
+  "peluncur_orbit": {
+   "shape": "c_peluncur_orbit",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "peluncur_tanpa_jejak": {
+   "shape": "c_peluncur_tanpa_jejak",
+   "yaw": -38,
+   "pitch": 20
+  },
+  "perisai_laser_orbit": {
+   "shape": "c_perisai_laser_orbit",
+   "yaw": -24,
+   "pitch": 16
+  },
+  "pencegat_orbit_lanjut": {
+   "shape": "c_pencegat_orbit_lanjut",
+   "yaw": -28,
+   "pitch": 18
+  },
+  "pertahanan_kota": {
+   "shape": "c_pertahanan_kota",
+   "yaw": -30,
+   "pitch": 18
+  },
+  "payung_benua": {
+   "shape": "c_payung_benua",
+   "yaw": -26,
+   "pitch": 22
+  },
+  "kapal_selam_strategis_baru": {
+   "shape": "submarine",
+   "in": {
+    "gen": 4,
+    "berat": 1
+   },
+   "yaw": -40,
+   "pitch": 24,
+   "squash": 0.62
+  },
+  "silo_dalam": {
+   "shape": "m_deep_silo",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "peluncur_tersembunyi": {
+   "shape": "c_peluncur_tersembunyi",
+   "yaw": -26,
+   "pitch": 16
+  },
+  "balasan_dasar_laut": {
+   "shape": "c_balasan_dasar_laut",
+   "yaw": -26,
+   "pitch": 16
+  },
+  "perimeter_ai": {
+   "shape": "c_perimeter_ai",
+   "yaw": -30,
+   "pitch": 24
+  },
+  "komando_terdesentralisasi": {
+   "shape": "m_net",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "verifikasi_kendali": {
+   "shape": "c_verifikasi_kendali",
+   "yaw": -28,
+   "pitch": 18
+  },
+  "kunci_dua_bangsa": {
+   "shape": "c_kunci_dua_bangsa",
+   "yaw": -22,
+   "pitch": 12
+  },
+  "peringatan_neutrino": {
+   "shape": "m_neutrino",
+   "yaw": -30,
+   "pitch": 18
+  },
+  "jaringan_orbit": {
+   "shape": "c_jaringan_orbit",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "radar_kuantum": {
+   "shape": "c_radar_kuantum",
+   "yaw": -26,
+   "pitch": 16
+  },
+  "mata_di_atas_kutub": {
+   "shape": "c_mata_di_atas_kutub",
+   "yaw": -26,
+   "pitch": 24
+  },
+  "verifikasi_kuantum": {
+   "shape": "c_verifikasi_kuantum",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "sensor_satelit": {
+   "shape": "c_sensor_satelit",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "registri_global": {
+   "shape": "c_registri_global",
+   "yaw": -22,
+   "pitch": 20
+  },
+  "saksi_tak_bisa_disuap": {
+   "shape": "c_saksi_tak_bisa_disuap",
+   "yaw": -24,
+   "pitch": 14
+  },
+  "antimateri_strategis": {
+   "shape": "m_antimatter",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "senjata_orbit_kinetis": {
+   "shape": "m_rod",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "penghancur_komet": {
+   "shape": "c_penghancur_komet",
+   "yaw": -20,
+   "pitch": 12
+  },
+  "senjata_tak_ingin_dipakai": {
+   "shape": "c_senjata_tak_ingin_dipakai",
+   "yaw": -30,
+   "pitch": 22
+  }
+ }
+}

@@ -1,0 +1,356 @@
+{
+ "branch": {
+  "shape": "c_bolt",
+  "in": {
+   "s": 1
+  },
+  "yaw": -15,
+  "pitch": 8
+ },
+ "lanes": {
+  "termal": {
+   "shape": "c_flame",
+   "in": {
+    "s": 1
+   },
+   "yaw": -15,
+   "pitch": 8
+  },
+  "nuklir": {
+   "shape": "c_atom_flat",
+   "in": {
+    "s": 1
+   },
+   "yaw": -10,
+   "pitch": 8
+  },
+  "terbarukan": {
+   "shape": "c_e_renew",
+   "yaw": -45,
+   "pitch": 18
+  },
+  "jaringan": {
+   "shape": "c_e_gridlane",
+   "yaw": -12,
+   "pitch": 10
+  }
+ },
+ "looks": {
+  "pembangkit_gas": {
+   "shape": "c_e_gas"
+  },
+  "fisi_generasi_3": {
+   "shape": "c_e_fission"
+  },
+  "tenaga_angin": {
+   "shape": "c_e_wind",
+   "yaw": -62,
+   "pitch": 12
+  },
+  "surya_fotovoltaik": {
+   "shape": "c_solar",
+   "in": {
+    "w": 4,
+    "d": 2.6,
+    "cx": 4,
+    "cy": 2
+   }
+  },
+  "transmisi_hvdc": {
+   "shape": "c_pylon",
+   "in": {
+    "s": 1
+   },
+   "yaw": -12,
+   "pitch": 12
+  },
+  "baterai_litium": {
+   "shape": "c_e_battery",
+   "yaw": -20,
+   "pitch": 22
+  },
+  "jaringan_pintar": {
+   "shape": "c_e_smart",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "panas_bumi_lanjut": {
+   "shape": "c_e_geo",
+   "yaw": -20,
+   "pitch": 20
+  },
+  "reaktor_modular": {
+   "shape": "c_e_smr",
+   "yaw": -40,
+   "pitch": 20
+  },
+  "hidrogen_hijau": {
+   "shape": "c_e_h2",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "penyimpanan_panjang": {
+   "shape": "c_e_longstore",
+   "yaw": -25,
+   "pitch": 16
+  },
+  "fisi_generasi_4": {
+   "shape": "c_e_core"
+  },
+  "fusi_eksperimental": {
+   "shape": "c_e_plasma",
+   "yaw": -40,
+   "pitch": 42
+  },
+  "fusi_komersial": {
+   "shape": "energy_fusion",
+   "in": {
+    "gen": 4
+   },
+   "yaw": -20,
+   "pitch": 28
+  },
+  "surya_orbital": {
+   "shape": "c_e_orbital",
+   "yaw": -55,
+   "pitch": 30
+  },
+  "batubara_efisien": {
+   "shape": "c_e_coal",
+   "yaw": -25,
+   "pitch": 20
+  },
+  "air_dan_pompa_simpan": {
+   "shape": "c_e_dam",
+   "yaw": -25,
+   "pitch": 30
+  },
+  "biomassa_biogas": {
+   "shape": "c_e_biogas"
+  },
+  "pompa_panas": {
+   "shape": "c_e_heatpump",
+   "yaw": -30,
+   "pitch": 18
+  },
+  "kendaraan_ke_jaringan": {
+   "shape": "c_e_v2g",
+   "yaw": -30,
+   "pitch": 22
+  },
+  "surya_tandem": {
+   "shape": "c_e_tandem",
+   "yaw": -40,
+   "pitch": 26
+  },
+  "angin_terapung": {
+   "shape": "c_e_turbinefloat",
+   "yaw": -62,
+   "pitch": 18
+  },
+  "fusi_bahan_bakar_bersih": {
+   "shape": "c_e_fuclean",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "reaktor_fusi_kapal": {
+   "shape": "c_e_fuship",
+   "yaw": -35,
+   "pitch": 24,
+   "squash": 0.8
+  },
+  "fusi_mikro": {
+   "shape": "c_e_fumicro",
+   "yaw": -30,
+   "pitch": 22
+  },
+  "pembangkit_fusi_orbital": {
+   "shape": "c_e_fuorbit",
+   "yaw": -50,
+   "pitch": 40
+  },
+  "bintang_mini_terkendali": {
+   "shape": "c_e_ministar",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "baterai_zat_padat_generasi_akhir": {
+   "shape": "c_e_solidbat"
+  },
+  "penyimpan_gravitasi_dasar_laut": {
+   "shape": "c_e_seagrav",
+   "yaw": -20,
+   "pitch": 18
+  },
+  "penyimpan_panas_batuan": {
+   "shape": "c_e_rockheat",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "superkapasitor_skala_kota": {
+   "shape": "c_e_supercap",
+   "yaw": -18,
+   "pitch": 22
+  },
+  "lumbung_energi_bawah_tanah": {
+   "shape": "c_e_undersilo",
+   "yaw": -15,
+   "pitch": 14
+  },
+  "penahan_antimateri": {
+   "shape": "c_e_antimatter",
+   "yaw": -20,
+   "pitch": 12
+  },
+  "pembangkit_vakum": {
+   "shape": "c_e_vacuum",
+   "yaw": -30,
+   "pitch": 24
+  },
+  "pemanen_zero_point": {
+   "shape": "c_e_zero",
+   "yaw": -20,
+   "pitch": 26
+  },
+  "sel_antimateri_portabel": {
+   "shape": "c_e_antiport",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "jaringan_superkonduktor_global": {
+   "shape": "c_e_superglobe",
+   "yaw": -20,
+   "pitch": 15
+  },
+  "mikrojaringan_swa_pulih": {
+   "shape": "c_e_selfheal",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "pasar_energi_lintas_planet": {
+   "shape": "c_e_planetmarket",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "jaringan_listrik_antarbenua": {
+   "shape": "c_e_continent",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "surya_orbital_berskala": {
+   "shape": "c_e_bigarray",
+   "yaw": -35,
+   "pitch": 34
+  },
+  "cermin_penyuluh": {
+   "shape": "c_e_mirror",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "pemanen_angin_surya": {
+   "shape": "c_e_solarwind",
+   "yaw": -22,
+   "pitch": 16
+  },
+  "satelit_relay_energi": {
+   "shape": "c_e_relay",
+   "yaw": -40,
+   "pitch": 28
+  },
+  "kawanan_panel_orbit_matahari": {
+   "shape": "c_e_dyson",
+   "yaw": -20,
+   "pitch": 24
+  },
+  "bahan_bakar_elektro_sintetik": {
+   "shape": "c_e_efuel",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "bahan_bakar_penerbangan_netral": {
+   "shape": "c_e_jetfuel",
+   "yaw": -25,
+   "pitch": 24
+  },
+  "hidrokarbon_co2_laut": {
+   "shape": "c_e_seafuel",
+   "yaw": -30,
+   "pitch": 24
+  },
+  "kilang_udara_terbuka": {
+   "shape": "c_e_airrefinery",
+   "yaw": -15,
+   "pitch": 14
+  },
+  "turbin_arus_dalam": {
+   "shape": "c_e_tidal",
+   "yaw": -66,
+   "pitch": 12
+  },
+  "layang_angin_tinggi": {
+   "shape": "c_e_kite",
+   "yaw": -75,
+   "pitch": 48
+  },
+  "gradien_suhu_laut": {
+   "shape": "c_e_otec",
+   "yaw": -25,
+   "pitch": 20
+  },
+  "panas_bumi_superdalam": {
+   "shape": "c_e_coredrill",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "pemanen_kilat": {
+   "shape": "c_e_lightning",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "reaktor_pembakar_limbah": {
+   "shape": "c_e_wasteburn",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "reaktor_termorekayasa": {
+   "shape": "c_e_vessel",
+   "yaw": -25,
+   "pitch": 18
+  },
+  "baterai_nuklir": {
+   "shape": "c_e_nukebat",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "fisi_dalam_bumi": {
+   "shape": "c_e_deepfission",
+   "yaw": -14,
+   "pitch": 16
+  },
+  "pil_energi_abadi": {
+   "shape": "c_e_pill",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "penyeimbang_beban_ai": {
+   "shape": "c_e_balance",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "pasar_listrik_otonom": {
+   "shape": "c_e_market",
+   "yaw": -20,
+   "pitch": 10
+  },
+  "jaringan_swa_pulih": {
+   "shape": "c_e_gridheal",
+   "yaw": -12,
+   "pitch": 12
+  },
+  "jaringan_menata_diri": {
+   "shape": "c_e_selforder",
+   "yaw": -12,
+   "pitch": 12
+  }
+ }
+}

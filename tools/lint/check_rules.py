@@ -14,11 +14,12 @@ SHORT_NAMES = {"id", "hp", "xp", "ui", "_"}
 CODE_DIRS = ("src", "tests")
 SKIP_PARTS = {"bin", "obj"}
 ALLOWED_REFS = {
-    "Core": set(), "Land": set(), "Research": {"Core"}, "Economy": {"Core"}, "Trade": {"Economy", "Core"}, "War": {"Economy", "Core"},
+    "Core": set(), "Land": set(), "Shapes": set(), "Research": {"Core"}, "Economy": {"Core"}, "Trade": {"Economy", "Core"}, "War": {"Economy", "Core"},
     "Society": {"Economy", "Core"}, "Actors": {"Core"}, "Events": {"Core"}, "Data": {"Core", "Research", "Events"},
     "Sim": {"Core", "Economy", "Trade", "Society", "Actors", "War", "Events", "Data", "Research"}, "Console": {"Sim"},
 }
 JSON_PACKAGES = {"Newtonsoft.Json"}
+JSON_READERS = {"Data", "Shapes"}
 FUNCS = {"method_declaration", "constructor_declaration", "local_function_statement", "accessor_declaration",
          "lambda_expression", "operator_declaration", "destructor_declaration"}
 BRANCHES = {"if_statement", "while_statement", "for_statement", "foreach_statement", "do_statement",
@@ -167,8 +168,8 @@ def check_projects(root, problems):
         for extra in sorted(refs - allowed):
             problems.append(f"{rel}:1: '{stem}' may not reference '{extra}'")
         for pkg in xml.parse(csproj).iter("PackageReference"):
-            if pkg.get("Include") in JSON_PACKAGES and stem != "Data":
-                problems.append(f"{rel}:1: package '{pkg.get('Include')}' is allowed only in Data")
+            if pkg.get("Include") in JSON_PACKAGES and stem not in JSON_READERS:
+                problems.append(f"{rel}:1: package '{pkg.get('Include')}' is allowed only in {', '.join(sorted(JSON_READERS))}")
     cycle = find_cycle(graph)
     if cycle:
         problems.append("project reference cycle: " + " -> ".join(cycle))

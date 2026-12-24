@@ -1,0 +1,358 @@
+{
+ "branch": {
+  "shape": "fighter",
+  "in": {
+   "gen": 0,
+   "berat": 1
+  },
+  "yaw": -38,
+  "pitch": 42
+ },
+ "lanes": {
+  "angkut": {
+   "shape": "transport_air",
+   "in": {
+    "gen": 0
+   },
+   "yaw": -44,
+   "pitch": 34,
+   "squash": 0.9
+  },
+  "drone": {
+   "shape": "m_drone_top",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "pertahanan": {
+   "shape": "c_lajur_pertahanan_udara",
+   "yaw": -28,
+   "pitch": 18
+  },
+  "rudal": {
+   "shape": "c_lajur_rudal",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "tempur": {
+   "shape": "fighter",
+   "in": {
+    "gen": 0
+   },
+   "yaw": -70,
+   "pitch": 30
+  }
+ },
+ "looks": {
+  "jet_generasi_4": {
+   "shape": "fighter",
+   "in": {
+    "gen": 0,
+    "berat": 0.2
+   },
+   "yaw": -50,
+   "pitch": 40
+  },
+  "rudal_udara": {
+   "shape": "c_rudal_udara",
+   "yaw": -34,
+   "pitch": 28
+  },
+  "pembom_strategis": {
+   "shape": "bomber",
+   "in": {
+    "gen": 0,
+    "berat": 1
+   },
+   "yaw": -42,
+   "pitch": 44
+  },
+  "helikopter_serang": {
+   "shape": "heli_attack",
+   "in": {
+    "gen": 0
+   },
+   "yaw": -36,
+   "pitch": 20
+  },
+  "pesawat_tanker": {
+   "shape": "c_pesawat_tanker",
+   "yaw": -42,
+   "pitch": 30
+  },
+  "peringatan_udara": {
+   "shape": "awacs",
+   "in": {
+    "gen": 0
+   },
+   "yaw": -44,
+   "pitch": 28,
+   "squash": 0.85
+  },
+  "rudal_darat_udara": {
+   "shape": "sam_mobile",
+   "in": {
+    "gen": 0
+   },
+   "yaw": -38,
+   "pitch": 18
+  },
+  "rudal_jelajah": {
+   "shape": "missile_cruise",
+   "in": {
+    "gen": 0
+   },
+   "yaw": -44,
+   "pitch": 32,
+   "squash": 0.75
+  },
+  "perang_elektronik": {
+   "shape": "c_perang_elektronik",
+   "yaw": -34,
+   "pitch": 26
+  },
+  "drone_pengintai": {
+   "shape": "drone_scout",
+   "in": {
+    "gen": 0
+   },
+   "yaw": -40,
+   "pitch": 30
+  },
+  "jet_siluman": {
+   "shape": "fighter",
+   "in": {
+    "gen": 1,
+    "berat": 0.7,
+    "cerdas": 1
+   },
+   "yaw": -46,
+   "pitch": 44
+  },
+  "drone_bersenjata": {
+   "shape": "c_drone_bersenjata",
+   "yaw": -40,
+   "pitch": 34
+  },
+  "pertahanan_berlapis": {
+   "shape": "c_pertahanan_berlapis",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "balistik_taktis": {
+   "shape": "c_balistik_taktis",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "pendamping_nirawak": {
+   "shape": "c_pendamping_nirawak",
+   "yaw": -42,
+   "pitch": 40
+  },
+  "mesin_scramjet": {
+   "shape": "m_scramjet",
+   "yaw": -34,
+   "pitch": 18
+  },
+  "rudal_hipersonik": {
+   "shape": "missile_hypersonic",
+   "in": {
+    "gen": 1,
+    "burn": 1
+   },
+   "yaw": -42,
+   "pitch": 26,
+   "squash": 0.75
+  },
+  "jet_generasi_6": {
+   "shape": "fighter",
+   "in": {
+    "gen": 2,
+    "cerdas": 1
+   },
+   "yaw": -44,
+   "pitch": 42
+  },
+  "kawanan_drone": {
+   "shape": "c_kawanan_drone",
+   "yaw": -40,
+   "pitch": 38
+  },
+  "energi_pertahanan_udara": {
+   "shape": "c_energi_pertahanan_udara",
+   "yaw": -28,
+   "pitch": 14
+  },
+  "jet_generasi_7": {
+   "shape": "fighter",
+   "in": {
+    "gen": 3,
+    "berat": 1
+   },
+   "yaw": -28,
+   "pitch": 60
+  },
+  "pesawat_hipersonik_tempur": {
+   "shape": "c_pesawat_hipersonik_tempur",
+   "yaw": -40,
+   "pitch": 26
+  },
+  "jet_tanpa_pilot": {
+   "shape": "c_jet_tanpa_pilot",
+   "yaw": -42,
+   "pitch": 38
+  },
+  "jet_tanpa_langit": {
+   "shape": "c_jet_tanpa_langit",
+   "yaw": -40,
+   "pitch": 30
+  },
+  "rudal_hipersonik_multi_lintasan": {
+   "shape": "c_rudal_hipersonik_multi_lintasan",
+   "yaw": -24,
+   "pitch": 22
+  },
+  "rudal_siluman": {
+   "shape": "c_rudal_siluman",
+   "yaw": -34,
+   "pitch": 24
+  },
+  "rudal_swarm": {
+   "shape": "c_rudal_swarm",
+   "yaw": -34,
+   "pitch": 26
+  },
+  "panah_lima_mach": {
+   "shape": "m_arrow_mach",
+   "yaw": -30,
+   "pitch": 18
+  },
+  "swarm_drone_mikro": {
+   "shape": "c_swarm_drone_mikro",
+   "yaw": -30,
+   "pitch": 38
+  },
+  "drone_penyerang_cerdas": {
+   "shape": "m_loiter",
+   "in": {
+    "gen": 3
+   },
+   "yaw": -40,
+   "pitch": 34
+  },
+  "kawanan_pembunuh": {
+   "shape": "c_kawanan_pembunuh",
+   "yaw": -38,
+   "pitch": 30
+  },
+  "lebah_baja": {
+   "shape": "m_bee",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "perisai_laser_nasional": {
+   "shape": "c_perisai_laser_nasional",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "pencegat_hipersonik": {
+   "shape": "c_pencegat_hipersonik",
+   "yaw": -26,
+   "pitch": 18
+  },
+  "perisai_kota_lanjut": {
+   "shape": "c_perisai_kota_lanjut",
+   "yaw": -34,
+   "pitch": 20
+  },
+  "atap_langit": {
+   "shape": "c_atap_langit",
+   "yaw": -24,
+   "pitch": 14
+  },
+  "pengacau_kuantum": {
+   "shape": "c_pengacau_kuantum",
+   "yaw": -24,
+   "pitch": 14
+  },
+  "peredam_radar": {
+   "shape": "c_peredam_radar",
+   "yaw": -22,
+   "pitch": 12
+  },
+  "penolak_sensor_lanjut": {
+   "shape": "c_penolak_sensor_lanjut",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "kabut_elektronik": {
+   "shape": "c_kabut_elektronik",
+   "yaw": -24,
+   "pitch": 14
+  },
+  "angkut_hipersonik": {
+   "shape": "c_angkut_hipersonik",
+   "yaw": -38,
+   "pitch": 26
+  },
+  "tanker_otonom_lanjut": {
+   "shape": "c_tanker_otonom_lanjut",
+   "yaw": -42,
+   "pitch": 34
+  },
+  "pesawat_orbital": {
+   "shape": "c_pesawat_orbital",
+   "yaw": -40,
+   "pitch": 30
+  },
+  "jembatan_udara_dunia": {
+   "shape": "c_jembatan_udara_dunia",
+   "yaw": -28,
+   "pitch": 18
+  },
+  "pesawat_orbit_militer": {
+   "shape": "spaceplane",
+   "in": {
+    "gen": 2,
+    "burn": 1
+   },
+   "yaw": -44,
+   "pitch": 24,
+   "squash": 0.85
+  },
+  "pesawat_antarsatelit": {
+   "shape": "c_pesawat_antarsatelit",
+   "yaw": -34,
+   "pitch": 24
+  },
+  "pesawat_sub_orbital_lanjut": {
+   "shape": "c_pesawat_sub_orbital_lanjut",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "pencegat_tepi_langit": {
+   "shape": "c_pencegat_tepi_langit",
+   "yaw": -28,
+   "pitch": 26
+  },
+  "pencegat_orbit": {
+   "shape": "m_interceptor",
+   "yaw": -34,
+   "pitch": 22
+  },
+  "pertahanan_satelit": {
+   "shape": "c_pertahanan_satelit",
+   "yaw": -28,
+   "pitch": 18
+  },
+  "pembersih_puing_militer": {
+   "shape": "c_pembersih_puing_militer",
+   "yaw": -26,
+   "pitch": 18
+  },
+  "jala_orbit": {
+   "shape": "c_jala_orbit",
+   "yaw": -28,
+   "pitch": 18
+  }
+ }
+}

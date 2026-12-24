@@ -1,0 +1,306 @@
+{
+ "branch": {
+  "shape": "c_a_branch",
+  "yaw": -12,
+  "pitch": 10
+ },
+ "lanes": {
+  "koloni": {
+   "shape": "c_a_lane_koloni",
+   "yaw": -22,
+   "pitch": 18
+  },
+  "roket": {
+   "shape": "c_a_lane_roket",
+   "yaw": -28,
+   "pitch": 12
+  },
+  "satelit": {
+   "shape": "c_a_lane_satelit",
+   "yaw": -48,
+   "pitch": 26
+  },
+  "stasiun": {
+   "shape": "c_a_lane_stasiun",
+   "yaw": -30,
+   "pitch": 30
+  }
+ },
+ "looks": {
+  "satelit_komunikasi": {
+   "shape": "c_a_comsat",
+   "yaw": -30,
+   "pitch": 24
+  },
+  "roket_berat": {
+   "shape": "c_a_heavy",
+   "yaw": -30,
+   "pitch": 10
+  },
+  "penginderaan_bumi": {
+   "shape": "c_a_earthwatch",
+   "yaw": -24,
+   "pitch": 14
+  },
+  "stasiun_awal": {
+   "shape": "c_a_station",
+   "yaw": -36,
+   "pitch": 32
+  },
+  "peluncur_kecil": {
+   "shape": "c_a_smallrocket",
+   "yaw": -20,
+   "pitch": 12
+  },
+  "roket_guna_ulang": {
+   "shape": "c_a_reusable",
+   "yaw": -28,
+   "pitch": 14
+  },
+  "senjata_antisatelit": {
+   "shape": "c_a_asat",
+   "yaw": -18,
+   "pitch": 14
+  },
+  "stasiun_orbital": {
+   "shape": "c_a_bigstation",
+   "yaw": -40,
+   "pitch": 40
+  },
+  "pembersihan_orbit": {
+   "shape": "c_a_cleanup",
+   "yaw": -24,
+   "pitch": 16
+  },
+  "propulsi_ion": {
+   "shape": "c_a_ion",
+   "yaw": -42,
+   "pitch": 18
+  },
+  "wisata_antariksa": {
+   "shape": "c_a_tourism",
+   "yaw": -14,
+   "pitch": 10
+  },
+  "pendarat_bulan": {
+   "shape": "c_a_lander",
+   "yaw": -20,
+   "pitch": 14
+  },
+  "habitat_tertutup": {
+   "shape": "c_a_closed",
+   "yaw": -10,
+   "pitch": 12
+  },
+  "pangkalan_bulan": {
+   "shape": "c_a_moonbase",
+   "yaw": -24,
+   "pitch": 22
+  },
+  "pelindung_radiasi": {
+   "shape": "c_a_radshield",
+   "yaw": -12,
+   "pitch": 8
+  },
+  "propulsi_nuklir": {
+   "shape": "c_a_ntr",
+   "yaw": -14,
+   "pitch": 12
+  },
+  "tambang_bulan": {
+   "shape": "c_a_moonmine",
+   "yaw": -20,
+   "pitch": 18
+  },
+  "misi_mars": {
+   "shape": "c_a_marsmission",
+   "yaw": -12,
+   "pitch": 10
+  },
+  "pabrik_orbital": {
+   "shape": "c_a_orbfab",
+   "yaw": -30,
+   "pitch": 24
+  },
+  "pangkalan_mars": {
+   "shape": "c_a_marsbase",
+   "yaw": -24,
+   "pitch": 20
+  },
+  "tambang_asteroid": {
+   "shape": "c_a_astmine",
+   "yaw": -24,
+   "pitch": 10
+  },
+  "propulsi_fusi": {
+   "shape": "c_a_fusionship",
+   "yaw": -36,
+   "pitch": 20
+  },
+  "layar_surya_raksasa": {
+   "shape": "c_a_squaresail",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "penggerak_ion_kuat": {
+   "shape": "c_a_ioncluster",
+   "yaw": -36,
+   "pitch": 20
+  },
+  "penggerak_antimateri": {
+   "shape": "c_a_antimatter",
+   "yaw": -14,
+   "pitch": 10
+  },
+  "layar_cahaya_matahari": {
+   "shape": "c_a_lightsail",
+   "yaw": -20,
+   "pitch": 14
+  },
+  "kapal_angkut_mars": {
+   "shape": "c_a_marshauler",
+   "yaw": -24,
+   "pitch": 16
+  },
+  "pelabuhan_orbit": {
+   "shape": "c_a_dockring",
+   "yaw": -30,
+   "pitch": 34
+  },
+  "jalan_tol_antariksa": {
+   "shape": "c_a_highway",
+   "yaw": -34,
+   "pitch": 14
+  },
+  "jalur_niaga_merah": {
+   "shape": "c_a_redroute",
+   "yaw": -10,
+   "pitch": 10
+  },
+  "koloni_bulan": {
+   "shape": "c_a_mooncolony",
+   "yaw": -24,
+   "pitch": 22
+  },
+  "koloni_mars": {
+   "shape": "c_a_marscolony",
+   "yaw": -30,
+   "pitch": 30
+  },
+  "habitat_berputar_lanjut": {
+   "shape": "c_a_cylinder",
+   "yaw": -34,
+   "pitch": 20
+  },
+  "koloni_asteroid": {
+   "shape": "c_a_astcolony",
+   "yaw": -14,
+   "pitch": 12
+  },
+  "kampung_halaman_kedua": {
+   "shape": "c_a_secondhome",
+   "yaw": -18,
+   "pitch": 14
+  },
+  "tambang_asteroid_besar": {
+   "shape": "c_a_bigastmine",
+   "yaw": -24,
+   "pitch": 16
+  },
+  "tambang_bulan_lanjut": {
+   "shape": "c_a_massdriver",
+   "yaw": -30,
+   "pitch": 16
+  },
+  "gas_jovian": {
+   "shape": "c_a_jovian",
+   "yaw": -10,
+   "pitch": 16
+  },
+  "sungai_logam_antariksa": {
+   "shape": "c_a_metalriver",
+   "yaw": -12,
+   "pitch": 14
+  },
+  "galangan_orbit_lanjut": {
+   "shape": "c_a_drydock",
+   "yaw": -34,
+   "pitch": 18
+  },
+  "pabrik_gravitasi_nol": {
+   "shape": "c_a_zerofab",
+   "yaw": -14,
+   "pitch": 12
+  },
+  "kota_kerja": {
+   "shape": "c_a_workcity",
+   "yaw": -24,
+   "pitch": 14
+  },
+  "galangan_bintang": {
+   "shape": "c_a_starforge",
+   "yaw": -14,
+   "pitch": 10
+  },
+  "pertahanan_orbit": {
+   "shape": "c_a_orbitdefence",
+   "yaw": -14,
+   "pitch": 10
+  },
+  "pencegat_komet": {
+   "shape": "c_a_interceptor",
+   "yaw": -10,
+   "pitch": 10
+  },
+  "pembersih_puing": {
+   "shape": "c_a_debriscollector",
+   "yaw": -40,
+   "pitch": 16
+  },
+  "penjaga_komet": {
+   "shape": "c_a_cometwatch",
+   "yaw": -14,
+   "pitch": 12
+  },
+  "elevator_bumi": {
+   "shape": "c_a_earthlift",
+   "yaw": -20,
+   "pitch": 10
+  },
+  "elevator_bulan": {
+   "shape": "c_a_moonlift",
+   "yaw": -14,
+   "pitch": 10
+  },
+  "cincin_orbit": {
+   "shape": "c_a_orbitring",
+   "yaw": -16,
+   "pitch": 14
+  },
+  "tangga_ke_langit": {
+   "shape": "c_a_skystairs",
+   "yaw": -10,
+   "pitch": 20
+  },
+  "atmosfer_mars": {
+   "shape": "c_a_atmos",
+   "yaw": -10,
+   "pitch": 8
+  },
+  "kubah_planet": {
+   "shape": "c_a_planetdome",
+   "yaw": -20,
+   "pitch": 18
+  },
+  "pemanas_planet": {
+   "shape": "c_a_heater",
+   "yaw": -12,
+   "pitch": 10
+  },
+  "danau_pertama_di_mars": {
+   "shape": "c_a_marslake",
+   "yaw": -20,
+   "pitch": 26
+  }
+ }
+}

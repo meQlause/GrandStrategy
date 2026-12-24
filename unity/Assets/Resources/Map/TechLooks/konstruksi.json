@@ -1,0 +1,306 @@
+{
+ "branch": {
+  "shape": "c_k_branch",
+  "yaw": -16,
+  "pitch": 14
+ },
+ "lanes": {
+  "gedung": {
+   "shape": "c_k_lane_gedung",
+   "yaw": -35,
+   "pitch": 18
+  },
+  "infra": {
+   "shape": "c_k_lane_infra",
+   "yaw": -24,
+   "pitch": 14
+  },
+  "kota": {
+   "shape": "c_k_lane_kota",
+   "yaw": -35,
+   "pitch": 28
+  },
+  "pesisir": {
+   "shape": "c_k_lane_pesisir",
+   "yaw": -24,
+   "pitch": 14
+  }
+ },
+ "looks": {
+  "beton_bertingkat": {
+   "shape": "c_k_frame",
+   "yaw": -30,
+   "pitch": 18
+  },
+  "bendungan_raksasa": {
+   "shape": "c_k_dam",
+   "yaw": -25,
+   "pitch": 30
+  },
+  "metro": {
+   "shape": "c_k_metro",
+   "yaw": -62,
+   "pitch": 14
+  },
+  "pencakar_langit": {
+   "shape": "c_k_scraper",
+   "yaw": -30,
+   "pitch": 12
+  },
+  "bangunan_hijau": {
+   "shape": "c_k_green",
+   "yaw": -30,
+   "pitch": 18
+  },
+  "kota_pintar": {
+   "shape": "c_k_smart",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "konstruksi_modular": {
+   "shape": "c_k_modular",
+   "yaw": -22,
+   "pitch": 14
+  },
+  "tanggul_laut": {
+   "shape": "c_k_seawall",
+   "yaw": -32,
+   "pitch": 20
+  },
+  "menara_futuristik": {
+   "shape": "c_k_future",
+   "yaw": -30,
+   "pitch": 12
+  },
+  "jembatan_raksasa": {
+   "shape": "c_k_bridge",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "kota_terapung": {
+   "shape": "c_k_floating",
+   "yaw": -30,
+   "pitch": 24
+  },
+  "arkologi": {
+   "shape": "c_k_arcology",
+   "yaw": -30,
+   "pitch": 16
+  },
+  "perumahan_massal": {
+   "shape": "c_k_housing",
+   "yaw": -35,
+   "pitch": 34
+  },
+  "sanitasi_kota": {
+   "shape": "c_k_drain",
+   "yaw": -40,
+   "pitch": 16
+  },
+  "terminal_besar": {
+   "shape": "c_k_terminal",
+   "yaw": -38,
+   "pitch": 20
+  },
+  "pelabuhan_reklamasi": {
+   "shape": "c_k_reclaim",
+   "yaw": -30,
+   "pitch": 24
+  },
+  "kawasan_industri": {
+   "shape": "c_k_zone",
+   "yaw": -28,
+   "pitch": 22
+  },
+  "beton_rendah_karbon": {
+   "shape": "c_k_greencement",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "bangunan_tahan_iklim": {
+   "shape": "c_k_floodhouse",
+   "yaw": -32,
+   "pitch": 14
+  },
+  "kota_bawah_tanah": {
+   "shape": "c_k_under",
+   "yaw": -14,
+   "pitch": 8
+  },
+  "menara_orbit": {
+   "shape": "c_k_orbittower",
+   "yaw": -20,
+   "pitch": 10
+  },
+  "menara_kota": {
+   "shape": "c_k_towncity",
+   "yaw": -25,
+   "pitch": 14
+  },
+  "jembatan_antarpulau": {
+   "shape": "c_k_isles",
+   "yaw": -18,
+   "pitch": 14
+  },
+  "gerbang_kota": {
+   "shape": "c_k_gate",
+   "yaw": -22,
+   "pitch": 12
+  },
+  "kota_setinggi_awan": {
+   "shape": "c_k_cloudhigh",
+   "yaw": -24,
+   "pitch": 10
+  },
+  "arkologi_bertingkat": {
+   "shape": "c_k_terraces",
+   "yaw": -30,
+   "pitch": 20
+  },
+  "kota_gua": {
+   "shape": "c_k_cave",
+   "yaw": -14,
+   "pitch": 10
+  },
+  "kota_awan": {
+   "shape": "c_k_cloudcity",
+   "yaw": -24,
+   "pitch": 14
+  },
+  "kota_laut_dalam": {
+   "shape": "c_k_deepcity",
+   "yaw": -20,
+   "pitch": 14
+  },
+  "kota_memberi_makan_dirinya": {
+   "shape": "c_k_feedcity",
+   "yaw": -24,
+   "pitch": 12
+  },
+  "kota_bulan": {
+   "shape": "c_k_mooncity",
+   "yaw": -14,
+   "pitch": 12
+  },
+  "kota_mars": {
+   "shape": "c_k_marscity",
+   "yaw": -24,
+   "pitch": 18
+  },
+  "habitat_berputar": {
+   "shape": "c_k_spinhab",
+   "yaw": -50,
+   "pitch": 18
+  },
+  "kota_asteroid": {
+   "shape": "c_k_astcity",
+   "yaw": -22,
+   "pitch": 14
+  },
+  "kota_di_bawah_kubah_bintang": {
+   "shape": "c_k_stardome",
+   "yaw": -26,
+   "pitch": 16
+  },
+  "jalan_penyembuh": {
+   "shape": "c_k_healroad",
+   "yaw": -38,
+   "pitch": 38
+  },
+  "jembatan_adaptif": {
+   "shape": "c_k_adaptbridge",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "bangunan_bernapas": {
+   "shape": "c_k_breathing",
+   "yaw": -14,
+   "pitch": 12
+  },
+  "jembatan_sembuh_sendiri": {
+   "shape": "c_k_healbridge",
+   "yaw": -14,
+   "pitch": 12
+  },
+  "penghalang_badai_planet": {
+   "shape": "c_k_planetshield",
+   "yaw": -10,
+   "pitch": 8
+  },
+  "kota_bangkit_pasca_banjir": {
+   "shape": "c_k_rebuild",
+   "yaw": -16,
+   "pitch": 14
+  },
+  "perisai_gempa": {
+   "shape": "c_k_quakehouse",
+   "yaw": -22,
+   "pitch": 14
+  },
+  "perisai_gempa_kota": {
+   "shape": "c_k_quakecity",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "konstruksi_swarm": {
+   "shape": "c_k_swarm",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "cetak_kota": {
+   "shape": "c_k_printcity",
+   "yaw": -24,
+   "pitch": 14
+  },
+  "perakit_bangunan": {
+   "shape": "c_k_assembler",
+   "yaw": -20,
+   "pitch": 14
+  },
+  "rumah_dalam_sehari": {
+   "shape": "c_k_dayhouse",
+   "yaw": -20,
+   "pitch": 14
+  },
+  "perencana_kota_ai": {
+   "shape": "c_k_planner",
+   "yaw": -30,
+   "pitch": 26
+  },
+  "kota_rancangan_ulang": {
+   "shape": "c_k_redesign",
+   "yaw": -14,
+   "pitch": 14
+  },
+  "zona_adaptif": {
+   "shape": "c_k_zones",
+   "yaw": -32,
+   "pitch": 32
+  },
+  "kota_mendengar": {
+   "shape": "c_k_listen",
+   "yaw": -16,
+   "pitch": 12
+  },
+  "landmark_procedural": {
+   "shape": "c_k_landmark",
+   "yaw": -30,
+   "pitch": 14
+  },
+  "taman_planet": {
+   "shape": "c_k_gardenplanet",
+   "yaw": -10,
+   "pitch": 8
+  },
+  "tugu_penaklukan": {
+   "shape": "c_k_conquest",
+   "yaw": -22,
+   "pitch": 14
+  },
+  "monumen_lima_abad": {
+   "shape": "c_k_fivecent",
+   "yaw": -24,
+   "pitch": 14
+  }
+ }
+}

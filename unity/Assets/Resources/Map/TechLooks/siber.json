@@ -1,0 +1,291 @@
+{
+ "branch": {
+  "shape": "c_cabang_siber",
+  "yaw": -24,
+  "pitch": 14
+ },
+ "lanes": {
+  "intelijen": {
+   "shape": "m_spy",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "pengawasan": {
+   "shape": "m_cctv",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "pertahanan": {
+   "shape": "m_lock",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "serang": {
+   "shape": "m_bug",
+   "yaw": -28,
+   "pitch": 20
+  }
+ },
+ "looks": {
+  "kriptografi_modern": {
+   "shape": "m_key",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "intelijen_sinyal": {
+   "shape": "m_dish",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "intelijen_manusia": {
+   "shape": "c_intelijen_manusia",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "satelit_pengintai": {
+   "shape": "m_satellite",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "kontra_intelijen": {
+   "shape": "c_kontra_intelijen",
+   "yaw": -22,
+   "pitch": 10
+  },
+  "spionase_industri": {
+   "shape": "c_spionase_industri",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "siber_ofensif": {
+   "shape": "m_floppy_code",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "infrastruktur_kritis": {
+   "shape": "c_infrastruktur_kritis",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "pengawasan_massal": {
+   "shape": "c_pengawasan_massal",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "propaganda_daring": {
+   "shape": "m_megaphone",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "sumber_terbuka": {
+   "shape": "c_sumber_terbuka",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "pengenalan_wajah": {
+   "shape": "c_pengenalan_wajah",
+   "yaw": -22,
+   "pitch": 8
+  },
+  "siber_otomatis": {
+   "shape": "c_siber_otomatis",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "deteksi_deepfake": {
+   "shape": "c_deteksi_deepfake",
+   "yaw": -26,
+   "pitch": 12
+  },
+  "pengawasan_kota": {
+   "shape": "c_pengawasan_kota",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "intelijen_ai": {
+   "shape": "c_intelijen_ai",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "kripto_pascakuantum": {
+   "shape": "c_kripto_pascakuantum",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "senjata_siber_otonom": {
+   "shape": "m_virus",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "perisai_informasi": {
+   "shape": "c_perisai_informasi",
+   "yaw": -24,
+   "pitch": 14
+  },
+  "penyadapan_kuantum": {
+   "shape": "c_penyadapan_kuantum",
+   "yaw": -22,
+   "pitch": 12
+  },
+  "virus_adaptif": {
+   "shape": "c_virus_adaptif",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "sabotase_infrastruktur": {
+   "shape": "c_sabotase_infrastruktur",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "perang_siber_otonom": {
+   "shape": "c_perang_siber_otonom",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "hantu_mesin": {
+   "shape": "c_hantu_mesin",
+   "yaw": -24,
+   "pitch": 12
+  },
+  "perisai_informasi_lanjut": {
+   "shape": "m_hexshield",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "penjaga_ai": {
+   "shape": "c_penjaga_ai",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "jaringan_tahan_kuantum": {
+   "shape": "c_jaringan_tahan_kuantum",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "benteng_belajar": {
+   "shape": "m_castle",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "analis_ai": {
+   "shape": "c_analis_ai",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "prediksi_kejadian": {
+   "shape": "m_crystal",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "peta_niat": {
+   "shape": "m_map",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "peta_kehendak": {
+   "shape": "m_compass",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "pengawasan_total": {
+   "shape": "m_eye_ball",
+   "yaw": -60,
+   "pitch": 30
+  },
+  "pengawasan_terbatas": {
+   "shape": "c_pengawasan_terbatas",
+   "yaw": -24,
+   "pitch": 14
+  },
+  "anonimitas_berdaulat": {
+   "shape": "c_anonimitas_berdaulat",
+   "yaw": -22,
+   "pitch": 8
+  },
+  "penjaga_diawasi": {
+   "shape": "c_penjaga_diawasi",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "propaganda_personal": {
+   "shape": "c_propaganda_personal",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "deepfake_massal": {
+   "shape": "c_deepfake_massal",
+   "yaw": -24,
+   "pitch": 12
+  },
+  "kontra_narasi_ai": {
+   "shape": "c_kontra_narasi_ai",
+   "yaw": -24,
+   "pitch": 12
+  },
+  "cermin_opini": {
+   "shape": "m_mirror",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "enkripsi_kuantum": {
+   "shape": "c_enkripsi_kuantum",
+   "yaw": -24,
+   "pitch": 14
+  },
+  "kunci_kuantum_personal_lanjut": {
+   "shape": "c_kunci_kuantum_personal_lanjut",
+   "yaw": -24,
+   "pitch": 12
+  },
+  "penyadapan_kuantum_lanjut": {
+   "shape": "c_penyadapan_kuantum_lanjut",
+   "yaw": -24,
+   "pitch": 14
+  },
+  "sandi_mutlak": {
+   "shape": "m_cryptex",
+   "yaw": -34,
+   "pitch": 20
+  },
+  "pencurian_varian": {
+   "shape": "c_pencurian_varian",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "infiltrasi_riset": {
+   "shape": "c_infiltrasi_riset",
+   "yaw": -26,
+   "pitch": 14
+  },
+  "pemalsuan_teknologi": {
+   "shape": "c_pemalsuan_teknologi",
+   "yaw": -26,
+   "pitch": 16
+  },
+  "pencuri_tak_kasatmata": {
+   "shape": "c_pencuri_tak_kasatmata",
+   "yaw": -24,
+   "pitch": 12
+  },
+  "pengintai_orbit": {
+   "shape": "c_pengintai_orbit",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "intelijen_bulan": {
+   "shape": "c_intelijen_bulan",
+   "yaw": -28,
+   "pitch": 14
+  },
+  "sensor_asteroid": {
+   "shape": "c_sensor_asteroid",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "mata_bulan": {
+   "shape": "c_mata_bulan",
+   "yaw": -22,
+   "pitch": 8
+  }
+ }
+}

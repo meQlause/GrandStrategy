@@ -1,0 +1,366 @@
+{
+ "branch": {
+  "shape": "c_cabang_darat",
+  "yaw": -24,
+  "pitch": 14
+ },
+ "lanes": {
+  "artileri": {
+   "shape": "spg",
+   "in": {
+    "gen": 0
+   },
+   "yaw": -46,
+   "pitch": 28
+  },
+  "infanteri": {
+   "shape": "m_helmet",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "lapis_baja": {
+   "shape": "mbt_gen3",
+   "in": {
+    "gen": 0,
+    "berat": 1
+   },
+   "yaw": -72,
+   "pitch": 18
+  },
+  "logistik": {
+   "shape": "m_crate",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "robot": {
+   "shape": "m_robot_head",
+   "yaw": -28,
+   "pitch": 20
+  }
+ },
+ "looks": {
+  "infanteri_modern": {
+   "shape": "m_soldier",
+   "yaw": -58,
+   "pitch": 16
+  },
+  "komunikasi_taktis": {
+   "shape": "c_komunikasi_taktis",
+   "yaw": -28,
+   "pitch": 18
+  },
+  "tank_generasi_3": {
+   "shape": "mbt_gen3",
+   "in": {
+    "gen": 0,
+    "ringan": 0.4
+   },
+   "yaw": -52,
+   "pitch": 24
+  },
+  "kendaraan_infanteri": {
+   "shape": "ifv",
+   "in": {
+    "gen": 0
+   },
+   "yaw": -44,
+   "pitch": 30
+  },
+  "howitzer_swagerak": {
+   "shape": "spg",
+   "in": {
+    "gen": 0,
+    "berat": 0.4
+   },
+   "yaw": -36,
+   "pitch": 22
+  },
+  "roket_multilaras": {
+   "shape": "mlrs",
+   "in": {
+    "gen": 0
+   },
+   "yaw": -46,
+   "pitch": 24
+  },
+  "rudal_anti_tank": {
+   "shape": "m_atgm",
+   "yaw": -48,
+   "pitch": 22
+  },
+  "rudal_bahu": {
+   "shape": "m_manpads",
+   "yaw": -30,
+   "pitch": 16
+  },
+  "logistik_medan": {
+   "shape": "truck_logistics",
+   "in": {
+    "gen": 0
+   },
+   "yaw": -46,
+   "pitch": 24
+  },
+  "rekayasa_tempur": {
+   "shape": "m_dozer",
+   "yaw": -46,
+   "pitch": 26
+  },
+  "pasukan_khusus": {
+   "shape": "m_goggles",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "infanteri_digital": {
+   "shape": "c_infanteri_digital",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "perlindungan_aktif": {
+   "shape": "c_perlindungan_aktif",
+   "yaw": -40,
+   "pitch": 22
+  },
+  "artileri_presisi": {
+   "shape": "c_artileri_presisi",
+   "yaw": -20,
+   "pitch": 16
+  },
+  "kendaraan_nirawak": {
+   "shape": "ugv_scout",
+   "yaw": -38,
+   "pitch": 24
+  },
+  "perlindungan_prajurit": {
+   "shape": "m_vest",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "tank_generasi_4": {
+   "shape": "tank",
+   "in": {
+    "gen": 1.5,
+    "berat": 1,
+    "facet": 1,
+    "cerdas": 1
+   },
+   "yaw": -40,
+   "pitch": 34
+  },
+  "eksoskeleton": {
+   "shape": "m_exo",
+   "yaw": -58,
+   "pitch": 14
+  },
+  "komando_ai": {
+   "shape": "c_komando_ai",
+   "yaw": -28,
+   "pitch": 18
+  },
+  "energi_darat": {
+   "shape": "sam_mobile",
+   "in": {
+    "gen": 3
+   },
+   "yaw": -46,
+   "pitch": 26
+  },
+  "robot_tempur": {
+   "shape": "m_robot_trooper",
+   "in": {
+    "gen": 3
+   },
+   "yaw": -58,
+   "pitch": 14
+  },
+  "kawanan_darat": {
+   "shape": "c_kawanan_darat",
+   "yaw": -40,
+   "pitch": 26
+  },
+  "tank_antigravitasi": {
+   "shape": "tank_hover",
+   "in": {
+    "gen": 4
+   },
+   "yaw": -42,
+   "pitch": 24
+  },
+  "tank_swarm": {
+   "shape": "c_tank_swarm",
+   "yaw": -40,
+   "pitch": 30
+  },
+  "kendaraan_siluman_darat": {
+   "shape": "c_kendaraan_siluman_darat",
+   "yaw": -40,
+   "pitch": 24
+  },
+  "benteng_berjalan": {
+   "shape": "m_walker",
+   "in": {
+    "gen": 5
+   },
+   "yaw": -46,
+   "pitch": 18
+  },
+  "zirah_aktif": {
+   "shape": "c_zirah_aktif",
+   "yaw": -28,
+   "pitch": 18
+  },
+  "prajurit_hasil_rekayasa": {
+   "shape": "c_prajurit_hasil_rekayasa",
+   "yaw": -40,
+   "pitch": 14
+  },
+  "penguat_saraf": {
+   "shape": "c_penguat_saraf",
+   "yaw": -28,
+   "pitch": 18
+  },
+  "prajurit_bayangan": {
+   "shape": "c_prajurit_bayangan",
+   "yaw": -40,
+   "pitch": 12
+  },
+  "swarm_infanteri": {
+   "shape": "infantry_squad",
+   "in": {
+    "gen": 4
+   },
+   "yaw": -46,
+   "pitch": 26
+  },
+  "robot_arsitektur": {
+   "shape": "c_robot_arsitektur",
+   "yaw": -40,
+   "pitch": 18
+  },
+  "robot_medis_medan": {
+   "shape": "c_robot_medis_medan",
+   "yaw": -40,
+   "pitch": 20
+  },
+  "semut_baja": {
+   "shape": "m_ant",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "meriam_plasma": {
+   "shape": "m_plasma_gun",
+   "in": {
+    "gen": 3
+   },
+   "yaw": -36,
+   "pitch": 20
+  },
+  "laser_medan": {
+   "shape": "m_laser_tripod",
+   "in": {
+    "gen": 3
+   },
+   "yaw": -34,
+   "pitch": 18,
+   "squash": 0.8
+  },
+  "rel_jarak_jauh": {
+   "shape": "spg",
+   "in": {
+    "gen": 4,
+    "berat": 1
+   },
+   "yaw": -30,
+   "pitch": 20,
+   "squash": 0.85
+  },
+  "tombak_cahaya": {
+   "shape": "c_tombak_cahaya",
+   "yaw": -15,
+   "pitch": 12
+  },
+  "pengacau_medan": {
+   "shape": "c_pengacau_medan",
+   "yaw": -40,
+   "pitch": 22
+  },
+  "perisai_emp": {
+   "shape": "c_perisai_emp",
+   "yaw": -24,
+   "pitch": 14
+  },
+  "penolak_sensor": {
+   "shape": "c_penolak_sensor",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "kubah_sunyi": {
+   "shape": "c_kubah_sunyi",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "pangkalan_cetak_sendiri": {
+   "shape": "m_printer",
+   "yaw": -38,
+   "pitch": 24
+  },
+  "konvoi_otonom": {
+   "shape": "c_konvoi_otonom",
+   "yaw": -40,
+   "pitch": 26
+  },
+  "pasokan_drone": {
+   "shape": "c_pasokan_drone",
+   "yaw": -40,
+   "pitch": 20
+  },
+  "pangkalan_menanam_dirinya": {
+   "shape": "c_pangkalan_menanam_dirinya",
+   "yaw": -40,
+   "pitch": 24
+  },
+  "bunker_adaptif": {
+   "shape": "field_fort",
+   "in": {
+    "gen": 1
+   },
+   "yaw": -40,
+   "pitch": 28
+  },
+  "perisai_kota": {
+   "shape": "c_perisai_kota",
+   "yaw": -40,
+   "pitch": 20
+  },
+  "zona_penolak": {
+   "shape": "c_zona_penolak",
+   "yaw": -28,
+   "pitch": 26
+  },
+  "tembok_tak_terlihat": {
+   "shape": "c_tembok_tak_terlihat",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "jenderal_ai": {
+   "shape": "c_jenderal_ai",
+   "yaw": -28,
+   "pitch": 10
+  },
+  "komando_swarm": {
+   "shape": "c_komando_swarm",
+   "yaw": -28,
+   "pitch": 22
+  },
+  "koordinasi_pasukan_kota": {
+   "shape": "c_koordinasi_pasukan_kota",
+   "yaw": -40,
+   "pitch": 24
+  },
+  "panglima_seribu_mata": {
+   "shape": "m_eye_ball",
+   "yaw": -28,
+   "pitch": 18
+  }
+ }
+}

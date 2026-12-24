@@ -1,0 +1,760 @@
+{
+"bt_vaksinasi_massal": {"parts": [
+  {"use": "b_syringe", "at": [-0.05, 0.2, 0.38], "scale": 0.95},
+  {"use": "b_person", "at": [-0.62, -0.3, -0.62], "scale": 0.42},
+  {"use": "b_person", "at": [0, -0.4, -0.68], "scale": 0.42},
+  {"use": "b_person", "at": [0.62, -0.3, -0.62], "scale": 0.42}
+]},
+"bt_telemedisin": {"parts": [
+  {"use": "b_phone", "at": [0, 0, 0]},
+  {"use": "b_cross", "at": [0, -0.16, 0.2], "mat": "rubber", "scale": 0.36},
+  {"use": "b_pulse", "at": [0, -0.16, -0.38], "mat": "rubber", "scale": 0.36}
+]},
+"bt_vaksin_mrna": {"parts": [
+  {"use": "b_jar", "at": [-0.3, 0.1, -0.05], "scale": 0.85},
+  {"use": "b_syringe", "at": [0.35, -0.6, 0.1], "scale": 0.8}
+]},
+"bt_obat_ai": {"parts": [
+  {"use": "b_chip", "at": [0, 0.2, 0.05], "scale": 0.95},
+  {"use": "b_capsule", "at": [0.05, -0.45, 0.0], "scale": 0.62}
+]},
+"bt_imunoterapi": {"parts": [
+  {"use": "b_shield", "at": [0, 0.1, 0]},
+  {"use": "b_morula", "at": [0, -0.45, 0.05], "scale": 0.42}
+]},
+"bt_antibiotik_baru": {"parts": [
+  {"use": "b_bacterium", "at": [-0.2, 0.2, 0.3], "scale": 0.85},
+  {"use": "b_capsule", "at": [0.42, -0.6, -0.45], "scale": 0.6}
+]},
+"bt_organ_cetak": {"parts": [
+  {"use": "b_printer", "at": [0, 0, 0]},
+  {"use": "b_heart", "at": [0.05, -0.1, -0.42], "scale": 0.48}
+]},
+"bt_antarmuka_otak": {"parts": [
+  {"use": "b_brain", "at": [0, 0.1, 0.32], "scale": 0.8},
+  {"use": "b_chip", "at": [0.1, -0.45, -0.62], "scale": 0.5}
+]},
+"bt_kesehatan_ibu_anak": {"parts": [
+  {"use": "b_person", "at": [-0.3, 0.15, 0]},
+  {"use": "b_baby", "at": [0.3, -0.45, -0.1], "scale": 0.55}
+]},
+"bt_terapi_kronis": {"parts": [
+  {"use": "b_clock", "at": [-0.12, 0.1, 0.12], "scale": 0.9},
+  {"use": "b_pill", "at": [0.55, -0.75, -0.55], "scale": 0.5}
+]},
+"bt_rekam_medis": {"parts": [
+  {"use": "b_clipboard", "at": [-0.1, 0.1, 0]},
+  {"use": "b_cross", "at": [0.5, -0.5, -0.5], "mat": "glow", "scale": 0.4}
+]},
+"bt_regenerasi_anggota_tubuh": {"parts": [
+  {"use": "b_hand", "at": [0, -0.1, 0.05], "scale": 0.75},
+  {"use": "b_arrowloop", "at": [0, 0.2, 0], "scale": 1.25}
+]},
+"bt_organ_buatan_seumur_hidup": {"parts": [
+  {"use": "b_kidney", "at": [-0.2, 0.1, 0.05], "scale": 0.95},
+  {"use": "b_gearface", "at": [0.5, -0.6, -0.4], "scale": 0.55}
+]},
+"bt_jantung_sintetis": {"parts": [
+  {"use": "b_heart", "at": [0, 0.1, 0], "scale": 0.95},
+  {"use": "b_pulse", "at": [0, -0.42, 0.05], "scale": 0.85},
+  {"use": "b_gearface", "at": [0.62, -0.45, -0.62], "scale": 0.36}
+]},
+"bt_tubuh_tumbuh_kembali": {"parts": [
+  {"use": "b_person", "at": [-0.25, 0.1, 0.05], "scale": 0.9},
+  {"use": "b_sprout", "at": [0.5, -0.4, -0.4], "mat": "glow", "scale": 0.6}
+]},
+"bt_vaksin_universal": {"parts": [
+  {"use": "b_globe", "at": [-0.12, 0.2, 0.1], "scale": 0.85},
+  {"use": "b_syringe", "at": [0.3, -0.75, -0.2], "scale": 0.85}
+]},
+"bt_antivirus_spektrum_luas": {"parts": [
+  {"use": "b_virus", "at": [0, 0.2, 0], "scale": 0.78},
+  {"use": "b_ban", "at": [0, -0.6, 0]}
+]},
+"bt_antibiotik_cerdas": {"parts": [
+  {"use": "b_bacterium", "at": [0, 0.2, 0], "scale": 0.72},
+  {"use": "b_target", "at": [0, -0.5, 0]}
+]},
+"bt_sistem_imun_buatan": {"parts": [
+  {"use": "b_shield", "at": [0, 0.1, 0]},
+  {"use": "b_chip", "at": [0, -0.35, 0.08], "scale": 0.45}
+]},
+"bt_perisai_wabah_dunia": {"parts": [
+  {"use": "b_globe", "at": [-0.05, 0.0, -0.45], "scale": 0.55},
+  {"use": "b_umbrellatop", "at": [0, 0.0, 0.05]},
+  {"use": "b_virusmini", "at": [-0.8, -0.3, 0.85], "scale": 0.27},
+  {"use": "b_virusmini", "at": [0.78, -0.3, 0.9], "scale": 0.27}
+]},
+"bt_penyembuh_trauma": {"parts": [
+  {"use": "b_brain", "at": [0, 0.2, 0.05], "scale": 0.95},
+  {"use": "b_bandage", "at": [0.15, -0.6, 0.05], "scale": 0.52}
+]},
+"bt_penyeimbang_mood": {"parts": [
+  {"use": "b_balance", "at": [0, 0, 0]},
+  {"use": "b_smile", "at": [-0.8, -0.05, 0.05], "scale": 0.3},
+  {"use": "b_heart", "at": [0.8, -0.05, 0.05], "scale": 0.28}
+]},
+"bt_penawar_ingatan_luka": {"parts": [
+  {"use": "b_brain", "at": [-0.15, 0.2, 0.25], "scale": 0.8},
+  {"use": "b_bottlemed", "at": [0.5, -0.55, -0.4], "scale": 0.62}
+]},
+"bt_terapi_gen_personal": {"parts": [
+  {"use": "b_person", "at": [-0.32, 0.1, 0], "scale": 0.95},
+  {"use": "b_helix", "at": [0.45, -0.2, 0], "scale": 0.85}
+]},
+"bt_obat_cetak_personal": {"parts": [
+  {"use": "b_printer", "at": [0, 0, 0]},
+  {"use": "b_pill", "at": [0.08, -0.15, -0.42], "scale": 0.42}
+]},
+"bt_pemantauan_tubuh_247": {"parts": [
+  {"use": "b_person", "at": [0, 0.1, 0], "scale": 0.8},
+  {"use": "b_ringface", "at": [0, 0.2, 0]},
+  {"use": "b_pulse", "at": [0, -0.35, 0.05], "scale": 0.95}
+]},
+"bt_obat_sebelum_sakit": {"parts": [
+  {"use": "b_hourglass", "at": [-0.25, 0.1, 0], "scale": 0.95},
+  {"use": "b_capsule", "at": [0.52, -0.5, -0.4], "scale": 0.55}
+]},
+"bt_anggota_tubuh_bionik": {"parts": [
+  {"use": "b_bionicarm", "at": [0, 0, 0]}
+]},
+"bt_organ_penguat": {"parts": [
+  {"use": "b_lungs", "at": [0, 0.1, 0], "scale": 0.95},
+  {"use": "b_boltface", "at": [0.5, -0.5, -0.4], "scale": 0.45}
+]},
+"bt_mata_sintetis": {"parts": [
+  {"use": "b_eye", "at": [0, 0.0, 0], "scale": 0.92},
+  {"use": "b_target", "at": [0, 0.15, 0]}
+]},
+"bt_kulit_kedua": {"parts": [
+  {"use": "b_hexhand", "at": [0, 0, 0]}
+]},
+"bt_terapi_penuaan_lanjut": {"parts": [
+  {"use": "b_clock", "at": [-0.05, 0.2, 0.05], "scale": 0.95},
+  {"use": "b_helix", "at": [0.3, -0.45, -0.05], "scale": 0.75}
+]},
+"bt_peremajaan_menyeluruh": {"parts": [
+  {"use": "b_person", "at": [0, 0, 0], "scale": 0.8},
+  {"use": "b_arrowloop", "at": [0, 0.25, 0], "scale": 1.35}
+]},
+"bt_masa_tua_tanpa_sakit": {"parts": [
+  {"use": "b_person", "at": [-0.25, 0.1, 0], "scale": 0.95},
+  {"use": "b_cane", "at": [0.38, -0.25, -0.36], "scale": 0.62},
+  {"use": "b_heart", "at": [0.5, -0.2, 0.6], "mat": "glow", "scale": 0.36}
+]},
+"bt_bedah_otomatis": {"parts": [
+  {"use": "b_robotarm", "at": [-0.2, 0.1, 0.1], "scale": 0.85},
+  {"use": "b_scalpel", "at": [0.35, -0.5, -0.55], "mat": "trim", "scale": 0.7}
+]},
+"bt_klinik_dalam_kapsul": {"parts": [
+  {"use": "b_podup", "at": [-0.15, 0.1, 0]},
+  {"use": "b_cross", "at": [0.55, -0.5, -0.45], "mat": "glow", "scale": 0.45}
+]},
+"bt_kedokteran_mars": {"parts": [
+  {"use": "b_mars", "at": [-0.1, 0.2, 0.05], "scale": 0.9},
+  {"use": "b_cross", "at": [0.5, -0.75, -0.5], "mat": "glow", "scale": 0.45}
+]},
+"bt_hibernasi": {"parts": [
+  {"use": "b_pod", "at": [-0.05, 0.1, -0.25], "scale": 0.95},
+  {"use": "b_snow", "at": [0.45, -0.1, 0.6], "scale": 0.42}
+]},
+"bt_penyesuaian_tubuh": {"parts": [
+  {"use": "b_planet", "at": [0.2, 0.4, 0.3], "scale": 0.8},
+  {"use": "b_person", "at": [-0.35, -0.3, -0.1], "scale": 0.8}
+]},
+"bt_tidur_panjang_aman": {"parts": [
+  {"use": "b_sleeper", "at": [0, 0, -0.1], "scale": 0.95},
+  {"use": "b_moon", "at": [0.62, 0.1, 0.65], "mat": "glow", "scale": 0.38}
+]},
+"bt__lane_genom": {"parts": [
+  {"use": "b_helix", "at": [-0.2, 0.1, 0], "scale": 0.95},
+  {"use": "b_lens", "at": [0.4, -0.5, -0.1], "scale": 0.7}
+]},
+"bt__lane_sunting": {"parts": [
+  {"use": "b_helix", "at": [-0.3, 0.1, 0], "scale": 0.95},
+  {"use": "b_scissors", "at": [0.4, -0.4, -0.05], "scale": 0.75}
+]},
+"bt__lane_alam": {"parts": [
+  {"use": "b_leaf", "at": [-0.1, 0.1, 0]},
+  {"use": "b_shield", "at": [0.55, -0.75, -0.55], "scale": 0.45}
+]},
+"bt_genomik": {"parts": [
+  {"use": "b_laptop", "at": [0, 0.1, 0]},
+  {"use": "b_helix", "at": [0, -0.05, 0.22], "turn": [0, 70, 0], "mat": "glow", "scale": 0.42}
+]},
+"bt_sunting_gen": {"parts": [
+  {"use": "b_helixflat", "at": [0, 0.15, 0.15]},
+  {"use": "b_scissors", "at": [0, -0.45, -0.3], "scale": 0.72}
+]},
+"bt_genomik_personal": {"parts": [
+  {"use": "b_phone", "at": [0, 0, 0]},
+  {"use": "b_helix", "at": [0, -0.3, 0.02], "mat": "rubber", "scale": 0.62}
+]},
+"bt_terapi_gen": {"parts": [
+  {"use": "b_helix", "at": [-0.32, 0.15, 0], "scale": 0.95},
+  {"use": "b_syringe", "at": [0.35, -0.4, 0.05], "scale": 0.85}
+]},
+"bt_biologi_sintetis": {"parts": [
+  {"use": "b_cell", "at": [-0.12, 0.1, 0.12], "scale": 0.85},
+  {"use": "b_gearface", "at": [0.55, -0.6, -0.5], "scale": 0.55}
+]},
+"bt_pabrik_sel": {"parts": [
+  {"use": "b_fermenter", "at": [-0.6, 0.25, 0.0], "scale": 0.7},
+  {"use": "b_fermenter", "at": [0.55, 0.25, 0], "scale": 0.7},
+  {"use": "b_cell", "at": [0, -0.5, -0.5], "scale": 0.42}
+]},
+"bt_biosekuriti": {"parts": [
+  {"use": "b_shield", "at": [0, 0.2, 0]},
+  {"use": "b_virus", "at": [0, -0.45, 0.08], "scale": 0.5}
+]},
+"bt_sunting_embrio": {"parts": [
+  {"use": "b_morula", "at": [-0.2, 0.1, 0.15], "scale": 0.8},
+  {"use": "b_scissors", "at": [0.5, -0.5, -0.3], "scale": 0.62}
+]},
+"bt_perpanjangan_hidup": {"parts": [
+  {"use": "b_hourglass", "at": [-0.22, 0.1, 0], "scale": 0.95},
+  {"use": "b_heart", "at": [0.5, -0.4, -0.4], "scale": 0.45}
+]},
+"bt_kloning_terapeutik": {"parts": [
+  {"use": "b_person", "at": [-0.42, 0.1, 0], "scale": 0.85},
+  {"use": "b_person", "at": [0.42, 0.1, 0], "mat": "trim", "scale": 0.85},
+  {"use": "b_cell", "at": [0, -0.45, -0.55], "scale": 0.36}
+]},
+"bt_augmentasi_manusia": {"parts": [
+  {"use": "b_person", "at": [-0.2, 0.1, 0], "scale": 0.95},
+  {"use": "b_boltface", "at": [0.5, -0.2, 0.1], "scale": 0.55}
+]},
+"bt_bioinformatika": {"parts": [
+  {"use": "b_chip", "at": [0, 0.2, 0]},
+  {"use": "b_helix", "at": [0, -0.4, 0.02], "mat": "glow", "scale": 0.55}
+]},
+"bt_rekayasa_mikrobioma": {"parts": [
+  {"use": "b_bacterium", "at": [-0.45, 0, 0.4], "scale": 0.55},
+  {"use": "b_bacterium", "at": [0.42, 0, 0.3], "turn": [0, 60, 0], "mat": "trim", "scale": 0.55},
+  {"use": "b_bacterium", "at": [-0.05, -0.2, -0.45], "turn": [0, -20, 0], "scale": 0.55}
+]},
+"bt_bioremediasi": {"parts": [
+  {"use": "b_barrel", "at": [-0.28, 0.1, -0.05], "scale": 0.85},
+  {"use": "b_sprout", "at": [0.48, -0.35, -0.2], "mat": "glow", "scale": 0.7}
+]},
+"bt_drive_gen": {"parts": [
+  {"use": "b_mosquito", "at": [0.05, 0, 0.2], "scale": 0.85},
+  {"use": "b_helix", "at": [-0.5, -0.6, -0.45], "scale": 0.55}
+]},
+"bt_sel_buatan": {"parts": [
+  {"use": "b_cell", "at": [0, 0.1, 0], "scale": 0.95},
+  {"use": "b_boltface", "at": [0.5, -0.6, -0.45], "scale": 0.5}
+]},
+"bt_penulisan_genom_penuh": {"parts": [
+  {"use": "b_helix", "at": [-0.3, 0.1, 0], "scale": 0.95},
+  {"use": "b_pen", "at": [0.35, -0.4, 0.0], "scale": 0.85}
+]},
+"bt_penyunting_multigen": {"parts": [
+  {"use": "b_helix", "at": [-0.55, 0.15, 0], "scale": 0.8},
+  {"use": "b_helix", "at": [0.55, 0.15, 0], "scale": 0.8},
+  {"use": "b_scissors", "at": [0, -0.4, -0.1], "scale": 0.62}
+]},
+"bt_kamus_kehidupan": {"parts": [
+  {"use": "b_book", "at": [0, 0.1, -0.2]},
+  {"use": "b_helix", "at": [0, -0.2, 0.35], "mat": "glow", "scale": 0.62}
+]},
+"bt_manusia_penyesuaian_iklim": {"parts": [
+  {"use": "b_person", "at": [-0.3, 0.1, 0], "scale": 0.95},
+  {"use": "b_thermo", "at": [0.48, -0.2, 0], "scale": 0.72}
+]},
+"bt_embrio_rekayasa": {"parts": [
+  {"use": "b_morula", "at": [0, 0.1, 0], "scale": 0.75},
+  {"use": "b_ringface", "at": [0, 0.2, 0]},
+  {"use": "b_helix", "at": [0.55, -0.6, -0.5], "scale": 0.42}
+]},
+"bt_sifat_kognitif": {"parts": [
+  {"use": "b_brain", "at": [0, 0.1, 0.25], "scale": 0.85},
+  {"use": "b_helix", "at": [0.35, -0.5, -0.45], "scale": 0.55}
+]},
+"bt_anak_segala_iklim": {"parts": [
+  {"use": "b_baby", "at": [0, -0.1, -0.25], "scale": 0.8},
+  {"use": "b_sun", "at": [-0.55, 0.1, 0.6], "scale": 0.42},
+  {"use": "b_snow", "at": [0.55, 0.1, 0.6], "scale": 0.4}
+]},
+"bt_tumbuhan_penyerap_karbon": {"parts": [
+  {"use": "b_sprout", "at": [0, -0.1, -0.12], "scale": 0.9},
+  {"use": "b_puff", "at": [-0.62, 0.1, 0.62], "scale": 0.55},
+  {"use": "b_puff", "at": [0.35, 0.1, 0.7], "scale": 0.5}
+]},
+"bt_hutan_merawat_diri": {"parts": [
+  {"use": "b_pine", "at": [-0.45, 0.1, 0], "scale": 0.8},
+  {"use": "b_pine", "at": [0.02, -0.2, -0.15], "scale": 0.62},
+  {"use": "b_wrench", "at": [0.55, -0.3, -0.2], "scale": 0.6}
+]},
+"bt_sel_buatan_penuh": {"parts": [
+  {"use": "b_cellhex", "at": [0, 0, 0]}
+]},
+"bt_organisme_pabrik": {"parts": [
+  {"use": "b_bacterium", "at": [-0.05, 0.1, 0.15], "scale": 0.9},
+  {"use": "b_gearface", "at": [0.55, -0.75, -0.55], "scale": 0.52}
+]},
+"bt_bakteri_penambang": {"parts": [
+  {"use": "b_crystal", "at": [-0.25, 0.15, 0.1], "scale": 0.85},
+  {"use": "b_bacterium", "at": [0.4, -0.5, -0.35], "scale": 0.55}
+]},
+"bt_pabrik_hidup": {"parts": [
+  {"use": "b_stack", "at": [-0.05, 0.1, 0], "scale": 0.95},
+  {"use": "b_leaf", "at": [0.58, -0.4, 0.35], "mat": "glow", "scale": 0.5}
+]},
+"bt_perisai_hayati": {"parts": [
+  {"use": "b_shield", "at": [0, 0.1, 0]},
+  {"use": "b_leaf", "at": [0, -0.3, 0.05], "scale": 0.55}
+]},
+"bt_pemindai_patogen": {"parts": [
+  {"use": "b_lens", "at": [0.1, 0, -0.05], "scale": 1.05},
+  {"use": "b_virus", "at": [-0.14, -0.5, 0.2], "mat": "trim", "scale": 0.42}
+]},
+"bt_penetralisir": {"parts": [
+  {"use": "b_barrel", "at": [0, 0.2, 0], "scale": 0.8},
+  {"use": "b_ban", "at": [0, -0.6, 0]}
+]},
+"bt_kubah_kebal": {"parts": [
+  {"use": "b_domecover", "at": [0, 0, 0]},
+  {"use": "b_house", "at": [-0.3, 0.1, -0.12], "scale": 0.55},
+  {"use": "b_person", "at": [0.35, -0.1, -0.22], "scale": 0.42}
+]},
+"bt_pabrik_sel_raksasa": {"parts": [
+  {"use": "b_fermenter", "at": [-0.25, 0.1, 0.0], "scale": 0.95},
+  {"use": "b_person", "at": [0.62, -0.4, -0.68], "scale": 0.3},
+  {"use": "b_cell", "at": [0.5, -0.3, 0.1], "scale": 0.42}
+]},
+"bt_bio_baja": {"parts": [
+  {"use": "b_beam", "at": [-0.05, 0.1, 0.1], "scale": 0.95},
+  {"use": "b_leaf", "at": [0.5, -0.6, -0.35], "scale": 0.55}
+]},
+"bt_biomaterial_konstruksi": {"parts": [
+  {"use": "b_bricks", "at": [0, 0, -0.05], "scale": 0.95},
+  {"use": "b_sprout", "at": [0, -0.05, 0.5], "mat": "glow", "scale": 0.55}
+]},
+"bt_terapi_gen_massal": {"parts": [
+  {"use": "b_helix", "at": [0, 0.2, 0.3], "turn": [0, 60, 0], "scale": 0.75},
+  {"use": "b_person", "at": [-0.6, -0.3, -0.55], "scale": 0.42},
+  {"use": "b_person", "at": [0, -0.4, -0.62], "scale": 0.42},
+  {"use": "b_person", "at": [0.6, -0.3, -0.55], "scale": 0.42}
+]},
+"bt_vaksin_genetik": {"parts": [
+  {"use": "b_jar", "at": [-0.3, 0.1, 0], "scale": 0.95},
+  {"use": "b_helix", "at": [0.45, -0.4, -0.05], "scale": 0.75}
+]},
+"bt_kontrol_warisan": {"parts": [
+  {"use": "b_key", "at": [-0.35, 0.1, 0], "scale": 0.95},
+  {"use": "b_helix", "at": [0.45, -0.1, 0], "scale": 0.8}
+]},
+"bt_warisan_sehat_semua": {"parts": [
+  {"use": "b_person", "at": [-0.5, 0.1, -0.1], "scale": 0.75},
+  {"use": "b_person", "at": [0.5, 0.1, -0.1], "scale": 0.75},
+  {"use": "b_person", "at": [0, -0.2, -0.35], "mat": "trim", "scale": 0.45},
+  {"use": "b_heart", "at": [0, -0.1, 0.6], "mat": "glow", "scale": 0.34}
+]},
+"bt_biologi_non_karbon": {"parts": [
+  {"use": "b_crystal", "at": [-0.1, 0.1, 0.0], "scale": 0.9},
+  {"use": "b_eye", "at": [0.05, -0.45, -0.05], "scale": 0.42}
+]},
+"bt_sampel_luar_bumi": {"parts": [
+  {"use": "b_tube", "at": [-0.35, -0.2, 0]},
+  {"use": "b_planet", "at": [0.42, 0.1, 0.4], "scale": 0.62},
+  {"use": "b_rock", "at": [0.5, -0.3, -0.62], "scale": 0.3}
+]},
+"bt_taman_kehidupan_asing": {"parts": [
+  {"use": "b_planet", "at": [0.5, 0.4, 0.62], "scale": 0.5},
+  {"use": "b_coral", "at": [-0.28, 0, -0.15], "scale": 0.75},
+  {"use": "b_jelly", "at": [0.52, -0.3, -0.3], "scale": 0.42}
+]},
+"bt__lane_air": {"parts": [
+  {"use": "b_drop", "at": [-0.12, 0.1, 0.05], "scale": 0.95},
+  {"use": "b_wheat", "at": [0.5, -0.4, -0.25], "scale": 0.6}
+]},
+"bt__lane_buatan": {"parts": [
+  {"use": "b_flask", "at": [-0.12, 0.1, 0.0], "scale": 0.95},
+  {"use": "b_carrot", "at": [0.5, -0.5, -0.35], "scale": 0.6}
+]},
+"bt_mekanisasi_pupuk": {"parts": [
+  {"use": "b_tractor", "at": [0, 0.1, 0.1], "scale": 0.95},
+  {"use": "b_sack", "at": [0.05, -0.75, -0.6], "scale": 0.45}
+]},
+"bt_rantai_dingin": {"parts": [
+  {"use": "b_truckbox", "at": [0, 0, 0]},
+  {"use": "b_snow", "at": [-0.36, -0.5, 0.12], "mat": "glow", "scale": 0.34}
+]},
+"bt_tanaman_transgenik": {"parts": [
+  {"use": "b_corn", "at": [-0.25, 0.1, 0], "scale": 0.95},
+  {"use": "b_helix", "at": [0.5, -0.3, -0.05], "scale": 0.7}
+]},
+"bt_tani_presisi": {"parts": [
+  {"use": "b_field", "at": [0, 0.1, -0.15]},
+  {"use": "b_pin", "at": [0.05, -0.35, 0.5], "mat": "glow", "scale": 0.95}
+]},
+"bt_akuakultur": {"parts": [
+  {"use": "b_pen2", "at": [0, 0, 0]},
+  {"use": "b_fish", "at": [0, -0.1, 0.42], "scale": 0.6}
+]},
+"bt_protein_nabati": {"parts": [
+  {"use": "b_burger", "at": [-0.12, 0.1, -0.1], "scale": 0.85},
+  {"use": "b_leaf", "at": [0.55, -0.3, 0.4], "scale": 0.55}
+]},
+"bt_tanaman_tahan_iklim": {"parts": [
+  {"use": "b_sun", "at": [0.42, 0.4, 0.45], "scale": 0.62},
+  {"use": "b_wheat", "at": [-0.22, -0.2, -0.05], "scale": 0.95}
+]},
+"bt_daging_kultur": {"parts": [
+  {"use": "b_petri", "at": [0, 0, -0.35]},
+  {"use": "b_steak", "at": [0, -0.05, 0.3], "scale": 0.62}
+]},
+"bt_robot_panen": {"parts": [
+  {"use": "b_robotarm", "at": [-0.2, 0.2, 0.15], "scale": 0.9},
+  {"use": "b_crate", "at": [0.4, -0.45, -0.55], "scale": 0.55}
+]},
+"bt_pangan_sintetis": {"parts": [
+  {"use": "b_molecule", "at": [-0.2, 0.1, 0.2], "scale": 0.8},
+  {"use": "b_bread", "at": [0.35, -0.5, -0.45], "scale": 0.62}
+]},
+"bt_ternak_modern": {"parts": [
+  {"use": "b_barn", "at": [-0.3, 0.4, 0.15], "scale": 0.8},
+  {"use": "b_cow", "at": [0.3, -0.75, -0.35], "scale": 0.62}
+]},
+"bt_hama_terpadu": {"parts": [
+  {"use": "b_leaf", "at": [0, 0.2, 0], "scale": 1.05},
+  {"use": "b_ladybug", "at": [0.12, -0.3, -0.05], "turn": [40, -25, 0], "scale": 0.45}
+]},
+"bt_perikanan_lestari": {"parts": [
+  {"use": "b_boat", "at": [0, 0.2, 0.3], "scale": 0.85},
+  {"use": "b_fish", "at": [0.05, -0.4, -0.58], "scale": 0.55}
+]},
+"bt_kesuburan_tanah": {"parts": [
+  {"use": "b_soil", "at": [0, 0, -0.05], "scale": 0.95},
+  {"use": "b_grub", "at": [-0.35, -0.2, 0.0], "scale": 0.38},
+  {"use": "b_sprout", "at": [0.35, -0.05, 0.2], "scale": 0.55}
+]},
+"bt_ternak_presisi": {"parts": [
+  {"use": "b_cow", "at": [0, 0, -0.2], "scale": 0.85},
+  {"use": "b_wifi", "at": [0.5, 0, 0.62], "scale": 0.48}
+]},
+"bt_serangga_pakan": {"parts": [
+  {"use": "b_bowl", "at": [0, 0, -0.05], "scale": 0.95},
+  {"use": "b_grub", "at": [0, -0.05, 0.22], "scale": 0.62}
+]},
+"bt_pangan_udara": {"parts": [
+  {"use": "b_cloud", "at": [0, 0.2, 0.45], "scale": 0.72},
+  {"use": "b_bread", "at": [0, -0.2, -0.5], "scale": 0.72}
+]},
+"bt_protein_sel": {"parts": [
+  {"use": "b_cell", "at": [-0.15, 0.1, 0.12], "scale": 0.85},
+  {"use": "b_steak", "at": [0.42, -0.5, -0.45], "scale": 0.52}
+]},
+"bt_dapur_udara": {"parts": [
+  {"use": "b_pot", "at": [0, 0, -0.35], "scale": 0.9},
+  {"use": "b_fan", "at": [0, 0.1, 0.5], "scale": 0.8}
+]},
+"bt_kota_pertanian": {"parts": [
+  {"use": "b_farmtower", "at": [-0.42, 0.1, 0.05], "scale": 0.95},
+  {"use": "b_farmtower", "at": [0.12, 0.2, -0.18], "scale": 0.7},
+  {"use": "b_farmtower", "at": [0.6, 0.1, -0.08], "scale": 0.82}
+]},
+"bt_pertanian_apung": {"parts": [
+  {"use": "b_greenhouse", "at": [0, 0.1, 0.25], "scale": 0.8},
+  {"use": "b_waves", "at": [0, -0.2, -0.25], "scale": 0.95}
+]},
+"bt_padi_air_asin": {"parts": [
+  {"use": "b_rice", "at": [-0.05, 0.1, 0.12], "scale": 0.95},
+  {"use": "b_waves", "at": [0, -0.3, -0.45], "scale": 0.9}
+]},
+"bt_gandum_antikarbon": {"parts": [
+  {"use": "b_wheat", "at": [-0.3, 0.0, 0], "scale": 0.95},
+  {"use": "b_wheat", "at": [0.1, 0.1, -0.1], "scale": 0.8},
+  {"use": "b_puff", "at": [0.3, -0.2, 0.55], "scale": 0.5}
+]},
+"bt_ladang_garam": {"parts": [
+  {"use": "b_field", "at": [0, 0.1, 0]},
+  {"use": "b_crystal", "at": [-0.3, -0.1, -0.05], "scale": 0.45},
+  {"use": "b_wheat", "at": [0.35, -0.1, 0.15], "scale": 0.6}
+]},
+"bt_pertanian_tanpa_petani": {"parts": [
+  {"use": "b_tractorbot", "at": [0, 0, 0]}
+]},
+"bt_drone_panen": {"parts": [
+  {"use": "b_quad", "at": [0, 0, 0.5], "scale": 0.95},
+  {"use": "b_wheat", "at": [-0.35, 0, -0.42], "scale": 0.62},
+  {"use": "b_wheat", "at": [0.25, 0, -0.42], "scale": 0.62}
+]},
+"bt_perawatan_tanaman_otomatis": {"parts": [
+  {"use": "b_robotarm", "at": [-0.15, 0.2, 0.15], "scale": 0.9},
+  {"use": "b_potplant", "at": [0.35, -0.4, -0.4], "scale": 0.65}
+]},
+"bt_desa_tanpa_petani": {"parts": [
+  {"use": "b_house", "at": [-0.35, 0.2, 0.15], "scale": 0.8},
+  {"use": "b_robot", "at": [0.42, -0.4, -0.32], "scale": 0.55}
+]},
+"bt_daging_kultur_massal": {"parts": [
+  {"use": "b_fermenter", "at": [-0.3, 0.1, 0.05], "scale": 0.9},
+  {"use": "b_steak", "at": [0.42, -0.5, -0.4], "scale": 0.55}
+]},
+"bt_susu_sintetis": {"parts": [
+  {"use": "b_milk", "at": [-0.3, 0.1, 0.0], "scale": 0.9},
+  {"use": "b_flask", "at": [0.45, -0.4, -0.35], "scale": 0.6}
+]},
+"bt_ikan_kultur": {"parts": [
+  {"use": "b_flask", "at": [0, 0.2, 0], "scale": 1.05},
+  {"use": "b_fish", "at": [0.0, -0.65, -0.4], "scale": 0.5}
+]},
+"bt_ternak_tanpa_kandang": {"parts": [
+  {"use": "b_cow", "at": [-0.1, -0.2, -0.25], "scale": 0.8},
+  {"use": "b_tree", "at": [0.5, 0.4, 0.22], "scale": 0.7}
+]},
+"bt_kebun_bulan": {"parts": [
+  {"use": "b_moon", "at": [-0.1, 0.2, 0]},
+  {"use": "b_sprout", "at": [0.3, -0.2, -0.25], "scale": 0.62}
+]},
+"bt_pangan_mars": {"parts": [
+  {"use": "b_mars", "at": [-0.1, 0.3, 0.05], "scale": 0.9},
+  {"use": "b_carrot", "at": [0.5, -0.7, -0.35], "scale": 0.62}
+]},
+"bt_daur_ulang_limbah": {"parts": [
+  {"use": "b_recycle", "at": [0, 0.1, 0]},
+  {"use": "b_carrot", "at": [0.02, -0.2, 0], "scale": 0.55}
+]},
+"bt_kebun_di_orbit": {"parts": [
+  {"use": "b_ringhab", "at": [0, 0.2, -0.1], "scale": 0.95},
+  {"use": "b_tree", "at": [0, -0.1, 0.5], "scale": 0.45}
+]},
+"bt_tanah_buatan": {"parts": [
+  {"use": "b_soil", "at": [-0.05, 0.1, 0.0], "scale": 0.95},
+  {"use": "b_gearface", "at": [0.4, -0.6, 0.15], "scale": 0.58}
+]},
+"bt_mikroba_tanah_rancangan": {"parts": [
+  {"use": "b_soil", "at": [0, 0.1, 0.05], "scale": 0.95},
+  {"use": "b_bacterium", "at": [0.05, -0.5, 0.38], "scale": 0.55}
+]},
+"bt_restorasi_gurun": {"parts": [
+  {"use": "b_dune", "at": [0, 0.1, 0.1]},
+  {"use": "b_sprout", "at": [-0.3, -0.3, 0.05], "scale": 0.6},
+  {"use": "b_sprout", "at": [0.35, -0.35, -0.1], "scale": 0.45},
+  {"use": "b_sun", "at": [0.6, 0.2, 0.6], "scale": 0.32}
+]},
+"bt_tanah_hitam_rekayasa": {"parts": [
+  {"use": "b_soil", "at": [0, 0.1, -0.05], "scale": 0.95},
+  {"use": "b_helix", "at": [0.0, 0.0, 0.45], "mat": "glow", "scale": 0.6}
+]},
+"bt_pangan_obat": {"parts": [
+  {"use": "b_carrot", "at": [-0.25, 0.1, 0.0], "scale": 0.95},
+  {"use": "b_cross", "at": [0.48, -0.4, -0.35], "mat": "glow", "scale": 0.42}
+]},
+"bt_pangan_cetak_personal": {"parts": [
+  {"use": "b_printer", "at": [0, 0, 0]},
+  {"use": "b_burger", "at": [0.08, -0.1, -0.5], "scale": 0.42}
+]},
+"bt_diet_genomik": {"parts": [
+  {"use": "b_bowl", "at": [0, 0, -0.15], "scale": 0.95},
+  {"use": "b_helix", "at": [-0.1, 0.0, 0.45], "scale": 0.6},
+  {"use": "b_leaf", "at": [0.45, 0.0, 0.25], "scale": 0.4}
+]},
+"bt_hidangan_mengenal_tubuhmu": {"parts": [
+  {"use": "b_cloche", "at": [0, 0.1, 0.1]},
+  {"use": "b_heart", "at": [0, -0.75, 0.12], "mat": "rubber", "scale": 0.36},
+  {"use": "b_pulse", "at": [0, -0.6, -0.75], "scale": 0.8}
+]},
+"bt__branch": {"parts": [
+  {"use": "b_globe", "at": [-0.1, 0.1, -0.05], "scale": 0.85},
+  {"use": "b_leaf", "at": [0.45, -0.5, 0.3], "mat": "glow", "scale": 0.62}
+]},
+"bt__lane_iklim": {"parts": [
+  {"use": "b_sun", "at": [0.32, 0.3, 0.35], "scale": 0.75},
+  {"use": "b_cloud", "at": [-0.12, -0.2, -0.15], "scale": 0.85}
+]},
+"bt_air_cerdas": {"parts": [
+  {"use": "b_tap", "at": [0, 0.1, -0.12], "scale": 0.9},
+  {"use": "b_wifi", "at": [-0.4, 0, 0.68], "scale": 0.5}
+]},
+"bt_daur_ulang_plastik": {"parts": [
+  {"use": "b_recycle", "at": [0, 0.2, 0], "scale": 1.1},
+  {"use": "b_bottle", "at": [0, -0.2, 0], "mat": "metal", "scale": 0.55}
+]},
+"bt_tangkap_karbon": {"parts": [
+  {"use": "b_stack", "at": [-0.1, 0.1, 0.0], "scale": 0.95},
+  {"use": "b_funnel", "at": [-0.42, -0.1, 0.72], "scale": 0.6},
+  {"use": "b_tank", "at": [0.62, -0.5, -0.6], "scale": 0.55}
+]},
+"bt_restorasi_hutan": {"parts": [
+  {"use": "b_pine", "at": [-0.45, 0.1, 0.05], "scale": 0.9},
+  {"use": "b_pine", "at": [0.15, 0.15, -0.1], "scale": 0.7},
+  {"use": "b_sprout", "at": [0.55, -0.4, -0.4], "mat": "glow", "scale": 0.5}
+]},
+"bt_desalinasi_hemat": {"parts": [
+  {"use": "b_membrane", "at": [0, 0, 0]}
+]},
+"bt_karbon_mineral": {"parts": [
+  {"use": "b_rock", "at": [0, 0.1, -0.15], "scale": 0.95},
+  {"use": "b_crystal", "at": [0.2, -0.4, 0.0], "scale": 0.5},
+  {"use": "b_arrowup", "at": [-0.4, 0.0, 0.65], "turn": [0, 180, 0], "scale": 0.45}
+]},
+"bt_modifikasi_cuaca": {"parts": [
+  {"use": "b_cloud", "at": [0, 0.1, 0.3], "scale": 0.9},
+  {"use": "b_rain", "at": [0, 0, -0.4], "scale": 0.75},
+  {"use": "b_plane", "at": [0.45, -0.5, 0.75], "scale": 0.42}
+]},
+"bt_geoengineering_surya": {"parts": [
+  {"use": "b_sun", "at": [0, 0.3, 0.1], "scale": 0.95},
+  {"use": "b_mirrorstrip", "at": [0, -0.3, -0.2]}
+]},
+"bt_peringatan_banjir": {"parts": [
+  {"use": "b_house", "at": [0, 0.1, 0.2], "scale": 0.8},
+  {"use": "b_waves", "at": [0, -0.35, -0.25]},
+  {"use": "b_bell", "at": [0.7, -0.2, 0.7], "mat": "glow", "scale": 0.36}
+]},
+"bt_udara_bersih": {"parts": [
+  {"use": "b_stack", "at": [-0.2, 0.1, -0.05], "scale": 0.9},
+  {"use": "b_filter", "at": [0.35, -0.5, 0.05], "scale": 0.7}
+]},
+"bt_imbuhan_akuifer": {"parts": [
+  {"use": "b_soil", "at": [0, 0.1, 0.05]},
+  {"use": "b_drop", "at": [-0.3, -0.1, 0.62], "mat": "glow", "scale": 0.42},
+  {"use": "b_arrowup", "at": [0.3, -0.1, 0.62], "turn": [0, 180, 0], "scale": 0.4},
+  {"use": "b_waves", "at": [0, -0.55, -0.35], "mat": "glow", "scale": 0.6}
+]},
+"bt_air_daur_ulang": {"parts": [
+  {"use": "b_drop", "at": [0, -0.1, -0.02], "scale": 0.62},
+  {"use": "b_recycle", "at": [0, 0.2, 0], "scale": 1.15}
+]},
+"bt_satelit_lingkungan": {"parts": [
+  {"use": "b_satellite", "at": [-0.05, 0.1, 0.15], "scale": 0.95},
+  {"use": "b_leaf", "at": [0.5, -0.4, -0.4], "mat": "glow", "scale": 0.5}
+]},
+"bt_terumbu_laut": {"parts": [
+  {"use": "b_coral", "at": [-0.12, 0.1, 0], "scale": 0.95},
+  {"use": "b_fish", "at": [0.42, -0.45, 0.0], "mat": "glow", "scale": 0.45}
+]},
+"bt_bioenergi_karbon": {"parts": [
+  {"use": "b_wheat", "at": [-0.3, 0.1, 0], "scale": 0.95},
+  {"use": "b_boltface", "at": [0.42, -0.2, 0], "scale": 0.7}
+]},
+"bt_cermin_orbit_penahan_surya": {"parts": [
+  {"use": "b_hexmirror", "at": [-0.2, -0.2, 0.0], "scale": 0.85},
+  {"use": "b_sun", "at": [0.5, 0.4, 0.5], "scale": 0.5}
+]},
+"bt_pemutih_awan_laut": {"parts": [
+  {"use": "b_cloud", "at": [0.1, 0.2, 0.5], "scale": 0.7},
+  {"use": "b_boat", "at": [0, -0.1, -0.42], "scale": 0.8},
+  {"use": "b_spray", "at": [-0.15, 0, 0.0], "scale": 0.6}
+]},
+"bt_debu_pemantul": {"parts": [
+  {"use": "b_globe", "at": [0, 0, 0], "scale": 0.62},
+  {"use": "b_dustring", "at": [0, 0, 0]}
+]},
+"bt_pengatur_suhu_bumi": {"parts": [
+  {"use": "b_globe", "at": [-0.2, 0.1, 0], "scale": 0.8},
+  {"use": "b_thermo", "at": [0.45, -0.5, 0], "scale": 0.8}
+]},
+"bt_penyerap_karbon_industri": {"parts": [
+  {"use": "b_fan", "at": [-0.15, 0.1, 0.12], "scale": 1.05},
+  {"use": "b_barrel", "at": [0.55, -0.4, -0.45], "scale": 0.5}
+]},
+"bt_pabrik_batu_karbonat": {"parts": [
+  {"use": "b_bricks", "at": [0, -0.2, -0.2], "scale": 0.85},
+  {"use": "b_puff", "at": [-0.2, 0.1, 0.62], "scale": 0.62}
+]},
+"bt_hutan_hasil_rekayasa": {"parts": [
+  {"use": "b_pine", "at": [-0.32, 0.1, 0], "scale": 0.95},
+  {"use": "b_helix", "at": [0.45, -0.1, -0.02], "scale": 0.8}
+]},
+"bt_langit_bersih_kembali": {"parts": [
+  {"use": "b_sun", "at": [0.0, 0.2, 0.42], "scale": 0.62},
+  {"use": "b_mountain", "at": [0, 0, -0.1]}
+]},
+"bt_desalinasi_nol_energi": {"parts": [
+  {"use": "b_drop", "at": [-0.15, 0.1, 0.0], "scale": 0.95},
+  {"use": "b_sun", "at": [0.5, -0.4, 0.4], "scale": 0.55}
+]},
+"bt_awan_air_buatan": {"parts": [
+  {"use": "b_cloud", "at": [0, 0.1, 0.1], "scale": 0.95},
+  {"use": "b_gearface", "at": [0.45, -0.65, -0.45], "scale": 0.55}
+]},
+"bt_terumbu_buatan": {"parts": [
+  {"use": "b_coral", "at": [-0.12, 0.1, 0.05], "scale": 0.95},
+  {"use": "b_gearface", "at": [0.52, -0.6, -0.45], "scale": 0.5}
+]},
+"bt_hutan_cepat_tumbuh": {"parts": [
+  {"use": "b_pine", "at": [-0.62, 0, -0.38], "scale": 0.55},
+  {"use": "b_pine", "at": [-0.12, 0.05, -0.17], "scale": 0.78},
+  {"use": "b_pine", "at": [0.5, 0.1, 0.1], "scale": 1.05}
+]},
+"bt_rawa_hasil_rekayasa": {"parts": [
+  {"use": "b_reeds", "at": [0, 0.1, 0.15], "scale": 0.95},
+  {"use": "b_waves", "at": [0, -0.2, -0.42], "scale": 0.9}
+]},
+"bt_laut_pulih": {"parts": [
+  {"use": "b_whaletail", "at": [0, 0.1, 0.22], "scale": 0.85},
+  {"use": "b_waves", "at": [0, -0.2, -0.35], "scale": 0.95}
+]},
+"bt_penahan_badai": {"parts": [
+  {"use": "b_bigwave", "at": [-0.25, 0.1, 0], "scale": 0.85},
+  {"use": "b_shield", "at": [0.5, -0.4, -0.05], "scale": 0.7}
+]},
+"bt_pengatur_hujan": {"parts": [
+  {"use": "b_cloud", "at": [0, 0.1, 0.35], "scale": 0.85},
+  {"use": "b_rain", "at": [-0.2, 0, -0.35], "scale": 0.7},
+  {"use": "b_clock", "at": [0.5, -0.4, -0.45], "scale": 0.42}
+]},
+"bt_payung_badai": {"parts": [
+  {"use": "b_umbrella", "at": [0, 0, 0]},
+  {"use": "b_boltface", "at": [-0.55, -0.2, -0.45], "scale": 0.42}
+]},
+"bt_penguraian_plastik": {"parts": [
+  {"use": "b_bottle", "at": [-0.3, 0.1, 0], "scale": 0.95},
+  {"use": "b_bacterium", "at": [0.4, -0.4, -0.3], "scale": 0.55}
+]},
+"bt_pembersih_laut": {"parts": [
+  {"use": "b_bin", "at": [0, 0.1, 0.32], "scale": 0.75},
+  {"use": "b_waves", "at": [0, -0.25, -0.4]},
+  {"use": "b_bottle", "at": [-0.02, 0.1, 1.0], "turn": [0, 35, 0], "mat": "glow", "scale": 0.34}
+]},
+"bt_netralisir_limbah_nuklir": {"parts": [
+  {"use": "b_barrel", "at": [-0.1, 0.1, 0], "scale": 0.95},
+  {"use": "b_radio", "at": [-0.08, -0.55, 0.0], "mat": "glow", "scale": 0.5},
+  {"use": "b_check", "at": [0.55, -0.6, -0.5], "scale": 0.45}
+]},
+"bt_pemakan_racun": {"parts": [
+  {"use": "b_mushroom", "at": [-0.22, 0.1, 0.05], "scale": 0.95},
+  {"use": "b_barrel", "at": [0.55, -0.45, -0.45], "scale": 0.5}
+]},
+"bt_kota_terapung_lanjut": {"parts": [
+  {"use": "b_floatcity", "at": [0, 0.1, 0.2], "scale": 0.95},
+  {"use": "b_waves", "at": [0, -0.25, -0.38], "scale": 0.95}
+]},
+"bt_tanggul_adaptif": {"parts": [
+  {"use": "b_levee", "at": [0, 0.1, 0.05], "scale": 0.95},
+  {"use": "b_waves", "at": [-0.35, -0.8, -0.25], "scale": 0.62},
+  {"use": "b_arrowup", "at": [0.45, -0.4, 0.45], "scale": 0.5}
+]},
+"bt_perisai_badai": {"parts": [
+  {"use": "b_domecover", "at": [0, 0, 0]},
+  {"use": "b_farmtower", "at": [-0.1, 0.1, -0.15], "scale": 0.42},
+  {"use": "b_house", "at": [0.38, -0.1, -0.25], "scale": 0.4},
+  {"use": "b_boltface", "at": [-0.75, -0.2, 0.8], "scale": 0.32}
+]},
+"bt_pantai_bergerak": {"parts": [
+  {"use": "b_palm", "at": [0, 0.1, 0.1], "scale": 0.95},
+  {"use": "b_arrowdouble", "at": [0, -0.4, -0.85]}
+]},
+"bt_penyesuai_atmosfer_mars": {"parts": [
+  {"use": "b_mars", "at": [0, 0.2, -0.12], "scale": 0.8},
+  {"use": "b_cloud", "at": [-0.42, -0.4, 0.4], "scale": 0.5},
+  {"use": "b_cloud", "at": [0.5, -0.6, -0.1], "scale": 0.38}
+]},
+"bt_pemulih_ozon": {"parts": [
+  {"use": "b_globe", "at": [0, 0.1, -0.08], "scale": 0.72},
+  {"use": "b_ozone", "at": [0, 0, 0]}
+]},
+"bt_penyeimbang_atmosfer": {"parts": [
+  {"use": "b_balance", "at": [0, 0, 0]},
+  {"use": "b_cloud", "at": [-0.8, -0.05, 0.1], "scale": 0.36},
+  {"use": "b_sun", "at": [0.8, -0.05, 0.12], "scale": 0.32}
+]},
+"bt_udara_dunia_lain": {"parts": [
+  {"use": "b_planet", "at": [-0.15, 0.2, 0.2], "scale": 0.85},
+  {"use": "b_fan", "at": [0.42, -0.5, -0.38], "scale": 0.62}
+]}
+}

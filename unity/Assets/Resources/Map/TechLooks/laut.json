@@ -1,0 +1,371 @@
+{
+ "branch": {
+  "shape": "c_cabang_laut",
+  "yaw": -24,
+  "pitch": 14
+ },
+ "lanes": {
+  "bawah": {
+   "shape": "submarine",
+   "in": {
+    "gen": 0,
+    "berat": 1
+   },
+   "yaw": -64,
+   "pitch": 20,
+   "squash": 0.8
+  },
+  "otonom": {
+   "shape": "drone_boat",
+   "in": {
+    "gen": 2,
+    "armed": 1
+   },
+   "yaw": -40,
+   "pitch": 24,
+   "squash": 0.8
+  },
+  "patroli": {
+   "shape": "m_buoy",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "permukaan": {
+   "shape": "ship_military",
+   "in": {
+    "gen": 0,
+    "berat": 1
+   },
+   "yaw": -66,
+   "pitch": 16,
+   "squash": 0.7
+  },
+  "senjata": {
+   "shape": "c_lajur_senjata_laut",
+   "yaw": -40,
+   "pitch": 18
+  }
+ },
+ "looks": {
+  "perusak_modern": {
+   "shape": "destroyer",
+   "in": {
+    "gen": 0,
+    "berat": 0.6
+   },
+   "yaw": -40,
+   "pitch": 24,
+   "squash": 0.62
+  },
+  "selam_diesel": {
+   "shape": "submarine",
+   "in": {
+    "gen": 0,
+    "ringan": 1
+   },
+   "yaw": -34,
+   "pitch": 14,
+   "squash": 0.7
+  },
+  "rudal_anti_kapal": {
+   "shape": "c_rudal_anti_kapal",
+   "yaw": -34,
+   "pitch": 16
+  },
+  "kapal_induk": {
+   "shape": "carrier",
+   "in": {
+    "gen": 0
+   },
+   "yaw": -40,
+   "pitch": 34,
+   "squash": 0.62
+  },
+  "selam_nuklir": {
+   "shape": "c_selam_nuklir",
+   "yaw": -34,
+   "pitch": 14,
+   "squash": 0.75
+  },
+  "ranjau_laut": {
+   "shape": "m_seamine",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "pertahanan_titik": {
+   "shape": "m_ciws",
+   "yaw": -36,
+   "pitch": 18
+  },
+  "kapal_amfibi": {
+   "shape": "amphibious_ship",
+   "in": {
+    "gen": 0
+   },
+   "yaw": -38,
+   "pitch": 28,
+   "squash": 0.62
+  },
+  "penjaga_pantai": {
+   "shape": "c_penjaga_pantai",
+   "yaw": -36,
+   "pitch": 20,
+   "squash": 0.75
+  },
+  "logistik_laut": {
+   "shape": "m_supply_ship",
+   "yaw": -36,
+   "pitch": 20,
+   "squash": 0.62
+  },
+  "sonar_modern": {
+   "shape": "c_sonar_modern",
+   "yaw": -24,
+   "pitch": 14
+  },
+  "propulsi_tanpa_udara": {
+   "shape": "c_propulsi_tanpa_udara",
+   "yaw": -146,
+   "pitch": 14,
+   "squash": 0.75
+  },
+  "kapal_siluman": {
+   "shape": "frigate",
+   "in": {
+    "gen": 2
+   },
+   "yaw": -44,
+   "pitch": 26,
+   "squash": 0.72
+  },
+  "pertahanan_rudal_kapal": {
+   "shape": "c_pertahanan_rudal_kapal",
+   "yaw": -34,
+   "pitch": 16
+  },
+  "sensor_dasar_laut": {
+   "shape": "c_sensor_dasar_laut",
+   "yaw": -24,
+   "pitch": 18
+  },
+  "drone_permukaan": {
+   "shape": "drone_boat",
+   "in": {
+    "gen": 1,
+    "ringan": 0.5
+   },
+   "yaw": -44,
+   "pitch": 28,
+   "squash": 0.9
+  },
+  "selam_nirawak": {
+   "shape": "drone_submarine",
+   "in": {
+    "gen": 2
+   },
+   "yaw": -34,
+   "pitch": 18,
+   "squash": 0.85
+  },
+  "hipersonik_anti_kapal": {
+   "shape": "c_hipersonik_anti_kapal",
+   "yaw": -34,
+   "pitch": 18
+  },
+  "energi_laut": {
+   "shape": "c_energi_laut",
+   "yaw": -34,
+   "pitch": 18
+  },
+  "armada_otonom": {
+   "shape": "c_armada_otonom",
+   "yaw": -38,
+   "pitch": 24
+  },
+  "kapal_induk_drone": {
+   "shape": "drone_carrier",
+   "in": {
+    "gen": 3
+   },
+   "yaw": -40,
+   "pitch": 36,
+   "squash": 0.6
+  },
+  "kapal_siluman_besar": {
+   "shape": "ship_military",
+   "in": {
+    "gen": 3,
+    "berat": 1
+   },
+   "yaw": -40,
+   "pitch": 26,
+   "squash": 0.62
+  },
+  "kapal_layang": {
+   "shape": "c_kapal_layang",
+   "in": {
+    "gen": 5
+   },
+   "yaw": -38,
+   "pitch": 16,
+   "squash": 0.8
+  },
+  "kapal_tanpa_bayangan": {
+   "shape": "c_kapal_tanpa_bayangan",
+   "yaw": -34,
+   "pitch": 22
+  },
+  "kapal_selam_supercepat": {
+   "shape": "c_kapal_selam_supercepat",
+   "yaw": -30,
+   "pitch": 14
+  },
+  "kapal_selam_nirawak_raksasa": {
+   "shape": "drone_submarine",
+   "in": {
+    "gen": 4,
+    "berat": 1
+   },
+   "yaw": -52,
+   "pitch": 20,
+   "squash": 0.8
+  },
+  "kapal_selam_jaringan": {
+   "shape": "c_kapal_selam_jaringan",
+   "yaw": -34,
+   "pitch": 14
+  },
+  "paus_hening": {
+   "shape": "m_whale",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "jaring_dasar_laut_penuh": {
+   "shape": "c_jaring_dasar_laut_penuh",
+   "yaw": -24,
+   "pitch": 16
+  },
+  "sonar_kuantum": {
+   "shape": "c_sonar_kuantum",
+   "yaw": -24,
+   "pitch": 14
+  },
+  "penyapu_otonom": {
+   "shape": "c_penyapu_otonom",
+   "yaw": -34,
+   "pitch": 20
+  },
+  "telinga_samudra": {
+   "shape": "c_telinga_samudra",
+   "yaw": -20,
+   "pitch": 12
+  },
+  "meriam_rel_kapal": {
+   "shape": "c_meriam_rel_kapal",
+   "yaw": -36,
+   "pitch": 20,
+   "squash": 0.85
+  },
+  "torpedo_cerdas": {
+   "shape": "c_torpedo_cerdas",
+   "yaw": -32,
+   "pitch": 16
+  },
+  "rudal_hipersonik_laut": {
+   "shape": "c_rudal_hipersonik_laut",
+   "yaw": -30,
+   "pitch": 16
+  },
+  "kilat_laut": {
+   "shape": "c_kilat_laut",
+   "yaw": -20,
+   "pitch": 12
+  },
+  "armada_tanpa_awak": {
+   "shape": "c_armada_tanpa_awak",
+   "yaw": -38,
+   "pitch": 30
+  },
+  "swarm_torpedo": {
+   "shape": "c_swarm_torpedo",
+   "yaw": -32,
+   "pitch": 14
+  },
+  "kapal_pembawa_drone": {
+   "shape": "c_kapal_pembawa_drone",
+   "yaw": -36,
+   "pitch": 22
+  },
+  "kawanan_ikan_baja": {
+   "shape": "m_school",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "pangkalan_apung": {
+   "shape": "m_float_base",
+   "in": {
+    "gen": 2,
+    "nx": 4,
+    "ny": 3
+   },
+   "yaw": -40,
+   "pitch": 26
+  },
+  "tanker_otonom": {
+   "shape": "c_tanker_otonom",
+   "yaw": -34,
+   "pitch": 18,
+   "squash": 0.8
+  },
+  "galangan_lepas_pantai": {
+   "shape": "c_galangan_lepas_pantai",
+   "yaw": -36,
+   "pitch": 20
+  },
+  "pulau_pangkalan": {
+   "shape": "c_pulau_pangkalan",
+   "yaw": -40,
+   "pitch": 24
+  },
+  "sabotase_kabel": {
+   "shape": "c_sabotase_kabel",
+   "yaw": -24,
+   "pitch": 16
+  },
+  "ranjau_cerdas": {
+   "shape": "c_ranjau_cerdas",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "tambang_dasar_laut_bersenjata": {
+   "shape": "c_tambang_dasar_laut_bersenjata",
+   "yaw": -26,
+   "pitch": 18
+  },
+  "penjaga_palung": {
+   "shape": "c_penjaga_palung",
+   "yaw": -22,
+   "pitch": 14
+  },
+  "pelindung_selat": {
+   "shape": "c_pelindung_selat",
+   "yaw": -24,
+   "pitch": 26
+  },
+  "blokade_cerdas": {
+   "shape": "c_blokade_cerdas",
+   "yaw": -20,
+   "pitch": 16
+  },
+  "armada_penjaga": {
+   "shape": "c_armada_penjaga",
+   "yaw": -36,
+   "pitch": 22
+  },
+  "koridor_laut_aman": {
+   "shape": "c_koridor_laut_aman",
+   "yaw": -50,
+   "pitch": 34
+  }
+ }
+}

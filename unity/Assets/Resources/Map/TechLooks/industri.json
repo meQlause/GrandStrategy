@@ -1,0 +1,294 @@
+{
+ "branch": {
+  "shape": "c_i_branch",
+  "yaw": -26,
+  "pitch": 16
+ },
+ "lanes": {
+  "bahan": {
+   "shape": "c_i_lane_bahan",
+   "yaw": -20,
+   "pitch": 16
+  },
+  "berat": {
+   "shape": "c_i_lane_berat",
+   "yaw": -46,
+   "pitch": 18
+  },
+  "mikro": {
+   "shape": "c_i_lane_mikro",
+   "yaw": -40,
+   "pitch": 42
+  },
+  "pabrik": {
+   "shape": "c_i_lane_pabrik",
+   "yaw": -20,
+   "pitch": 18
+  }
+ },
+ "looks": {
+  "robot_industri": {
+   "shape": "c_i_robot"
+  },
+  "semikonduktor": {
+   "shape": "c_i_wafer",
+   "yaw": -20,
+   "pitch": 16
+  },
+  "kimia_maju": {
+   "shape": "c_i_flask",
+   "yaw": -20,
+   "pitch": 14
+  },
+  "serat_karbon": {
+   "shape": "c_i_carbon",
+   "yaw": -40,
+   "pitch": 45
+  },
+  "cetak_3d": {
+   "shape": "c_i_printer",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "aditif_logam": {
+   "shape": "c_i_sinter",
+   "yaw": -32,
+   "pitch": 26
+  },
+  "magnet_superkonduktor": {
+   "shape": "c_i_levitate",
+   "yaw": -30,
+   "pitch": 18
+  },
+  "tambang_otonom": {
+   "shape": "c_i_mine",
+   "yaw": -36,
+   "pitch": 18
+  },
+  "ekonomi_sirkular": {
+   "shape": "c_i_recycle",
+   "yaw": -14,
+   "pitch": 10
+  },
+  "nanomaterial": {
+   "shape": "c_i_nanotube",
+   "yaw": -50,
+   "pitch": 24
+  },
+  "pabrik_lampu_mati": {
+   "shape": "c_i_dark",
+   "yaw": -28,
+   "pitch": 18
+  },
+  "material_cerdas": {
+   "shape": "c_i_heal",
+   "yaw": -20,
+   "pitch": 12
+  },
+  "manufaktur_molekuler": {
+   "shape": "c_i_molfab",
+   "yaw": -16,
+   "pitch": 12
+  },
+  "baja_efisien": {
+   "shape": "c_i_ladle",
+   "yaw": -14,
+   "pitch": 14
+  },
+  "petrokimia_pupuk": {
+   "shape": "c_i_petro",
+   "yaw": -20,
+   "pitch": 14
+  },
+  "logistik_tepat_waktu": {
+   "shape": "c_i_jit",
+   "yaw": -26,
+   "pitch": 20
+  },
+  "sensor_mikro": {
+   "shape": "c_i_mems",
+   "yaw": -40,
+   "pitch": 45
+  },
+  "tanah_jarang": {
+   "shape": "c_i_rare",
+   "yaw": -25,
+   "pitch": 22
+  },
+  "robot_kolaboratif": {
+   "shape": "c_i_cobot",
+   "yaw": -16,
+   "pitch": 14
+  },
+  "baja_hijau": {
+   "shape": "c_i_greensteel",
+   "yaw": -48,
+   "pitch": 22
+  },
+  "baterai_padat": {
+   "shape": "c_i_solidbat",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "perakit_molekuler": {
+   "shape": "c_i_assembler",
+   "yaw": -30,
+   "pitch": 18
+  },
+  "pabrik_pribadi": {
+   "shape": "c_i_homefab",
+   "yaw": -28,
+   "pitch": 16
+  },
+  "mesin_atom": {
+   "shape": "c_i_atommachine",
+   "yaw": -14,
+   "pitch": 12
+  },
+  "pabrik_seukuran_meja": {
+   "shape": "c_i_desk",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "material_penyembuh": {
+   "shape": "c_i_patch",
+   "yaw": -14,
+   "pitch": 10
+  },
+  "logam_berbentuk_memori": {
+   "shape": "c_i_spring",
+   "yaw": -14,
+   "pitch": 14
+  },
+  "kain_adaptif": {
+   "shape": "c_i_fabric",
+   "yaw": -40,
+   "pitch": 34
+  },
+  "logam_mengingat": {
+   "shape": "c_i_memorybar",
+   "yaw": -18,
+   "pitch": 14
+  },
+  "serat_ruang": {
+   "shape": "c_i_cable",
+   "yaw": -30,
+   "pitch": 16
+  },
+  "superkonduktor_suhu_kamar": {
+   "shape": "c_i_roomsc",
+   "yaw": -16,
+   "pitch": 18
+  },
+  "logam_metastabil": {
+   "shape": "c_i_meta",
+   "yaw": -14,
+   "pitch": 8
+  },
+  "bahan_lebih_ringan_udara": {
+   "shape": "c_i_aerogel",
+   "yaw": -28,
+   "pitch": 14
+  },
+  "pabrik_tanpa_pekerja": {
+   "shape": "c_i_noworker",
+   "yaw": -28,
+   "pitch": 24
+  },
+  "pabrik_terbang": {
+   "shape": "c_i_flyfab",
+   "yaw": -30,
+   "pitch": 12
+  },
+  "perakit_mikro": {
+   "shape": "c_i_microbots",
+   "yaw": -40,
+   "pitch": 36
+  },
+  "pabrik_membangun_pabrik": {
+   "shape": "c_i_selfbuild",
+   "yaw": -28,
+   "pitch": 20
+  },
+  "tambang_dasar_laut": {
+   "shape": "c_i_seabed",
+   "yaw": -22,
+   "pitch": 10
+  },
+  "tambang_asteroid_lanjut": {
+   "shape": "c_i_asteroid",
+   "yaw": -22,
+   "pitch": 14
+  },
+  "ekstraksi_mineral_air_laut": {
+   "shape": "c_i_seawater",
+   "yaw": -16,
+   "pitch": 12
+  },
+  "tambang_inti_bumi": {
+   "shape": "c_i_core",
+   "yaw": -14,
+   "pitch": 8
+  },
+  "daur_ulang_atomik": {
+   "shape": "c_i_atomloop",
+   "yaw": -10,
+   "pitch": 8
+  },
+  "material_tanpa_limbah": {
+   "shape": "c_i_nowaste",
+   "yaw": -14,
+   "pitch": 16
+  },
+  "pemisah_isotop": {
+   "shape": "c_i_isotope",
+   "yaw": -16,
+   "pitch": 12
+  },
+  "dunia_tanpa_sampah": {
+   "shape": "c_i_worldloop",
+   "yaw": -10,
+   "pitch": 8
+  },
+  "mesin_hampir_tanpa_gesekan": {
+   "shape": "c_i_bearing",
+   "yaw": -30,
+   "pitch": 18
+  },
+  "aktuator_cerdas": {
+   "shape": "c_i_piston",
+   "yaw": -20,
+   "pitch": 14
+  },
+  "roda_gigi_molekuler": {
+   "shape": "c_i_molgear",
+   "yaw": -12,
+   "pitch": 10
+  },
+  "mesin_sehalus_debu": {
+   "shape": "c_i_dust",
+   "yaw": -30,
+   "pitch": 22
+  },
+  "galangan_orbit": {
+   "shape": "c_i_shipyard",
+   "yaw": -32,
+   "pitch": 20
+  },
+  "kristal_gravitasi_nol": {
+   "shape": "c_i_zerocrystal",
+   "yaw": -20,
+   "pitch": 16
+  },
+  "cetak_3d_luar_angkasa": {
+   "shape": "c_i_spaceprint",
+   "yaw": -22,
+   "pitch": 18
+  },
+  "bengkel_di_atas_awan": {
+   "shape": "c_i_cloudshop",
+   "yaw": -26,
+   "pitch": 16
+  }
+ }
+}
