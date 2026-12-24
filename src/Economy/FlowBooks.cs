@@ -27,6 +27,14 @@ namespace GS.Economy
 
         public double AgingBurden { get; set; }
 
+        public double Programs { get; set; }
+
+        public double PriceSupport { get; set; }
+
+        public double Dividend { get; set; }
+
+        public double Projects { get; set; }
+
         public double Unpaid { get; set; }
 
         public double Disposable { get; set; }
@@ -43,9 +51,10 @@ namespace GS.Economy
 
         public Dictionary<string, double> OutputParts { get; set; } = new Dictionary<string, double>();
 
-        public double Revenue => IncomeTax + Corporate + Consumption + Customs;
+        public double Revenue => IncomeTax + Corporate + Consumption + Customs + Dividend;
 
-        public double Deficit => SpendingSum() + Interest + Bureaucracy + AiProgram + Ubi + AgingBurden - Revenue;
+        public double Deficit =>
+            SpendingSum() + Interest + Bureaucracy + AiProgram + Ubi + AgingBurden + Programs + PriceSupport - Revenue;
 
         public static FlowBooks Empty(SpendingPlan plan)
         {
@@ -79,6 +88,9 @@ namespace GS.Economy
             AiProgram += other.AiProgram;
             Ubi += other.Ubi;
             AgingBurden += other.AgingBurden;
+            Programs += other.Programs;
+            PriceSupport += other.PriceSupport;
+            Dividend += other.Dividend;
             Unpaid += other.Unpaid;
             Disposable += other.Disposable;
             PrimaryCost += other.PrimaryCost;

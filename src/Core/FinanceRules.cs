@@ -30,6 +30,8 @@ namespace GS.Core
 
         public CivilQualityRules CivilQuality { get; private set; } = CivilQualityRules.None;
 
+        public ProgramRules Programs { get; private set; } = ProgramRules.None;
+
         public FinanceRules WithBureaucracy(BureaucracyRules bureaucracy)
         {
             FinanceRules copy = Copy();
@@ -72,6 +74,13 @@ namespace GS.Core
             return copy;
         }
 
+        public FinanceRules WithPrograms(ProgramRules programs)
+        {
+            FinanceRules copy = Copy();
+            copy.Programs = programs ?? ProgramRules.None;
+            return copy;
+        }
+
         private FinanceRules Copy()
         {
             return new FinanceRules(Money, Income, Spending, Lender)
@@ -82,6 +91,7 @@ namespace GS.Core
                 CapitalDiminishing = CapitalDiminishing,
                 Depletion = Depletion,
                 CivilQuality = CivilQuality,
+                Programs = Programs,
             };
         }
     }

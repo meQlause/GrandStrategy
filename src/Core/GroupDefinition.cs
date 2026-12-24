@@ -10,9 +10,12 @@ namespace GS.Core
             NeedWeights = needWeights;
             Power = power;
             InitialAspiration = aspiration;
+            StandardKey = ProgramKeys.GroupStandard + id;
         }
 
         public string GroupId { get; }
+
+        public string StandardKey { get; }
 
         public Amounts NeedWeights { get; }
 

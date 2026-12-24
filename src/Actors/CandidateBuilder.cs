@@ -26,7 +26,9 @@ namespace GS.Actors
             var matching = checkedRules.Levers.Where(item => KeepLever(item.Target, checkedFilter.Partners));
             foreach (PolicyLever lever in matching)
             {
-                all.AddRange(Moves(lever, levers, costScale, (int)Math.Round(delay)));
+                bool isClosed = lever.Terms.IsEmergency && !checkedFilter.HasEmergency;
+                var moves = Moves(lever, levers, costScale, (int)Math.Round(delay));
+                all.AddRange(isClosed ? moves.Where(item => item.Label.Direction < 0.0) : moves);
             }
 
             if (checkedFilter.IsInCrisis)

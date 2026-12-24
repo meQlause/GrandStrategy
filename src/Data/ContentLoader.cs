@@ -40,6 +40,7 @@ namespace GS.Data
             FinanceRules rules = FinanceLoader.Load(financeRoot, references);
             ActorRules actors = LoadActors(directory, references, rules);
             var ranges = actors.Policy.Levers.ToDictionary(lever => lever.Target, lever => lever.Range);
+            ProgramLoader.CheckLevers(rules.Programs, ranges);
             MigrationLoader.Check(population.Migration, ranges.GetValueOrDefault(MigrationKeys.Immigration));
             WarRules war = LoadWar(directory, references, ranges, countries).WithIdentity(identity);
             ClimateRules climate = LoadClimate(directory, recipeIds, ranges);
@@ -83,8 +84,9 @@ namespace GS.Data
         private static ActorRules LoadActors(string directory, FinanceReferences references, FinanceRules rules)
         {
             JToken actorRoot = ContentFiles.Read(directory, ContentFiles.Actors);
-            var categoryIds = rules.Spending.Categories.Select(category => category.CategoryId);
-            return ActorLoader.Load(actorRoot, references, categoryIds);
+            var budgets = rules.Spending.Categories.Select(item => FiscalPolicy.BudgetPrefix + item.CategoryId);
+            var programs = rules.Programs.Packages.Select(item => item.Target);
+            return ActorLoader.Load(actorRoot, references, budgets.Concat(programs));
         }
 
         private static void ValidateSeaZones(IReadOnlyList<Country> countries, IReadOnlyCollection<string> zones)

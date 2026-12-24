@@ -11,6 +11,7 @@ namespace GS.Economy
         private readonly PopulationRules _population;
         private readonly Need[] _primaryNeeds;
         private readonly List<Recipe> _monthly;
+        private readonly SpendStep _spend;
         private readonly Dictionary<string, FinanceState> _states;
 
         public FinanceModel(FinanceSetup setup, IReadOnlyList<Recipe> recipes, PopulationRules population)
@@ -20,6 +21,7 @@ namespace GS.Economy
             _population = population ?? throw new ArgumentNullException(nameof(population));
             _primaryNeeds = _population.Needs.Where(need => need.IsPrimary).ToArray();
             _monthly = recipes.Where(recipe => recipe.Tier == TickTier.Monthly).ToList();
+            _spend = new SpendStep(_rules, _population.Age, _monthly);
             _states = checkedSetup.Policies.ToDictionary(item => item.Key, item => NewState(item.Value));
         }
 
@@ -29,6 +31,7 @@ namespace GS.Economy
             _population = source._population;
             _primaryNeeds = source._primaryNeeds;
             _monthly = source._monthly;
+            _spend = source._spend;
             _states = new Dictionary<string, FinanceState> { { countryId, source._states[countryId].Clone() } };
         }
 
@@ -103,6 +106,7 @@ namespace GS.Economy
             state.Month.Customs = state.Customs;
             state.Customs = 0.0;
             state.Population = checkedCountry.Ledger.Get(_population.PopulationStockId);
+            ProgramStep.Open(_rules, checkedCountry, state);
             IncomeStep.Collect(_rules.Income, checkedCountry, state, _rules.Bureaucracy);
             (double output, double due) = ProductionValue.Sum(checkedCountry, _monthly, state, _rules);
             state.Month.Output = output;
@@ -110,7 +114,7 @@ namespace GS.Economy
             state.Month.ConstantOutput = constant;
             state.StartOutput = state.StartOutput > 0.0 ? state.StartOutput : TickScheduler.MonthsPerYear * constant;
             double net = IncomeStep.Earn(_rules, checkedCountry, state, due);
-            double transfer = Spend(checkedCountry, state);
+            double transfer = _spend.Run(checkedCountry, state);
             state.Plan = PlanHouseholds(checkedCountry, state, net + transfer);
             return state.Plan;
         }
@@ -132,6 +136,8 @@ namespace GS.Economy
             double lent = saved * Household.Savings.FundingShare;
             checkedCountry.Ledger.Add(Household.Savings.StockId, saved - lent);
             checkedCountry.Ledger.Add(_rules.Money.FundsStockId, lent);
+            PriceSupportStep.Settle(checkedCountry, state, _rules, Bill(state, coverage, goods));
+            DemandStep.Run(checkedCountry, state, _rules.Programs, _population.PopulationStockId);
             SpendingEffects.StepPrices(state);
             MonthSettle.Run(checkedCountry, state, _rules, stability);
             return books.Basket > 0.0 ? books.Consumed / books.Basket : 0.0;
@@ -162,25 +168,6 @@ namespace GS.Economy
             return state;
         }
 
-        private double Spend(Country country, FinanceState state)
-        {
-            FlowBooks books = state.Month;
-            books.Interest = state.Debt * state.Rate / TickScheduler.MonthsPerYear;
-            int step = state.Policy.Steps.TryGetValue(GovernanceKeys.Bureaucracy, out int found) ? found : 0;
-            double positiveOutput = Math.Max(0.0, books.Output);
-            books.Bureaucracy = positiveOutput * _rules.Bureaucracy.MaintenanceShare(step);
-            SpendingEffects.ApplyAging(country, state, _population.Age, positiveOutput);
-            SpendingEffects.ApplyAi(state, _rules.AiRules, positiveOutput);
-            double overhead = books.Interest + books.Bureaucracy + books.AiProgram + books.AgingBurden;
-            double limit = state.IsInCrisis ? state.LastRevenue - overhead : double.PositiveInfinity;
-            books.Spending = BudgetRule.Allocate(books.Output, state.Policy.Budget, _rules.Spending, limit);
-            double annual = TickScheduler.MonthsPerYear * books.Output;
-            double kept = SpendingEffects.Deliver(country, state, _rules, annual);
-            OrderBook.Fill(country.Ledger, state, _rules);
-            OrderBook.Industry(state, country, _monthly);
-            return kept * (SpendingEffects.Transfers(_rules.Spending.Categories, books.Spending) + books.Ubi);
-        }
-
         private HouseholdPlan PlanHouseholds(Country country, FinanceState state, double disposable)
         {
             FlowBooks books = state.Month;
@@ -192,6 +179,9 @@ namespace GS.Economy
             books.PrimaryCost = BasketPricing.Cost(state.Prices.Consumer, _primaryNeeds, state.Population, null) * tax;
             return HouseholdBudget.Plan(income, books.Basket * tax, books.PrimaryCost, Household.Propensity);
         }
+
+        private HouseholdBill Bill(FinanceState state, IReadOnlyDictionary<string, double> coverage, double goods) =>
+            new HouseholdBill(_population.Needs, coverage, Household.Comfort, goods);
 
         private double BasketCost(FinanceState state, IReadOnlyDictionary<string, double>? coverage) =>
             BasketPricing.Cost(state.Prices.Consumer, _population.Needs, state.Population, coverage);

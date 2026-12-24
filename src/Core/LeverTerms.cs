@@ -14,5 +14,9 @@ namespace GS.Core
         public bool IsDelayed { get; }
 
         public string Role { get; }
+
+        public bool IsEmergency { get; private set; }
+
+        public LeverTerms AsEmergency() => new LeverTerms(Cost, IsDelayed, Role) { IsEmergency = true };
     }
 }

@@ -40,6 +40,9 @@ namespace GS.Sim
             _commands.Add(Cmd.ForAuto(_week(), countryId, domain, enabled));
         }
 
+        public bool IsLeverOpen(string countryId, string target) =>
+            _models.ById.ContainsKey(countryId) && EmergencyGate.IsOpen(_models, countryId, target);
+
         public PolicyPreview PreviewPolicy(string countryId, Steps changes)
         {
             Steps checkedChanges = changes ?? throw new ArgumentNullException(nameof(changes));
@@ -48,6 +51,7 @@ namespace GS.Sim
                 return new PolicyPreview(0.0, 0.0, 0, 0);
             }
 
+            checkedChanges = EmergencyGate.Allowed(_models, countryId, checkedChanges);
             PolicyRules rules = _models.Content.World.Politics.Actors.Policy;
             Steps current = _models.Finance.Policy(countryId).Steps;
             double direction = _models.Society.Read(countryId).Direction;
@@ -161,7 +165,8 @@ namespace GS.Sim
             }
 
             PolicyRules rules = _models.Content.World.Politics.Actors.Policy;
-            valid = AdvisorEngine.ValidChanges(rules, _models.Finance.Policy(countryId).Steps, changes);
+            Steps allowed = EmergencyGate.Allowed(_models, countryId, changes);
+            valid = AdvisorEngine.ValidChanges(rules, _models.Finance.Policy(countryId).Steps, allowed);
             government.Queue.Add(new PolicyEdit(valid, null), preview.MaxDelayMonths);
             return true;
         }

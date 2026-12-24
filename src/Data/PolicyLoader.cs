@@ -46,6 +46,7 @@ namespace GS.Data
             steps[FiscalPolicy.ConsumptionTax] = Pick(taxes, "consumption", ranges, FiscalPolicy.ConsumptionTax);
             MilitaryStanceLoader.Fill(steps, item, ranges);
             FillOptional(steps, item, ranges);
+            FillPrograms(steps, item, ranges);
             foreach (KeyValuePair<string, int> budget in Budget(item, basis))
             {
                 steps[budget.Key] = budget.Value;
@@ -85,6 +86,18 @@ namespace GS.Data
                     steps[target] =
                         item[key] != null ? Pick(item, key, ranges, target) : ranges[target].Levels.Count / 2;
                 }
+            }
+        }
+
+        private static void FillPrograms(Dictionary<string, int> steps, JToken item, Ranges ranges)
+        {
+            foreach (KeyValuePair<string, LeverRange> range in ranges.Where(entry => entry.Value.StartName != null))
+            {
+                JToken? named = item["programs"];
+                steps[range.Key] =
+                    named?[range.Key] != null
+                        ? Pick(named, range.Key, ranges, range.Key)
+                        : range.Value.StepOf(range.Value.StartName!);
             }
         }
 

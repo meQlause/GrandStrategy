@@ -86,6 +86,8 @@ namespace GS.Sim
             int techTier = models.Research?.Tier(countryId, climate.CleanTechBranch) ?? 0;
             int taxStep = models.Finance.Policy(countryId).Steps.GetValueOrDefault(ClimateKeys.CarbonTax);
             double cut = climate.CleanCut(techTier, taxStep);
+            double factor = ProgramShift.Factor(models, countryId, ProgramKeys.Emission);
+            cut = factor < 1.0 ? 1.0 - ((1.0 - cut) * factor) : cut;
             return cut <= 0.0 ? 0.0 : cut * models.Climate.Exposure(models.ById[countryId], models);
         }
 

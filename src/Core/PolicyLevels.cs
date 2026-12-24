@@ -12,11 +12,14 @@ namespace GS.Core
         {
             Ranges = ranges;
             Steps = steps;
+            Start = steps;
         }
 
         public Ranges Ranges { get; }
 
         public Steps Steps { get; }
+
+        public Steps Start { get; private set; }
 
         public double Value(string target)
         {
@@ -36,7 +39,7 @@ namespace GS.Core
                 steps[change.Key] = change.Value;
             }
 
-            return new PolicyLevels(Ranges, steps);
+            return new PolicyLevels(Ranges, steps) { Start = Start };
         }
     }
 }

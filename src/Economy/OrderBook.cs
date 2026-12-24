@@ -18,7 +18,7 @@ namespace GS.Economy
                 return;
             }
 
-            double funded = 0.0;
+            double funded = state.Month.Projects;
             foreach (SpendingCategory category in rules.Spending.Categories)
             {
                 funded += category.IsTransfer ? 0.0 : state.Month.Spending[category.CategoryId];

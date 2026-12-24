@@ -90,6 +90,17 @@ namespace GS.Core
             return Math.Max(0.0, (baseRate + value.Addend) * value.Multiplier);
         }
 
+        public double Shift(string target)
+        {
+            Resolve(target, 0.0);
+            return _resolved[target].Addend;
+        }
+
+        public bool Holds(string source, string target) => _modifiers.ContainsKey((source, target));
+
+        public Modifier? Find(string source, string target) =>
+            _modifiers.TryGetValue((source, target), out Modifier? found) ? found : null;
+
         private bool IsHeld((string Source, string Target) key, double multiplier, double addend)
         {
             return _modifiers.TryGetValue(key, out Modifier? current)

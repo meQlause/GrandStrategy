@@ -8,6 +8,7 @@ namespace GS.Core
         private readonly Dictionary<string, double> _used = new Dictionary<string, double>();
         private readonly Dictionary<string, double> _pending = new Dictionary<string, double>();
         private readonly Dictionary<string, double> _scales = new Dictionary<string, double>();
+        private readonly Dictionary<string, double> _withheld = new Dictionary<string, double>();
 
         public IReadOnlyDictionary<string, double> Totals => _used;
 
@@ -16,11 +17,17 @@ namespace GS.Core
             _used.Clear();
             _pending.Clear();
             _scales.Clear();
+            _withheld.Clear();
         }
 
         public void ScalePool(string stockId, double factor)
         {
             _scales[stockId] = Math.Max(0.0, factor);
+        }
+
+        public void Withhold(string stockId, double share)
+        {
+            _withheld[stockId] = Math.Clamp(share, 0.0, 1.0);
         }
 
         public double PoolScale(string stockId)
@@ -48,7 +55,9 @@ namespace GS.Core
         {
             StockLedger checkedLedger = ledger ?? throw new ArgumentNullException(nameof(ledger));
             double used = _used.TryGetValue(stockId, out double claimed) ? claimed : 0.0;
-            return Math.Max(0.0, (checkedLedger.Get(stockId) * PoolScale(stockId)) - used);
+            double pool = checkedLedger.Get(stockId) * PoolScale(stockId);
+            double open = _withheld.TryGetValue(stockId, out double share) ? pool * (1.0 - share) : pool;
+            return Math.Max(0.0, open - used);
         }
 
         public void Claim(string stockId, double amount)

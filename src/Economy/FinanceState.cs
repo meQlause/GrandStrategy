@@ -59,6 +59,22 @@ namespace GS.Economy
 
         public double LoanStabilityPenalty { get; set; }
 
+        public double PriceLoss { get; set; }
+
+        public double LastSupport { get; set; }
+
+        public double Habit { get; set; }
+
+        public double Trend { get; set; }
+
+        public double IdleTrend { get; set; }
+
+        public double Slack { get; set; }
+
+        public double PriceHeat { get; set; }
+
+        public double PriceHold { get; set; }
+
         public HouseholdPlan? Plan { get; set; }
 
         public Dictionary<string, double> Orders { get; set; } = new Dictionary<string, double>();

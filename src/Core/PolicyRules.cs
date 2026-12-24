@@ -24,5 +24,13 @@ namespace GS.Core
         public PowerEnds CostScale { get; }
 
         public PackageRules Packages { get; }
+
+        public EmergencyRules Emergency { get; private set; } = EmergencyRules.Always;
+
+        public PolicyRules WithEmergency(EmergencyRules emergency) =>
+            new PolicyRules(Levers, Options, new PolicyCosts(DelayMonths, CostScale), Packages)
+            {
+                Emergency = emergency,
+            };
     }
 }

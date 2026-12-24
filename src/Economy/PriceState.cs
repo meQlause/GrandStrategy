@@ -31,6 +31,8 @@ namespace GS.Economy
 
         public MoneyBook Consumer { get; private set; }
 
+        public PriceSupport Support { get; set; } = PriceSupport.None;
+
         public PriceState Clone()
         {
             return (PriceState)MemberwiseClone();
@@ -44,7 +46,7 @@ namespace GS.Economy
             Inflation = PrevYearLevel > 0.0 ? (Level / PrevYearLevel) - 1.0 : 0.0;
         }
 
-        public void Step(double deficitRatio, double demandPressure)
+        public void Step(double deficitRatio, double demandPressure, double heat = 0.0, double hold = 0.0)
         {
             InflationRules rules = _origin.Inflation;
             if (!rules.IsDynamic)
@@ -56,7 +58,8 @@ namespace GS.Economy
                 (rules.DeficitWeight * deficitRatio)
                 + (rules.DemandWeight * demandPressure)
                 + LastShock
-                - (rules.Anchoring * (Level - 1.0));
+                + heat;
+            pressure = (pressure * (1.0 - Math.Clamp(hold, 0.0, 1.0))) - (rules.Anchoring * (Level - 1.0));
             Level = Math.Clamp(Level * (1.0 + pressure), rules.MinLevel, rules.MaxLevel);
             Inflation = PrevYearLevel > 0.0 ? (Level / PrevYearLevel) - 1.0 : 0.0;
         }
@@ -81,7 +84,7 @@ namespace GS.Economy
                 double price = quote.World.TryGetValue(item.Key, out double current) ? current : item.Value;
                 double extra = quote.Premium.TryGetValue(item.Key, out double factor) ? factor : 1.0;
                 producer[item.Key] = price * Index;
-                consumer[item.Key] = price * Level * extra;
+                consumer[item.Key] = price * Level * extra * Support.Factor(item.Key);
             }
 
             Producer = _origin.Repriced(producer);
