@@ -44,7 +44,41 @@ namespace GS.Data
             double pension = NonNegative(age, "pensionPerElderlyOutput", owner, 0.0);
             double health = NonNegative(age, "healthAgingScale", owner, 0.0);
             var rules = new AgeRules(youth, working, elderlyDeath, defaults);
-            return rules.WithLabor(reference, elasticity, minFertility).WithBurden(pension, health);
+            double younger = NonNegative(age, "youngerDeathMultiplier", owner, 0.0);
+            rules = rules.WithLabor(reference, elasticity, minFertility).WithBurden(pension, health);
+            SeniorRules seniors = LoadSeniors(age["seniors"], working);
+            return rules.WithDeathsByAge(younger, seniors).WithHomes(LoadHomes(age["homes"]));
+        }
+
+        private static SeniorRules LoadSeniors(JToken? seniors, double workingYears)
+        {
+            if (seniors == null)
+            {
+                return SeniorRules.None;
+            }
+
+            const string owner = "population ageStructure seniors";
+            double years = ContentCheck.Positive(seniors, "years", owner);
+            if (years >= workingYears)
+            {
+                throw new InvalidDataException(owner + " needs 'years' below workingYears");
+            }
+
+            double start = ContentCheck.Fraction(seniors, "startShare", owner);
+            return new SeniorRules(years, start, seniors.Value<double>("startPerYoung"));
+        }
+
+        private static HomeRules LoadHomes(JToken? homes)
+        {
+            if (homes == null)
+            {
+                return HomeRules.None;
+            }
+
+            const string owner = "population ageStructure homes";
+            double loss = ContentCheck.Rate(homes, "yearlyLoss", owner);
+            double elasticity = ContentCheck.Positive(homes, "elasticity", owner);
+            return new HomeRules(loss, elasticity, ContentCheck.Positive(homes, "maxFactor", owner));
         }
 
         private static AgeStructure LoadDefaultShares(JToken? shares)

@@ -35,28 +35,46 @@ namespace GS.Core
 
         public double HealthAgingScale { get; private set; }
 
+        public double YoungerDeathMultiplier { get; private set; }
+
+        public SeniorRules Seniors { get; private set; } = SeniorRules.None;
+
+        public HomeRules Homes { get; private set; } = HomeRules.None;
+
+        public bool HasDeathsByAge => IsActive && YoungerDeathMultiplier > 0.0;
+
         public AgeRules WithLabor(double referenceWorking, double laborElasticity, double minFertility)
         {
-            return new AgeRules(YouthYears, WorkingYears, ElderlyDeathMultiplier, DefaultShares)
-            {
-                ReferenceWorking = referenceWorking,
-                LaborElasticity = laborElasticity,
-                MinFertilityScale = minFertility,
-                PensionPerElderlyOutput = PensionPerElderlyOutput,
-                HealthAgingScale = HealthAgingScale,
-            };
+            AgeRules copy = Copy();
+            copy.ReferenceWorking = referenceWorking;
+            copy.LaborElasticity = laborElasticity;
+            copy.MinFertilityScale = minFertility;
+            return copy;
         }
 
         public AgeRules WithBurden(double pensionPerElderly, double healthAgingScale)
         {
-            return new AgeRules(YouthYears, WorkingYears, ElderlyDeathMultiplier, DefaultShares)
-            {
-                ReferenceWorking = ReferenceWorking,
-                LaborElasticity = LaborElasticity,
-                MinFertilityScale = MinFertilityScale,
-                PensionPerElderlyOutput = pensionPerElderly,
-                HealthAgingScale = healthAgingScale,
-            };
+            AgeRules copy = Copy();
+            copy.PensionPerElderlyOutput = pensionPerElderly;
+            copy.HealthAgingScale = healthAgingScale;
+            return copy;
         }
+
+        public AgeRules WithDeathsByAge(double youngerDeathMultiplier, SeniorRules seniors)
+        {
+            AgeRules copy = Copy();
+            copy.Seniors = seniors ?? throw new ArgumentNullException(nameof(seniors));
+            copy.YoungerDeathMultiplier = youngerDeathMultiplier;
+            return copy;
+        }
+
+        public AgeRules WithHomes(HomeRules homes)
+        {
+            AgeRules copy = Copy();
+            copy.Homes = homes ?? throw new ArgumentNullException(nameof(homes));
+            return copy;
+        }
+
+        private AgeRules Copy() => (AgeRules)MemberwiseClone();
     }
 }

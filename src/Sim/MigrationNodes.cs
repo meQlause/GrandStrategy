@@ -9,11 +9,14 @@ namespace GS.Sim
     {
         public static IReadOnlyList<MigrationFlow> Run(IReadOnlyList<Country> live, ModelSet models, MigrationStep step)
         {
+            string people = models.Content.World.Population.PopulationStockId;
             var nodes = live.Select(item => For(item, item.Ledger, models)).ToList();
+            List<double> before = live.Select(item => item.Ledger.Get(people)).ToList();
             IReadOnlyList<MigrationFlow> flows = step.Run(nodes, models.Trade);
             for (int index = 0; index < live.Count; index++)
             {
                 live[index].UpdateIdentity(nodes[index].Identity);
+                live[index].Age.Resettle(before[index], live[index].Ledger.Get(people));
             }
 
             return flows;

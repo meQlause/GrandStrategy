@@ -18,7 +18,8 @@ namespace GS.Core
             PopulationRules checkedRules = rules ?? throw new ArgumentNullException(nameof(rules));
             double scale = checkedRules.Age.IsActive ? checkedCountry.Age.FertilityScale(checkedRules.Age) : 1.0;
             RatesPair rates = Rates(checkedRules, living, scale);
-            ApplyChanges(checkedCountry.Ledger, checkedRules.PopulationStockId, rates, yearFraction);
+            double died = checkedCountry.Age.CrudeDeath(rates.Item2, checkedRules.Age);
+            ApplyChanges(checkedCountry.Ledger, checkedRules.PopulationStockId, (rates.Item1, died), yearFraction);
             if (checkedRules.Age.IsActive)
             {
                 checkedCountry.Age.Step(rates.Item1, rates.Item2, yearFraction, checkedRules.Age);
