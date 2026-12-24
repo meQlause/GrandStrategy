@@ -12,12 +12,7 @@ namespace GS.Core
             Shocks = shocks;
         }
 
-        public static GrowthRules None { get; } =
-            new GrowthRules(
-                new GrowthPace(0.0, 0.0, 0.0, 1.0),
-                new GrowthPolicy(new List<GrowthDriver>(), 0.0, 0.0),
-                new GrowthShocks(0.0, 0.0, 0.0, 0.0)
-            );
+        public static GrowthRules None { get; } = Inactive();
 
         public GrowthPace Pace { get; }
 
@@ -41,6 +36,13 @@ namespace GS.Core
                 Momentum = momentum,
                 Spills = spills,
             };
+        }
+
+        private static GrowthRules Inactive()
+        {
+            var pace = new GrowthPace(0.0, 0.0, 0.0, 1.0);
+            var policy = new GrowthPolicy(new List<GrowthDriver>(), 0.0, 0.0);
+            return new GrowthRules(pace, policy, new GrowthShocks(0.0, 0.0, 0.0, 0.0));
         }
     }
 }

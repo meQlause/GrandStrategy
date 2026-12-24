@@ -32,8 +32,7 @@ namespace GS.Core
         public ExchangeRules WithOffers(IReadOnlyDictionary<string, string> offers) =>
             new ExchangeRules(StockId, Partners, TariffDrag, Openness) { Offers = offers };
 
-        public string Offer(string countryId) =>
-            Offers.TryGetValue(countryId, out string? stockId) ? stockId : StockId;
+        public string Offer(string countryId) => Offers.TryGetValue(countryId, out string? stockId) ? stockId : StockId;
 
         public double Share(string countryId) =>
             Openness.TryGetValue(countryId, out double share) ? share : Openness.Values.DefaultIfEmpty(0.0).Average();

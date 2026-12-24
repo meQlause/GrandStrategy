@@ -21,12 +21,10 @@ namespace GS.Trade
         public ExchangeMarket Fork(MarketContext context)
         {
             var fork = new ExchangeMarket(context);
-            foreach (KeyValuePair<(string First, string Second), double> tie in _ties)
+            var kept = _ties.Where(tie => IsSeated(context, tie.Key));
+            foreach (KeyValuePair<(string First, string Second), double> tie in kept)
             {
-                if (context.Books.ContainsKey(tie.Key.First) && context.Books.ContainsKey(tie.Key.Second))
-                {
-                    fork._ties[tie.Key] = tie.Value;
-                }
+                fork._ties[tie.Key] = tie.Value;
             }
 
             return fork;
@@ -50,10 +48,16 @@ namespace GS.Trade
                 bool isPresent = seats.TryGetValue(tie.Key.First, out Participant? first);
                 if (seats.TryGetValue(tie.Key.Second, out Participant? second) && isPresent)
                 {
-                    Swap(first!, second, tie.Value);
+                    Swap(first, second, tie.Value);
                 }
             }
         }
+
+        private static bool IsSeated(MarketContext context, (string First, string Second) tie) =>
+            context.Books.ContainsKey(tie.First) && context.Books.ContainsKey(tie.Second);
+
+        private static (string First, string Second) Ordered(string one, string two) =>
+            string.CompareOrdinal(one, two) <= 0 ? (one, two) : (two, one);
 
         private void Renew(IReadOnlyList<Participant> all)
         {
@@ -64,13 +68,12 @@ namespace GS.Trade
             {
                 foreach ((Participant Other, double Weight) item in Nearest(who, all))
                 {
-                    bool ordered = string.CompareOrdinal(who.CountryId, item.Other.CountryId) <= 0;
-                    string low = ordered ? who.CountryId : item.Other.CountryId;
-                    string high = ordered ? item.Other.CountryId : who.CountryId;
-                    if (chosen.TryAdd((low, high), Volume(who) * item.Weight))
+                    (string First, string Second) key = Ordered(who.CountryId, item.Other.CountryId);
+                    double value = Volume(who) * item.Weight;
+                    if (chosen.TryAdd(key, value))
                     {
-                        pull[low] = pull.GetValueOrDefault(low) + (Volume(who) * item.Weight);
-                        pull[high] = pull.GetValueOrDefault(high) + (Volume(who) * item.Weight);
+                        pull[key.First] = pull.GetValueOrDefault(key.First) + value;
+                        pull[key.Second] = pull.GetValueOrDefault(key.Second) + value;
                     }
                 }
             }

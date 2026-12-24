@@ -57,6 +57,11 @@ namespace GS.Core
             return new FiscalPolicy(_levels, _corporate, _informal, initialDebt);
         }
 
+        private static IEnumerable<Pair> Pick(Amounts values, Func<Pair, bool> keep)
+        {
+            return values.Where(keep);
+        }
+
         private Amounts Scaled(PolicyLevels levels)
         {
             if (!levels.Ranges.ContainsKey(CorporateTax))
@@ -66,11 +71,6 @@ namespace GS.Core
 
             double scale = levels.Value(CorporateTax) / NeutralCorporateLevel;
             return _corporate.ToDictionary(item => item.Key, item => Math.Min(1.0, item.Value * scale));
-        }
-
-        private static IEnumerable<Pair> Pick(Amounts values, Func<Pair, bool> keep)
-        {
-            return values.Where(keep);
         }
     }
 }

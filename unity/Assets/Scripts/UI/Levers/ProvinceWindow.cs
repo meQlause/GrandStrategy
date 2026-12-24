@@ -50,7 +50,7 @@ namespace GS.Unity.UI
         {
             SectionKit.Heading(_window.Body, "Fokus provinsi");
             string current = _context.Sim.ReadProvinceFocus(_province) ?? string.Empty;
-            foreach (string recipe in _context.Sim.FocusRecipes.Take(7))
+            foreach (string recipe in _context.Sim.ReadFocusRecipes().Take(7))
             {
                 Choice(
                     "infrastruktur",
@@ -65,7 +65,7 @@ namespace GS.Unity.UI
         {
             SectionKit.Heading(_window.Body, "Integrasi");
             string current = _context.Sim.ReadProvinceIntegration(_province);
-            foreach (string policy in _context.Sim.IntegrationPolicies)
+            foreach (string policy in _context.Sim.ReadIntegrationPolicies())
             {
                 Choice(
                     "bendera",

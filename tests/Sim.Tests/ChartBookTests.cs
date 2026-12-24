@@ -1,6 +1,5 @@
 using System.Linq;
 using GS.Data;
-using GS.Sim;
 using NUnit.Framework;
 
 namespace GS.Sim.Tests

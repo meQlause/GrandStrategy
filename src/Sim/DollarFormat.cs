@@ -12,8 +12,15 @@ namespace GS.Sim
         public static string Value(double dollars, string[] suffixes) =>
             (dollars < 0.0 && !IsZero(dollars) ? Minus : string.Empty) + Body(dollars, suffixes);
 
-        public static string Delta(double dollars, string[] suffixes) =>
-            IsZero(dollars) ? Body(0.0, suffixes) : (dollars > 0.0 ? "+" : Minus) + Body(dollars, suffixes);
+        public static string Delta(double dollars, string[] suffixes)
+        {
+            if (IsZero(dollars))
+            {
+                return Body(0.0, suffixes);
+            }
+
+            return (dollars > 0.0 ? "+" : Minus) + Body(dollars, suffixes);
+        }
 
         private static bool IsZero(double dollars) => Math.Abs(dollars) < 0.5;
 
@@ -34,8 +41,8 @@ namespace GS.Sim
 
         private static double Rounded(double size)
         {
-            int decimals = size >= 100.0 ? 0 : size >= 10.0 ? 1 : 2;
-            return Math.Round(size, decimals, MidpointRounding.AwayFromZero);
+            int decimals = size >= 10.0 ? 1 : 2;
+            return Math.Round(size, size >= 100.0 ? 0 : decimals, MidpointRounding.AwayFromZero);
         }
     }
 }

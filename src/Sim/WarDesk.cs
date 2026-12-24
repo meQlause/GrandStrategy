@@ -15,8 +15,6 @@ namespace GS.Sim
         private readonly long _seed;
         private readonly HashSet<PeaceOffer> _awaiting = new HashSet<PeaceOffer>();
 
-        public Func<string, bool> IsManual { get; set; } = _ => false;
-
         public WarDesk(ModelSet models, Func<string, Government> governments, DecisionDesk decisions, long seed)
         {
             _models = models;
@@ -24,6 +22,8 @@ namespace GS.Sim
             _decisions = decisions;
             _seed = seed;
         }
+
+        public Func<string, bool> IsManual { get; set; } = _ => false;
 
         public void Decide(Country country, StreamKey key)
         {
@@ -39,26 +39,6 @@ namespace GS.Sim
 
             var screened = Moves(country, plan.Key.Year).Where(item => KeepMove(item, plan.Partners)).ToList();
             Consider(country, plan, screened);
-        }
-
-        private IReadOnlyList<Candidate> Moves(Country country, int year)
-        {
-            WarStep war = _models.War;
-            string id = country.CountryId;
-            NuclearRules nuclear = war.Rules.Combat.Field.Nuclear;
-            bool hasTech =
-                nuclear.IsActive
-                && _models.Research != null
-                && _models.Research.Tier(id, nuclear.Delivery.BranchId) >= nuclear.Delivery.MinTier;
-            double warheads = nuclear.IsActive ? country.Ledger.Get(nuclear.Delivery.StockId) : 0.0;
-            var context = new WarContext(war.Rules, war.Map, war.Book, id)
-                .WithNuclear(hasTech, warheads)
-                .WithAid(AidTargets(war, country))
-                .WithProxy(ProxyTargets(war, country))
-                .WithIdentity(country.Identity)
-                .WithYear(year);
-            Steps steps = _models.Finance.Policy(id).Steps;
-            return WarCandidates.Build(context, steps, Scale(id));
         }
 
         public void Resolve(int year)
@@ -91,6 +71,26 @@ namespace GS.Sim
         {
             return donor.Ledger.Get(package.MoneyStockId) >= package.Money
                 && donor.Ledger.Get(package.GoodsStockId) >= package.Goods;
+        }
+
+        private IReadOnlyList<Candidate> Moves(Country country, int year)
+        {
+            WarStep war = _models.War;
+            string id = country.CountryId;
+            NuclearRules nuclear = war.Rules.Combat.Field.Nuclear;
+            bool hasTech =
+                nuclear.IsActive
+                && _models.Research != null
+                && _models.Research.Tier(id, nuclear.Delivery.BranchId) >= nuclear.Delivery.MinTier;
+            double warheads = nuclear.IsActive ? country.Ledger.Get(nuclear.Delivery.StockId) : 0.0;
+            var context = new WarContext(war.Rules, war.Map, war.Book, id)
+                .WithNuclear(hasTech, warheads)
+                .WithAid(AidTargets(war, country))
+                .WithProxy(ProxyTargets(war, country))
+                .WithIdentity(country.Identity)
+                .WithYear(year);
+            Steps steps = _models.Finance.Policy(id).Steps;
+            return WarCandidates.Build(context, steps, Scale(id));
         }
 
         private double Scale(string countryId)

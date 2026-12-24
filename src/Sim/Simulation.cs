@@ -54,6 +54,8 @@ namespace GS.Sim
 
         public event EventHandler<YearSnapshotEventArgs>? YearCompleted;
 
+        public PlayerChoices Choices => _player.Choices;
+
         public void SetPlayerCountry(string? countryId) => _player.SetPlayer(countryId);
 
         public bool SetProvinceFocus(string id, string prov, string focus) => _player.SetFocus(id, prov, focus);
@@ -66,8 +68,6 @@ namespace GS.Sim
 
         public bool ChooseResearchDirection(string id, string branch, int tier, string dir) =>
             _player.ChooseResearch(id, branch, tier, dir);
-
-        public PlayerChoices Choices => _player.Choices;
 
         public void Run(int years) => RunWeeks((long)years * TickScheduler.WeeksPerYear);
 

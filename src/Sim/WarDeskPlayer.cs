@@ -18,6 +18,12 @@ namespace GS.Sim
             return match != null && Adopt(country, match, new List<ScoreTerm>(), year);
         }
 
+        private static bool IsPlayerKind(WarMove move) =>
+            move.Kind != WarMoveKind.Declare && move.Kind != WarMoveKind.Accept;
+
+        private static bool IsSame(WarMove first, WarMove second) =>
+            first.Kind == second.Kind && first.TargetId == second.TargetId && first.Terms == second.Terms;
+
         private bool IsForPlayer(PeaceOffer offer) =>
             offer.TargetId == _models.Diplomacy.PlayerCountryId && IsManual(offer.TargetId);
 
@@ -28,11 +34,5 @@ namespace GS.Sim
                 _models.War.Book.Withdraw(offer);
             }
         }
-
-        private static bool IsPlayerKind(WarMove move) =>
-            move.Kind != WarMoveKind.Declare && move.Kind != WarMoveKind.Accept;
-
-        private static bool IsSame(WarMove first, WarMove second) =>
-            first.Kind == second.Kind && first.TargetId == second.TargetId && first.Terms == second.Terms;
     }
 }

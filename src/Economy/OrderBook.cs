@@ -39,7 +39,7 @@ namespace GS.Economy
             foreach (Recipe recipe in recipes)
             {
                 bool hasRun = country.LastRuns.TryGetValue(recipe.RecipeId, out RecipeRun? run);
-                double rate = hasRun ? Wanted(recipe, run!) : 0.0;
+                double rate = hasRun ? Wanted(recipe, run) : 0.0;
                 foreach (KeyValuePair<string, double> input in recipe.Flows.Inputs)
                 {
                     state.Orders[input.Key] = state.Orders.GetValueOrDefault(input.Key) + (rate * input.Value);

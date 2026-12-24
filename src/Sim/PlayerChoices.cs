@@ -23,9 +23,9 @@ namespace GS.Sim
             _record = record;
         }
 
-        internal EventDesk? Events { get; set; }
-
         public bool HoldsEvents { get; private set; }
+
+        internal EventDesk? Events { get; set; }
 
         public IReadOnlyList<WarOption> WarOptions(string countryId)
         {
@@ -53,11 +53,11 @@ namespace GS.Sim
         public bool TakeWarMove(string countryId, WarMove move) =>
             Record(TakeWarDirect(countryId, move), WarCommand(countryId, move));
 
-        public bool AnswerPeace(string countryId, string proposerId, bool isAccepted) =>
-            Record(
-                AnswerPeaceDirect(countryId, proposerId, isAccepted),
-                Flagged(Kind.AnswerPeace, countryId, proposerId, isAccepted)
-            );
+        public bool AnswerPeace(string countryId, string proposerId, bool isAccepted)
+        {
+            PlayerCommand command = Flagged(Kind.AnswerPeace, countryId, proposerId, isAccepted);
+            return Record(AnswerPeaceDirect(countryId, proposerId, isAccepted), command);
+        }
 
         public bool ChooseCrisis(string countryId, string optionId) =>
             Record(ChooseCrisisDirect(countryId, optionId), Command(Kind.CrisisChoice, countryId, optionId));

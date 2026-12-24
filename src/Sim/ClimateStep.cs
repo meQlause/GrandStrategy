@@ -80,14 +80,6 @@ namespace GS.Sim
             return ClimateImpact.Exposure(_rules, TemperatureDelta, risk);
         }
 
-        private void AdvanceAtmosphere(double emissions)
-        {
-            AnnualEmissions = emissions;
-            Co2 = _rules.Atmosphere.NextCo2(Co2, emissions);
-            TemperatureDelta = _rules.Atmosphere.TargetTemperature(Co2);
-            SeaLevelMeters = _rules.Coastal.NextSeaLevel(SeaLevelMeters, TemperatureDelta);
-        }
-
         internal double CountryEmissions(Country country, ModelSet models)
         {
             int techTier = models.Research?.Tier(country.CountryId, _rules.CleanTechBranch) ?? 0;
@@ -103,6 +95,14 @@ namespace GS.Sim
             }
 
             return gross * (1.0 - cut);
+        }
+
+        private void AdvanceAtmosphere(double emissions)
+        {
+            AnnualEmissions = emissions;
+            Co2 = _rules.Atmosphere.NextCo2(Co2, emissions);
+            TemperatureDelta = _rules.Atmosphere.TargetTemperature(Co2);
+            SeaLevelMeters = _rules.Coastal.NextSeaLevel(SeaLevelMeters, TemperatureDelta);
         }
 
         private void ApplyCountry(Country country, ModelSet models, bool applyDamage)

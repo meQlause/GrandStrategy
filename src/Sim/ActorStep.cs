@@ -32,7 +32,7 @@ namespace GS.Sim
             _diplomacy = new DiplomacyDesk(models, id => _governments[id], _decisions, seed);
             _war = new WarDesk(models, id => _governments[id], _decisions, seed)
             {
-                IsManual = id => !Automation!.IsAutomated(id, AdvisorDomain.Military),
+                IsManual = id => !Automation.IsAutomated(id, AdvisorDomain.Military),
             };
             foreach (Country country in models.Countries)
             {

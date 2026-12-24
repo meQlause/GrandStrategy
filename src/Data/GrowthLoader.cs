@@ -17,16 +17,14 @@ namespace GS.Data
 
             JToken frontier = Section(root, "frontier");
             JToken catchUp = Section(root, "catchUp");
-            var pace = new GrowthPace(
-                ContentCheck.Positive(frontier, "incomePerCapita", "growth"),
-                ContentCheck.Fraction(frontier, "yearlyGrowth", "growth"),
-                ContentCheck.Fraction(catchUp, "rate", "growth"),
-                ContentCheck.Positive(catchUp, "fadeYears", "growth")
-            );
+            double income = ContentCheck.Positive(frontier, "incomePerCapita", "growth");
+            double yearly = ContentCheck.Fraction(frontier, "yearlyGrowth", "growth");
+            double rate = ContentCheck.Fraction(catchUp, "rate", "growth");
+            var pace = new GrowthPace(income, yearly, rate, ContentCheck.Positive(catchUp, "fadeYears", "growth"));
             var rules = new GrowthRules(pace, LoadPolicy(Section(root, "policy")), LoadShocks(Section(root, "shocks")));
             JToken start = Section(root, "start");
-            Dictionary<string, double> income = Column(start, "income", countryIds);
-            return rules.WithStart(income, Column(start, "momentum", countryIds), LoadSpills(root));
+            Dictionary<string, double> incomes = Column(start, "income", countryIds);
+            return rules.WithStart(incomes, Column(start, "momentum", countryIds), LoadSpills(root));
         }
 
         private static List<GrowthSpill> LoadSpills(JToken root)

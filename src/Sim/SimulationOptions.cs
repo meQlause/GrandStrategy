@@ -10,10 +10,10 @@ namespace GS.Sim
 
         public OrganizationRules OrganizationRules => _models.Diplomacy.Book.Organizations.Rules;
 
-        public IReadOnlyList<string> IntegrationPolicies =>
+        public IReadOnlyList<string> ReadIntegrationPolicies() =>
             _content.ProvinceFocus?.Life.IntegrationPolicies.Keys.ToList() ?? new List<string>();
 
-        public IReadOnlyList<string> FocusRecipes =>
+        public IReadOnlyList<string> ReadFocusRecipes() =>
             _content.ProvinceFocus?.Recipes.Keys.ToList() ?? new List<string>();
 
         public IReadOnlyList<DirectionChoice> ResearchDirections(string countryId) =>

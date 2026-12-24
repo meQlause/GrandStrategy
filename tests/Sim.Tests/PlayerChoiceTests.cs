@@ -2,7 +2,6 @@ using System.IO;
 using System.Linq;
 using GS.Core;
 using GS.Data;
-using GS.Sim;
 using NUnit.Framework;
 
 namespace GS.Sim.Tests
@@ -49,8 +48,8 @@ namespace GS.Sim.Tests
         public void TheWindowsCanReadEveryOption()
         {
             Simulation sim = Start(false);
-            Assert.That(sim.FocusRecipes, Is.Not.Empty);
-            Assert.That(sim.IntegrationPolicies, Is.Not.Empty);
+            Assert.That(sim.ReadFocusRecipes(), Is.Not.Empty);
+            Assert.That(sim.ReadIntegrationPolicies(), Is.Not.Empty);
             Assert.That(sim.OrganizationRules.Types, Is.Not.Empty);
             Assert.That(sim.ResearchDirections(Home).All(item => item.Directions.Count > 1), Is.True);
             var options = sim.Choices.WarOptions(Home);
@@ -76,19 +75,15 @@ namespace GS.Sim.Tests
                 Assert.Ignore("no event reached the player in ten years");
             }
 
-            Assert.That(sim.Choices.ChooseEvent(pending!.InstanceId, pending.Choices[0].ChoiceId), Is.True);
-            Assert.That(
-                sim.Choices.PendingEvents().Select(item => item.InstanceId),
-                Does.Not.Contain(pending.InstanceId)
-            );
+            Assert.That(sim.Choices.ChooseEvent(pending.InstanceId, pending.Choices[0].ChoiceId), Is.True);
+            var waiting = sim.Choices.PendingEvents().Select(item => item.InstanceId);
+            Assert.That(waiting, Does.Not.Contain(pending.InstanceId));
             sim.RunWeeks(8);
             Simulation loaded = Reload(sim);
             Assert.That(loaded.Choices.HoldsEvents, Is.True);
             Assert.That(loaded.CurrentWeek, Is.EqualTo(sim.CurrentWeek));
-            Assert.That(
-                loaded.Player.Hud.Value(HudMetricIds.Output),
-                Is.EqualTo(sim.Player.Hud.Value(HudMetricIds.Output))
-            );
+            double expected = sim.Player.Hud.Value(HudMetricIds.Output);
+            Assert.That(loaded.Player.Hud.Value(HudMetricIds.Output), Is.EqualTo(expected));
         }
 
         private static Simulation Reload(Simulation sim)
