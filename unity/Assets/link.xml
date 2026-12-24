@@ -4,6 +4,7 @@
   <assembly fullname="GS.Data" preserve="all" />
   <assembly fullname="GS.Economy" preserve="all" />
   <assembly fullname="GS.Events" preserve="all" />
+  <assembly fullname="GS.Land" preserve="all" />
   <assembly fullname="GS.Research" preserve="all" />
   <assembly fullname="GS.Sim" preserve="all" />
   <assembly fullname="GS.Society" preserve="all" />
