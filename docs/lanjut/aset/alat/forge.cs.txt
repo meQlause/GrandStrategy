@@ -1,0 +1,20 @@
+#nullable disable
+using System;using System.Collections.Generic;using System.IO;using System.Linq;using System.Diagnostics;using GS.Shapes;using Newtonsoft.Json.Linq;
+static class P{static void Main(string[] a){
+ // forge <shapesDir> <jobs.json> <outDir>    job: {name, shape, in, seed, lod, logo:[size,yaw,pitch,squash]}
+ var cat=new ShapeCatalog();foreach(var f in Directory.GetFiles(a[0],"*.json").OrderBy(x=>x))try{cat.Add(File.ReadAllText(f));}catch(Exception e){Console.WriteLine("BAD FILE "+Path.GetFileName(f)+": "+e.Message);}
+ var jobs=JArray.Parse(File.ReadAllText(a[1]));Directory.CreateDirectory(a[2]);
+ var book=ForgeBook.Load(File.ReadAllText(Path.Combine(a[0],"..","forge.json")));var stocks=JArray.Parse(File.ReadAllText("/home/user/grandstrategy/data/world2000/countries.json")).ToDictionary(c=>(string)c["id"],c=>(JObject)c["stocks"]);
+ string Hex(ShapeColor c)=>$"#{(int)(c.Red*255):x2}{(int)(c.Green*255):x2}{(int)(c.Blue*255):x2}";
+ foreach(JObject j in jobs){
+  if(j["country"]!=null){var id=(string)j["country"];var nat=book.Nation(id,k=>(double?)stocks[id][k]??0);var kind=book.Kind((string)j["shape"]);float age=(float)j["in"]["gen"];var pt=book.Paint(nat,kind,age);
+   foreach(var t in nat.Traits)j["in"][t.Key]=t.Value;j["in"]["facet"]=nat.Facet;j["seed"]=nat.Seed;
+   File.WriteAllText(Path.Combine(a[2],(string)j["name"]+".json"),new JObject{["colors"]=new JArray(pt.Palette.Colors.Select(Hex)),["rough"]=new JArray(pt.Palette.Rough),["metal"]=new JArray(pt.Palette.Metal),["emit"]=pt.Palette.Emit,["edge"]=pt.Palette.Edge,["camo2"]=new JObject{["pattern"]=(int)pt.Pattern,["size"]=pt.PatternSize,["strength"]=pt.PatternStrength,["seed"]=pt.PatternSeed,["second"]=Hex(pt.Second),["third"]=Hex(pt.Third)}}.ToString());
+   if(j["say"]!=null)Console.WriteLine(id+" "+string.Join(" ",nat.Traits.Select(t=>t.Key+"="+t.Value))+$" facet={nat.Facet:F2} pat={pt.Pattern}");}
+var inp=new Dictionary<string,float>();if(j["in"]!=null)foreach(var p in ((JObject)j["in"]).Properties())inp[p.Name]=(float)p.Value;string nm=(string)j["name"];
+  try{var sw=Stopwatch.StartNew();var m=cat.Build((string)j["shape"],inp,new ShapeRequest((int?)j["seed"]??1,(int?)j["lod"]??0,(int?)j["budget"]??0));var ms=sw.Elapsed.TotalMilliseconds;
+  if(j["logo"]!=null){var l=(JArray)j["logo"];File.WriteAllBytes(Path.Combine(a[2],nm+".rgba"),LogoPainter.Paint(m,new LogoView((int)l[0],(float)l[1],(float)l[2],l.Count>3?(float)l[3]:1f)));Console.WriteLine($"{nm} logo tris {m.Triangles.Count/3} {ms:F1}+{sw.Elapsed.TotalMilliseconds-ms:F1} ms");continue;}
+  using var b=new BinaryWriter(File.Create(Path.Combine(a[2],nm+".bin")));b.Write(m.Vertices.Count);b.Write(m.Triangles.Count);
+  foreach(var v in m.Vertices){b.Write(v.Position.X);b.Write(v.Position.Y);b.Write(v.Position.Z);b.Write(v.Normal.X);b.Write(v.Normal.Y);b.Write(v.Normal.Z);b.Write((float)v.Skin.Slot);b.Write(v.Skin.Team);b.Write(v.Skin.Edge);b.Write(v.Shade);}
+  foreach(var t in m.Triangles)b.Write(t);
+  Console.WriteLine($"{nm} tris {m.Triangles.Count/3} verts {m.Vertices.Count} {ms:F1} ms");}catch(Exception e){Console.WriteLine("FAIL "+nm+" ("+j["shape"]+"): "+e.Message);}}}}

@@ -1,0 +1,1010 @@
+id,nama,cabang,nama_cabang,lajur,nama_lajur,tingkat_di_lajur,tahun,jenis,keluarga,terlihat_di_peta,arah_rancangan
+pembangkit_gas,Pembangkit gas siklus gabungan,energi,Energi,termal,Panas dan bahan bakar,2,1998,tetap,,ya,beban_dasar / puncak_lincah
+fisi_generasi_3,Pembangkit fisi generasi III,energi,Energi,nuklir,Fisi dan fusi,1,1996,tetap,,ya,besar / pasif_aman
+tenaga_angin,Tenaga angin skala jaringan,energi,Energi,terbarukan,Terbarukan,2,2001,tetap,,ya,darat / lepas_pantai
+surya_fotovoltaik,Surya fotovoltaik massal,energi,Energi,terbarukan,Terbarukan,3,2005,tetap,,ya,atap_tersebar / ladang_gurun
+transmisi_hvdc,Transmisi HVDC antarwilayah,energi,Energi,jaringan,Jaringan dan penyimpanan,1,2002,tetap,,ya,koridor_darat / kabel_laut
+baterai_litium,Baterai litium skala jaringan,energi,Energi,jaringan,Jaringan dan penyimpanan,2,2014,tetap,,tidak,padat_energi / tahan_lama
+jaringan_pintar,Jaringan pintar,energi,Energi,jaringan,Jaringan dan penyimpanan,3,2017,tetap,,tidak,terpusat / mikrojaringan
+panas_bumi_lanjut,Panas bumi lanjut,energi,Energi,termal,Panas dan bahan bakar,4,2013,tetap,,ya,sistem_konvensional / sumur_dalam
+reaktor_modular,Reaktor modular kecil,energi,Energi,nuklir,Fisi dan fusi,2,2032,tetap,,ya,pabrikan_massal / terpencil
+hidrogen_hijau,Hidrogen hijau,energi,Energi,jaringan,Jaringan dan penyimpanan,4,2034,tetap,,ya,elektrolisis_dekat_sumber / amonia
+penyimpanan_panjang,Penyimpanan jangka panjang,energi,Energi,jaringan,Jaringan dan penyimpanan,6,2043,tetap,,ya,aliran_redoks / gravitasiudara / hidrogen_gua
+fisi_generasi_4,Fisi generasi IV dan daur ulang bahan bakar,energi,Energi,nuklir,Fisi dan fusi,3,2051,tetap,,ya,pembiak_cepat / garam_cair
+fusi_eksperimental,Fusi eksperimental,energi,Energi,nuklir,Fisi dan fusi,4,2058,tetap,,ya,tokamak / kurungan_inersia / perangkat_kompak
+fusi_komersial,Fusi komersial,energi,Energi,nuklir,Fisi dan fusi,5,2074,tetap,,ya,pusat_besar / modular
+surya_orbital,Surya orbital,energi,Energi,terbarukan,Terbarukan,6,2095,tetap,,ya,gelombang_mikro / laser
+batubara_efisien,Pembangkit batubara efisiensi tinggi,energi,Energi,termal,Panas dan bahan bakar,1,1997,tetap,,ya,superkritis / campur_biomassa
+air_dan_pompa_simpan,Tenaga air kecil dan pompa-simpan,energi,Energi,terbarukan,Terbarukan,1,1999,tetap,,ya,aliran_sungai / pompa_simpan
+biomassa_biogas,Biomassa dan biogas,energi,Energi,termal,Panas dan bahan bakar,3,2003,tetap,,ya,limbah / tanaman_energi
+pompa_panas,Panas industri dan pompa panas,energi,Energi,termal,Panas dan bahan bakar,5,2031,tetap,,tidak,pompa_panas / boiler_listrik_hidrogen
+kendaraan_ke_jaringan,Pengelolaan beban kendaraan ke jaringan,energi,Energi,jaringan,Jaringan dan penyimpanan,5,2036,tetap,,tidak,satu_arah / dua_arah
+surya_tandem,Surya tandem dan perovskit,energi,Energi,terbarukan,Terbarukan,4,2041,tetap,,ya,tandem_silikon / lapisan_tipis_fleksibel
+angin_terapung,Angin lepas pantai terapung,energi,Energi,terbarukan,Terbarukan,5,2045,tetap,,ya,tambat / hanyut_terkendali
+kereta_listrik,Kereta api listrik,angkutan,Transportasi,rel,Rel,1,1996,tetap,,ya,barang / penumpang_komuter
+kereta_cepat,Kereta cepat,angkutan,Transportasi,rel,Rel,2,2002,tetap,,ya,koridor_utama / jaringan_luas
+kendaraan_listrik,Kendaraan hibrida dan listrik,angkutan,Transportasi,darat,Jalan dan kendaraan,3,2015,tetap,,ya,massal_murah / jarak_jauh
+kendaraan_otonom,Kendaraan otonom,angkutan,Transportasi,darat,Jalan dan kendaraan,6,2033,tetap,,ya,kota_terpetakan / segala_medan
+truk_otonom,Logistik konvoi dan truk otonom,angkutan,Transportasi,darat,Jalan dan kendaraan,7,2041,tetap,,ya,konvoi_rapat / truk_tunggal
+kapal_kontainer,Kapal kontainer raksasa,angkutan,Transportasi,laut,Laut dan sungai,2,1998,tetap,,ya,ultra_besar / menengah
+pelabuhan_otomatis,Pelabuhan otomatis,angkutan,Transportasi,laut,Laut dan sungai,3,2021,tetap,,ya,sepenuhnya_otomatis / semi_otomatis
+jet_lorong_lebar,Pesawat jet lorong lebar efisien,angkutan,Transportasi,udara,Udara,2,1999,tetap,,ya,jarak_jauh / kapasitas_tinggi
+pesawat_hidrogen,Pesawat listrik dan hidrogen regional,angkutan,Transportasi,udara,Udara,4,2042,tetap,,ya,listrik_baterai / hidrogen
+taksi_udara,Taksi udara perkotaan,angkutan,Transportasi,udara,Udara,5,2045,tetap,,ya,mewah / massal
+supersonik_sipil,Pesawat supersonik sipil,angkutan,Transportasi,udara,Udara,6,2048,tetap,,ya,rute_laut / rendah_dentuman
+kapal_bersih,Kapal bahan bakar bersih,angkutan,Transportasi,laut,Laut dan sungai,4,2044,tetap,,ya,amoniametanol / nuklir_sipil
+kereta_maglev,Kereta maglev,angkutan,Transportasi,rel,Rel,4,2063,tetap,,ya,jalur_penuh / sambungan_jaringan_lama
+hipersonik_sipil,Pesawat hipersonik sipil,angkutan,Transportasi,udara,Udara,7,2076,tetap,,ya,sub_orbital / atmosfer
+vactrain,Kereta tabung hampa,angkutan,Transportasi,rel,Rel,5,2094,tetap,,ya,antarkota / antarbenua
+jalan_tol,Jaringan jalan raya dan tol,angkutan,Transportasi,darat,Jalan dan kendaraan,1,1995,tetap,,ya,tol_berbayar / jalan_publik
+bus_raya_cepat,Bus raya cepat dan angkutan umum,angkutan,Transportasi,darat,Jalan dan kendaraan,2,2001,tetap,,ya,jalur_khusus / trem
+terusan_dan_alur,Terusan dan jalur air dalam,angkutan,Transportasi,laut,Laut dan sungai,1,1997,tetap,,ya,terusan_baru / pendalaman_alur
+bandara_hub,Bandara hub dan manajemen lalu lintas udara,angkutan,Transportasi,udara,Udara,1,1998,tetap,,ya,hub_tunggal / jaringan_bandara
+kereta_barang_berat,Kereta barang berat dan terminal peti kemas,angkutan,Transportasi,rel,Rel,3,2012,tetap,,ya,koridor_panjang / terminal_darat
+bus_truk_listrik,Bus dan truk listrik,angkutan,Transportasi,darat,Jalan dan kendaraan,5,2030,tetap,,ya,kota / antarkota
+mobilitas_layanan,Mobilitas sebagai layanan,angkutan,Transportasi,darat,Jalan dan kendaraan,4,2022,tetap,,tidak,platform_swasta / dikelola_kota
+gudang_dan_kirim_drone,Gudang otomatis dan pengiriman drone,angkutan,Transportasi,udara,Udara,3,2037,tetap,,ya,pusat_besar / mikro_gudang_kota
+pusat_data_hiperskala,Pusat data hiperskala,komputasi,Komputasi dan AI,pusat,Pusat data,1,2003,tetap,,ya,berpendingin_udara / pendinginan_cairlaut
+komputasi_awan,Cloud computing,komputasi,Komputasi dan AI,pusat,Pusat data,2,2008,tetap,,tidak,publik / berdaulat
+prosesor_multi_inti,Prosesor multi-inti dan akselerator grafis,komputasi,Komputasi dan AI,cip,Cip dan kuantum,1,2004,tetap,,tidak,serbaguna / khusus
+pembelajaran_mesin,Pembelajaran mesin,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,1,2009,tetap,,tidak,prediktif / terjelaskan
+litografi_canggih,Litografi canggih dan chip mutakhir,komputasi,Komputasi dan AI,cip,Cip dan kuantum,2,2016,tetap,,ya,terdepan / dewasa
+superkomputer_eksaskala,Superkomputer eksaskala,komputasi,Komputasi dan AI,pusat,Pusat data,4,2022,tetap,,ya,simulasi_ilmiah / komersial_ai
+ai_generatif,AI generatif dan asisten,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,2,2024,tetap,,tidak,hemat_energi / sangat_kuat / berorientasi_militer
+akselerator_ai,Akselerator AI hemat energi,komputasi,Komputasi dan AI,cip,Cip dan kuantum,3,2033,tetap,,tidak,neuromorfik / fotonik
+agen_otonom,Agen otonom dan robotika cerdas,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,3,2044,tetap,,ya,spesialis / umum
+kuantum_awal,Komputasi kuantum awal,komputasi,Komputasi dan AI,cip,Cip dan kuantum,4,2055,tetap,,ya,superkonduktor / ionfoton
+agi,AGI,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,4,2075,tetap,,ya,terkendali / terbuka
+kuantum_terukur,Komputasi kuantum terukur,komputasi,Komputasi dan AI,cip,Cip dan kuantum,5,2084,tetap,,ya,pusat_nasional / layanan_awan
+superintelijen,Superintelijen,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,5,2098,tetap,,ya,penasihat_terikat / otonom_penuh
+perangkat_lunak_terbuka,Sistem operasi dan perangkat lunak terbuka,komputasi,Komputasi dan AI,perangkat,Perangkat lunak,1,1999,tetap,,tidak,terbuka / tertutup_komersial
+basis_data_besar,Basis data dan analitik skala besar,komputasi,Komputasi dan AI,perangkat,Perangkat lunak,2,2002,tetap,,tidak,terpusat / terfederasi
+visi_komputer,Visi komputer dan pengenalan pola,komputasi,Komputasi dan AI,perangkat,Perangkat lunak,3,2014,tetap,,tidak,presisi / ringan
+penerjemah_mesin,Pemrosesan bahasa dan penerjemah mesin,komputasi,Komputasi dan AI,perangkat,Perangkat lunak,4,2016,tetap,,tidak,banyak_bahasa / domain_khusus
+komputasi_tepi,Komputasi tepi dan sistem terdistribusi,komputasi,Komputasi dan AI,pusat,Pusat data,5,2031,tetap,,tidak,tepi_lokal / awan_pusat
+kembaran_digital,Kembaran digital dan simulasi industri,komputasi,Komputasi dan AI,perangkat,Perangkat lunak,6,2036,tetap,,tidak,pabrik / kota_negara
+perangkat_lunak_ai,Rekayasa perangkat lunak berbantu AI,komputasi,Komputasi dan AI,perangkat,Perangkat lunak,5,2032,tetap,,tidak,pendamping / otomatis
+arsip_data_masif,Penyimpanan data masif dan arsip,komputasi,Komputasi dan AI,pusat,Pusat data,3,2021,tetap,,ya,padat / cepat
+seluler_generasi_3,Telepon seluler 2G/3G,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,1,1999,tetap,,ya,cakupan_luas / kota_padat
+serat_optik,Internet pita lebar dan serat optik,telekomunikasi,Telekomunikasi,tulang,Serat dan satelit,2,2001,tetap,,tidak,serat_ke_rumah / nirkabel_tetap
+ponsel_pintar_4g,Jaringan 4G dan telepon pintar,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,3,2012,tetap,,ya,perangkat_murah / perangkat_premium
+media_sosial,Platform sosial dan media daring,telekomunikasi,Telekomunikasi,isi,Media dan layanan,2,2013,tetap,,tidak,terbuka / dikurasi
+internet_benda,Jaringan Internet of Things,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,4,2017,tetap,,tidak,sensor_murah / industri_andal
+jaringan_5g,Jaringan 5G,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,5,2022,tetap,,ya,pita_rendah / gelombang_milimeter
+satelit_orbit_rendah,Konstelasi satelit orbit rendah,telekomunikasi,Telekomunikasi,tulang,Serat dan satelit,4,2025,tetap,,ya,sipil / militer
+daya_nirkabel,Transmisi daya nirkabel,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,8,2043,tetap,,ya,jarak_dekat / jarak_jauh
+jaringan_6g,Jaringan 6G dan mesh cerdas,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,9,2047,tetap,,ya,terpusat_operator / mesh_terdesentralisasi
+jaringan_kuantum,Jaringan kuantum dan enkripsi kuantum,telekomunikasi,Telekomunikasi,tulang,Serat dan satelit,5,2064,tetap,,ya,fiber / satelit
+realitas_campuran,Realitas campuran dan telepresensi,telekomunikasi,Telekomunikasi,isi,Media dan layanan,5,2054,tetap,,tidak,konsumen / profesional
+internet_antarplanet,Internet antarplanet,telekomunikasi,Telekomunikasi,tulang,Serat dan satelit,6,2096,tetap,,ya,relay_besar / satelit_kecil_banyak
+siaran_digital,Siaran televisi dan radio digital,telekomunikasi,Telekomunikasi,isi,Media dan layanan,1,1998,tetap,,ya,terestrial / satelit
+kabel_laut,Kabel laut antarbenua,telekomunikasi,Telekomunikasi,tulang,Serat dan satelit,1,1997,tetap,,ya,rute_banyak / rute_langsung
+wifi_publik,Wi-Fi dan akses publik,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,2,2005,tetap,,tidak,gratis / berlangganan
+navigasi_satelit,Navigasi satelit sipil dan peta digital,telekomunikasi,Telekomunikasi,tulang,Serat dan satelit,3,2003,tetap,,tidak,global / regional_sendiri
+video_daring,Video streaming dan konten daring,telekomunikasi,Telekomunikasi,isi,Media dan layanan,3,2013,tetap,,tidak,berlangganan / iklan
+pengawasan_jaringan,Penyaringan dan pengawasan jaringan nasional,telekomunikasi,Telekomunikasi,isi,Media dan layanan,4,2015,tetap,,tidak,tegas / selektif
+jaringan_darurat,Jaringan darurat dan penyintas bencana,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,6,2023,tetap,,ya,menara_portabel / satelit
+spektrum_berbagi,Spektrum dinamis berbagi,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,7,2035,tetap,,tidak,lelang / berbagi_terbuka
+vaksinasi_massal,Layanan primer dan vaksinasi massal,medis,Kedokteran,layanan,Layanan kesehatan,1,1993,tetap,,ya,klinik_desa / rumah_sakit_rujukan
+pencitraan_medis,Pencitraan medis canggih,medis,Kedokteran,alat,Alat dan bedah,1,1998,tetap,,tidak,penuh / portabel
+telemedisin,Telemedisin,medis,Kedokteran,layanan,Layanan kesehatan,5,2015,tetap,,tidak,konsultasi_video / pemantauan_jarak_jauh
+bedah_robotik,Bedah robotik,medis,Kedokteran,alat,Alat dan bedah,2,2017,tetap,,tidak,ahli_terbimbing / semi_otonom
+vaksin_mrna,Vaksin mRNA dan platform cepat,medis,Kedokteran,obat,Obat dan vaksin,4,2021,tetap,,tidak,dingin_ultra / stabil_suhu
+obat_ai,Diagnosa dan penemuan obat berbasis AI,medis,Kedokteran,obat,Obat dan vaksin,5,2032,tetap,,tidak,pendamping_dokter / otomatis
+imunoterapi,Imunoterapi kanker,medis,Kedokteran,obat,Obat dan vaksin,6,2035,tetap,,tidak,personalisasi / siap_pakai
+antibiotik_baru,Antibiotik generasi baru dan manajemen resistensi,medis,Kedokteran,obat,Obat dan vaksin,7,2037,tetap,,tidak,spektrum_luas / presisi
+prostetik_cerdas,Prostetik cerdas dan eksoskeleton,medis,Kedokteran,tubuh,Pemulihan tubuh,1,2044,tetap,,tidak,pemulihan / penguat
+sel_punca,Terapi sel punca regeneratif,medis,Kedokteran,tubuh,Pemulihan tubuh,2,2053,tetap,,tidak,jaringan / organ_utuh
+organ_cetak,Organ cetak dan transplantasi,medis,Kedokteran,tubuh,Pemulihan tubuh,3,2066,tetap,,tidak,organ_sederhana / organ_kompleks
+antarmuka_otak,Antarmuka otak-komputer,medis,Kedokteran,tubuh,Pemulihan tubuh,4,2078,tetap,,tidak,nonbedah / implan
+obat_generik,Obat generik dan rantai pasok farmasi,medis,Kedokteran,obat,Obat dan vaksin,1,1995,tetap,,tidak,generik_massal / paten_ketat
+layanan_darurat,Perawatan darurat dan ambulans,medis,Kedokteran,layanan,Layanan kesehatan,3,1997,tetap,,ya,kota / jaringan_udara
+kesehatan_ibu_anak,Kesehatan ibu dan anak,medis,Kedokteran,layanan,Layanan kesehatan,2,1994,tetap,,tidak,klinik_dasar / rumah_sakit_khusus
+terapi_kronis,Terapi penyakit kronis,medis,Kedokteran,obat,Obat dan vaksin,2,2012,tetap,,tidak,obat_harian / alat_implan
+kesehatan_jiwa,Kesehatan jiwa dan layanan psikologi,medis,Kedokteran,layanan,Layanan kesehatan,4,2014,tetap,,tidak,komunitas / klinis
+rekam_medis,Catatan kesehatan elektronik,medis,Kedokteran,layanan,Layanan kesehatan,6,2016,tetap,,tidak,nasional_terpadu / terpisah_per_penyedia
+penyakit_tropis,Pengendalian vektor dan penyakit tropis,medis,Kedokteran,obat,Obat dan vaksin,3,2013,tetap,,tidak,lingkungan / kimiabiologis
+perangkat_sandang,Perangkat wearable dan pemantauan,medis,Kedokteran,alat,Alat dan bedah,3,2024,tetap,,tidak,konsumen / medis
+genomik,Genomik dan pengurutan genom,genetika,Genetika dan biotek,genom,Pembacaan genom,1,2003,tetap,,tidak,klinis / populasi
+biotek_industri,Biotek industri dan fermentasi,genetika,Genetika dan biotek,sel,Pabrik sel,1,1999,tetap,,ya,enzim / mikroba_tertutup
+sunting_gen,Pengeditan gen presisi,genetika,Genetika dan biotek,sunting,Penyuntingan gen,1,2015,tetap,,tidak,basis_presisi / gunting_luas
+genomik_personal,Genomik personal,genetika,Genetika dan biotek,genom,Pembacaan genom,4,2023,tetap,,tidak,layanan_publik / pasar_bebas
+terapi_gen,Terapi gen,genetika,Genetika dan biotek,sunting,Penyuntingan gen,2,2026,tetap,,tidak,satu_kali / berulang
+biologi_sintetis,Biologi sintetis,genetika,Genetika dan biotek,sel,Pabrik sel,3,2034,tetap,,tidak,modular_standar / desain_bebas
+pabrik_sel,Pabrik sel,genetika,Genetika dan biotek,sel,Pabrik sel,4,2045,tetap,,ya,fermentasi_besar / pabrik_sel_kecil
+biosekuriti,Biosekuriti dan deteksi patogen,genetika,Genetika dan biotek,alam,Alam dan keamanan,4,2043,tetap,,tidak,pemantauan_limbah / sensor_langsung
+sunting_embrio,Pengeditan germline dan embrio,genetika,Genetika dan biotek,sunting,Penyuntingan gen,3,2055,tetap,,tidak,hanya_penyakit / sifat_tambahan
+perpanjangan_hidup,Perpanjangan hidup,genetika,Genetika dan biotek,sunting,Penyuntingan gen,4,2067,tetap,,tidak,pencegahan_massal / terapi_lanjut
+kloning_terapeutik,Kloning terapeutik,genetika,Genetika dan biotek,sel,Pabrik sel,5,2063,tetap,,tidak,jaringan / organisme_utuh
+augmentasi_manusia,Augmentasi manusia,genetika,Genetika dan biotek,sunting,Penyuntingan gen,5,2086,tetap,,tidak,fisik / kognitif
+bioinformatika,Bioinformatika,genetika,Genetika dan biotek,genom,Pembacaan genom,2,2004,tetap,,tidak,terbuka / berpemilik
+bank_gen,Bank gen dan pelestarian keanekaragaman,genetika,Genetika dan biotek,alam,Alam dan keamanan,1,1998,tetap,,ya,benih_beku / kebun_hidup
+protein_rekombinan,Produksi protein rekombinan,genetika,Genetika dan biotek,sel,Pabrik sel,2,2010,tetap,,tidak,ragibakteri / sel_mamalia
+diagnostik_cepat,Diagnostik molekuler cepat,genetika,Genetika dan biotek,genom,Pembacaan genom,3,2021,tetap,,tidak,kit_lapangan / laboratorium
+rekayasa_mikrobioma,Rekayasa mikrobioma,genetika,Genetika dan biotek,alam,Alam dan keamanan,2,2034,tetap,,tidak,probiotik / komunitas_rancangan
+bioremediasi,Bioremediasi,genetika,Genetika dan biotek,alam,Alam dan keamanan,3,2037,tetap,,tidak,mikroba_alami / rancangan
+drive_gen,Drive gen,genetika,Genetika dan biotek,alam,Alam dan keamanan,5,2046,tetap,,tidak,terbatas / menyebar
+sel_buatan,Sel buatan dan genom minimal,genetika,Genetika dan biotek,sel,Pabrik sel,6,2069,tetap,,tidak,sel_tertutup / sel_terbuka
+robot_industri,Otomatisasi industri dan robot industri,industri,Industri dan material,pabrik,Pabrik dan robot,1,1997,tetap,,ya,lini_kaku / sel_fleksibel
+semikonduktor,Manufaktur semikonduktor,industri,Industri dan material,mikro,Cip dan sensor,1,1996,tetap,,ya,wafer_besar / khusus
+kimia_maju,Kimia dan material maju,industri,Industri dan material,bahan,Bahan baru,1,2011,tetap,,tidak,bahan_langka / bahan_melimpah
+serat_karbon,Material komposit dan serat karbon,industri,Industri dan material,bahan,Bahan baru,2,2012,tetap,,tidak,penerbangan / industri
+cetak_3d,Cetak 3D,industri,Industri dan material,pabrik,Pabrik dan robot,3,2016,tetap,,tidak,prototipe / produksi
+aditif_logam,Manufaktur aditif logam,industri,Industri dan material,pabrik,Pabrik dan robot,5,2024,tetap,,tidak,bagian_presisi / struktur_besar
+magnet_superkonduktor,Magnet superkonduktor,industri,Industri dan material,bahan,Bahan baru,3,2036,tetap,,tidak,suhu_rendah / suhu_lebih_tinggi
+tambang_otonom,Penambangan otonom dan dalam,industri,Industri dan material,berat,Industri berat,5,2046,tetap,,ya,darat_dalam / dasar_laut
+ekonomi_sirkular,Daur ulang tertutup dan ekonomi sirkular,industri,Industri dan material,bahan,Bahan baru,4,2043,tetap,,ya,material_dasar / material_tinggi
+nanomaterial,Nanomaterial,industri,Industri dan material,bahan,Bahan baru,5,2056,tetap,,tidak,karbon / keramiklogam
+pabrik_lampu_mati,Pabrik lampu mati,industri,Industri dan material,pabrik,Pabrik dan robot,6,2064,tetap,,ya,penuh / kolaboratif
+material_cerdas,Material cerdas dan penyembuh sendiri,industri,Industri dan material,bahan,Bahan baru,6,2076,tetap,,tidak,struktur / permukaan
+manufaktur_molekuler,Manufaktur molekuler,industri,Industri dan material,bahan,Bahan baru,7,2097,tetap,,ya,terpusat / terdistribusi
+baja_efisien,Metalurgi dan baja efisien,industri,Industri dan material,berat,Industri berat,1,1995,tetap,,ya,massal / khusus
+petrokimia_pupuk,Petrokimia dan pupuk,industri,Industri dan material,berat,Industri berat,2,1996,tetap,,ya,skala_besar / bersih
+logistik_tepat_waktu,Logistik industri tepat waktu,industri,Industri dan material,pabrik,Pabrik dan robot,2,1998,tetap,,tidak,ramping / berpenyangga
+sensor_mikro,Mikrofabrikasi dan sensor MEMS,industri,Industri dan material,mikro,Cip dan sensor,2,2012,tetap,,tidak,massal / presisi
+tanah_jarang,Pengolahan tanah jarang dan mineral kritis,industri,Industri dan material,berat,Industri berat,3,2025,tetap,,ya,domestik / impor_olah
+robot_kolaboratif,Robot kolaboratif,industri,Industri dan material,pabrik,Pabrik dan robot,4,2023,tetap,,tidak,ringan / kuat
+baja_hijau,Baja hijau dan semen rendah karbon,industri,Industri dan material,berat,Industri berat,4,2037,tetap,,ya,hidrogen / tungku_listrik
+baterai_padat,Baterai padat dan generasi berikutnya,industri,Industri dan material,mikro,Cip dan sensor,3,2033,tetap,,tidak,padat / natrium
+mekanisasi_pupuk,Mekanisasi dan pupuk,pangan,Pertanian dan pangan,ladang,Ladang dan benih,1,1994,tetap,,ya,intensif / rotasi_hemat
+irigasi_tetes,Irigasi tetes dan presisi,pangan,Pertanian dan pangan,air,Air dan cadangan,3,2000,tetap,,ya,rumah_tangga / skala_besar
+rantai_dingin,Rantai dingin dan pengawetan,pangan,Pertanian dan pangan,air,Air dan cadangan,2,1998,tetap,,tidak,sentral / desa
+tanaman_transgenik,Tanaman rekayasa genetika,pangan,Pertanian dan pangan,ladang,Ladang dan benih,3,2002,tetap,,ya,hasil / tahan_hama
+tani_presisi,Pertanian presisi,pangan,Pertanian dan pangan,ladang,Ladang dan benih,5,2018,tetap,,ya,peternakan_besar / petani_kecil
+akuakultur,Akuakultur industri,pangan,Pertanian dan pangan,hewan,Ternak dan laut,3,2012,tetap,,ya,pesisir / daratan_tertutup
+protein_nabati,Protein nabati alternatif,pangan,Pertanian dan pangan,buatan,Pangan buatan,1,2024,tetap,,tidak,mirip_daging / bahan_langsung
+tanaman_tahan_iklim,Tanaman tahan iklim,pangan,Pertanian dan pangan,ladang,Ladang dan benih,6,2033,tetap,,ya,tahan_kekeringan / hasil_maksimum
+tani_vertikal,Pertanian vertikal,pangan,Pertanian dan pangan,buatan,Pangan buatan,2,2037,tetap,,ya,sayur / biji_bijian
+daging_kultur,Daging hasil kultur sel,pangan,Pertanian dan pangan,buatan,Pangan buatan,3,2046,tetap,,ya,industri / lokal_kecil
+robot_panen,Robot panen otonom,pangan,Pertanian dan pangan,ladang,Ladang dan benih,7,2047,tetap,,ya,buah_sayur / biji_bijian
+pangan_sintetis,Pangan sintetis dari karbon dan biomassa,pangan,Pertanian dan pangan,buatan,Pangan buatan,4,2093,tetap,,ya,fermentasi_gas / biomassa
+ternak_modern,Peternakan modern dan pakan,pangan,Pertanian dan pangan,hewan,Ternak dan laut,1,1996,tetap,,ya,intensif / padang
+hama_terpadu,Pengendalian hama terpadu,pangan,Pertanian dan pangan,ladang,Ladang dan benih,2,2001,tetap,,tidak,kimia / hayati
+perikanan_lestari,Perikanan tangkap dan pemantauan stok,pangan,Pertanian dan pangan,hewan,Ternak dan laut,2,1999,tetap,,ya,kapal_industri / kuota_ketat
+kesuburan_tanah,Pengelolaan tanah dan kesuburan,pangan,Pertanian dan pangan,ladang,Ladang dan benih,4,2013,tetap,,tidak,tanpa_olah / pupuk_berat
+lumbung_nasional,Lumbung nasional dan stok penyangga,pangan,Pertanian dan pangan,air,Air dan cadangan,1,1995,tetap,,ya,besar / fleksibel
+ternak_presisi,Peternakan presisi dan kesehatan hewan,pangan,Pertanian dan pangan,hewan,Ternak dan laut,4,2025,tetap,,tidak,sensor_kawanan / vaksin_massal
+rumput_laut,Budidaya rumput laut dan pangan laut,pangan,Pertanian dan pangan,hewan,Ternak dan laut,5,2035,tetap,,ya,pantai / lepas_pantai
+serangga_pakan,Serangga dan pakan alternatif,pangan,Pertanian dan pangan,hewan,Ternak dan laut,6,2038,tetap,,tidak,pakan_ternak / pangan_manusia
+air_limbah,Pengolahan air limbah modern,lingkungan,Air dan lingkungan,air,Air bersih,2,1997,tetap,,ya,pusat / desa
+desalinasi,Desalinasi osmosis balik,lingkungan,Air dan lingkungan,air,Air bersih,3,2000,tetap,,ya,besar_pesisir / kecil_modular
+pemantauan_iklim,Pemantauan iklim dan model,lingkungan,Air dan lingkungan,iklim,Iklim,2,1999,tetap,,ya,global / regional
+air_cerdas,Pengelolaan air cerdas,lingkungan,Air dan lingkungan,air,Air bersih,4,2018,tetap,,tidak,kota / das
+daur_ulang_plastik,Daur ulang plastik dan pengelolaan sampah,lingkungan,Air dan lingkungan,karbon,Karbon dan sampah,2,2015,tetap,,ya,mekanis / kimia
+tangkap_karbon,Penangkapan karbon pembangkit,lingkungan,Air dan lingkungan,karbon,Karbon dan sampah,3,2025,tetap,,ya,pasca_pembakaran / pra_pembakaran
+restorasi_hutan,Restorasi ekosistem dan hutan,lingkungan,Air dan lingkungan,alam,Pemulihan alam,1,2023,tetap,,ya,penanaman_massal / alami
+tangkap_udara,Penangkapan udara langsung,lingkungan,Air dan lingkungan,karbon,Karbon dan sampah,4,2044,tetap,,ya,padat_pelarut / penyaring_padat
+desalinasi_hemat,Desalinasi hemat energi,lingkungan,Air dan lingkungan,air,Air bersih,7,2058,tetap,,ya,membran_baru / hibrida_surya
+karbon_mineral,Penyimpanan karbon mineral,lingkungan,Air dan lingkungan,karbon,Karbon dan sampah,6,2054,tetap,,ya,basal / akuifer_laut
+modifikasi_cuaca,Modifikasi cuaca dan penambahan awan,lingkungan,Air dan lingkungan,iklim,Iklim,4,2064,tetap,,tidak,hujan_lokal / peredam_badai
+geoengineering_surya,Geoengineering surya,lingkungan,Air dan lingkungan,iklim,Iklim,5,2077,tetap,,ya,aerosol_stratosfer / cermin_orbital
+peringatan_banjir,Pengelolaan banjir dan peringatan dini,lingkungan,Air dan lingkungan,iklim,Iklim,1,1998,tetap,,tidak,tanggul_sungai / peringatan
+air_minum_pipa,Air minum dan jaringan pipa,lingkungan,Air dan lingkungan,air,Air bersih,1,1994,tetap,,tidak,perkotaan / komunitas
+udara_bersih,Pengendalian polusi udara industri,lingkungan,Air dan lingkungan,karbon,Karbon dan sampah,1,2001,tetap,,tidak,filter / proses_bersih
+imbuhan_akuifer,Imbuhan akuifer,lingkungan,Air dan lingkungan,air,Air bersih,5,2026,tetap,,tidak,resapan / injeksi
+air_daur_ulang,Daur ulang air langsung,lingkungan,Air dan lingkungan,air,Air bersih,6,2034,tetap,,ya,tidak_langsung / langsung
+satelit_lingkungan,Pemantauan satelit lingkungan waktu nyata,lingkungan,Air dan lingkungan,iklim,Iklim,3,2024,tetap,,tidak,resolusi_tinggi / cakupan_global
+terumbu_laut,Perlindungan laut dan terumbu,lingkungan,Air dan lingkungan,alam,Pemulihan alam,2,2036,tetap,,ya,zona_larang / pengelolaan_bersama
+bioenergi_karbon,Bioenergi dengan penangkapan karbon,lingkungan,Air dan lingkungan,karbon,Karbon dan sampah,5,2046,tetap,,ya,skala_besar / limbah
+beton_bertingkat,Rangka baja dan beton bertingkat,konstruksi,Konstruksi dan kota,gedung,Gedung,1,1992,tetap,,ya,padat / tahan_gempa
+bendungan_raksasa,Bendungan dan irigasi raksasa,konstruksi,Konstruksi dan kota,infra,Infrastruktur besar,1,1994,tetap,,ya,serbaguna / plta_murni
+metro,Metro dan angkutan massal,konstruksi,Konstruksi dan kota,infra,Infrastruktur besar,2,1996,tetap,,ya,bawah_tanah / layang
+pencakar_langit,Pencakar langit,konstruksi,Konstruksi dan kota,gedung,Gedung,2,1997,tetap,,ya,kantor / hunian
+bangunan_hijau,Bangunan hijau dan nol energi,konstruksi,Konstruksi dan kota,gedung,Gedung,3,2014,tetap,,ya,pasif / aktif_surya
+kota_pintar,Kota pintar,konstruksi,Konstruksi dan kota,kota,Kota,4,2024,tetap,,ya,terkontrol / terbuka
+konstruksi_modular,Konstruksi modular dan robotik,konstruksi,Konstruksi dan kota,gedung,Gedung,4,2034,tetap,,ya,pabrikan / cetak_di_tapak
+tanggul_laut,Tanggul laut dan penghalang badai,konstruksi,Konstruksi dan kota,pesisir,Pesisir dan iklim,3,2036,tetap,,ya,tembok_keras / alami
+menara_futuristik,Menara futuristik,konstruksi,Konstruksi dan kota,gedung,Gedung,6,2057,tetap,,ya,menara_hijau / menara_raksasa
+jembatan_raksasa,Jembatan dan terowongan raksasa,konstruksi,Konstruksi dan kota,infra,Infrastruktur besar,4,2053,tetap,,ya,jembatan / terowongan
+kota_terapung,Kota terapung,konstruksi,Konstruksi dan kota,pesisir,Pesisir dan iklim,4,2078,tetap,,ya,platform / adaptif_amfibi
+arkologi,Arkologi,konstruksi,Konstruksi dan kota,kota,Kota,6,2096,tetap,,ya,terbuka / tertutup
+perumahan_massal,Perumahan massal dan perencanaan kota,konstruksi,Konstruksi dan kota,kota,Kota,1,1995,tetap,,ya,blok_padat / kota_satelit
+sanitasi_kota,Drainase dan sanitasi kota,konstruksi,Konstruksi dan kota,kota,Kota,2,1996,tetap,,tidak,terpusat / terdesentralisasi
+terminal_besar,Bandara dan terminal besar,konstruksi,Konstruksi dan kota,infra,Infrastruktur besar,3,2000,tetap,,ya,hub / banyak_kecil
+pelabuhan_reklamasi,Pelabuhan dalam dan reklamasi,konstruksi,Konstruksi dan kota,pesisir,Pesisir dan iklim,1,1998,tetap,,ya,reklamasi / pelabuhan_alami
+kawasan_industri,Zona ekonomi khusus dan kawasan industri,konstruksi,Konstruksi dan kota,kota,Kota,3,1996,tetap,,ya,ekspor / terintegrasi
+beton_rendah_karbon,Beton dan bahan bangunan rendah karbon,konstruksi,Konstruksi dan kota,gedung,Gedung,5,2037,tetap,,ya,pengganti_klinker / karbon_terserap
+bangunan_tahan_iklim,Bangunan tahan banjir dan iklim ekstrem,konstruksi,Konstruksi dan kota,pesisir,Pesisir dan iklim,2,2035,tetap,,ya,tinggi_panggung / kedap
+kota_bawah_tanah,Kota bawah tanah,konstruksi,Konstruksi dan kota,kota,Kota,5,2067,tetap,,ya,fasilitas / kota_penuh
+infanteri_modern,Senapan serbu dan infanteri modern,darat,Militer darat,infanteri,Infanteri,1,1990,tetap,,ya,massal_sederhana / presisi
+komunikasi_taktis,Penglihatan malam dan komunikasi taktis,darat,Militer darat,logistik,Logistik dan komando,2,1996,tetap,,tidak,analog_andal / terenkripsi_digital
+tank_generasi_3,Tank generasi 3,darat,Militer darat,lapis_baja,Lapis baja,1,1993,tetap,,ya,berat / ringan / massal
+kendaraan_infanteri,Kendaraan tempur infanteri,darat,Militer darat,lapis_baja,Lapis baja,2,1994,tetap,,ya,roda / rantai
+howitzer_swagerak,Howitzer swagerak,darat,Militer darat,artileri,Artileri dan pertahanan,1,1995,tetap,,ya,berat / beroda
+roket_multilaras,Roket artileri multilaras,darat,Militer darat,artileri,Artileri dan pertahanan,2,1996,tetap,,ya,area_luas / terpandu
+rudal_anti_tank,Rudal anti-tank,darat,Militer darat,artileri,Artileri dan pertahanan,4,1997,tetap,,ya,bahu / kendaraan
+rudal_bahu,Pertahanan udara bahu dan jarak pendek,darat,Militer darat,artileri,Artileri dan pertahanan,3,1996,tetap,,ya,pasif / terpandu
+logistik_medan,Logistik dan pasokan medan,darat,Militer darat,logistik,Logistik dan komando,1,1995,tetap,,ya,konvoi_truk / keretajalur_tetap
+rekayasa_tempur,Rekayasa tempur dan ranjau,darat,Militer darat,logistik,Logistik dan komando,3,1997,tetap,,tidak,ranjau / penghalang_buatan
+pasukan_khusus,Pasukan khusus dan perang kota,darat,Militer darat,infanteri,Infanteri,2,1998,tetap,,tidak,elit_kecil / pasukan_ringan_luas
+infanteri_digital,Infanteri digital dan jaringan komando,darat,Militer darat,logistik,Logistik dan komando,4,2015,tetap,,tidak,terpusat / terdesentralisasi
+perlindungan_aktif,Perlindungan aktif kendaraan,darat,Militer darat,lapis_baja,Lapis baja,3,2023,tetap,,tidak,keras / lunak
+artileri_presisi,Artileri presisi terpandu,darat,Militer darat,artileri,Artileri dan pertahanan,5,2024,tetap,,ya,satelit / inersial
+kendaraan_nirawak,Kendaraan darat nirawak,darat,Militer darat,robot,Robot dan drone darat,1,2033,tetap,,ya,logistik / tempur
+perlindungan_prajurit,Rompi dan perlindungan prajurit lanjut,darat,Militer darat,infanteri,Infanteri,3,2035,tetap,,tidak,lapis_penuh / ringan
+tank_generasi_4,Kendaraan tempur generasi 4,darat,Militer darat,lapis_baja,Lapis baja,4,2046,tetap,,ya,awak_manusia / awak_hibrida
+eksoskeleton,Eksoskeleton prajurit,darat,Militer darat,infanteri,Infanteri,4,2055,tetap,,tidak,beban / tempur
+komando_ai,Komando medan berbantu AI,darat,Militer darat,logistik,Logistik dan komando,5,2057,tetap,,tidak,penasihat / otomatis
+energi_darat,Senjata energi darat,darat,Militer darat,artileri,Artileri dan pertahanan,6,2075,tetap,,ya,laser / elektromagnetik
+robot_tempur,Robot tempur otonom,darat,Militer darat,robot,Robot dan drone darat,2,2078,tetap,,ya,pendukung / prajurit_penuh
+kawanan_darat,Kawanan darat dan logistik otonom,darat,Militer darat,robot,Robot dan drone darat,3,2087,tetap,,ya,banyak_murah / sedikit_kuat
+perusak_modern,Fregat dan perusak modern,laut,Militer laut,permukaan,Kapal permukaan,1,1995,tetap,,ya,pengawal / perusak_berat
+selam_diesel,Kapal selam diesel-listrik,laut,Militer laut,bawah,Bawah laut,1,1994,tetap,,ya,pesisir / samudra
+rudal_anti_kapal,Rudal anti-kapal,laut,Militer laut,senjata,Senjata dan pertahanan,1,1996,tetap,,ya,subsonik / supersonik
+kapal_induk,Kapal induk dan grup tempur,laut,Militer laut,permukaan,Kapal permukaan,3,1997,tetap,,ya,besar / ringan
+selam_nuklir,Kapal selam nuklir serang,laut,Militer laut,bawah,Bawah laut,2,1998,tetap,,ya,serang / pengintai
+ranjau_laut,Ranjau laut dan penyapu,laut,Militer laut,patroli,Patroli dan logistik,1,1995,tetap,,tidak,ranjau / penyapu
+pertahanan_titik,Pertahanan titik kapal,laut,Militer laut,senjata,Senjata dan pertahanan,2,1997,tetap,,tidak,meriam / rudal
+kapal_amfibi,Kapal amfibi dan pendaratan,laut,Militer laut,permukaan,Kapal permukaan,2,1996,tetap,,ya,besar / cepat
+penjaga_pantai,Penjaga pantai dan patroli maritim,laut,Militer laut,patroli,Patroli dan logistik,2,1996,tetap,,ya,pantai / lepas_pantai
+logistik_laut,Kapal pendukung dan logistik laut,laut,Militer laut,patroli,Patroli dan logistik,3,1997,tetap,,ya,tanker / pangkalan_apung
+sonar_modern,Sonar dan perang anti-kapal selam,laut,Militer laut,bawah,Bawah laut,3,2012,tetap,,tidak,aktif / pasif
+propulsi_tanpa_udara,Propulsi tanpa udara,laut,Militer laut,bawah,Bawah laut,4,2014,tetap,,ya,sel_bahan_bakar / mesin_stirling
+kapal_siluman,Kapal siluman dan pengurangan jejak,laut,Militer laut,permukaan,Kapal permukaan,4,2024,tetap,,ya,bentuk / bahan_serap
+pertahanan_rudal_kapal,Pertahanan rudal kapal,laut,Militer laut,senjata,Senjata dan pertahanan,3,2025,tetap,,ya,jarak_menengah / lapisan_banyak
+sensor_dasar_laut,Sensor dasar laut dan jaringan pengawasan,laut,Militer laut,patroli,Patroli dan logistik,4,2042,tetap,,ya,dasar_laut / sensor_bergerak
+drone_permukaan,Drone laut permukaan,laut,Militer laut,otonom,Drone laut,1,2034,tetap,,ya,patroli / serang
+selam_nirawak,Kapal selam nirawak,laut,Militer laut,otonom,Drone laut,2,2047,tetap,,ya,pengintai / pembawa_rudal
+hipersonik_anti_kapal,Rudal hipersonik antikapal,laut,Militer laut,senjata,Senjata dan pertahanan,4,2056,tetap,,ya,sayap_luncur / jelajah
+energi_laut,Senjata energi laut,laut,Militer laut,senjata,Senjata dan pertahanan,5,2067,tetap,,ya,laser / meriam_rel
+armada_otonom,Armada otonom dan kapal induk drone,laut,Militer laut,otonom,Drone laut,3,2088,tetap,,ya,pembawa_drone / tebaran_kapal_kecil
+jet_generasi_4,Jet tempur generasi 4,udara,Militer udara dan rudal,tempur,Pesawat tempur,1,1992,tetap,,ya,superioritas_udara / multiperan
+rudal_udara,Rudal udara-ke-udara jarak menengah,udara,Militer udara dan rudal,tempur,Pesawat tempur,2,1995,tetap,,tidak,radar_aktif / pencari_panas
+pembom_strategis,Pembom strategis,udara,Militer udara dan rudal,angkut,Pembom dan angkut,1,1994,tetap,,ya,subsonik / supersonik
+helikopter_serang,Helikopter serang dan angkut,udara,Militer udara dan rudal,angkut,Pembom dan angkut,2,1995,tetap,,ya,serang / angkut
+pesawat_tanker,Pesawat angkut dan tanker,udara,Militer udara dan rudal,angkut,Pembom dan angkut,3,1996,tetap,,ya,berat / taktis
+peringatan_udara,Peringatan dini udara,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,2,1997,tetap,,ya,pesawat / aerostat
+rudal_darat_udara,Pertahanan udara permukaan ke udara,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,1,1995,tetap,,ya,jarak_jauh / lapisan_banyak
+rudal_jelajah,Rudal jelajah,udara,Militer udara dan rudal,rudal,Rudal,1,1997,tetap,,ya,subsonik / supersonik
+perang_elektronik,Perang elektronik dan pengacau,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,3,1998,tetap,,tidak,penyerang / pelindung
+drone_pengintai,UAV pengintai,udara,Militer udara dan rudal,drone,Drone,1,1999,tetap,,ya,kecil / tinggi_tahan_lama
+jet_siluman,Jet siluman generasi 5,udara,Militer udara dan rudal,tempur,Pesawat tempur,3,2012,tetap,,ya,siluman_penuh / siluman_ringan
+drone_bersenjata,UAV bersenjata,udara,Militer udara dan rudal,drone,Drone,2,2013,tetap,,ya,pembunuh / pengintai_bersenjata
+pertahanan_berlapis,Pertahanan udara berlapis terpadu,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,4,2023,tetap,,ya,nasional / titik_vital
+balistik_taktis,Rudal balistik taktis,udara,Militer udara dan rudal,rudal,Rudal,2,2022,tetap,,ya,presisi / massal
+pendamping_nirawak,Pendamping nirawak,udara,Militer udara dan rudal,drone,Drone,3,2034,tetap,,ya,murah_banyak / mahal_canggih
+mesin_scramjet,Mesin scramjet,udara,Militer udara dan rudal,rudal,Rudal,3,2042,tetap,,tidak,sekali_pakai / dipakai_ulang
+rudal_hipersonik,Rudal hipersonik,udara,Militer udara dan rudal,rudal,Rudal,4,2046,tetap,,ya,sayap_luncur / jelajah
+jet_generasi_6,Jet generasi 6,udara,Militer udara dan rudal,tempur,Pesawat tempur,4,2048,tetap,,ya,berawak / hibrida
+kawanan_drone,Kawanan drone otonom,udara,Militer udara dan rudal,drone,Drone,4,2055,tetap,,ya,kecil_banyak / sedang_cerdas
+energi_pertahanan_udara,Senjata energi pertahanan udara,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,5,2066,tetap,,ya,laser / gelombang_mikro
+hulu_ledak_fisi,Hulu ledak fisi,strategis,Nuklir dan strategis,hulu,Hulu ledak,2,1990,tetap,,tidak,kasar_murah / kompak
+pengayaan_uranium,Pengayaan uranium dan plutonium,strategis,Nuklir dan strategis,hulu,Hulu ledak,1,1989,tetap,,ya,sentrifugal / reaktor_plutonium
+hulu_ledak_termonuklir,Hulu ledak termonuklir,strategis,Nuklir dan strategis,hulu,Hulu ledak,3,1993,tetap,,tidak,daya_besar / ringkas
+pembom_nuklir,Pembom sebagai sarana peluncur,strategis,Nuklir dan strategis,peluncur,Sarana peluncur,2,1995,tetap,,ya,jarak_jauh / terbang_rendah
+rudal_jarak_menengah,Rudal balistik jarak menengah,strategis,Nuklir dan strategis,peluncur,Sarana peluncur,1,1994,tetap,,ya,cairan / padat
+rudal_antarbenua,Rudal balistik antarbenua,strategis,Nuklir dan strategis,peluncur,Sarana peluncur,3,1996,tetap,,ya,silo / bergerak
+selam_balistik,Kapal selam rudal balistik,strategis,Nuklir dan strategis,peluncur,Sarana peluncur,5,1999,tetap,,ya,kecil / besar
+silo_dan_peluncur,Silo dan peluncur bergerak,strategis,Nuklir dan strategis,peluncur,Sarana peluncur,4,1998,tetap,,ya,silo_keras / bergerak
+peringatan_rudal,Peringatan dini rudal dan radar,strategis,Nuklir dan strategis,perisai,Peringatan dan perisai,1,1996,tetap,,ya,radar_darat / satelit
+kendali_nuklir,Komando dan kendali nuklir,strategis,Nuklir dan strategis,kendali,Kendali dan perjanjian,1,1995,tetap,,tidak,terpusat / terdelegasi
+hulu_ledak_taktis,Hulu ledak taktis,strategis,Nuklir dan strategis,hulu,Hulu ledak,4,2012,tetap,,tidak,medan / strategis_kecil
+hulu_ledak_majemuk,Hulu ledak majemuk,strategis,Nuklir dan strategis,hulu,Hulu ledak,5,2015,tetap,,tidak,banyak / sedikit
+jelajah_nuklir,Rudal jelajah nuklir,strategis,Nuklir dan strategis,peluncur,Sarana peluncur,6,2024,tetap,,ya,subsonik / supersonik
+perisai_rudal,Pertahanan rudal balistik,strategis,Nuklir dan strategis,perisai,Peringatan dan perisai,2,2017,tetap,,ya,titik / wilayah
+verifikasi_perjanjian,Pengawasan dan verifikasi perjanjian,strategis,Nuklir dan strategis,kendali,Kendali dan perjanjian,2,2023,tetap,,tidak,teknis / inspeksi
+luncur_hipersonik,Kendaraan luncur hipersonik strategis,strategis,Nuklir dan strategis,peluncur,Sarana peluncur,7,2048,tetap,,ya,luncur / jelajah
+deteksi_selam,Deteksi kapal selam strategis,strategis,Nuklir dan strategis,perisai,Peringatan dan perisai,3,2045,tetap,,ya,jaringan / pelacak_khusus
+perisai_orbit,Pertahanan rudal berlapis luar angkasa,strategis,Nuklir dan strategis,perisai,Peringatan dan perisai,4,2067,tetap,,ya,orbit / darat_luar_angkasa
+balasan_otomatis,Sistem balasan otomatis,strategis,Nuklir dan strategis,kendali,Kendali dan perjanjian,3,2064,tetap,,tidak,kendali_manusia / otomatis
+kriptografi_modern,Keamanan jaringan dan kriptografi modern,siber,Siber dan intelijen,pertahanan,Pertahanan siber,2,1998,tetap,,tidak,ketat / pragmatis
+intelijen_sinyal,Intelijen sinyal,siber,Siber dan intelijen,intelijen,Intelijen,2,1995,tetap,,ya,global / targetted
+intelijen_manusia,Intelijen manusia dan agen,siber,Siber dan intelijen,intelijen,Intelijen,1,1990,tetap,,tidak,sumber_tinggi / jaringan_luas
+satelit_pengintai,Satelit pengintai,siber,Siber dan intelijen,intelijen,Intelijen,3,1997,tetap,,ya,optik / radar
+kontra_intelijen,Kontra-intelijen,siber,Siber dan intelijen,pertahanan,Pertahanan siber,1,1994,tetap,,tidak,internal / eksternal
+spionase_industri,Spionase industri dan pencurian teknologi,siber,Siber dan intelijen,serang,Serangan siber,1,1996,tetap,,tidak,siber / manusia
+siber_ofensif,Perang siber ofensif,siber,Siber dan intelijen,serang,Serangan siber,2,2012,tetap,,tidak,presisi / luas
+infrastruktur_kritis,Pertahanan infrastruktur kritis,siber,Siber dan intelijen,pertahanan,Pertahanan siber,3,2014,tetap,,tidak,terpisah / terpadu
+pengawasan_massal,Analitik data dan pengawasan massal,siber,Siber dan intelijen,pengawasan,Pengawasan,1,2015,tetap,,tidak,luas / terarah
+propaganda_daring,Operasi informasi dan propaganda daring,siber,Siber dan intelijen,serang,Serangan siber,3,2016,tetap,,tidak,terbuka / terselubung
+sumber_terbuka,Intelijen sumber terbuka,siber,Siber dan intelijen,intelijen,Intelijen,4,2022,tetap,,tidak,otomatis / analis
+pengenalan_wajah,Pengenalan wajah dan biometrik,siber,Siber dan intelijen,pengawasan,Pengawasan,2,2023,tetap,,tidak,publik / terbatas
+siber_otomatis,Pertahanan siber otomatis,siber,Siber dan intelijen,pertahanan,Pertahanan siber,4,2033,tetap,,tidak,deteksi / respons_otomatis
+deteksi_deepfake,Deepfake dan deteksi,siber,Siber dan intelijen,serang,Serangan siber,4,2031,tetap,,tidak,pembuat / pendeteksi
+pengawasan_kota,Pengawasan kota terpadu,siber,Siber dan intelijen,pengawasan,Pengawasan,3,2037,tetap,,ya,tertutup / terbuka
+intelijen_ai,Intelijen AI,siber,Siber dan intelijen,intelijen,Intelijen,5,2045,tetap,,tidak,analis / otomatis
+kripto_pascakuantum,Kriptografi pascakuantum,siber,Siber dan intelijen,pertahanan,Pertahanan siber,5,2057,tetap,,tidak,cepat_dipasang / menyeluruh
+senjata_siber_otonom,Senjata siber otonom,siber,Siber dan intelijen,serang,Serangan siber,5,2056,tetap,,tidak,berkendali / berkembang_sendiri
+perisai_informasi,Perisai informasi nasional,siber,Siber dan intelijen,pertahanan,Pertahanan siber,6,2065,tetap,,tidak,tertutup / terbuka
+penyadapan_kuantum,Penyadapan kuantum,siber,Siber dan intelijen,intelijen,Intelijen,6,2075,tetap,,tidak,sensor / distribusi
+satelit_komunikasi,Satelit komunikasi dan navigasi,antariksa,Luar angkasa,satelit,Satelit,1,1995,tetap,,ya,geostasioner / rendah
+roket_berat,Roket sekali pakai berat,antariksa,Luar angkasa,roket,Roket dan mesin,1,1993,tetap,,ya,padat / cair
+penginderaan_bumi,Satelit penginderaan bumi,antariksa,Luar angkasa,satelit,Satelit,2,1997,tetap,,ya,sipil / militer
+stasiun_awal,Stasiun luar angkasa awal,antariksa,Luar angkasa,stasiun,Stasiun dan pabrik,1,1998,tetap,,ya,kerja_sama / nasional
+peluncur_kecil,Peluncur satelit kecil,antariksa,Luar angkasa,roket,Roket dan mesin,2,2016,tetap,,ya,kecil_sering / berbagi_besar
+roket_guna_ulang,Roket guna ulang,antariksa,Luar angkasa,roket,Roket dan mesin,3,2021,tetap,,ya,mendarat_vertikal / sayap
+senjata_antisatelit,Senjata antisatelit,antariksa,Luar angkasa,satelit,Satelit,3,2024,tetap,,ya,kinetik / elektronik
+stasiun_orbital,Stasiun orbital besar,antariksa,Luar angkasa,stasiun,Stasiun dan pabrik,2,2036,tetap,,ya,modular / struktur_tunggal
+pembersihan_orbit,Pembersihan puing orbital,antariksa,Luar angkasa,satelit,Satelit,4,2046,tetap,,ya,penangkap / penarik_laser
+propulsi_ion,Propulsi listrik ion,antariksa,Luar angkasa,roket,Roket dan mesin,4,2034,tetap,,tidak,tenaga_surya / reaktor
+wisata_antariksa,Wisata antariksa,antariksa,Luar angkasa,stasiun,Stasiun dan pabrik,3,2037,tetap,,ya,sub_orbital / orbital
+pendarat_bulan,Pendarat Bulan awak,antariksa,Luar angkasa,koloni,Bulan dan Mars,1,2037,tetap,,ya,kerja_sama / nasional
+habitat_tertutup,Habitat dan daur hidup tertutup,antariksa,Luar angkasa,koloni,Bulan dan Mars,2,2044,tetap,,ya,biologis / mekanis
+pangkalan_bulan,Pangkalan Bulan,antariksa,Luar angkasa,koloni,Bulan dan Mars,3,2048,tetap,,ya,kutub / ekuator
+pelindung_radiasi,Pelindung radiasi dan kesehatan antariksa,antariksa,Luar angkasa,stasiun,Stasiun dan pabrik,4,2055,tetap,,tidak,perisai_massa / biologis
+propulsi_nuklir,Propulsi nuklir termal,antariksa,Luar angkasa,roket,Roket dan mesin,5,2055,tetap,,ya,fisi / hibrida
+tambang_bulan,Penambangan Bulan,antariksa,Luar angkasa,koloni,Bulan dan Mars,4,2057,tetap,,ya,helium_air / mineral
+misi_mars,Misi Mars,antariksa,Luar angkasa,koloni,Bulan dan Mars,5,2059,tetap,,ya,awak / robotik
+pabrik_orbital,Pabrik orbital,antariksa,Luar angkasa,stasiun,Stasiun dan pabrik,5,2074,tetap,,ya,material_khusus / struktur_besar
+pangkalan_mars,Pangkalan Mars,antariksa,Luar angkasa,koloni,Bulan dan Mars,6,2078,tetap,,ya,kubah_kecil / kota_bawah_tanah
+tambang_asteroid,Penambangan asteroid,antariksa,Luar angkasa,koloni,Bulan dan Mars,7,2088,tetap,,ya,logam_langka / air
+pemerintahan_elektronik,E-government,ekonomi,Ekonomi dan tata kelola,layanan,Layanan negara,1,2001,tetap,,tidak,satu_pintu / layanan_terpisah
+bank_daring,Perbankan daring dan kartu,ekonomi,Ekonomi dan tata kelola,uang,Uang dan bank,1,1999,tetap,,tidak,bank_besar / bank_kecil
+bursa_elektronik,Pasar modal dan perdagangan elektronik,ekonomi,Ekonomi dan tata kelola,pasar,Pasar dan dagang,1,1998,tetap,,tidak,bursa_terbuka / terkendali
+statistik_nasional,Statistik nasional dan sensus digital,ekonomi,Ekonomi dan tata kelola,rencana,Perencanaan,1,1997,tetap,,tidak,sensus_rinci / sampel
+pajak_elektronik,Pajak elektronik,ekonomi,Ekonomi dan tata kelola,layanan,Layanan negara,2,2004,tetap,,tidak,otomatis / sederhana
+pembayaran_seluler,Pembayaran seluler dan fintech,ekonomi,Ekonomi dan tata kelola,uang,Uang dan bank,2,2014,tetap,,tidak,operator_telepon / bank
+identitas_digital,Identitas digital nasional,ekonomi,Ekonomi dan tata kelola,layanan,Layanan negara,3,2015,tetap,,tidak,terpusat / terfederasi
+kredit_otomatis,Penilaian kredit otomatis,ekonomi,Ekonomi dan tata kelola,uang,Uang dan bank,3,2017,tetap,,tidak,berbasis_data / aturan_terang
+dagang_algoritmik,Perdagangan algoritmik,ekonomi,Ekonomi dan tata kelola,pasar,Pasar dan dagang,2,2013,tetap,,tidak,likuiditas / terbatas
+lacak_pasok,Pelacakan rantai pasok,ekonomi,Ekonomi dan tata kelola,pasar,Pasar dan dagang,3,2023,tetap,,tidak,terbuka / tertutup
+kontrak_pintar,Kontrak pintar dan platform terdesentralisasi,ekonomi,Ekonomi dan tata kelola,pasar,Pasar dan dagang,4,2025,tetap,,tidak,terbuka / berizin
+aset_kripto,Aset kripto,ekonomi,Ekonomi dan tata kelola,uang,Uang dan bank,4,2026,tetap,,tidak,terbuka / diatur
+mata_uang_digital,Mata uang digital bank sentral,ekonomi,Ekonomi dan tata kelola,uang,Uang dan bank,5,2032,tetap,,tidak,berdaya_anonim / terlacak
+audit_otomatis,Audit dan pajak otomatis,ekonomi,Ekonomi dan tata kelola,layanan,Layanan negara,4,2035,tetap,,tidak,seluruh_transaksi / berbasis_risiko
+bayar_lintas_batas,Pembayaran lintas batas instan,ekonomi,Ekonomi dan tata kelola,pasar,Pasar dan dagang,5,2044,tetap,,tidak,jaringan_terbuka / antarbank
+simulasi_ekonomi,Model ekonomi simulatif,ekonomi,Ekonomi dan tata kelola,rencana,Perencanaan,2,2045,tetap,,tidak,makro / agen
+birokrasi_ai,Birokrasi AI,ekonomi,Ekonomi dan tata kelola,layanan,Layanan negara,5,2064,tetap,,tidak,bantuan / penuh
+arbitrase_otomatis,Arbitrase dan sengketa otomatis,ekonomi,Ekonomi dan tata kelola,pasar,Pasar dan dagang,6,2067,tetap,,tidak,terbuka / tertutup
+perencanaan_ai,Perencanaan sumber daya nasional berbantuan AI,ekonomi,Ekonomi dan tata kelola,rencana,Perencanaan,3,2077,tetap,,tidak,indikatif / perintah
+sekolah_dasar,Sekolah dasar universal,sosial,Sosial dan pendidikan,sekolah,Sekolah dan kampus,1,1985,tetap,,ya,negeri_luas / swasta_kuat
+sekolah_kejuruan,Pendidikan menengah dan kejuruan,sosial,Sosial dan pendidikan,sekolah,Sekolah dan kampus,2,1994,tetap,,tidak,akademik / kejuruan
+universitas_riset,Universitas riset dan beasiswa,sosial,Sosial dan pendidikan,sekolah,Sekolah dan kampus,4,1996,tetap,,ya,pusat_unggul / jaringan_luas
+pendidikan_guru,Pendidikan guru,sosial,Sosial dan pendidikan,sekolah,Sekolah dan kampus,3,1995,tetap,,tidak,pelatihan_kuat / cepat
+perpustakaan,Perpustakaan dan akses informasi,sosial,Sosial dan pendidikan,budaya,Bahasa dan masyarakat,1,1994,tetap,,tidak,terbuka / dikurasi
+bantuan_tunai,Jaring pengaman dan bantuan tunai,sosial,Sosial dan pendidikan,jaminan,Jaminan sosial,2,1997,tetap,,tidak,bersyarat / menyeluruh
+asuransi_sosial,Pensiun dan asuransi sosial,sosial,Sosial dan pendidikan,jaminan,Jaminan sosial,1,1996,tetap,,tidak,iuran / tunjangan
+pendidikan_daring,Pendidikan daring massal,sosial,Sosial dan pendidikan,sekolah,Sekolah dan kampus,5,2014,tetap,,tidak,terbuka / terstruktur
+vokasi_digital,Pelatihan kerja dan vokasi digital,sosial,Sosial dan pendidikan,kerja,Pelatihan kerja,1,2023,tetap,,tidak,magang / kursus_daring
+layanan_sosial_digital,Layanan sosial digital,sosial,Sosial dan pendidikan,jaminan,Jaminan sosial,3,2024,tetap,,tidak,otomatis / gerai_manusia
+penerjemah_universal,Penerjemah universal waktu nyata,sosial,Sosial dan pendidikan,budaya,Bahasa dan masyarakat,2,2033,tetap,,tidak,langsung / pendamping
+tutor_ai,Tutor AI personal,sosial,Sosial dan pendidikan,sekolah,Sekolah dan kampus,6,2035,tetap,,tidak,pendamping_guru / pengganti
+pendidikan_imersif,Pendidikan imersif dan simulasi,sosial,Sosial dan pendidikan,sekolah,Sekolah dan kampus,7,2056,tetap,,tidak,sekolah / rumah
+pelatihan_ulang,Pelatihan ulang massal,sosial,Sosial dan pendidikan,kerja,Pelatihan kerja,2,2044,tetap,,tidak,singkat / panjang
+perawatan_robotik,Layanan lansia dan perawatan robotik,sosial,Sosial dan pendidikan,jaminan,Jaminan sosial,4,2054,tetap,,tidak,pendamping / pengganti
+ilmu_sosial_komputasi,Ilmu sosial komputasional,sosial,Sosial dan pendidikan,budaya,Bahasa dan masyarakat,3,2055,tetap,,tidak,memahami / mengatur
+kerja_usia_lanjut,Kerja usia lanjut dan perpanjangan karier,sosial,Sosial dan pendidikan,kerja,Pelatihan kerja,4,2069,tetap,,tidak,sukarela / wajib
+belajar_sepanjang_hayat,Kurikulum sepanjang hayat,sosial,Sosial dan pendidikan,kerja,Pelatihan kerja,3,2066,tetap,,tidak,publik / pasar
+pendapatan_dasar,Penyaluran pendapatan dasar,sosial,Sosial dan pendidikan,jaminan,Jaminan sosial,5,2056,tetap,,tidak,tunai_langsung / kredit_layanan
+fusi_bahan_bakar_bersih,Fusi bahan bakar bersih,energi,Energi,nuklir,Fisi dan fusi,,2100-2500,keluarga,fusi_lanjut,ya,raksasa_pusat / kompak_mobile
+reaktor_fusi_kapal,Reaktor fusi kapal,energi,Energi,nuklir,Fisi dan fusi,,2100-2500,keluarga,fusi_lanjut,ya,raksasa_pusat / kompak_mobile
+fusi_mikro,Fusi mikro,energi,Energi,nuklir,Fisi dan fusi,,2100-2500,keluarga,fusi_lanjut,ya,raksasa_pusat / kompak_mobile
+pembangkit_fusi_orbital,Pembangkit fusi orbital,energi,Energi,nuklir,Fisi dan fusi,,2100-2500,keluarga,fusi_lanjut,ya,raksasa_pusat / kompak_mobile
+bintang_mini_terkendali,Bintang mini terkendali,energi,Energi,nuklir,Fisi dan fusi,,2100-2500,keluarga,fusi_lanjut,ya,raksasa_pusat / kompak_mobile
+baterai_zat_padat_generasi_akhir,Baterai zat padat generasi akhir,energi,Energi,jaringan,Jaringan dan penyimpanan,,2100-2500,keluarga,penyimpanan_energi_masif,ya,kimia / fisik / hibrida
+penyimpan_gravitasi_dasar_laut,Penyimpan gravitasi dasar laut,energi,Energi,jaringan,Jaringan dan penyimpanan,,2100-2500,keluarga,penyimpanan_energi_masif,ya,kimia / fisik / hibrida
+penyimpan_panas_batuan,Penyimpan panas batuan,energi,Energi,jaringan,Jaringan dan penyimpanan,,2100-2500,keluarga,penyimpanan_energi_masif,ya,kimia / fisik / hibrida
+superkapasitor_skala_kota,Superkapasitor skala kota,energi,Energi,jaringan,Jaringan dan penyimpanan,,2100-2500,keluarga,penyimpanan_energi_masif,ya,kimia / fisik / hibrida
+lumbung_energi_bawah_tanah,Lumbung energi bawah tanah,energi,Energi,jaringan,Jaringan dan penyimpanan,,2100-2500,keluarga,penyimpanan_energi_masif,ya,kimia / fisik / hibrida
+penahan_antimateri,Penahan antimateri,energi,Energi,nuklir,Fisi dan fusi,,2100-2500,keluarga,energi_antimateri_eksotis,ya,pabrik_tertutup / langsung
+pembangkit_vakum,Pembangkit vakum,energi,Energi,nuklir,Fisi dan fusi,,2100-2500,keluarga,energi_antimateri_eksotis,ya,pabrik_tertutup / langsung
+pemanen_zero_point,Pemanen zero-point,energi,Energi,nuklir,Fisi dan fusi,,2100-2500,keluarga,energi_antimateri_eksotis,ya,pabrik_tertutup / langsung
+sel_antimateri_portabel,Sel antimateri portabel,energi,Energi,nuklir,Fisi dan fusi,,2100-2500,keluarga,energi_antimateri_eksotis,ya,pabrik_tertutup / langsung
+jaringan_superkonduktor_global,Jaringan superkonduktor global,energi,Energi,jaringan,Jaringan dan penyimpanan,,2100-2500,keluarga,jaringan_energi_planet,ya,superjaringan_benua / mikrojaringan_swa_pulih
+mikrojaringan_swa_pulih,Mikrojaringan swa-pulih,energi,Energi,jaringan,Jaringan dan penyimpanan,,2100-2500,keluarga,jaringan_energi_planet,ya,superjaringan_benua / mikrojaringan_swa_pulih
+pasar_energi_lintas_planet,Pasar energi lintas planet,energi,Energi,jaringan,Jaringan dan penyimpanan,,2100-2500,keluarga,jaringan_energi_planet,ya,superjaringan_benua / mikrojaringan_swa_pulih
+jaringan_listrik_antarbenua,Jaringan listrik antarbenua,energi,Energi,jaringan,Jaringan dan penyimpanan,,2100-2500,keluarga,jaringan_energi_planet,ya,superjaringan_benua / mikrojaringan_swa_pulih
+surya_orbital_berskala,Surya orbital berskala,energi,Energi,terbarukan,Terbarukan,,2100-2500,keluarga,surya_angkasa,ya,orbit_dekat / jauh_matahari
+cermin_penyuluh,Cermin penyuluh,energi,Energi,terbarukan,Terbarukan,,2100-2500,keluarga,surya_angkasa,ya,orbit_dekat / jauh_matahari
+pemanen_angin_surya,Pemanen angin surya,energi,Energi,terbarukan,Terbarukan,,2100-2500,keluarga,surya_angkasa,ya,orbit_dekat / jauh_matahari
+satelit_relay_energi,Satelit relay energi,energi,Energi,terbarukan,Terbarukan,,2100-2500,keluarga,surya_angkasa,ya,orbit_dekat / jauh_matahari
+kawanan_panel_orbit_matahari,Kawanan panel orbit matahari,energi,Energi,terbarukan,Terbarukan,,2100-2500,keluarga,surya_angkasa,ya,orbit_dekat / jauh_matahari
+bahan_bakar_elektro_sintetik,Bahan bakar elektro-sintetik,energi,Energi,termal,Panas dan bahan bakar,,2100-2500,keluarga,bahan_bakar_sintetis_hidrokarbon_bersih,ya,udara / biomassa
+bahan_bakar_penerbangan_netral,Bahan bakar penerbangan netral,energi,Energi,termal,Panas dan bahan bakar,,2100-2500,keluarga,bahan_bakar_sintetis_hidrokarbon_bersih,ya,udara / biomassa
+hidrokarbon_co2_laut,Hidrokarbon dari CO2 laut,energi,Energi,termal,Panas dan bahan bakar,,2100-2500,keluarga,bahan_bakar_sintetis_hidrokarbon_bersih,ya,udara / biomassa
+kilang_udara_terbuka,Kilang udara terbuka,energi,Energi,termal,Panas dan bahan bakar,,2100-2500,keluarga,bahan_bakar_sintetis_hidrokarbon_bersih,ya,udara / biomassa
+turbin_arus_dalam,Turbin arus dalam,energi,Energi,termal,Panas dan bahan bakar,,2100-2500,keluarga,pemanenan_alam_lanjut,ya,arus_laut_gelombang / angin_ketinggian
+layang_angin_tinggi,Layang angin tinggi,energi,Energi,termal,Panas dan bahan bakar,,2100-2500,keluarga,pemanenan_alam_lanjut,ya,arus_laut_gelombang / angin_ketinggian
+gradien_suhu_laut,Gradien suhu laut,energi,Energi,termal,Panas dan bahan bakar,,2100-2500,keluarga,pemanenan_alam_lanjut,ya,arus_laut_gelombang / angin_ketinggian
+panas_bumi_superdalam,Panas bumi superdalam,energi,Energi,termal,Panas dan bahan bakar,,2100-2500,keluarga,pemanenan_alam_lanjut,ya,arus_laut_gelombang / angin_ketinggian
+pemanen_kilat,Pemanen kilat,energi,Energi,termal,Panas dan bahan bakar,,2100-2500,keluarga,pemanenan_alam_lanjut,ya,arus_laut_gelombang / angin_ketinggian
+reaktor_pembakar_limbah,Reaktor pembakar limbah,energi,Energi,nuklir,Fisi dan fusi,,2100-2500,keluarga,fisi_generasi_akhir,ya,pembakar_limbah / mikro_padat
+reaktor_termorekayasa,Reaktor termorekayasa,energi,Energi,nuklir,Fisi dan fusi,,2100-2500,keluarga,fisi_generasi_akhir,ya,pembakar_limbah / mikro_padat
+baterai_nuklir,Baterai nuklir,energi,Energi,nuklir,Fisi dan fusi,,2100-2500,keluarga,fisi_generasi_akhir,ya,pembakar_limbah / mikro_padat
+fisi_dalam_bumi,Fisi dalam bumi,energi,Energi,nuklir,Fisi dan fusi,,2100-2500,keluarga,fisi_generasi_akhir,ya,pembakar_limbah / mikro_padat
+pil_energi_abadi,Pil energi abadi,energi,Energi,nuklir,Fisi dan fusi,,2100-2500,keluarga,fisi_generasi_akhir,ya,pembakar_limbah / mikro_padat
+penyeimbang_beban_ai,Penyeimbang beban AI,energi,Energi,jaringan,Jaringan dan penyimpanan,,2100-2500,keluarga,manajemen_energi_cerdas,tidak,prediktif / berbasis_aturan
+pasar_listrik_otonom,Pasar listrik otonom,energi,Energi,jaringan,Jaringan dan penyimpanan,,2100-2500,keluarga,manajemen_energi_cerdas,tidak,prediktif / berbasis_aturan
+jaringan_swa_pulih,Jaringan swa-pulih,energi,Energi,jaringan,Jaringan dan penyimpanan,,2100-2500,keluarga,manajemen_energi_cerdas,tidak,prediktif / berbasis_aturan
+jaringan_menata_diri,Jaringan yang menata diri,energi,Energi,jaringan,Jaringan dan penyimpanan,,2100-2500,keluarga,manajemen_energi_cerdas,tidak,prediktif / berbasis_aturan
+jaringan_vactrain_benua,Jaringan vactrain benua,angkutan,Transportasi,rel,Rel,,2100-2500,keluarga,transportasi_tabung_hampa,ya,antarkota / antarbenua
+terowongan_antar_pulau,Terowongan antar pulau,angkutan,Transportasi,rel,Rel,,2100-2500,keluarga,transportasi_tabung_hampa,ya,antarkota / antarbenua
+kapsul_hampa_kota,Kapsul hampa kota,angkutan,Transportasi,rel,Rel,,2100-2500,keluarga,transportasi_tabung_hampa,ya,antarkota / antarbenua
+kota_dalam_satu_jam,Kota dalam satu jam,angkutan,Transportasi,rel,Rel,,2100-2500,keluarga,transportasi_tabung_hampa,ya,antarkota / antarbenua
+pesawat_hipersonik_massal,Pesawat hipersonik massal,angkutan,Transportasi,udara,Udara,,2100-2500,keluarga,pesawat_lanjut,ya,hipersonik / sub_orbital / listrik_besar
+pesawat_sub_orbital,Pesawat sub-orbital,angkutan,Transportasi,udara,Udara,,2100-2500,keluarga,pesawat_lanjut,ya,hipersonik / sub_orbital / listrik_besar
+pesawat_tanpa_awak_berpenumpang,Pesawat tanpa awak berpenumpang,angkutan,Transportasi,udara,Udara,,2100-2500,keluarga,pesawat_lanjut,ya,hipersonik / sub_orbital / listrik_besar
+sayap_bahan_bakar_hidrogen,Sayap bahan bakar hidrogen,angkutan,Transportasi,udara,Udara,,2100-2500,keluarga,pesawat_lanjut,ya,hipersonik / sub_orbital / listrik_besar
+kapal_udara_raksasa_hening,Kapal udara raksasa hening,angkutan,Transportasi,udara,Udara,,2100-2500,keluarga,pesawat_lanjut,ya,hipersonik / sub_orbital / listrik_besar
+armada_tanpa_awak_kota,Armada tanpa awak kota,angkutan,Transportasi,darat,Jalan dan kendaraan,,2100-2500,keluarga,kendaraan_otonom_lanjut,ya,armada_bersama / pribadi
+kendaraan_swarm,Kendaraan swarm,angkutan,Transportasi,darat,Jalan dan kendaraan,,2100-2500,keluarga,kendaraan_otonom_lanjut,ya,armada_bersama / pribadi
+kendaraan_segala_medan_otonom,Kendaraan segala medan otonom,angkutan,Transportasi,darat,Jalan dan kendaraan,,2100-2500,keluarga,kendaraan_otonom_lanjut,ya,armada_bersama / pribadi
+jalan_mengemudi_sendiri,Jalan yang mengemudi sendiri,angkutan,Transportasi,darat,Jalan dan kendaraan,,2100-2500,keluarga,kendaraan_otonom_lanjut,ya,armada_bersama / pribadi
+jaringan_logistik_planet,Jaringan logistik planet,angkutan,Transportasi,darat,Jalan dan kendaraan,,2100-2500,keluarga,logistik_terpadu_planet,ya,rantai_tunggal / jaringan_banyak
+gudang_kendali_ai,Gudang kendali AI,angkutan,Transportasi,darat,Jalan dan kendaraan,,2100-2500,keluarga,logistik_terpadu_planet,ya,rantai_tunggal / jaringan_banyak
+pengiriman_jarak_akhir_drone,Pengiriman jarak akhir drone,angkutan,Transportasi,darat,Jalan dan kendaraan,,2100-2500,keluarga,logistik_terpadu_planet,ya,rantai_tunggal / jaringan_banyak
+rantai_pasok_tanpa_gudang,Rantai pasok tanpa gudang,angkutan,Transportasi,darat,Jalan dan kendaraan,,2100-2500,keluarga,logistik_terpadu_planet,ya,rantai_tunggal / jaringan_banyak
+kapal_kontainer_otonom,Kapal kontainer otonom,angkutan,Transportasi,laut,Laut dan sungai,,2100-2500,keluarga,maritim_lanjut,ya,raksasa / cepat
+kapal_sayap_dasar_laut,Kapal sayap dasar laut,angkutan,Transportasi,laut,Laut dan sungai,,2100-2500,keluarga,maritim_lanjut,ya,raksasa / cepat
+kapal_layar_cerdas,Kapal layar cerdas,angkutan,Transportasi,laut,Laut dan sungai,,2100-2500,keluarga,maritim_lanjut,ya,raksasa / cepat
+terminal_laut_dalam,Terminal laut dalam,angkutan,Transportasi,laut,Laut dan sungai,,2100-2500,keluarga,maritim_lanjut,ya,raksasa / cepat
+kapal_kota_pelayar,Kapal kota pelayar,angkutan,Transportasi,laut,Laut dan sungai,,2100-2500,keluarga,maritim_lanjut,ya,raksasa / cepat
+transportasi_kota_vertikal,Transportasi kota vertikal,angkutan,Transportasi,udara,Udara,,2100-2500,keluarga,kota_mobilitas_vertikal,ya,lift_vertikal_tambat / koridor_udara
+jaringan_koridor_udara,Jaringan koridor udara,angkutan,Transportasi,udara,Udara,,2100-2500,keluarga,kota_mobilitas_vertikal,ya,lift_vertikal_tambat / koridor_udara
+kereta_dalam_gedung,Kereta dalam gedung,angkutan,Transportasi,udara,Udara,,2100-2500,keluarga,kota_mobilitas_vertikal,ya,lift_vertikal_tambat / koridor_udara
+trotoar_udara,Trotoar udara,angkutan,Transportasi,udara,Udara,,2100-2500,keluarga,kota_mobilitas_vertikal,ya,lift_vertikal_tambat / koridor_udara
+elevator_antariksa,Elevator antariksa,angkutan,Transportasi,udara,Udara,,2100-2500,keluarga,antar_ruang_transportasi,ya,kapal_angkasa / elevator_antariksa
+transportasi_bulan_bumi,Transportasi Bulan-Bumi,angkutan,Transportasi,udara,Udara,,2100-2500,keluarga,antar_ruang_transportasi,ya,kapal_angkasa / elevator_antariksa
+pesawat_antar_orbit,Pesawat antar orbit,angkutan,Transportasi,udara,Udara,,2100-2500,keluarga,antar_ruang_transportasi,ya,kapal_angkasa / elevator_antariksa
+pelabuhan_langit,Pelabuhan langit,angkutan,Transportasi,udara,Udara,,2100-2500,keluarga,antar_ruang_transportasi,ya,kapal_angkasa / elevator_antariksa
+teleportasi_materi_kecil,Teleportasi materi kecil,angkutan,Transportasi,rel,Rel,,2100-2500,keluarga,transportasi_eksotis,tidak,teleportasi_data / lubang_cacing_buatan
+transpor_lubang_cacing_mikro,Transpor lubang cacing mikro,angkutan,Transportasi,rel,Rel,,2100-2500,keluarga,transportasi_eksotis,tidak,teleportasi_data / lubang_cacing_buatan
+pintu_jarak_nol,Pintu jarak nol,angkutan,Transportasi,rel,Rel,,2100-2500,keluarga,transportasi_eksotis,tidak,teleportasi_data / lubang_cacing_buatan
+komputer_kuantum_toleran_galat,Komputer kuantum toleran galat,komputasi,Komputasi dan AI,cip,Cip dan kuantum,,2100-2500,keluarga,arsitektur_komputasi_baru,ya,kuantum / fotonik / biologis
+prosesor_fotonik,Prosesor fotonik,komputasi,Komputasi dan AI,cip,Cip dan kuantum,,2100-2500,keluarga,arsitektur_komputasi_baru,ya,kuantum / fotonik / biologis
+komputer_dna,Komputer DNA,komputasi,Komputasi dan AI,cip,Cip dan kuantum,,2100-2500,keluarga,arsitektur_komputasi_baru,ya,kuantum / fotonik / biologis
+sirkuit_superkonduktor_skala,Sirkuit superkonduktor skala,komputasi,Komputasi dan AI,cip,Cip dan kuantum,,2100-2500,keluarga,arsitektur_komputasi_baru,ya,kuantum / fotonik / biologis
+komputer_cahaya_dingin,Komputer cahaya dingin,komputasi,Komputasi dan AI,cip,Cip dan kuantum,,2100-2500,keluarga,arsitektur_komputasi_baru,ya,kuantum / fotonik / biologis
+agi_tersebar,AGI tersebar,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,keluarga_agi_penerus,tidak,terkendali / terbuka / terdistribusi
+agi_tersertifikasi,AGI tersertifikasi,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,keluarga_agi_penerus,tidak,terkendali / terbuka / terdistribusi
+kolektif_agen,Kolektif agen,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,keluarga_agi_penerus,tidak,terkendali / terbuka / terdistribusi
+penasihat_kognitif,Penasihat kognitif,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,keluarga_agi_penerus,tidak,terkendali / terbuka / terdistribusi
+dewan_kecerdasan,Dewan kecerdasan,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,keluarga_agi_penerus,tidak,terkendali / terbuka / terdistribusi
+antarmuka_saraf_penuh,Antarmuka saraf penuh,komputasi,Komputasi dan AI,perangkat,Perangkat lunak,,2100-2500,keluarga,antarmuka_manusia_mesin_lanjut,tidak,nonbedah / implan
+pikiran_bersama,Pikiran bersama,komputasi,Komputasi dan AI,perangkat,Perangkat lunak,,2100-2500,keluarga,antarmuka_manusia_mesin_lanjut,tidak,nonbedah / implan
+memori_eksternal,Memori eksternal,komputasi,Komputasi dan AI,perangkat,Perangkat lunak,,2100-2500,keluarga,antarmuka_manusia_mesin_lanjut,tidak,nonbedah / implan
+realitas_simulasi,Realitas simulasi,komputasi,Komputasi dan AI,perangkat,Perangkat lunak,,2100-2500,keluarga,antarmuka_manusia_mesin_lanjut,tidak,nonbedah / implan
+bahasa_pikiran,Bahasa pikiran,komputasi,Komputasi dan AI,perangkat,Perangkat lunak,,2100-2500,keluarga,antarmuka_manusia_mesin_lanjut,tidak,nonbedah / implan
+simulasi_planet,Simulasi planet,komputasi,Komputasi dan AI,pusat,Pusat data,,2100-2500,keluarga,simulasi_model_dunia,tidak,realistis / abstrak
+sejarah_berandai,Sejarah berandai,komputasi,Komputasi dan AI,pusat,Pusat data,,2100-2500,keluarga,simulasi_model_dunia,tidak,realistis / abstrak
+simulasi_sosial,Simulasi sosial,komputasi,Komputasi dan AI,pusat,Pusat data,,2100-2500,keluarga,simulasi_model_dunia,tidak,realistis / abstrak
+model_iklim_penuh,Model iklim penuh,komputasi,Komputasi dan AI,pusat,Pusat data,,2100-2500,keluarga,simulasi_model_dunia,tidak,realistis / abstrak
+kembaran_bumi,Kembaran bumi,komputasi,Komputasi dan AI,pusat,Pusat data,,2100-2500,keluarga,simulasi_model_dunia,tidak,realistis / abstrak
+verifikasi_formal_ai,Verifikasi formal AI,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,keamanan_keselarasan_ai,tidak,ketat / longgar
+pengawas_ai,Pengawas AI,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,keamanan_keselarasan_ai,tidak,ketat / longgar
+penjaga_nilai,Penjaga nilai,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,keamanan_keselarasan_ai,tidak,ketat / longgar
+janji_mesin,Janji mesin,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,keamanan_keselarasan_ai,tidak,ketat / longgar
+robot_humanoid_serbaguna,Robot humanoid serbaguna,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,robotika_otonomi_fisik,ya,humanoid / spesialis / swarm
+robot_swarm_konstruksi,Robot swarm konstruksi,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,robotika_otonomi_fisik,ya,humanoid / spesialis / swarm
+robot_tak_tertembak,Robot tak tertembak,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,robotika_otonomi_fisik,ya,humanoid / spesialis / swarm
+tubuh_mesin_serbabisa,Tubuh mesin serbabisa,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,robotika_otonomi_fisik,ya,humanoid / spesialis / swarm
+komputasi_ambient,Komputasi ambient,komputasi,Komputasi dan AI,pusat,Pusat data,,2100-2500,keluarga,komputasi_tepi_ambient,tidak,tersebar / terpusat
+material_berpikir,Material berpikir,komputasi,Komputasi dan AI,pusat,Pusat data,,2100-2500,keluarga,komputasi_tepi_ambient,tidak,tersebar / terpusat
+debu_pintar,Debu pintar,komputasi,Komputasi dan AI,pusat,Pusat data,,2100-2500,keluarga,komputasi_tepi_ambient,tidak,tersebar / terpusat
+dinding_berpikir,Dinding yang berpikir,komputasi,Komputasi dan AI,pusat,Pusat data,,2100-2500,keluarga,komputasi_tepi_ambient,tidak,tersebar / terpusat
+basis_pengetahuan_planet,Basis pengetahuan planet,komputasi,Komputasi dan AI,perangkat,Perangkat lunak,,2100-2500,keluarga,data_pengetahuan,tidak,terpusat / terfederasi / sintetis
+data_sintetis,Data sintetis,komputasi,Komputasi dan AI,perangkat,Perangkat lunak,,2100-2500,keluarga,data_pengetahuan,tidak,terpusat / terfederasi / sintetis
+arsip_hidup,Arsip hidup,komputasi,Komputasi dan AI,perangkat,Perangkat lunak,,2100-2500,keluarga,data_pengetahuan,tidak,terpusat / terfederasi / sintetis
+penjaga_data,Penjaga data,komputasi,Komputasi dan AI,perangkat,Perangkat lunak,,2100-2500,keluarga,data_pengetahuan,tidak,terpusat / terfederasi / sintetis
+ingatan_bersama_dunia,Ingatan bersama dunia,komputasi,Komputasi dan AI,perangkat,Perangkat lunak,,2100-2500,keluarga,data_pengetahuan,tidak,terpusat / terfederasi / sintetis
+ai_berhak,AI berhak,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,kesadaran_kecerdasan_buatan_eksotis,tidak,instrumen / subjek
+pikiran_sintetis,Pikiran sintetis,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,kesadaran_kecerdasan_buatan_eksotis,tidak,instrumen / subjek
+superintelijen_terkendali,Superintelijen terkendali,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,kesadaran_kecerdasan_buatan_eksotis,tidak,instrumen / subjek
+mitra_bernalar,Mitra bernalar,komputasi,Komputasi dan AI,ai,Kecerdasan buatan,,2100-2500,keluarga,kesadaran_kecerdasan_buatan_eksotis,tidak,instrumen / subjek
+internet_kuantum,Internet kuantum,telekomunikasi,Telekomunikasi,tulang,Serat dan satelit,,2100-2500,keluarga,jaringan_kuantum_global,ya,satelit / fiber
+repeater_kuantum,Repeater kuantum,telekomunikasi,Telekomunikasi,tulang,Serat dan satelit,,2100-2500,keluarga,jaringan_kuantum_global,ya,satelit / fiber
+rangkaian_tanpa_sadap,Rangkaian tanpa sadap,telekomunikasi,Telekomunikasi,tulang,Serat dan satelit,,2100-2500,keluarga,jaringan_kuantum_global,ya,satelit / fiber
+percakapan_tanpa_jejak,Percakapan tanpa jejak,telekomunikasi,Telekomunikasi,tulang,Serat dan satelit,,2100-2500,keluarga,jaringan_kuantum_global,ya,satelit / fiber
+backbone_bulan_mars,Backbone Bulan-Mars,telekomunikasi,Telekomunikasi,tulang,Serat dan satelit,,2100-2500,keluarga,jaringan_antarplanet,ya,relay_besar / satelit_kecil
+jaringan_tahan_jeda,Jaringan tahan jeda,telekomunikasi,Telekomunikasi,tulang,Serat dan satelit,,2100-2500,keluarga,jaringan_antarplanet,ya,relay_besar / satelit_kecil
+cermin_relay_surya,Cermin relay surya,telekomunikasi,Telekomunikasi,tulang,Serat dan satelit,,2100-2500,keluarga,jaringan_antarplanet,ya,relay_besar / satelit_kecil
+menara_gema_antarplanet,Menara gema antarplanet,telekomunikasi,Telekomunikasi,tulang,Serat dan satelit,,2100-2500,keluarga,jaringan_antarplanet,ya,relay_besar / satelit_kecil
+telepresensi_holografik,Telepresensi holografik,telekomunikasi,Telekomunikasi,isi,Media dan layanan,,2100-2500,keluarga,komunikasi_imersif,tidak,holografik / terhubung_saraf
+komunikasi_saraf,Komunikasi saraf,telekomunikasi,Telekomunikasi,isi,Media dan layanan,,2100-2500,keluarga,komunikasi_imersif,tidak,holografik / terhubung_saraf
+ruang_virtual_publik,Ruang virtual publik,telekomunikasi,Telekomunikasi,isi,Media dan layanan,,2100-2500,keluarga,komunikasi_imersif,tidak,holografik / terhubung_saraf
+ruang_temu_cahaya,Ruang temu cahaya,telekomunikasi,Telekomunikasi,isi,Media dan layanan,,2100-2500,keluarga,komunikasi_imersif,tidak,holografik / terhubung_saraf
+jaringan_debu_pintar,Jaringan debu pintar,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,,2100-2500,keluarga,jaringan_sensor_planet,ya,debu_pintar / tonggak_terpusat
+sensor_global,Sensor global,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,,2100-2500,keluarga,jaringan_sensor_planet,ya,debu_pintar / tonggak_terpusat
+peringatan_bencana_planet,Peringatan bencana planet,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,,2100-2500,keluarga,jaringan_sensor_planet,ya,debu_pintar / tonggak_terpusat
+saraf_planet,Saraf planet,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,,2100-2500,keluarga,jaringan_sensor_planet,ya,debu_pintar / tonggak_terpusat
+lembaga_fakta_ai,Lembaga fakta AI,telekomunikasi,Telekomunikasi,isi,Media dan layanan,,2100-2500,keluarga,media_informasi,tidak,terbuka / terkurasi
+platform_terverifikasi,Platform terverifikasi,telekomunikasi,Telekomunikasi,isi,Media dan layanan,,2100-2500,keluarga,media_informasi,tidak,terbuka / terkurasi
+ruang_publik_pribadi,Ruang publik pribadi,telekomunikasi,Telekomunikasi,isi,Media dan layanan,,2100-2500,keluarga,media_informasi,tidak,terbuka / terkurasi
+penjernih_kabar,Penjernih kabar,telekomunikasi,Telekomunikasi,isi,Media dan layanan,,2100-2500,keluarga,media_informasi,tidak,terbuka / terkurasi
+komunikasi_neutrino,Komunikasi neutrino,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,,2100-2500,keluarga,spektrum_fisika_komunikasi,tidak,neutrino / gelombang_gravitasi
+transceiver_tembus_bumi,Transceiver tembus bumi,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,,2100-2500,keluarga,spektrum_fisika_komunikasi,tidak,neutrino / gelombang_gravitasi
+komunikasi_gravitasi,Komunikasi gravitasi,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,,2100-2500,keluarga,spektrum_fisika_komunikasi,tidak,neutrino / gelombang_gravitasi
+kabar_menembus_inti_bumi,Kabar menembus inti bumi,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,,2100-2500,keluarga,spektrum_fisika_komunikasi,tidak,neutrino / gelombang_gravitasi
+identitas_berdaulat,Identitas berdaulat,telekomunikasi,Telekomunikasi,isi,Media dan layanan,,2100-2500,keluarga,identitas_privasi_digital,tidak,berdaulat / dikelola_platform
+dompet_privasi,Dompet privasi,telekomunikasi,Telekomunikasi,isi,Media dan layanan,,2100-2500,keluarga,identitas_privasi_digital,tidak,berdaulat / dikelola_platform
+kunci_kuantum_personal,Kunci kuantum personal,telekomunikasi,Telekomunikasi,isi,Media dan layanan,,2100-2500,keluarga,identitas_privasi_digital,tidak,berdaulat / dikelola_platform
+diri_digital_milik_sendiri,Diri digital milik sendiri,telekomunikasi,Telekomunikasi,isi,Media dan layanan,,2100-2500,keluarga,identitas_privasi_digital,tidak,berdaulat / dikelola_platform
+mesh_swa_pulih,Mesh swa-pulih,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,,2100-2500,keluarga,infrastruktur_komunikasi_tahan_bencana,ya,mesh / satelit_pelindung
+satelit_darurat,Satelit darurat,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,,2100-2500,keluarga,infrastruktur_komunikasi_tahan_bencana,ya,mesh / satelit_pelindung
+menara_berumur_panjang,Menara berumur panjang,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,,2100-2500,keluarga,infrastruktur_komunikasi_tahan_bencana,ya,mesh / satelit_pelindung
+sinyal_tak_pernah_putus,Sinyal yang tak pernah putus,telekomunikasi,Telekomunikasi,seluler,Seluler dan nirkabel,,2100-2500,keluarga,infrastruktur_komunikasi_tahan_bencana,ya,mesh / satelit_pelindung
+regenerasi_anggota_tubuh,Regenerasi anggota tubuh,medis,Kedokteran,tubuh,Pemulihan tubuh,,2100-2500,keluarga,regenerasi_organ,tidak,jaringan / organ_utuh
+organ_buatan_seumur_hidup,Organ buatan seumur hidup,medis,Kedokteran,tubuh,Pemulihan tubuh,,2100-2500,keluarga,regenerasi_organ,tidak,jaringan / organ_utuh
+jantung_sintetis,Jantung sintetis,medis,Kedokteran,tubuh,Pemulihan tubuh,,2100-2500,keluarga,regenerasi_organ,tidak,jaringan / organ_utuh
+tubuh_tumbuh_kembali,Tubuh yang tumbuh kembali,medis,Kedokteran,tubuh,Pemulihan tubuh,,2100-2500,keluarga,regenerasi_organ,tidak,jaringan / organ_utuh
+vaksin_universal,Vaksin universal,medis,Kedokteran,obat,Obat dan vaksin,,2100-2500,keluarga,penyakit_menular_lanjut,tidak,vaksin_universal / terapi_khusus
+antivirus_spektrum_luas,Antivirus spektrum luas,medis,Kedokteran,obat,Obat dan vaksin,,2100-2500,keluarga,penyakit_menular_lanjut,tidak,vaksin_universal / terapi_khusus
+antibiotik_cerdas,Antibiotik cerdas,medis,Kedokteran,obat,Obat dan vaksin,,2100-2500,keluarga,penyakit_menular_lanjut,tidak,vaksin_universal / terapi_khusus
+sistem_imun_buatan,Sistem imun buatan,medis,Kedokteran,obat,Obat dan vaksin,,2100-2500,keluarga,penyakit_menular_lanjut,tidak,vaksin_universal / terapi_khusus
+perisai_wabah_dunia,Perisai wabah dunia,medis,Kedokteran,obat,Obat dan vaksin,,2100-2500,keluarga,penyakit_menular_lanjut,tidak,vaksin_universal / terapi_khusus
+terapi_neurodegeneratif,Terapi neurodegeneratif,medis,Kedokteran,layanan,Layanan kesehatan,,2100-2500,keluarga,penyakit_saraf_jiwa,tidak,obat / stimulasi
+penyembuh_trauma,Penyembuh trauma,medis,Kedokteran,layanan,Layanan kesehatan,,2100-2500,keluarga,penyakit_saraf_jiwa,tidak,obat / stimulasi
+penyeimbang_mood,Penyeimbang mood,medis,Kedokteran,layanan,Layanan kesehatan,,2100-2500,keluarga,penyakit_saraf_jiwa,tidak,obat / stimulasi
+penawar_ingatan_luka,Penawar ingatan luka,medis,Kedokteran,layanan,Layanan kesehatan,,2100-2500,keluarga,penyakit_saraf_jiwa,tidak,obat / stimulasi
+terapi_gen_personal,Terapi gen personal,medis,Kedokteran,obat,Obat dan vaksin,,2100-2500,keluarga,kedokteran_presisi_personal,tidak,genomik / berbasis_perilaku
+obat_cetak_personal,Obat cetak personal,medis,Kedokteran,obat,Obat dan vaksin,,2100-2500,keluarga,kedokteran_presisi_personal,tidak,genomik / berbasis_perilaku
+pemantauan_tubuh_247,Pemantauan tubuh 24/7,medis,Kedokteran,obat,Obat dan vaksin,,2100-2500,keluarga,kedokteran_presisi_personal,tidak,genomik / berbasis_perilaku
+obat_sebelum_sakit,Obat sebelum sakit,medis,Kedokteran,obat,Obat dan vaksin,,2100-2500,keluarga,kedokteran_presisi_personal,tidak,genomik / berbasis_perilaku
+anggota_tubuh_bionik,Anggota tubuh bionik,medis,Kedokteran,tubuh,Pemulihan tubuh,,2100-2500,keluarga,prostetik_augmentasi,tidak,pemulihan / peningkatan
+organ_penguat,Organ penguat,medis,Kedokteran,tubuh,Pemulihan tubuh,,2100-2500,keluarga,prostetik_augmentasi,tidak,pemulihan / peningkatan
+mata_sintetis,Mata sintetis,medis,Kedokteran,tubuh,Pemulihan tubuh,,2100-2500,keluarga,prostetik_augmentasi,tidak,pemulihan / peningkatan
+kulit_kedua,Kulit kedua,medis,Kedokteran,tubuh,Pemulihan tubuh,,2100-2500,keluarga,prostetik_augmentasi,tidak,pemulihan / peningkatan
+terapi_penuaan_lanjut,Terapi penuaan lanjut,medis,Kedokteran,tubuh,Pemulihan tubuh,,2100-2500,keluarga,penuaan_kesehatan_lansia,tidak,massal / terapi_lanjut
+penyembuh_sendi,Penyembuh sendi,medis,Kedokteran,tubuh,Pemulihan tubuh,,2100-2500,keluarga,penuaan_kesehatan_lansia,tidak,massal / terapi_lanjut
+peremajaan_menyeluruh,Peremajaan menyeluruh,medis,Kedokteran,tubuh,Pemulihan tubuh,,2100-2500,keluarga,penuaan_kesehatan_lansia,tidak,massal / terapi_lanjut
+masa_tua_tanpa_sakit,Masa tua tanpa sakit,medis,Kedokteran,tubuh,Pemulihan tubuh,,2100-2500,keluarga,penuaan_kesehatan_lansia,tidak,massal / terapi_lanjut
+bedah_otomatis,Bedah otomatis,medis,Kedokteran,alat,Alat dan bedah,,2100-2500,keluarga,pembedahan_layanan_otonom,ya,robot_bedah / rumah_sakit_otomatis
+ruang_operasi_ai,Ruang operasi AI,medis,Kedokteran,alat,Alat dan bedah,,2100-2500,keluarga,pembedahan_layanan_otonom,ya,robot_bedah / rumah_sakit_otomatis
+mikrobedah_nano,Mikrobedah nano,medis,Kedokteran,alat,Alat dan bedah,,2100-2500,keluarga,pembedahan_layanan_otonom,ya,robot_bedah / rumah_sakit_otomatis
+klinik_dalam_kapsul,Klinik dalam kapsul,medis,Kedokteran,alat,Alat dan bedah,,2100-2500,keluarga,pembedahan_layanan_otonom,ya,robot_bedah / rumah_sakit_otomatis
+kedokteran_mars,Kedokteran Mars,medis,Kedokteran,layanan,Layanan kesehatan,,2100-2500,keluarga,kedokteran_antariksa_eksotis,tidak,adaptasi_gravitasi / radiasi
+hibernasi,Hibernasi,medis,Kedokteran,layanan,Layanan kesehatan,,2100-2500,keluarga,kedokteran_antariksa_eksotis,tidak,adaptasi_gravitasi / radiasi
+penyesuaian_tubuh,Penyesuaian tubuh,medis,Kedokteran,layanan,Layanan kesehatan,,2100-2500,keluarga,kedokteran_antariksa_eksotis,tidak,adaptasi_gravitasi / radiasi
+tidur_panjang_aman,Tidur panjang aman,medis,Kedokteran,layanan,Layanan kesehatan,,2100-2500,keluarga,kedokteran_antariksa_eksotis,tidak,adaptasi_gravitasi / radiasi
+penulisan_genom_penuh,Penulisan genom penuh,genetika,Genetika dan biotek,sunting,Penyuntingan gen,,2100-2500,keluarga,rekayasa_genom_lanjut,tidak,satu_gen / genom_penuh
+penyunting_multigen,Penyunting multigen,genetika,Genetika dan biotek,sunting,Penyuntingan gen,,2100-2500,keluarga,rekayasa_genom_lanjut,tidak,satu_gen / genom_penuh
+genom_nol,Genom dari nol,genetika,Genetika dan biotek,sunting,Penyuntingan gen,,2100-2500,keluarga,rekayasa_genom_lanjut,tidak,satu_gen / genom_penuh
+kamus_kehidupan,Kamus kehidupan,genetika,Genetika dan biotek,sunting,Penyuntingan gen,,2100-2500,keluarga,rekayasa_genom_lanjut,tidak,satu_gen / genom_penuh
+manusia_penyesuaian_iklim,Manusia penyesuaian iklim,genetika,Genetika dan biotek,sunting,Penyuntingan gen,,2100-2500,keluarga,manusia_hasil_rekayasa,tidak,pencegahan_penyakit / peningkatan
+embrio_rekayasa,Embrio rekayasa,genetika,Genetika dan biotek,sunting,Penyuntingan gen,,2100-2500,keluarga,manusia_hasil_rekayasa,tidak,pencegahan_penyakit / peningkatan
+sifat_kognitif,Sifat kognitif,genetika,Genetika dan biotek,sunting,Penyuntingan gen,,2100-2500,keluarga,manusia_hasil_rekayasa,tidak,pencegahan_penyakit / peningkatan
+anak_segala_iklim,Anak segala iklim,genetika,Genetika dan biotek,sunting,Penyuntingan gen,,2100-2500,keluarga,manusia_hasil_rekayasa,tidak,pencegahan_penyakit / peningkatan
+ekosistem_rancangan,Ekosistem rancangan,genetika,Genetika dan biotek,alam,Alam dan keamanan,,2100-2500,keluarga,ekologi_hasil_rekayasa,ya,spesies_baru / perbaikan_spesies
+tumbuhan_penyerap_karbon,Tumbuhan penyerap karbon,genetika,Genetika dan biotek,alam,Alam dan keamanan,,2100-2500,keluarga,ekologi_hasil_rekayasa,ya,spesies_baru / perbaikan_spesies
+spesies_pulih,Spesies pulih,genetika,Genetika dan biotek,alam,Alam dan keamanan,,2100-2500,keluarga,ekologi_hasil_rekayasa,ya,spesies_baru / perbaikan_spesies
+hutan_merawat_diri,Hutan yang merawat diri,genetika,Genetika dan biotek,alam,Alam dan keamanan,,2100-2500,keluarga,ekologi_hasil_rekayasa,ya,spesies_baru / perbaikan_spesies
+sel_buatan_penuh,Sel buatan penuh,genetika,Genetika dan biotek,sel,Pabrik sel,,2100-2500,keluarga,organisme_buatan,ya,sel_tertutup / sel_terbuka
+organisme_pabrik,Organisme pabrik,genetika,Genetika dan biotek,sel,Pabrik sel,,2100-2500,keluarga,organisme_buatan,ya,sel_tertutup / sel_terbuka
+bakteri_penambang,Bakteri penambang,genetika,Genetika dan biotek,sel,Pabrik sel,,2100-2500,keluarga,organisme_buatan,ya,sel_tertutup / sel_terbuka
+pabrik_hidup,Pabrik hidup,genetika,Genetika dan biotek,sel,Pabrik sel,,2100-2500,keluarga,organisme_buatan,ya,sel_tertutup / sel_terbuka
+perisai_hayati,Perisai hayati,genetika,Genetika dan biotek,alam,Alam dan keamanan,,2100-2500,keluarga,senjata_pertahanan_biologis,tidak,penahan / pencegahan
+pemindai_patogen,Pemindai patogen,genetika,Genetika dan biotek,alam,Alam dan keamanan,,2100-2500,keluarga,senjata_pertahanan_biologis,tidak,penahan / pencegahan
+penetralisir,Penetralisir,genetika,Genetika dan biotek,alam,Alam dan keamanan,,2100-2500,keluarga,senjata_pertahanan_biologis,tidak,penahan / pencegahan
+kubah_kebal,Kubah kebal,genetika,Genetika dan biotek,alam,Alam dan keamanan,,2100-2500,keluarga,senjata_pertahanan_biologis,tidak,penahan / pencegahan
+pabrik_sel_raksasa,Pabrik sel raksasa,genetika,Genetika dan biotek,sel,Pabrik sel,,2100-2500,keluarga,bioteknologi_industri_baru,ya,skala_besar / terdistribusi
+bio_baja,Bio-baja,genetika,Genetika dan biotek,sel,Pabrik sel,,2100-2500,keluarga,bioteknologi_industri_baru,ya,skala_besar / terdistribusi
+biomaterial_konstruksi,Biomaterial konstruksi,genetika,Genetika dan biotek,sel,Pabrik sel,,2100-2500,keluarga,bioteknologi_industri_baru,ya,skala_besar / terdistribusi
+kayu_tumbuh_menjadi_rumah,Kayu yang tumbuh menjadi rumah,genetika,Genetika dan biotek,sel,Pabrik sel,,2100-2500,keluarga,bioteknologi_industri_baru,ya,skala_besar / terdistribusi
+terapi_gen_massal,Terapi gen massal,genetika,Genetika dan biotek,genom,Pembacaan genom,,2100-2500,keluarga,pengobatan_genetik_massal,tidak,layanan_publik / pasar
+vaksin_genetik,Vaksin genetik,genetika,Genetika dan biotek,genom,Pembacaan genom,,2100-2500,keluarga,pengobatan_genetik_massal,tidak,layanan_publik / pasar
+kontrol_warisan,Kontrol warisan,genetika,Genetika dan biotek,genom,Pembacaan genom,,2100-2500,keluarga,pengobatan_genetik_massal,tidak,layanan_publik / pasar
+warisan_sehat_semua,Warisan sehat untuk semua,genetika,Genetika dan biotek,genom,Pembacaan genom,,2100-2500,keluarga,pengobatan_genetik_massal,tidak,layanan_publik / pasar
+kehidupan_alternatif,Kehidupan alternatif,genetika,Genetika dan biotek,alam,Alam dan keamanan,,2100-2500,keluarga,biologi_eksotis_astrobiologi,ya,isolasi / eksplorasi
+biologi_non_karbon,Biologi non-karbon,genetika,Genetika dan biotek,alam,Alam dan keamanan,,2100-2500,keluarga,biologi_eksotis_astrobiologi,ya,isolasi / eksplorasi
+sampel_luar_bumi,Sampel luar bumi,genetika,Genetika dan biotek,alam,Alam dan keamanan,,2100-2500,keluarga,biologi_eksotis_astrobiologi,ya,isolasi / eksplorasi
+taman_kehidupan_asing,Taman kehidupan asing,genetika,Genetika dan biotek,alam,Alam dan keamanan,,2100-2500,keluarga,biologi_eksotis_astrobiologi,ya,isolasi / eksplorasi
+perakit_molekuler,Perakit molekuler,industri,Industri dan material,pabrik,Pabrik dan robot,,2100-2500,keluarga,nanomanufaktur,tidak,terpusat / terdistribusi
+pabrik_pribadi,Pabrik pribadi,industri,Industri dan material,pabrik,Pabrik dan robot,,2100-2500,keluarga,nanomanufaktur,tidak,terpusat / terdistribusi
+mesin_atom,Mesin atom,industri,Industri dan material,pabrik,Pabrik dan robot,,2100-2500,keluarga,nanomanufaktur,tidak,terpusat / terdistribusi
+pabrik_seukuran_meja,Pabrik seukuran meja,industri,Industri dan material,pabrik,Pabrik dan robot,,2100-2500,keluarga,nanomanufaktur,tidak,terpusat / terdistribusi
+material_penyembuh,Material penyembuh,industri,Industri dan material,bahan,Bahan baru,,2100-2500,keluarga,material_cerdas_lanjut,tidak,struktur / permukaan
+logam_berbentuk_memori,Logam berbentuk memori,industri,Industri dan material,bahan,Bahan baru,,2100-2500,keluarga,material_cerdas_lanjut,tidak,struktur / permukaan
+kain_adaptif,Kain adaptif,industri,Industri dan material,bahan,Bahan baru,,2100-2500,keluarga,material_cerdas_lanjut,tidak,struktur / permukaan
+logam_mengingat,Logam yang mengingat,industri,Industri dan material,bahan,Bahan baru,,2100-2500,keluarga,material_cerdas_lanjut,tidak,struktur / permukaan
+serat_ruang,Serat ruang,industri,Industri dan material,bahan,Bahan baru,,2100-2500,keluarga,material_eksotis,tidak,karbon / keramik
+superkonduktor_suhu_kamar,Superkonduktor suhu kamar,industri,Industri dan material,bahan,Bahan baru,,2100-2500,keluarga,material_eksotis,tidak,karbon / keramik
+logam_metastabil,Logam metastabil,industri,Industri dan material,bahan,Bahan baru,,2100-2500,keluarga,material_eksotis,tidak,karbon / keramik
+bahan_lebih_ringan_udara,Bahan lebih ringan dari udara,industri,Industri dan material,bahan,Bahan baru,,2100-2500,keluarga,material_eksotis,tidak,karbon / keramik
+pabrik_tanpa_pekerja,Pabrik tanpa pekerja,industri,Industri dan material,pabrik,Pabrik dan robot,,2100-2500,keluarga,pabrik_otonom_penuh,ya,lini_tunggal / sel_fleksibel
+pabrik_terbang,Pabrik terbang,industri,Industri dan material,pabrik,Pabrik dan robot,,2100-2500,keluarga,pabrik_otonom_penuh,ya,lini_tunggal / sel_fleksibel
+perakit_mikro,Perakit mikro,industri,Industri dan material,pabrik,Pabrik dan robot,,2100-2500,keluarga,pabrik_otonom_penuh,ya,lini_tunggal / sel_fleksibel
+pabrik_membangun_pabrik,Pabrik yang membangun pabrik,industri,Industri dan material,pabrik,Pabrik dan robot,,2100-2500,keluarga,pabrik_otonom_penuh,ya,lini_tunggal / sel_fleksibel
+tambang_dasar_laut,Tambang dasar laut,industri,Industri dan material,berat,Industri berat,,2100-2500,keluarga,penambangan_sumber_daya_lanjut,ya,dalam_bumi / luar_bumi
+tambang_asteroid_lanjut,Tambang asteroid lanjut,industri,Industri dan material,berat,Industri berat,,2100-2500,keluarga,penambangan_sumber_daya_lanjut,ya,dalam_bumi / luar_bumi
+ekstraksi_mineral_air_laut,Ekstraksi mineral dari air laut,industri,Industri dan material,berat,Industri berat,,2100-2500,keluarga,penambangan_sumber_daya_lanjut,ya,dalam_bumi / luar_bumi
+tambang_inti_bumi,Tambang inti bumi,industri,Industri dan material,berat,Industri berat,,2100-2500,keluarga,penambangan_sumber_daya_lanjut,ya,dalam_bumi / luar_bumi
+daur_ulang_atomik,Daur ulang atomik,industri,Industri dan material,bahan,Bahan baru,,2100-2500,keluarga,daur_ulang_sempurna,ya,molekuler / mekanis
+material_tanpa_limbah,Material tanpa limbah,industri,Industri dan material,bahan,Bahan baru,,2100-2500,keluarga,daur_ulang_sempurna,ya,molekuler / mekanis
+pemisah_isotop,Pemisah isotop,industri,Industri dan material,bahan,Bahan baru,,2100-2500,keluarga,daur_ulang_sempurna,ya,molekuler / mekanis
+dunia_tanpa_sampah,Dunia tanpa sampah,industri,Industri dan material,bahan,Bahan baru,,2100-2500,keluarga,daur_ulang_sempurna,ya,molekuler / mekanis
+mesin_hampir_tanpa_gesekan,Mesin hampir tanpa gesekan,industri,Industri dan material,mikro,Cip dan sensor,,2100-2500,keluarga,mesin_energi_mekanik,tidak,presisi_nano / kokoh
+aktuator_cerdas,Aktuator cerdas,industri,Industri dan material,mikro,Cip dan sensor,,2100-2500,keluarga,mesin_energi_mekanik,tidak,presisi_nano / kokoh
+roda_gigi_molekuler,Roda gigi molekuler,industri,Industri dan material,mikro,Cip dan sensor,,2100-2500,keluarga,mesin_energi_mekanik,tidak,presisi_nano / kokoh
+mesin_sehalus_debu,Mesin sehalus debu,industri,Industri dan material,mikro,Cip dan sensor,,2100-2500,keluarga,mesin_energi_mekanik,tidak,presisi_nano / kokoh
+galangan_orbit,Galangan orbit,industri,Industri dan material,pabrik,Pabrik dan robot,,2100-2500,keluarga,manufaktur_luar_angkasa,ya,gravitasi_mikro / skala_besar
+kristal_gravitasi_nol,Kristal gravitasi nol,industri,Industri dan material,pabrik,Pabrik dan robot,,2100-2500,keluarga,manufaktur_luar_angkasa,ya,gravitasi_mikro / skala_besar
+cetak_3d_luar_angkasa,Cetak 3D luar angkasa,industri,Industri dan material,pabrik,Pabrik dan robot,,2100-2500,keluarga,manufaktur_luar_angkasa,ya,gravitasi_mikro / skala_besar
+bengkel_di_atas_awan,Bengkel di atas awan,industri,Industri dan material,pabrik,Pabrik dan robot,,2100-2500,keluarga,manufaktur_luar_angkasa,ya,gravitasi_mikro / skala_besar
+pangan_udara,Pangan dari udara,pangan,Pertanian dan pangan,buatan,Pangan buatan,,2100-2500,keluarga,pangan_sintetis_lanjut,ya,biomassa / fermentasi_presisi
+protein_sel,Protein sel,pangan,Pertanian dan pangan,buatan,Pangan buatan,,2100-2500,keluarga,pangan_sintetis_lanjut,ya,biomassa / fermentasi_presisi
+karbohidrat_sintetis,Karbohidrat sintetis,pangan,Pertanian dan pangan,buatan,Pangan buatan,,2100-2500,keluarga,pangan_sintetis_lanjut,ya,biomassa / fermentasi_presisi
+dapur_udara,Dapur dari udara,pangan,Pertanian dan pangan,buatan,Pangan buatan,,2100-2500,keluarga,pangan_sintetis_lanjut,ya,biomassa / fermentasi_presisi
+kota_pertanian,Kota pertanian,pangan,Pertanian dan pangan,buatan,Pangan buatan,,2100-2500,keluarga,pertanian_terkendali,ya,vertikal / rumah_kaca_besar
+pertanian_bawah_tanah,Pertanian bawah tanah,pangan,Pertanian dan pangan,buatan,Pangan buatan,,2100-2500,keluarga,pertanian_terkendali,ya,vertikal / rumah_kaca_besar
+pertanian_apung,Pertanian apung,pangan,Pertanian dan pangan,buatan,Pangan buatan,,2100-2500,keluarga,pertanian_terkendali,ya,vertikal / rumah_kaca_besar
+menara_panen,Menara panen,pangan,Pertanian dan pangan,buatan,Pangan buatan,,2100-2500,keluarga,pertanian_terkendali,ya,vertikal / rumah_kaca_besar
+tanaman_gurun,Tanaman gurun,pangan,Pertanian dan pangan,ladang,Ladang dan benih,,2100-2500,keluarga,tanaman_rekayasa_lanjut,ya,tahan_ekstrem / hasil_tinggi
+padi_air_asin,Padi air asin,pangan,Pertanian dan pangan,ladang,Ladang dan benih,,2100-2500,keluarga,tanaman_rekayasa_lanjut,ya,tahan_ekstrem / hasil_tinggi
+gandum_antikarbon,Gandum antikarbon,pangan,Pertanian dan pangan,ladang,Ladang dan benih,,2100-2500,keluarga,tanaman_rekayasa_lanjut,ya,tahan_ekstrem / hasil_tinggi
+ladang_garam,Ladang garam,pangan,Pertanian dan pangan,ladang,Ladang dan benih,,2100-2500,keluarga,tanaman_rekayasa_lanjut,ya,tahan_ekstrem / hasil_tinggi
+pertanian_tanpa_petani,Pertanian tanpa petani,pangan,Pertanian dan pangan,ladang,Ladang dan benih,,2100-2500,keluarga,pertanian_otonom,ya,flotilla / lahan_raksasa
+drone_panen,Drone panen,pangan,Pertanian dan pangan,ladang,Ladang dan benih,,2100-2500,keluarga,pertanian_otonom,ya,flotilla / lahan_raksasa
+perawatan_tanaman_otomatis,Perawatan tanaman otomatis,pangan,Pertanian dan pangan,ladang,Ladang dan benih,,2100-2500,keluarga,pertanian_otonom,ya,flotilla / lahan_raksasa
+desa_tanpa_petani,Desa tanpa petani,pangan,Pertanian dan pangan,ladang,Ladang dan benih,,2100-2500,keluarga,pertanian_otonom,ya,flotilla / lahan_raksasa
+daging_kultur_massal,Daging kultur massal,pangan,Pertanian dan pangan,hewan,Ternak dan laut,,2100-2500,keluarga,peternakan_sumber_hewani_alternatif,ya,kultur_sel / hewan_hasil_rekayasa
+susu_sintetis,Susu sintetis,pangan,Pertanian dan pangan,hewan,Ternak dan laut,,2100-2500,keluarga,peternakan_sumber_hewani_alternatif,ya,kultur_sel / hewan_hasil_rekayasa
+ikan_kultur,Ikan kultur,pangan,Pertanian dan pangan,hewan,Ternak dan laut,,2100-2500,keluarga,peternakan_sumber_hewani_alternatif,ya,kultur_sel / hewan_hasil_rekayasa
+ternak_tanpa_kandang,Ternak tanpa kandang,pangan,Pertanian dan pangan,hewan,Ternak dan laut,,2100-2500,keluarga,peternakan_sumber_hewani_alternatif,ya,kultur_sel / hewan_hasil_rekayasa
+kebun_bulan,Kebun Bulan,pangan,Pertanian dan pangan,air,Air dan cadangan,,2100-2500,keluarga,pangan_antariksa,ya,siklus_tertutup / impor
+pangan_mars,Pangan Mars,pangan,Pertanian dan pangan,air,Air dan cadangan,,2100-2500,keluarga,pangan_antariksa,ya,siklus_tertutup / impor
+daur_ulang_limbah,Daur ulang limbah,pangan,Pertanian dan pangan,air,Air dan cadangan,,2100-2500,keluarga,pangan_antariksa,ya,siklus_tertutup / impor
+kebun_di_orbit,Kebun di orbit,pangan,Pertanian dan pangan,air,Air dan cadangan,,2100-2500,keluarga,pangan_antariksa,ya,siklus_tertutup / impor
+tanah_buatan,Tanah buatan,pangan,Pertanian dan pangan,air,Air dan cadangan,,2100-2500,keluarga,tanah_ekosistem,ya,pulih_alami / rekayasa
+mikroba_tanah_rancangan,Mikroba tanah rancangan,pangan,Pertanian dan pangan,air,Air dan cadangan,,2100-2500,keluarga,tanah_ekosistem,ya,pulih_alami / rekayasa
+restorasi_gurun,Restorasi gurun,pangan,Pertanian dan pangan,air,Air dan cadangan,,2100-2500,keluarga,tanah_ekosistem,ya,pulih_alami / rekayasa
+tanah_hitam_rekayasa,Tanah hitam rekayasa,pangan,Pertanian dan pangan,air,Air dan cadangan,,2100-2500,keluarga,tanah_ekosistem,ya,pulih_alami / rekayasa
+pangan_obat,Pangan obat,pangan,Pertanian dan pangan,buatan,Pangan buatan,,2100-2500,keluarga,pangan_fungsional_personal,tidak,kesehatan_publik / pasar
+pangan_cetak_personal,Pangan cetak personal,pangan,Pertanian dan pangan,buatan,Pangan buatan,,2100-2500,keluarga,pangan_fungsional_personal,tidak,kesehatan_publik / pasar
+diet_genomik,Diet genomik,pangan,Pertanian dan pangan,buatan,Pangan buatan,,2100-2500,keluarga,pangan_fungsional_personal,tidak,kesehatan_publik / pasar
+hidangan_mengenal_tubuhmu,Hidangan yang mengenal tubuhmu,pangan,Pertanian dan pangan,buatan,Pangan buatan,,2100-2500,keluarga,pangan_fungsional_personal,tidak,kesehatan_publik / pasar
+cermin_orbit_penahan_surya,Cermin orbit penahan surya,lingkungan,Air dan lingkungan,iklim,Iklim,,2100-2500,keluarga,rekayasa_iklim_planet,ya,aerosol / cermin / awan_laut
+pemutih_awan_laut,Pemutih awan laut,lingkungan,Air dan lingkungan,iklim,Iklim,,2100-2500,keluarga,rekayasa_iklim_planet,ya,aerosol / cermin / awan_laut
+debu_pemantul,Debu pemantul,lingkungan,Air dan lingkungan,iklim,Iklim,,2100-2500,keluarga,rekayasa_iklim_planet,ya,aerosol / cermin / awan_laut
+pengatur_suhu_bumi,Pengatur suhu bumi,lingkungan,Air dan lingkungan,iklim,Iklim,,2100-2500,keluarga,rekayasa_iklim_planet,ya,aerosol / cermin / awan_laut
+penyerap_karbon_industri,Penyerap karbon industri,lingkungan,Air dan lingkungan,karbon,Karbon dan sampah,,2100-2500,keluarga,penghapusan_karbon,ya,mineralisasi / biologis
+pabrik_batu_karbonat,Pabrik batu karbonat,lingkungan,Air dan lingkungan,karbon,Karbon dan sampah,,2100-2500,keluarga,penghapusan_karbon,ya,mineralisasi / biologis
+hutan_hasil_rekayasa,Hutan hasil rekayasa,lingkungan,Air dan lingkungan,karbon,Karbon dan sampah,,2100-2500,keluarga,penghapusan_karbon,ya,mineralisasi / biologis
+langit_bersih_kembali,Langit bersih kembali,lingkungan,Air dan lingkungan,karbon,Karbon dan sampah,,2100-2500,keluarga,penghapusan_karbon,ya,mineralisasi / biologis
+desalinasi_nol_energi,Desalinasi nol energi,lingkungan,Air dan lingkungan,air,Air bersih,,2100-2500,keluarga,air_desalinasi_lanjut,ya,membran / termal
+panen_kabut,Panen kabut,lingkungan,Air dan lingkungan,air,Air bersih,,2100-2500,keluarga,air_desalinasi_lanjut,ya,membran / termal
+awan_air_buatan,Awan air buatan,lingkungan,Air dan lingkungan,air,Air bersih,,2100-2500,keluarga,air_desalinasi_lanjut,ya,membran / termal
+sungai_buatan_di_gurun,Sungai buatan di gurun,lingkungan,Air dan lingkungan,air,Air bersih,,2100-2500,keluarga,air_desalinasi_lanjut,ya,membran / termal
+terumbu_buatan,Terumbu buatan,lingkungan,Air dan lingkungan,alam,Pemulihan alam,,2100-2500,keluarga,pemulihan_ekosistem,ya,alami / rekayasa
+hutan_cepat_tumbuh,Hutan cepat tumbuh,lingkungan,Air dan lingkungan,alam,Pemulihan alam,,2100-2500,keluarga,pemulihan_ekosistem,ya,alami / rekayasa
+rawa_hasil_rekayasa,Rawa hasil rekayasa,lingkungan,Air dan lingkungan,alam,Pemulihan alam,,2100-2500,keluarga,pemulihan_ekosistem,ya,alami / rekayasa
+laut_pulih,Laut yang pulih,lingkungan,Air dan lingkungan,alam,Pemulihan alam,,2100-2500,keluarga,pemulihan_ekosistem,ya,alami / rekayasa
+penahan_badai,Penahan badai,lingkungan,Air dan lingkungan,iklim,Iklim,,2100-2500,keluarga,pengelolaan_cuaca_bencana,ya,peredam / pengarah
+pengatur_hujan,Pengatur hujan,lingkungan,Air dan lingkungan,iklim,Iklim,,2100-2500,keluarga,pengelolaan_cuaca_bencana,ya,peredam / pengarah
+peredam_gempa,Peredam gempa,lingkungan,Air dan lingkungan,iklim,Iklim,,2100-2500,keluarga,pengelolaan_cuaca_bencana,ya,peredam / pengarah
+payung_badai,Payung badai,lingkungan,Air dan lingkungan,iklim,Iklim,,2100-2500,keluarga,pengelolaan_cuaca_bencana,ya,peredam / pengarah
+penguraian_plastik,Penguraian plastik,lingkungan,Air dan lingkungan,karbon,Karbon dan sampah,,2100-2500,keluarga,pengelolaan_limbah_polusi,ya,penguraian_biologis / pemusnahan
+pembersih_laut,Pembersih laut,lingkungan,Air dan lingkungan,karbon,Karbon dan sampah,,2100-2500,keluarga,pengelolaan_limbah_polusi,ya,penguraian_biologis / pemusnahan
+netralisir_limbah_nuklir,Netralisir limbah nuklir,lingkungan,Air dan lingkungan,karbon,Karbon dan sampah,,2100-2500,keluarga,pengelolaan_limbah_polusi,ya,penguraian_biologis / pemusnahan
+pemakan_racun,Pemakan racun,lingkungan,Air dan lingkungan,karbon,Karbon dan sampah,,2100-2500,keluarga,pengelolaan_limbah_polusi,ya,penguraian_biologis / pemusnahan
+kota_terapung_lanjut,Kota terapung lanjut,lingkungan,Air dan lingkungan,iklim,Iklim,,2100-2500,keluarga,ketahanan_pesisir_kota,ya,tembok / adaptif
+tanggul_adaptif,Tanggul adaptif,lingkungan,Air dan lingkungan,iklim,Iklim,,2100-2500,keluarga,ketahanan_pesisir_kota,ya,tembok / adaptif
+perisai_badai,Perisai badai,lingkungan,Air dan lingkungan,iklim,Iklim,,2100-2500,keluarga,ketahanan_pesisir_kota,ya,tembok / adaptif
+pantai_bergerak,Pantai yang bergerak,lingkungan,Air dan lingkungan,iklim,Iklim,,2100-2500,keluarga,ketahanan_pesisir_kota,ya,tembok / adaptif
+penyesuai_atmosfer_mars,Penyesuai atmosfer Mars,lingkungan,Air dan lingkungan,iklim,Iklim,,2100-2500,keluarga,atmosfer_terraforming_dasar,ya,skala_kecil / skala_planet
+pemulih_ozon,Pemulih ozon,lingkungan,Air dan lingkungan,iklim,Iklim,,2100-2500,keluarga,atmosfer_terraforming_dasar,ya,skala_kecil / skala_planet
+penyeimbang_atmosfer,Penyeimbang atmosfer,lingkungan,Air dan lingkungan,iklim,Iklim,,2100-2500,keluarga,atmosfer_terraforming_dasar,ya,skala_kecil / skala_planet
+udara_dunia_lain,Udara untuk dunia lain,lingkungan,Air dan lingkungan,iklim,Iklim,,2100-2500,keluarga,atmosfer_terraforming_dasar,ya,skala_kecil / skala_planet
+menara_orbit,Menara orbit,konstruksi,Konstruksi dan kota,gedung,Gedung,,2100-2500,keluarga,menara_megastruktur,ya,menara_hijau / menara_raksasa
+menara_kota,Menara kota,konstruksi,Konstruksi dan kota,gedung,Gedung,,2100-2500,keluarga,menara_megastruktur,ya,menara_hijau / menara_raksasa
+jembatan_antarpulau,Jembatan antarpulau,konstruksi,Konstruksi dan kota,gedung,Gedung,,2100-2500,keluarga,menara_megastruktur,ya,menara_hijau / menara_raksasa
+gerbang_kota,Gerbang kota,konstruksi,Konstruksi dan kota,gedung,Gedung,,2100-2500,keluarga,menara_megastruktur,ya,menara_hijau / menara_raksasa
+kota_setinggi_awan,Kota setinggi awan,konstruksi,Konstruksi dan kota,gedung,Gedung,,2100-2500,keluarga,menara_megastruktur,ya,menara_hijau / menara_raksasa
+arkologi_bertingkat,Arkologi bertingkat,konstruksi,Konstruksi dan kota,kota,Kota,,2100-2500,keluarga,kota_mandiri,ya,terbuka / tertutup
+kota_gua,Kota gua,konstruksi,Konstruksi dan kota,kota,Kota,,2100-2500,keluarga,kota_mandiri,ya,terbuka / tertutup
+kota_awan,Kota awan,konstruksi,Konstruksi dan kota,kota,Kota,,2100-2500,keluarga,kota_mandiri,ya,terbuka / tertutup
+kota_laut_dalam,Kota laut dalam,konstruksi,Konstruksi dan kota,kota,Kota,,2100-2500,keluarga,kota_mandiri,ya,terbuka / tertutup
+kota_memberi_makan_dirinya,Kota yang memberi makan dirinya,konstruksi,Konstruksi dan kota,kota,Kota,,2100-2500,keluarga,kota_mandiri,ya,terbuka / tertutup
+kota_bulan,Kota Bulan,konstruksi,Konstruksi dan kota,kota,Kota,,2100-2500,keluarga,kota_di_luar_bumi,ya,kubah / bawah_tanah
+kota_mars,Kota Mars,konstruksi,Konstruksi dan kota,kota,Kota,,2100-2500,keluarga,kota_di_luar_bumi,ya,kubah / bawah_tanah
+habitat_berputar,Habitat berputar,konstruksi,Konstruksi dan kota,kota,Kota,,2100-2500,keluarga,kota_di_luar_bumi,ya,kubah / bawah_tanah
+kota_asteroid,Kota asteroid,konstruksi,Konstruksi dan kota,kota,Kota,,2100-2500,keluarga,kota_di_luar_bumi,ya,kubah / bawah_tanah
+kota_di_bawah_kubah_bintang,Kota di bawah kubah bintang,konstruksi,Konstruksi dan kota,kota,Kota,,2100-2500,keluarga,kota_di_luar_bumi,ya,kubah / bawah_tanah
+jalan_penyembuh,Jalan penyembuh,konstruksi,Konstruksi dan kota,infra,Infrastruktur besar,,2100-2500,keluarga,infrastruktur_adaptif,ya,penyembuh_sendiri / modular_ganti
+jembatan_adaptif,Jembatan adaptif,konstruksi,Konstruksi dan kota,infra,Infrastruktur besar,,2100-2500,keluarga,infrastruktur_adaptif,ya,penyembuh_sendiri / modular_ganti
+bangunan_bernapas,Bangunan bernapas,konstruksi,Konstruksi dan kota,infra,Infrastruktur besar,,2100-2500,keluarga,infrastruktur_adaptif,ya,penyembuh_sendiri / modular_ganti
+jembatan_sembuh_sendiri,Jembatan yang sembuh sendiri,konstruksi,Konstruksi dan kota,infra,Infrastruktur besar,,2100-2500,keluarga,infrastruktur_adaptif,ya,penyembuh_sendiri / modular_ganti
+penghalang_badai_planet,Penghalang badai planet,konstruksi,Konstruksi dan kota,pesisir,Pesisir dan iklim,,2100-2500,keluarga,perlindungan_iklim_bencana,ya,tembok / alami
+kota_bangkit_pasca_banjir,Kota bangkit pasca-banjir,konstruksi,Konstruksi dan kota,pesisir,Pesisir dan iklim,,2100-2500,keluarga,perlindungan_iklim_bencana,ya,tembok / alami
+perisai_gempa,Perisai gempa,konstruksi,Konstruksi dan kota,pesisir,Pesisir dan iklim,,2100-2500,keluarga,perlindungan_iklim_bencana,ya,tembok / alami
+perisai_gempa_kota,Perisai gempa kota,konstruksi,Konstruksi dan kota,pesisir,Pesisir dan iklim,,2100-2500,keluarga,perlindungan_iklim_bencana,ya,tembok / alami
+konstruksi_swarm,Konstruksi swarm,konstruksi,Konstruksi dan kota,gedung,Gedung,,2100-2500,keluarga,konstruksi_otonom,ya,pabrikan / cetak_tapak
+cetak_kota,Cetak kota,konstruksi,Konstruksi dan kota,gedung,Gedung,,2100-2500,keluarga,konstruksi_otonom,ya,pabrikan / cetak_tapak
+perakit_bangunan,Perakit bangunan,konstruksi,Konstruksi dan kota,gedung,Gedung,,2100-2500,keluarga,konstruksi_otonom,ya,pabrikan / cetak_tapak
+rumah_dalam_sehari,Rumah dalam sehari,konstruksi,Konstruksi dan kota,gedung,Gedung,,2100-2500,keluarga,konstruksi_otonom,ya,pabrikan / cetak_tapak
+perencana_kota_ai,Perencana kota AI,konstruksi,Konstruksi dan kota,kota,Kota,,2100-2500,keluarga,tata_ruang_planologi_ai,ya,terarah / partisipatif
+kota_rancangan_ulang,Kota rancangan ulang,konstruksi,Konstruksi dan kota,kota,Kota,,2100-2500,keluarga,tata_ruang_planologi_ai,ya,terarah / partisipatif
+zona_adaptif,Zona adaptif,konstruksi,Konstruksi dan kota,kota,Kota,,2100-2500,keluarga,tata_ruang_planologi_ai,ya,terarah / partisipatif
+kota_mendengar,Kota yang mendengar,konstruksi,Konstruksi dan kota,kota,Kota,,2100-2500,keluarga,tata_ruang_planologi_ai,ya,terarah / partisipatif
+landmark_procedural,Landmark procedural,konstruksi,Konstruksi dan kota,gedung,Gedung,,2100-2500,keluarga,megaproyek_landmark,ya,warisan / fungsional
+taman_planet,Taman planet,konstruksi,Konstruksi dan kota,gedung,Gedung,,2100-2500,keluarga,megaproyek_landmark,ya,warisan / fungsional
+tugu_penaklukan,Tugu penaklukan,konstruksi,Konstruksi dan kota,gedung,Gedung,,2100-2500,keluarga,megaproyek_landmark,ya,warisan / fungsional
+monumen_lima_abad,Monumen lima abad,konstruksi,Konstruksi dan kota,gedung,Gedung,,2100-2500,keluarga,megaproyek_landmark,ya,warisan / fungsional
+tank_antigravitasi,Tank antigravitasi,darat,Militer darat,lapis_baja,Lapis baja,,2100-2500,keluarga,kendaraan_tempur_lanjut,ya,berat / ringan / cerdas
+tank_swarm,Tank swarm,darat,Militer darat,lapis_baja,Lapis baja,,2100-2500,keluarga,kendaraan_tempur_lanjut,ya,berat / ringan / cerdas
+kendaraan_siluman_darat,Kendaraan siluman darat,darat,Militer darat,lapis_baja,Lapis baja,,2100-2500,keluarga,kendaraan_tempur_lanjut,ya,berat / ringan / cerdas
+benteng_berjalan,Benteng berjalan,darat,Militer darat,lapis_baja,Lapis baja,,2100-2500,keluarga,kendaraan_tempur_lanjut,ya,berat / ringan / cerdas
+zirah_aktif,Zirah aktif,darat,Militer darat,infanteri,Infanteri,,2100-2500,keluarga,prajurit_augmentasi,tidak,eksoskeleton / genetik
+prajurit_hasil_rekayasa,Prajurit hasil rekayasa,darat,Militer darat,infanteri,Infanteri,,2100-2500,keluarga,prajurit_augmentasi,tidak,eksoskeleton / genetik
+penguat_saraf,Penguat saraf,darat,Militer darat,infanteri,Infanteri,,2100-2500,keluarga,prajurit_augmentasi,tidak,eksoskeleton / genetik
+prajurit_bayangan,Prajurit bayangan,darat,Militer darat,infanteri,Infanteri,,2100-2500,keluarga,prajurit_augmentasi,tidak,eksoskeleton / genetik
+swarm_infanteri,Swarm infanteri,darat,Militer darat,robot,Robot dan drone darat,,2100-2500,keluarga,robot_swarm_darat,ya,banyak_murah / sedikit_kuat
+robot_arsitektur,Robot arsitektur,darat,Militer darat,robot,Robot dan drone darat,,2100-2500,keluarga,robot_swarm_darat,ya,banyak_murah / sedikit_kuat
+robot_medis_medan,Robot medis medan,darat,Militer darat,robot,Robot dan drone darat,,2100-2500,keluarga,robot_swarm_darat,ya,banyak_murah / sedikit_kuat
+semut_baja,Semut baja,darat,Militer darat,robot,Robot dan drone darat,,2100-2500,keluarga,robot_swarm_darat,ya,banyak_murah / sedikit_kuat
+meriam_plasma,Meriam plasma,darat,Militer darat,artileri,Artileri dan pertahanan,,2100-2500,keluarga,senjata_energi_rel,ya,laser / rel / plasma
+laser_medan,Laser medan,darat,Militer darat,artileri,Artileri dan pertahanan,,2100-2500,keluarga,senjata_energi_rel,ya,laser / rel / plasma
+rel_jarak_jauh,Rel jarak jauh,darat,Militer darat,artileri,Artileri dan pertahanan,,2100-2500,keluarga,senjata_energi_rel,ya,laser / rel / plasma
+tombak_cahaya,Tombak cahaya,darat,Militer darat,artileri,Artileri dan pertahanan,,2100-2500,keluarga,senjata_energi_rel,ya,laser / rel / plasma
+pengacau_medan,Pengacau medan,darat,Militer darat,artileri,Artileri dan pertahanan,,2100-2500,keluarga,perang_elektromagnetik_darat,tidak,pengacau / pelindung
+perisai_emp,Perisai EMP,darat,Militer darat,artileri,Artileri dan pertahanan,,2100-2500,keluarga,perang_elektromagnetik_darat,tidak,pengacau / pelindung
+penolak_sensor,Penolak sensor,darat,Militer darat,artileri,Artileri dan pertahanan,,2100-2500,keluarga,perang_elektromagnetik_darat,tidak,pengacau / pelindung
+kubah_sunyi,Kubah sunyi,darat,Militer darat,artileri,Artileri dan pertahanan,,2100-2500,keluarga,perang_elektromagnetik_darat,tidak,pengacau / pelindung
+pangkalan_cetak_sendiri,Pangkalan cetak sendiri,darat,Militer darat,logistik,Logistik dan komando,,2100-2500,keluarga,logistik_pangkalan,ya,konvoi / pangkalan_tetap
+konvoi_otonom,Konvoi otonom,darat,Militer darat,logistik,Logistik dan komando,,2100-2500,keluarga,logistik_pangkalan,ya,konvoi / pangkalan_tetap
+pasokan_drone,Pasokan drone,darat,Militer darat,logistik,Logistik dan komando,,2100-2500,keluarga,logistik_pangkalan,ya,konvoi / pangkalan_tetap
+pangkalan_menanam_dirinya,Pangkalan yang menanam dirinya,darat,Militer darat,logistik,Logistik dan komando,,2100-2500,keluarga,logistik_pangkalan,ya,konvoi / pangkalan_tetap
+bunker_adaptif,Bunker adaptif,darat,Militer darat,artileri,Artileri dan pertahanan,,2100-2500,keluarga,pertahanan_pemukiman,ya,benteng_modern / lincah
+perisai_kota,Perisai kota,darat,Militer darat,artileri,Artileri dan pertahanan,,2100-2500,keluarga,pertahanan_pemukiman,ya,benteng_modern / lincah
+zona_penolak,Zona penolak,darat,Militer darat,artileri,Artileri dan pertahanan,,2100-2500,keluarga,pertahanan_pemukiman,ya,benteng_modern / lincah
+tembok_tak_terlihat,Tembok tak terlihat,darat,Militer darat,artileri,Artileri dan pertahanan,,2100-2500,keluarga,pertahanan_pemukiman,ya,benteng_modern / lincah
+jenderal_ai,Jenderal AI,darat,Militer darat,logistik,Logistik dan komando,,2100-2500,keluarga,kendali_pasukan,tidak,manusia_dalam_loop / otomatis
+komando_swarm,Komando swarm,darat,Militer darat,logistik,Logistik dan komando,,2100-2500,keluarga,kendali_pasukan,tidak,manusia_dalam_loop / otomatis
+koordinasi_pasukan_kota,Koordinasi pasukan kota,darat,Militer darat,logistik,Logistik dan komando,,2100-2500,keluarga,kendali_pasukan,tidak,manusia_dalam_loop / otomatis
+panglima_seribu_mata,Panglima seribu mata,darat,Militer darat,logistik,Logistik dan komando,,2100-2500,keluarga,kendali_pasukan,tidak,manusia_dalam_loop / otomatis
+kapal_induk_drone,Kapal induk drone,laut,Militer laut,permukaan,Kapal permukaan,,2100-2500,keluarga,kapal_permukaan_lanjut,ya,raksasa / kecil_banyak
+kapal_siluman_besar,Kapal siluman besar,laut,Militer laut,permukaan,Kapal permukaan,,2100-2500,keluarga,kapal_permukaan_lanjut,ya,raksasa / kecil_banyak
+kapal_layang,Kapal layang,laut,Militer laut,permukaan,Kapal permukaan,,2100-2500,keluarga,kapal_permukaan_lanjut,ya,raksasa / kecil_banyak
+kapal_tanpa_bayangan,Kapal tanpa bayangan,laut,Militer laut,permukaan,Kapal permukaan,,2100-2500,keluarga,kapal_permukaan_lanjut,ya,raksasa / kecil_banyak
+kapal_selam_supercepat,Kapal selam supercepat,laut,Militer laut,bawah,Bawah laut,,2100-2500,keluarga,kapal_selam_lanjut,ya,senyap / cepat
+kapal_selam_nirawak_raksasa,Kapal selam nirawak raksasa,laut,Militer laut,bawah,Bawah laut,,2100-2500,keluarga,kapal_selam_lanjut,ya,senyap / cepat
+kapal_selam_jaringan,Kapal selam jaringan,laut,Militer laut,bawah,Bawah laut,,2100-2500,keluarga,kapal_selam_lanjut,ya,senyap / cepat
+paus_hening,Paus hening,laut,Militer laut,bawah,Bawah laut,,2100-2500,keluarga,kapal_selam_lanjut,ya,senyap / cepat
+jaring_dasar_laut_penuh,Jaring dasar laut penuh,laut,Militer laut,patroli,Patroli dan logistik,,2100-2500,keluarga,pertahanan_sensor_laut,ya,jaringan_dasar_laut / sensor_bergerak
+sonar_kuantum,Sonar kuantum,laut,Militer laut,patroli,Patroli dan logistik,,2100-2500,keluarga,pertahanan_sensor_laut,ya,jaringan_dasar_laut / sensor_bergerak
+penyapu_otonom,Penyapu otonom,laut,Militer laut,patroli,Patroli dan logistik,,2100-2500,keluarga,pertahanan_sensor_laut,ya,jaringan_dasar_laut / sensor_bergerak
+telinga_samudra,Telinga samudra,laut,Militer laut,patroli,Patroli dan logistik,,2100-2500,keluarga,pertahanan_sensor_laut,ya,jaringan_dasar_laut / sensor_bergerak
+meriam_rel_kapal,Meriam rel kapal,laut,Militer laut,senjata,Senjata dan pertahanan,,2100-2500,keluarga,senjata_laut_lanjut,ya,laser / rel
+torpedo_cerdas,Torpedo cerdas,laut,Militer laut,senjata,Senjata dan pertahanan,,2100-2500,keluarga,senjata_laut_lanjut,ya,laser / rel
+rudal_hipersonik_laut,Rudal hipersonik laut,laut,Militer laut,senjata,Senjata dan pertahanan,,2100-2500,keluarga,senjata_laut_lanjut,ya,laser / rel
+kilat_laut,Kilat laut,laut,Militer laut,senjata,Senjata dan pertahanan,,2100-2500,keluarga,senjata_laut_lanjut,ya,laser / rel
+armada_tanpa_awak,Armada tanpa awak,laut,Militer laut,otonom,Drone laut,,2100-2500,keluarga,armada_otonom_swarm,ya,pembawa / tebaran
+swarm_torpedo,Swarm torpedo,laut,Militer laut,otonom,Drone laut,,2100-2500,keluarga,armada_otonom_swarm,ya,pembawa / tebaran
+kapal_pembawa_drone,Kapal pembawa drone,laut,Militer laut,otonom,Drone laut,,2100-2500,keluarga,armada_otonom_swarm,ya,pembawa / tebaran
+kawanan_ikan_baja,Kawanan ikan baja,laut,Militer laut,otonom,Drone laut,,2100-2500,keluarga,armada_otonom_swarm,ya,pembawa / tebaran
+pangkalan_apung,Pangkalan apung,laut,Militer laut,patroli,Patroli dan logistik,,2100-2500,keluarga,pangkalan_logistik_laut,ya,pangkalan_terapung / pangkalan_darat
+tanker_otonom,Tanker otonom,laut,Militer laut,patroli,Patroli dan logistik,,2100-2500,keluarga,pangkalan_logistik_laut,ya,pangkalan_terapung / pangkalan_darat
+galangan_lepas_pantai,Galangan lepas pantai,laut,Militer laut,patroli,Patroli dan logistik,,2100-2500,keluarga,pangkalan_logistik_laut,ya,pangkalan_terapung / pangkalan_darat
+pulau_pangkalan,Pulau pangkalan,laut,Militer laut,patroli,Patroli dan logistik,,2100-2500,keluarga,pangkalan_logistik_laut,ya,pangkalan_terapung / pangkalan_darat
+sabotase_kabel,Sabotase kabel,laut,Militer laut,bawah,Bawah laut,,2100-2500,keluarga,perang_bawah_laut_dasar_laut,ya,penambang_dasar / pelindung
+ranjau_cerdas,Ranjau cerdas,laut,Militer laut,bawah,Bawah laut,,2100-2500,keluarga,perang_bawah_laut_dasar_laut,ya,penambang_dasar / pelindung
+tambang_dasar_laut_bersenjata,Tambang dasar laut bersenjata,laut,Militer laut,bawah,Bawah laut,,2100-2500,keluarga,perang_bawah_laut_dasar_laut,ya,penambang_dasar / pelindung
+penjaga_palung,Penjaga palung,laut,Militer laut,bawah,Bawah laut,,2100-2500,keluarga,perang_bawah_laut_dasar_laut,ya,penambang_dasar / pelindung
+pelindung_selat,Pelindung selat,laut,Militer laut,patroli,Patroli dan logistik,,2100-2500,keluarga,perlindungan_dagang_blokade,ya,konvoi / blokade
+blokade_cerdas,Blokade cerdas,laut,Militer laut,patroli,Patroli dan logistik,,2100-2500,keluarga,perlindungan_dagang_blokade,ya,konvoi / blokade
+armada_penjaga,Armada penjaga,laut,Militer laut,patroli,Patroli dan logistik,,2100-2500,keluarga,perlindungan_dagang_blokade,ya,konvoi / blokade
+koridor_laut_aman,Koridor laut aman,laut,Militer laut,patroli,Patroli dan logistik,,2100-2500,keluarga,perlindungan_dagang_blokade,ya,konvoi / blokade
+jet_generasi_7,Jet generasi 7,udara,Militer udara dan rudal,tempur,Pesawat tempur,,2100-2500,keluarga,pesawat_tempur_lanjut,ya,siluman / cepat
+pesawat_hipersonik_tempur,Pesawat hipersonik tempur,udara,Militer udara dan rudal,tempur,Pesawat tempur,,2100-2500,keluarga,pesawat_tempur_lanjut,ya,siluman / cepat
+jet_tanpa_pilot,Jet tanpa pilot,udara,Militer udara dan rudal,tempur,Pesawat tempur,,2100-2500,keluarga,pesawat_tempur_lanjut,ya,siluman / cepat
+jet_tanpa_langit,Jet tanpa langit,udara,Militer udara dan rudal,tempur,Pesawat tempur,,2100-2500,keluarga,pesawat_tempur_lanjut,ya,siluman / cepat
+rudal_hipersonik_multi_lintasan,Rudal hipersonik multi-lintasan,udara,Militer udara dan rudal,rudal,Rudal,,2100-2500,keluarga,rudal_hipersonik_lanjut,ya,sayap_luncur / jelajah
+rudal_siluman,Rudal siluman,udara,Militer udara dan rudal,rudal,Rudal,,2100-2500,keluarga,rudal_hipersonik_lanjut,ya,sayap_luncur / jelajah
+rudal_swarm,Rudal swarm,udara,Militer udara dan rudal,rudal,Rudal,,2100-2500,keluarga,rudal_hipersonik_lanjut,ya,sayap_luncur / jelajah
+panah_lima_mach,Panah lima mach,udara,Militer udara dan rudal,rudal,Rudal,,2100-2500,keluarga,rudal_hipersonik_lanjut,ya,sayap_luncur / jelajah
+swarm_drone_mikro,Swarm drone mikro,udara,Militer udara dan rudal,drone,Drone,,2100-2500,keluarga,drone_swarm_udara,ya,banyak_kecil / sedang_cerdas
+drone_penyerang_cerdas,Drone penyerang cerdas,udara,Militer udara dan rudal,drone,Drone,,2100-2500,keluarga,drone_swarm_udara,ya,banyak_kecil / sedang_cerdas
+kawanan_pembunuh,Kawanan pembunuh,udara,Militer udara dan rudal,drone,Drone,,2100-2500,keluarga,drone_swarm_udara,ya,banyak_kecil / sedang_cerdas
+lebah_baja,Lebah baja,udara,Militer udara dan rudal,drone,Drone,,2100-2500,keluarga,drone_swarm_udara,ya,banyak_kecil / sedang_cerdas
+perisai_laser_nasional,Perisai laser nasional,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,,2100-2500,keluarga,pertahanan_udara_lanjut,ya,energi / rudal
+pencegat_hipersonik,Pencegat hipersonik,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,,2100-2500,keluarga,pertahanan_udara_lanjut,ya,energi / rudal
+perisai_kota_lanjut,Perisai kota lanjut,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,,2100-2500,keluarga,pertahanan_udara_lanjut,ya,energi / rudal
+atap_langit,Atap langit,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,,2100-2500,keluarga,pertahanan_udara_lanjut,ya,energi / rudal
+pengacau_kuantum,Pengacau kuantum,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,,2100-2500,keluarga,perang_elektronik_udara,tidak,pengacau / pelindung
+peredam_radar,Peredam radar,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,,2100-2500,keluarga,perang_elektronik_udara,tidak,pengacau / pelindung
+penolak_sensor_lanjut,Penolak sensor lanjut,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,,2100-2500,keluarga,perang_elektronik_udara,tidak,pengacau / pelindung
+kabut_elektronik,Kabut elektronik,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,,2100-2500,keluarga,perang_elektronik_udara,tidak,pengacau / pelindung
+angkut_hipersonik,Angkut hipersonik,udara,Militer udara dan rudal,angkut,Pembom dan angkut,,2100-2500,keluarga,pesawat_angkut_tanker_lanjut,ya,besar / cepat
+tanker_otonom_lanjut,Tanker otonom lanjut,udara,Militer udara dan rudal,angkut,Pembom dan angkut,,2100-2500,keluarga,pesawat_angkut_tanker_lanjut,ya,besar / cepat
+pesawat_orbital,Pesawat orbital,udara,Militer udara dan rudal,angkut,Pembom dan angkut,,2100-2500,keluarga,pesawat_angkut_tanker_lanjut,ya,besar / cepat
+jembatan_udara_dunia,Jembatan udara dunia,udara,Militer udara dan rudal,angkut,Pembom dan angkut,,2100-2500,keluarga,pesawat_angkut_tanker_lanjut,ya,besar / cepat
+pesawat_orbit_militer,Pesawat orbit militer,udara,Militer udara dan rudal,angkut,Pembom dan angkut,,2100-2500,keluarga,pesawat_antarorbit,ya,kembali / sekali
+pesawat_antarsatelit,Pesawat antarsatelit,udara,Militer udara dan rudal,angkut,Pembom dan angkut,,2100-2500,keluarga,pesawat_antarorbit,ya,kembali / sekali
+pesawat_sub_orbital_lanjut,Pesawat sub-orbital lanjut,udara,Militer udara dan rudal,angkut,Pembom dan angkut,,2100-2500,keluarga,pesawat_antarorbit,ya,kembali / sekali
+pencegat_tepi_langit,Pencegat tepi langit,udara,Militer udara dan rudal,angkut,Pembom dan angkut,,2100-2500,keluarga,pesawat_antarorbit,ya,kembali / sekali
+pencegat_orbit,Pencegat orbit,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,,2100-2500,keluarga,pertahanan_rudal_antisatelit,ya,darat / orbit
+pertahanan_satelit,Pertahanan satelit,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,,2100-2500,keluarga,pertahanan_rudal_antisatelit,ya,darat / orbit
+pembersih_puing_militer,Pembersih puing militer,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,,2100-2500,keluarga,pertahanan_rudal_antisatelit,ya,darat / orbit
+jala_orbit,Jala orbit,udara,Militer udara dan rudal,pertahanan,Pertahanan udara,,2100-2500,keluarga,pertahanan_rudal_antisatelit,ya,darat / orbit
+termonuklir_generasi_lanjut,Termonuklir generasi lanjut,strategis,Nuklir dan strategis,hulu,Hulu ledak,,2100-2500,keluarga,hulu_ledak_lanjut,tidak,besar / ringkas
+hulu_ledak_kompak,Hulu ledak kompak,strategis,Nuklir dan strategis,hulu,Hulu ledak,,2100-2500,keluarga,hulu_ledak_lanjut,tidak,besar / ringkas
+hulu_ledak_adaptif,Hulu ledak adaptif,strategis,Nuklir dan strategis,hulu,Hulu ledak,,2100-2500,keluarga,hulu_ledak_lanjut,tidak,besar / ringkas
+pelindung_emp,Pelindung EMP,strategis,Nuklir dan strategis,hulu,Hulu ledak,,2100-2500,keluarga,hulu_ledak_lanjut,tidak,besar / ringkas
+hulu_ledak_bersih,Hulu ledak bersih,strategis,Nuklir dan strategis,hulu,Hulu ledak,,2100-2500,keluarga,hulu_ledak_lanjut,tidak,besar / ringkas
+kendaraan_luncur_multi_lintasan,Kendaraan luncur multi-lintasan,strategis,Nuklir dan strategis,peluncur,Sarana peluncur,,2100-2500,keluarga,sarana_peluncur_hipersonik,ya,luncur / jelajah
+rudal_antarbenua_baru,Rudal antarbenua baru,strategis,Nuklir dan strategis,peluncur,Sarana peluncur,,2100-2500,keluarga,sarana_peluncur_hipersonik,ya,luncur / jelajah
+peluncur_orbit,Peluncur orbit,strategis,Nuklir dan strategis,peluncur,Sarana peluncur,,2100-2500,keluarga,sarana_peluncur_hipersonik,ya,luncur / jelajah
+peluncur_tanpa_jejak,Peluncur tanpa jejak,strategis,Nuklir dan strategis,peluncur,Sarana peluncur,,2100-2500,keluarga,sarana_peluncur_hipersonik,ya,luncur / jelajah
+perisai_laser_orbit,Perisai laser orbit,strategis,Nuklir dan strategis,perisai,Peringatan dan perisai,,2100-2500,keluarga,pertahanan_rudal_lanjut,ya,orbit / darat
+pencegat_orbit_lanjut,Pencegat orbit lanjut,strategis,Nuklir dan strategis,perisai,Peringatan dan perisai,,2100-2500,keluarga,pertahanan_rudal_lanjut,ya,orbit / darat
+pertahanan_kota,Pertahanan kota,strategis,Nuklir dan strategis,perisai,Peringatan dan perisai,,2100-2500,keluarga,pertahanan_rudal_lanjut,ya,orbit / darat
+payung_benua,Payung benua,strategis,Nuklir dan strategis,perisai,Peringatan dan perisai,,2100-2500,keluarga,pertahanan_rudal_lanjut,ya,orbit / darat
+kapal_selam_strategis_baru,Kapal selam strategis baru,strategis,Nuklir dan strategis,peluncur,Sarana peluncur,,2100-2500,keluarga,second_strike_ketahanan,ya,laut / darat_dalam
+silo_dalam,Silo dalam,strategis,Nuklir dan strategis,peluncur,Sarana peluncur,,2100-2500,keluarga,second_strike_ketahanan,ya,laut / darat_dalam
+peluncur_tersembunyi,Peluncur tersembunyi,strategis,Nuklir dan strategis,peluncur,Sarana peluncur,,2100-2500,keluarga,second_strike_ketahanan,ya,laut / darat_dalam
+balasan_dasar_laut,Balasan dari dasar laut,strategis,Nuklir dan strategis,peluncur,Sarana peluncur,,2100-2500,keluarga,second_strike_ketahanan,ya,laut / darat_dalam
+perimeter_ai,Perimeter AI,strategis,Nuklir dan strategis,kendali,Kendali dan perjanjian,,2100-2500,keluarga,komando_kendali_strategis,tidak,manusia / otomatis
+komando_terdesentralisasi,Komando terdesentralisasi,strategis,Nuklir dan strategis,kendali,Kendali dan perjanjian,,2100-2500,keluarga,komando_kendali_strategis,tidak,manusia / otomatis
+verifikasi_kendali,Verifikasi kendali,strategis,Nuklir dan strategis,kendali,Kendali dan perjanjian,,2100-2500,keluarga,komando_kendali_strategis,tidak,manusia / otomatis
+kunci_dua_bangsa,Kunci dua bangsa,strategis,Nuklir dan strategis,kendali,Kendali dan perjanjian,,2100-2500,keluarga,komando_kendali_strategis,tidak,manusia / otomatis
+peringatan_neutrino,Peringatan neutrino,strategis,Nuklir dan strategis,perisai,Peringatan dan perisai,,2100-2500,keluarga,peringatan_deteksi,ya,satelit / sensor_ruang_dalam
+jaringan_orbit,Jaringan orbit,strategis,Nuklir dan strategis,perisai,Peringatan dan perisai,,2100-2500,keluarga,peringatan_deteksi,ya,satelit / sensor_ruang_dalam
+radar_kuantum,Radar kuantum,strategis,Nuklir dan strategis,perisai,Peringatan dan perisai,,2100-2500,keluarga,peringatan_deteksi,ya,satelit / sensor_ruang_dalam
+mata_di_atas_kutub,Mata di atas kutub,strategis,Nuklir dan strategis,perisai,Peringatan dan perisai,,2100-2500,keluarga,peringatan_deteksi,ya,satelit / sensor_ruang_dalam
+verifikasi_kuantum,Verifikasi kuantum,strategis,Nuklir dan strategis,kendali,Kendali dan perjanjian,,2100-2500,keluarga,pengawasan_perjanjian,tidak,teknis / inspeksi
+sensor_satelit,Sensor satelit,strategis,Nuklir dan strategis,kendali,Kendali dan perjanjian,,2100-2500,keluarga,pengawasan_perjanjian,tidak,teknis / inspeksi
+registri_global,Registri global,strategis,Nuklir dan strategis,kendali,Kendali dan perjanjian,,2100-2500,keluarga,pengawasan_perjanjian,tidak,teknis / inspeksi
+saksi_tak_bisa_disuap,Saksi yang tak bisa disuap,strategis,Nuklir dan strategis,kendali,Kendali dan perjanjian,,2100-2500,keluarga,pengawasan_perjanjian,tidak,teknis / inspeksi
+antimateri_strategis,Antimateri strategis,strategis,Nuklir dan strategis,hulu,Hulu ledak,,2100-2500,keluarga,senjata_strategis_eksotis,ya,terkendali / bebas
+senjata_orbit_kinetis,Senjata orbit kinetis,strategis,Nuklir dan strategis,hulu,Hulu ledak,,2100-2500,keluarga,senjata_strategis_eksotis,ya,terkendali / bebas
+penghancur_komet,Penghancur komet,strategis,Nuklir dan strategis,hulu,Hulu ledak,,2100-2500,keluarga,senjata_strategis_eksotis,ya,terkendali / bebas
+senjata_tak_ingin_dipakai,Senjata yang tak ingin dipakai,strategis,Nuklir dan strategis,hulu,Hulu ledak,,2100-2500,keluarga,senjata_strategis_eksotis,ya,terkendali / bebas
+virus_adaptif,Virus adaptif,siber,Siber dan intelijen,serang,Serangan siber,,2100-2500,keluarga,perang_siber_lanjut,tidak,presisi / menyebar
+sabotase_infrastruktur,Sabotase infrastruktur,siber,Siber dan intelijen,serang,Serangan siber,,2100-2500,keluarga,perang_siber_lanjut,tidak,presisi / menyebar
+perang_siber_otonom,Perang siber otonom,siber,Siber dan intelijen,serang,Serangan siber,,2100-2500,keluarga,perang_siber_lanjut,tidak,presisi / menyebar
+hantu_mesin,Hantu mesin,siber,Siber dan intelijen,serang,Serangan siber,,2100-2500,keluarga,perang_siber_lanjut,tidak,presisi / menyebar
+perisai_informasi_lanjut,Perisai informasi lanjut,siber,Siber dan intelijen,pertahanan,Pertahanan siber,,2100-2500,keluarga,pertahanan_siber_lanjut,tidak,respons_otomatis / deteksi_manusia
+penjaga_ai,Penjaga AI,siber,Siber dan intelijen,pertahanan,Pertahanan siber,,2100-2500,keluarga,pertahanan_siber_lanjut,tidak,respons_otomatis / deteksi_manusia
+jaringan_tahan_kuantum,Jaringan tahan kuantum,siber,Siber dan intelijen,pertahanan,Pertahanan siber,,2100-2500,keluarga,pertahanan_siber_lanjut,tidak,respons_otomatis / deteksi_manusia
+benteng_belajar,Benteng yang belajar,siber,Siber dan intelijen,pertahanan,Pertahanan siber,,2100-2500,keluarga,pertahanan_siber_lanjut,tidak,respons_otomatis / deteksi_manusia
+analis_ai,Analis AI,siber,Siber dan intelijen,intelijen,Intelijen,,2100-2500,keluarga,intelijen_lanjut,tidak,analis / otomatis
+prediksi_kejadian,Prediksi kejadian,siber,Siber dan intelijen,intelijen,Intelijen,,2100-2500,keluarga,intelijen_lanjut,tidak,analis / otomatis
+peta_niat,Peta niat,siber,Siber dan intelijen,intelijen,Intelijen,,2100-2500,keluarga,intelijen_lanjut,tidak,analis / otomatis
+peta_kehendak,Peta kehendak,siber,Siber dan intelijen,intelijen,Intelijen,,2100-2500,keluarga,intelijen_lanjut,tidak,analis / otomatis
+pengawasan_total,Pengawasan total,siber,Siber dan intelijen,pengawasan,Pengawasan,,2100-2500,keluarga,pengawasan_kebebasan,tidak,luas / terarah
+pengawasan_terbatas,Pengawasan terbatas,siber,Siber dan intelijen,pengawasan,Pengawasan,,2100-2500,keluarga,pengawasan_kebebasan,tidak,luas / terarah
+anonimitas_berdaulat,Anonimitas berdaulat,siber,Siber dan intelijen,pengawasan,Pengawasan,,2100-2500,keluarga,pengawasan_kebebasan,tidak,luas / terarah
+penjaga_diawasi,Penjaga yang diawasi,siber,Siber dan intelijen,pengawasan,Pengawasan,,2100-2500,keluarga,pengawasan_kebebasan,tidak,luas / terarah
+propaganda_personal,Propaganda personal,siber,Siber dan intelijen,serang,Serangan siber,,2100-2500,keluarga,operasi_informasi_lanjut,tidak,terbuka / terselubung
+deepfake_massal,Deepfake massal,siber,Siber dan intelijen,serang,Serangan siber,,2100-2500,keluarga,operasi_informasi_lanjut,tidak,terbuka / terselubung
+kontra_narasi_ai,Kontra-narasi AI,siber,Siber dan intelijen,serang,Serangan siber,,2100-2500,keluarga,operasi_informasi_lanjut,tidak,terbuka / terselubung
+cermin_opini,Cermin opini,siber,Siber dan intelijen,serang,Serangan siber,,2100-2500,keluarga,operasi_informasi_lanjut,tidak,terbuka / terselubung
+enkripsi_kuantum,Enkripsi kuantum,siber,Siber dan intelijen,pertahanan,Pertahanan siber,,2100-2500,keluarga,kriptografi_kuantum,tidak,pascakuantum / kuantum
+kunci_kuantum_personal_lanjut,Kunci kuantum personal lanjut,siber,Siber dan intelijen,pertahanan,Pertahanan siber,,2100-2500,keluarga,kriptografi_kuantum,tidak,pascakuantum / kuantum
+penyadapan_kuantum_lanjut,Penyadapan kuantum lanjut,siber,Siber dan intelijen,pertahanan,Pertahanan siber,,2100-2500,keluarga,kriptografi_kuantum,tidak,pascakuantum / kuantum
+sandi_mutlak,Sandi mutlak,siber,Siber dan intelijen,pertahanan,Pertahanan siber,,2100-2500,keluarga,kriptografi_kuantum,tidak,pascakuantum / kuantum
+pencurian_varian,Pencurian varian,siber,Siber dan intelijen,serang,Serangan siber,,2100-2500,keluarga,spionase_teknologi,tidak,siber / manusia
+infiltrasi_riset,Infiltrasi riset,siber,Siber dan intelijen,serang,Serangan siber,,2100-2500,keluarga,spionase_teknologi,tidak,siber / manusia
+pemalsuan_teknologi,Pemalsuan teknologi,siber,Siber dan intelijen,serang,Serangan siber,,2100-2500,keluarga,spionase_teknologi,tidak,siber / manusia
+pencuri_tak_kasatmata,Pencuri tak kasatmata,siber,Siber dan intelijen,serang,Serangan siber,,2100-2500,keluarga,spionase_teknologi,tidak,siber / manusia
+pengintai_orbit,Pengintai orbit,siber,Siber dan intelijen,intelijen,Intelijen,,2100-2500,keluarga,sumber_informasi_luar_angkasa,ya,satelit / sensor_dalam
+intelijen_bulan,Intelijen bulan,siber,Siber dan intelijen,intelijen,Intelijen,,2100-2500,keluarga,sumber_informasi_luar_angkasa,ya,satelit / sensor_dalam
+sensor_asteroid,Sensor asteroid,siber,Siber dan intelijen,intelijen,Intelijen,,2100-2500,keluarga,sumber_informasi_luar_angkasa,ya,satelit / sensor_dalam
+mata_bulan,Mata bulan,siber,Siber dan intelijen,intelijen,Intelijen,,2100-2500,keluarga,sumber_informasi_luar_angkasa,ya,satelit / sensor_dalam
+propulsi_fusi,Propulsi fusi,antariksa,Luar angkasa,roket,Roket dan mesin,,2100-2500,keluarga,propulsi_lanjut,ya,nuklir / listrik / layar
+layar_surya_raksasa,Layar surya raksasa,antariksa,Luar angkasa,roket,Roket dan mesin,,2100-2500,keluarga,propulsi_lanjut,ya,nuklir / listrik / layar
+penggerak_ion_kuat,Penggerak ion kuat,antariksa,Luar angkasa,roket,Roket dan mesin,,2100-2500,keluarga,propulsi_lanjut,ya,nuklir / listrik / layar
+penggerak_antimateri,Penggerak antimateri,antariksa,Luar angkasa,roket,Roket dan mesin,,2100-2500,keluarga,propulsi_lanjut,ya,nuklir / listrik / layar
+layar_cahaya_matahari,Layar cahaya matahari,antariksa,Luar angkasa,roket,Roket dan mesin,,2100-2500,keluarga,propulsi_lanjut,ya,nuklir / listrik / layar
+kapal_angkut_mars,Kapal angkut Mars,antariksa,Luar angkasa,roket,Roket dan mesin,,2100-2500,keluarga,transportasi_antarplanet,ya,kapal_cepat / kapal_besar
+pelabuhan_orbit,Pelabuhan orbit,antariksa,Luar angkasa,roket,Roket dan mesin,,2100-2500,keluarga,transportasi_antarplanet,ya,kapal_cepat / kapal_besar
+jalan_tol_antariksa,Jalan tol antariksa,antariksa,Luar angkasa,roket,Roket dan mesin,,2100-2500,keluarga,transportasi_antarplanet,ya,kapal_cepat / kapal_besar
+jalur_niaga_merah,Jalur niaga merah,antariksa,Luar angkasa,roket,Roket dan mesin,,2100-2500,keluarga,transportasi_antarplanet,ya,kapal_cepat / kapal_besar
+koloni_bulan,Koloni Bulan,antariksa,Luar angkasa,koloni,Bulan dan Mars,,2100-2500,keluarga,koloni_habitat,ya,kubah / bawah_tanah
+koloni_mars,Koloni Mars,antariksa,Luar angkasa,koloni,Bulan dan Mars,,2100-2500,keluarga,koloni_habitat,ya,kubah / bawah_tanah
+habitat_berputar_lanjut,Habitat berputar lanjut,antariksa,Luar angkasa,koloni,Bulan dan Mars,,2100-2500,keluarga,koloni_habitat,ya,kubah / bawah_tanah
+koloni_asteroid,Koloni asteroid,antariksa,Luar angkasa,koloni,Bulan dan Mars,,2100-2500,keluarga,koloni_habitat,ya,kubah / bawah_tanah
+kampung_halaman_kedua,Kampung halaman kedua,antariksa,Luar angkasa,koloni,Bulan dan Mars,,2100-2500,keluarga,koloni_habitat,ya,kubah / bawah_tanah
+tambang_asteroid_besar,Tambang asteroid besar,antariksa,Luar angkasa,koloni,Bulan dan Mars,,2100-2500,keluarga,sumber_daya_antariksa,ya,es_air / logam
+tambang_bulan_lanjut,Tambang Bulan lanjut,antariksa,Luar angkasa,koloni,Bulan dan Mars,,2100-2500,keluarga,sumber_daya_antariksa,ya,es_air / logam
+gas_jovian,Gas jovian,antariksa,Luar angkasa,koloni,Bulan dan Mars,,2100-2500,keluarga,sumber_daya_antariksa,ya,es_air / logam
+sungai_logam_antariksa,Sungai logam antariksa,antariksa,Luar angkasa,koloni,Bulan dan Mars,,2100-2500,keluarga,sumber_daya_antariksa,ya,es_air / logam
+galangan_orbit_lanjut,Galangan orbit lanjut,antariksa,Luar angkasa,stasiun,Stasiun dan pabrik,,2100-2500,keluarga,industri_antariksa,ya,material_khusus / struktur_besar
+pabrik_gravitasi_nol,Pabrik gravitasi nol,antariksa,Luar angkasa,stasiun,Stasiun dan pabrik,,2100-2500,keluarga,industri_antariksa,ya,material_khusus / struktur_besar
+kota_kerja,Kota kerja,antariksa,Luar angkasa,stasiun,Stasiun dan pabrik,,2100-2500,keluarga,industri_antariksa,ya,material_khusus / struktur_besar
+galangan_bintang,Galangan bintang,antariksa,Luar angkasa,stasiun,Stasiun dan pabrik,,2100-2500,keluarga,industri_antariksa,ya,material_khusus / struktur_besar
+pertahanan_orbit,Pertahanan orbit,antariksa,Luar angkasa,satelit,Satelit,,2100-2500,keluarga,pertahanan_keamanan_antariksa,ya,satelit / pangkalan
+pencegat_komet,Pencegat komet,antariksa,Luar angkasa,satelit,Satelit,,2100-2500,keluarga,pertahanan_keamanan_antariksa,ya,satelit / pangkalan
+pembersih_puing,Pembersih puing,antariksa,Luar angkasa,satelit,Satelit,,2100-2500,keluarga,pertahanan_keamanan_antariksa,ya,satelit / pangkalan
+penjaga_komet,Penjaga komet,antariksa,Luar angkasa,satelit,Satelit,,2100-2500,keluarga,pertahanan_keamanan_antariksa,ya,satelit / pangkalan
+elevator_bumi,Elevator Bumi,antariksa,Luar angkasa,roket,Roket dan mesin,,2100-2500,keluarga,elevator_antariksa,ya,tambat / orbit_berputar
+elevator_bulan,Elevator Bulan,antariksa,Luar angkasa,roket,Roket dan mesin,,2100-2500,keluarga,elevator_antariksa,ya,tambat / orbit_berputar
+cincin_orbit,Cincin orbit,antariksa,Luar angkasa,roket,Roket dan mesin,,2100-2500,keluarga,elevator_antariksa,ya,tambat / orbit_berputar
+tangga_ke_langit,Tangga ke langit,antariksa,Luar angkasa,roket,Roket dan mesin,,2100-2500,keluarga,elevator_antariksa,ya,tambat / orbit_berputar
+atmosfer_mars,Atmosfer Mars,antariksa,Luar angkasa,koloni,Bulan dan Mars,,2100-2500,keluarga,terraforming_lingkungan_planet,ya,skala_kecil / skala_planet
+kubah_planet,Kubah planet,antariksa,Luar angkasa,koloni,Bulan dan Mars,,2100-2500,keluarga,terraforming_lingkungan_planet,ya,skala_kecil / skala_planet
+pemanas_planet,Pemanas planet,antariksa,Luar angkasa,koloni,Bulan dan Mars,,2100-2500,keluarga,terraforming_lingkungan_planet,ya,skala_kecil / skala_planet
+danau_pertama_di_mars,Danau pertama di Mars,antariksa,Luar angkasa,koloni,Bulan dan Mars,,2100-2500,keluarga,terraforming_lingkungan_planet,ya,skala_kecil / skala_planet
+uang_digital_planet,Uang digital planet,ekonomi,Ekonomi dan tata kelola,uang,Uang dan bank,,2100-2500,keluarga,uang_keuangan_lanjut,tidak,terlacak / anonim
+keuangan_otonom,Keuangan otonom,ekonomi,Ekonomi dan tata kelola,uang,Uang dan bank,,2100-2500,keluarga,uang_keuangan_lanjut,tidak,terlacak / anonim
+bank_ai,Bank AI,ekonomi,Ekonomi dan tata kelola,uang,Uang dan bank,,2100-2500,keluarga,uang_keuangan_lanjut,tidak,terlacak / anonim
+uang_satu_dunia,Uang satu dunia,ekonomi,Ekonomi dan tata kelola,uang,Uang dan bank,,2100-2500,keluarga,uang_keuangan_lanjut,tidak,terlacak / anonim
+pemerintahan_ai,Pemerintahan AI,ekonomi,Ekonomi dan tata kelola,layanan,Layanan negara,,2100-2500,keluarga,birokrasi_pemerintahan_ai,tidak,bantuan / penuh
+hakim_algoritmik,Hakim algoritmik,ekonomi,Ekonomi dan tata kelola,layanan,Layanan negara,,2100-2500,keluarga,birokrasi_pemerintahan_ai,tidak,bantuan / penuh
+menteri_ai,Menteri AI,ekonomi,Ekonomi dan tata kelola,layanan,Layanan negara,,2100-2500,keluarga,birokrasi_pemerintahan_ai,tidak,bantuan / penuh
+negara_tanpa_antrean,Negara tanpa antrean,ekonomi,Ekonomi dan tata kelola,layanan,Layanan negara,,2100-2500,keluarga,birokrasi_pemerintahan_ai,tidak,bantuan / penuh
+ekonomi_terencana_ai,Ekonomi terencana AI,ekonomi,Ekonomi dan tata kelola,rencana,Perencanaan,,2100-2500,keluarga,perencanaan_ekonomi,tidak,indikatif / perintah
+pasar_simulatif,Pasar simulatif,ekonomi,Ekonomi dan tata kelola,rencana,Perencanaan,,2100-2500,keluarga,perencanaan_ekonomi,tidak,indikatif / perintah
+alokasi_otomatis,Alokasi otomatis,ekonomi,Ekonomi dan tata kelola,rencana,Perencanaan,,2100-2500,keluarga,perencanaan_ekonomi,tidak,indikatif / perintah
+anggaran_belajar,Anggaran yang belajar,ekonomi,Ekonomi dan tata kelola,rencana,Perencanaan,,2100-2500,keluarga,perencanaan_ekonomi,tidak,indikatif / perintah
+pasar_ai,Pasar AI,ekonomi,Ekonomi dan tata kelola,pasar,Pasar dan dagang,,2100-2500,keluarga,perdagangan_pasar,tidak,terbuka / terkendali
+perdagangan_lintas_planet,Perdagangan lintas planet,ekonomi,Ekonomi dan tata kelola,pasar,Pasar dan dagang,,2100-2500,keluarga,perdagangan_pasar,tidak,terbuka / terkendali
+bursa_otomatis,Bursa otomatis,ekonomi,Ekonomi dan tata kelola,pasar,Pasar dan dagang,,2100-2500,keluarga,perdagangan_pasar,tidak,terbuka / terkendali
+pasar_lintas_dunia,Pasar lintas dunia,ekonomi,Ekonomi dan tata kelola,pasar,Pasar dan dagang,,2100-2500,keluarga,perdagangan_pasar,tidak,terbuka / terkendali
+kontrak_otonom,Kontrak otonom,ekonomi,Ekonomi dan tata kelola,pasar,Pasar dan dagang,,2100-2500,keluarga,hukum_kontrak_otomatis,tidak,terbuka / tertutup
+arbitrase_antarplanet,Arbitrase antarplanet,ekonomi,Ekonomi dan tata kelola,pasar,Pasar dan dagang,,2100-2500,keluarga,hukum_kontrak_otomatis,tidak,terbuka / tertutup
+registri_global_lanjut,Registri global lanjut,ekonomi,Ekonomi dan tata kelola,pasar,Pasar dan dagang,,2100-2500,keluarga,hukum_kontrak_otomatis,tidak,terbuka / tertutup
+pengadilan_sekejap,Pengadilan sekejap,ekonomi,Ekonomi dan tata kelola,pasar,Pasar dan dagang,,2100-2500,keluarga,hukum_kontrak_otomatis,tidak,terbuka / tertutup
+kepemilikan_kolektif,Kepemilikan kolektif,ekonomi,Ekonomi dan tata kelola,uang,Uang dan bank,,2100-2500,keluarga,kepemilikan_sumber_daya,tidak,terkumpul / dibagi
+dana_warisan,Dana warisan,ekonomi,Ekonomi dan tata kelola,uang,Uang dan bank,,2100-2500,keluarga,kepemilikan_sumber_daya,tidak,terkumpul / dibagi
+hak_atas_data,Hak atas data,ekonomi,Ekonomi dan tata kelola,uang,Uang dan bank,,2100-2500,keluarga,kepemilikan_sumber_daya,tidak,terkumpul / dibagi
+bagian_setiap_orang,Bagian untuk setiap orang,ekonomi,Ekonomi dan tata kelola,uang,Uang dan bank,,2100-2500,keluarga,kepemilikan_sumber_daya,tidak,terkumpul / dibagi
+konstitusi_antarplanet,Konstitusi antarplanet,ekonomi,Ekonomi dan tata kelola,rencana,Perencanaan,,2100-2500,keluarga,tata_kelola_antarplanet,tidak,federasi / pusat
+pasar_koloni,Pasar koloni,ekonomi,Ekonomi dan tata kelola,rencana,Perencanaan,,2100-2500,keluarga,tata_kelola_antarplanet,tidak,federasi / pusat
+dewan_bulan,Dewan Bulan,ekonomi,Ekonomi dan tata kelola,rencana,Perencanaan,,2100-2500,keluarga,tata_kelola_antarplanet,tidak,federasi / pusat
+piagam_planet,Piagam planet,ekonomi,Ekonomi dan tata kelola,rencana,Perencanaan,,2100-2500,keluarga,tata_kelola_antarplanet,tidak,federasi / pusat
+statistik_ai,Statistik AI,ekonomi,Ekonomi dan tata kelola,rencana,Perencanaan,,2100-2500,keluarga,statistik_prediksi,tidak,terbuka / terbatas
+prediksi_krisis,Prediksi krisis,ekonomi,Ekonomi dan tata kelola,rencana,Perencanaan,,2100-2500,keluarga,statistik_prediksi,tidak,terbuka / terbatas
+model_dunia,Model dunia,ekonomi,Ekonomi dan tata kelola,rencana,Perencanaan,,2100-2500,keluarga,statistik_prediksi,tidak,terbuka / terbatas
+ramalan_negara,Ramalan negara,ekonomi,Ekonomi dan tata kelola,rencana,Perencanaan,,2100-2500,keluarga,statistik_prediksi,tidak,terbuka / terbatas
+tutor_ai_universal,Tutor AI universal,sosial,Sosial dan pendidikan,sekolah,Sekolah dan kampus,,2100-2500,keluarga,pendidikan_lanjut,tidak,pendamping / pengganti
+pendidikan_imersif_lanjut,Pendidikan imersif lanjut,sosial,Sosial dan pendidikan,sekolah,Sekolah dan kampus,,2100-2500,keluarga,pendidikan_lanjut,tidak,pendamping / pengganti
+pendidikan_langsung_otak,Pendidikan langsung otak,sosial,Sosial dan pendidikan,sekolah,Sekolah dan kampus,,2100-2500,keluarga,pendidikan_lanjut,tidak,pendamping / pengganti
+guru_di_setiap_telinga,Guru di setiap telinga,sosial,Sosial dan pendidikan,sekolah,Sekolah dan kampus,,2100-2500,keluarga,pendidikan_lanjut,tidak,pendamping / pengganti
+pelatihan_ulang_instan,Pelatihan ulang instan,sosial,Sosial dan pendidikan,kerja,Pelatihan kerja,,2100-2500,keluarga,pelatihan_kerja,tidak,singkat / panjang
+karier_sepanjang_hayat,Karier sepanjang hayat,sosial,Sosial dan pendidikan,kerja,Pelatihan kerja,,2100-2500,keluarga,pelatihan_kerja,tidak,singkat / panjang
+magang_virtual,Magang virtual,sosial,Sosial dan pendidikan,kerja,Pelatihan kerja,,2100-2500,keluarga,pelatihan_kerja,tidak,singkat / panjang
+keahlian_dalam_sepekan,Keahlian dalam sepekan,sosial,Sosial dan pendidikan,kerja,Pelatihan kerja,,2100-2500,keluarga,pelatihan_kerja,tidak,singkat / panjang
+jaminan_sosial_ai,Jaminan sosial AI,sosial,Sosial dan pendidikan,jaminan,Jaminan sosial,,2100-2500,keluarga,layanan_sosial_otomatis,tidak,otomatis / gerai_manusia
+pendapatan_dasar_otomatis,Pendapatan dasar otomatis,sosial,Sosial dan pendidikan,jaminan,Jaminan sosial,,2100-2500,keluarga,layanan_sosial_otomatis,tidak,otomatis / gerai_manusia
+layanan_lansia_ai,Layanan lansia AI,sosial,Sosial dan pendidikan,jaminan,Jaminan sosial,,2100-2500,keluarga,layanan_sosial_otomatis,tidak,otomatis / gerai_manusia
+jaminan_tanpa_formulir,Jaminan tanpa formulir,sosial,Sosial dan pendidikan,jaminan,Jaminan sosial,,2100-2500,keluarga,layanan_sosial_otomatis,tidak,otomatis / gerai_manusia
+karier_abadi,Karier abadi,sosial,Sosial dan pendidikan,kerja,Pelatihan kerja,,2100-2500,keluarga,penuaan_masyarakat,tidak,sukarela / wajib
+hak_pensiun_baru,Hak pensiun baru,sosial,Sosial dan pendidikan,kerja,Pelatihan kerja,,2100-2500,keluarga,penuaan_masyarakat,tidak,sukarela / wajib
+generasi_berlapis,Generasi berlapis,sosial,Sosial dan pendidikan,kerja,Pelatihan kerja,,2100-2500,keluarga,penuaan_masyarakat,tidak,sukarela / wajib
+karier_dua_abad,Karier dua abad,sosial,Sosial dan pendidikan,kerja,Pelatihan kerja,,2100-2500,keluarga,penuaan_masyarakat,tidak,sukarela / wajib
+penerjemah_neural,Penerjemah neural,sosial,Sosial dan pendidikan,budaya,Bahasa dan masyarakat,,2100-2500,keluarga,bahasa_budaya,tidak,langsung / pendamping
+arsip_budaya,Arsip budaya,sosial,Sosial dan pendidikan,budaya,Bahasa dan masyarakat,,2100-2500,keluarga,bahasa_budaya,tidak,langsung / pendamping
+bahasa_bersama,Bahasa bersama,sosial,Sosial dan pendidikan,budaya,Bahasa dan masyarakat,,2100-2500,keluarga,bahasa_budaya,tidak,langsung / pendamping
+lidah_semua_bangsa,Lidah semua bangsa,sosial,Sosial dan pendidikan,budaya,Bahasa dan masyarakat,,2100-2500,keluarga,bahasa_budaya,tidak,langsung / pendamping
+simulator_sosial,Simulator sosial,sosial,Sosial dan pendidikan,budaya,Bahasa dan masyarakat,,2100-2500,keluarga,ilmu_sosial_kebijakan,tidak,memahami / mengatur
+penasihat_kebijakan_ai,Penasihat kebijakan AI,sosial,Sosial dan pendidikan,budaya,Bahasa dan masyarakat,,2100-2500,keluarga,ilmu_sosial_kebijakan,tidak,memahami / mengatur
+pemetaan_opini,Pemetaan opini,sosial,Sosial dan pendidikan,budaya,Bahasa dan masyarakat,,2100-2500,keluarga,ilmu_sosial_kebijakan,tidak,memahami / mengatur
+cermin_masyarakat,Cermin masyarakat,sosial,Sosial dan pendidikan,budaya,Bahasa dan masyarakat,,2100-2500,keluarga,ilmu_sosial_kebijakan,tidak,memahami / mengatur
+pendamping_keluarga_ai,Pendamping keluarga AI,sosial,Sosial dan pendidikan,jaminan,Jaminan sosial,,2100-2500,keluarga,kesehatan_sosial_keluarga,tidak,layanan_publik / komunitas
+layanan_pengasuhan,Layanan pengasuhan,sosial,Sosial dan pendidikan,jaminan,Jaminan sosial,,2100-2500,keluarga,kesehatan_sosial_keluarga,tidak,layanan_publik / komunitas
+ruang_komunitas,Ruang komunitas,sosial,Sosial dan pendidikan,jaminan,Jaminan sosial,,2100-2500,keluarga,kesehatan_sosial_keluarga,tidak,layanan_publik / komunitas
+rumah_bersama,Rumah bersama,sosial,Sosial dan pendidikan,jaminan,Jaminan sosial,,2100-2500,keluarga,kesehatan_sosial_keluarga,tidak,layanan_publik / komunitas
+hak_ai,Hak AI,sosial,Sosial dan pendidikan,budaya,Bahasa dan masyarakat,,2100-2500,keluarga,hak_status_baru,tidak,pengakuan / pembatasan
+status_manusia_augmentasi,Status manusia-augmentasi,sosial,Sosial dan pendidikan,budaya,Bahasa dan masyarakat,,2100-2500,keluarga,hak_status_baru,tidak,pengakuan / pembatasan
+kewarganegaraan_antarplanet,Kewarganegaraan antarplanet,sosial,Sosial dan pendidikan,budaya,Bahasa dan masyarakat,,2100-2500,keluarga,hak_status_baru,tidak,pengakuan / pembatasan
+piagam_semua_makhluk_berakal,Piagam semua makhluk berakal,sosial,Sosial dan pendidikan,budaya,Bahasa dan masyarakat,,2100-2500,keluarga,hak_status_baru,tidak,pengakuan / pembatasan
+medan_terpadu,Medan terpadu,eksotis,Eksotis 2300+,fisika,Fisika baru,,2100-2500,keluarga,fisika_eksotis,ya,teori / terapan
+gelombang_gravitasi_terarah,Gelombang gravitasi terarah,eksotis,Eksotis 2300+,fisika,Fisika baru,,2100-2500,keluarga,fisika_eksotis,ya,teori / terapan
+materi_gelap_terapan,Materi gelap terapan,eksotis,Eksotis 2300+,fisika,Fisika baru,,2100-2500,keluarga,fisika_eksotis,ya,teori / terapan
+persamaan_akhir,Persamaan akhir,eksotis,Eksotis 2300+,fisika,Fisika baru,,2100-2500,keluarga,fisika_eksotis,ya,teori / terapan
+pikiran_sintetis_lanjut,Pikiran sintetis lanjut,eksotis,Eksotis 2300+,hayat,Kehidupan baru,,2100-2500,keluarga,kesadaran_eksotis,tidak,instrumen / subjek
+unggah_kesadaran_parsial,Unggah kesadaran parsial,eksotis,Eksotis 2300+,hayat,Kehidupan baru,,2100-2500,keluarga,kesadaran_eksotis,tidak,instrumen / subjek
+pikiran_kolektif,Pikiran kolektif,eksotis,Eksotis 2300+,hayat,Kehidupan baru,,2100-2500,keluarga,kesadaran_eksotis,tidak,instrumen / subjek
+paduan_suara_pikiran,Paduan suara pikiran,eksotis,Eksotis 2300+,hayat,Kehidupan baru,,2100-2500,keluarga,kesadaran_eksotis,tidak,instrumen / subjek
+tubuh_adaptif_planet,Tubuh adaptif planet,eksotis,Eksotis 2300+,hayat,Kehidupan baru,,2100-2500,keluarga,biologi_pasca_manusia,tidak,terkendali / bebas
+umur_ribuan_tahun,Umur ribuan tahun,eksotis,Eksotis 2300+,hayat,Kehidupan baru,,2100-2500,keluarga,biologi_pasca_manusia,tidak,terkendali / bebas
+spesies_turunan_manusia,Spesies turunan manusia,eksotis,Eksotis 2300+,hayat,Kehidupan baru,,2100-2500,keluarga,biologi_pasca_manusia,tidak,terkendali / bebas
+anak_cucu_bintang,Anak cucu bintang,eksotis,Eksotis 2300+,hayat,Kehidupan baru,,2100-2500,keluarga,biologi_pasca_manusia,tidak,terkendali / bebas
+penggerak_ruang,Penggerak ruang,eksotis,Eksotis 2300+,fisika,Fisika baru,,2100-2500,keluarga,teknologi_gravitasi_ruang,ya,kompak / besar
+peredam_inersia,Peredam inersia,eksotis,Eksotis 2300+,fisika,Fisika baru,,2100-2500,keluarga,teknologi_gravitasi_ruang,ya,kompak / besar
+gerbang_ruang,Gerbang ruang,eksotis,Eksotis 2300+,fisika,Fisika baru,,2100-2500,keluarga,teknologi_gravitasi_ruang,ya,kompak / besar
+ayunan_gravitasi,Ayunan gravitasi,eksotis,Eksotis 2300+,fisika,Fisika baru,,2100-2500,keluarga,teknologi_gravitasi_ruang,ya,kompak / besar
+transmutasi_unsur,Transmutasi unsur,eksotis,Eksotis 2300+,fisika,Fisika baru,,2100-2500,keluarga,manufaktur_materi_dasar,ya,terpusat / terdistribusi
+perakit_unsur,Perakit unsur,eksotis,Eksotis 2300+,fisika,Fisika baru,,2100-2500,keluarga,manufaktur_materi_dasar,ya,terpusat / terdistribusi
+pabrik_atom,Pabrik atom,eksotis,Eksotis 2300+,fisika,Fisika baru,,2100-2500,keluarga,manufaktur_materi_dasar,ya,terpusat / terdistribusi
+alkimia_sejati,Alkimia sejati,eksotis,Eksotis 2300+,fisika,Fisika baru,,2100-2500,keluarga,manufaktur_materi_dasar,ya,terpusat / terdistribusi
+sinyal_antarbintang,Sinyal antarbintang,eksotis,Eksotis 2300+,langit,Antarbintang,,2100-2500,keluarga,kontak_astrobiologi,ya,pasif / aktif
+sampel_kehidupan,Sampel kehidupan,eksotis,Eksotis 2300+,langit,Antarbintang,,2100-2500,keluarga,kontak_astrobiologi,ya,pasif / aktif
+protokol_kontak,Protokol kontak,eksotis,Eksotis 2300+,langit,Antarbintang,,2100-2500,keluarga,kontak_astrobiologi,ya,pasif / aktif
+jawaban_kejauhan,Jawaban dari kejauhan,eksotis,Eksotis 2300+,langit,Antarbintang,,2100-2500,keluarga,kontak_astrobiologi,ya,pasif / aktif
+peta_alam_semesta,Peta alam semesta,eksotis,Eksotis 2300+,langit,Antarbintang,,2100-2500,keluarga,kosmologi_terapan,ya,observasi / rekayasa
+pengubah_orbit,Pengubah orbit,eksotis,Eksotis 2300+,langit,Antarbintang,,2100-2500,keluarga,kosmologi_terapan,ya,observasi / rekayasa
+penyuluh_bintang,Penyuluh bintang,eksotis,Eksotis 2300+,langit,Antarbintang,,2100-2500,keluarga,kosmologi_terapan,ya,observasi / rekayasa
+penata_orbit,Penata orbit,eksotis,Eksotis 2300+,langit,Antarbintang,,2100-2500,keluarga,kosmologi_terapan,ya,observasi / rekayasa
+kapal_generasi,Kapal generasi,eksotis,Eksotis 2300+,langit,Antarbintang,,2100-2500,keluarga,perjalanan_antarbintang,ya,kapal_generasi / kapal_cepat
+kapal_layar_sinar,Kapal layar sinar,eksotis,Eksotis 2300+,langit,Antarbintang,,2100-2500,keluarga,perjalanan_antarbintang,ya,kapal_generasi / kapal_cepat
+hibernasi_panjang,Hibernasi panjang,eksotis,Eksotis 2300+,langit,Antarbintang,,2100-2500,keluarga,perjalanan_antarbintang,ya,kapal_generasi / kapal_cepat
+bahtera_antarbintang,Bahtera antarbintang,eksotis,Eksotis 2300+,langit,Antarbintang,,2100-2500,keluarga,perjalanan_antarbintang,ya,kapal_generasi / kapal_cepat
+arsip_peradaban,Arsip peradaban,eksotis,Eksotis 2300+,warisan,Warisan peradaban,,2100-2500,keluarga,ketahanan_peradaban,ya,arsip / cadangan_hidup
+bank_spesies,Bank spesies,eksotis,Eksotis 2300+,warisan,Warisan peradaban,,2100-2500,keluarga,ketahanan_peradaban,ya,arsip / cadangan_hidup
+salinan_koloni,Salinan koloni,eksotis,Eksotis 2300+,warisan,Warisan peradaban,,2100-2500,keluarga,ketahanan_peradaban,ya,arsip / cadangan_hidup
+bahtera_ingatan,Bahtera ingatan,eksotis,Eksotis 2300+,warisan,Warisan peradaban,,2100-2500,keluarga,ketahanan_peradaban,ya,arsip / cadangan_hidup
+pemulihan_teknologi_lama,Pemulihan teknologi lama,eksotis,Eksotis 2300+,warisan,Warisan peradaban,,2100-2500,keluarga,teknologi_hilang_penemuan_ulang,tidak,arsip / rekonstruksi
+arkeologi_ilmu,Arkeologi ilmu,eksotis,Eksotis 2300+,warisan,Warisan peradaban,,2100-2500,keluarga,teknologi_hilang_penemuan_ulang,tidak,arsip / rekonstruksi
+pusat_pemulihan,Pusat pemulihan,eksotis,Eksotis 2300+,warisan,Warisan peradaban,,2100-2500,keluarga,teknologi_hilang_penemuan_ulang,tidak,arsip / rekonstruksi
+kebangkitan_ilmu_lama,Kebangkitan ilmu lama,eksotis,Eksotis 2300+,warisan,Warisan peradaban,,2100-2500,keluarga,teknologi_hilang_penemuan_ulang,tidak,arsip / rekonstruksi
