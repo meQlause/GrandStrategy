@@ -17,6 +17,7 @@ namespace GS.Unity.UI
         {
             _isOwnOnly = isOwnOnly;
             Session = session;
+            MoneyText.IsDollar = session.Sim != null && session.Sim.Dollars.IsActive;
             Map = map;
             Refresh = refresh;
             Draft = new LeverDraft(this);
@@ -25,6 +26,8 @@ namespace GS.Unity.UI
         public LeverDraft Draft { get; }
 
         public Action<string> OpenProvince { get; set; }
+
+        public Action OpenGrowth { get; set; }
 
         public string Confirm { get; private set; } = string.Empty;
 

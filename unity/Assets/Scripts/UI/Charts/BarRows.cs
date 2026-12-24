@@ -14,7 +14,8 @@ namespace GS.Unity.UI
             Bar(block, new Vector4(0.41f, 0.5f, 0.71f, 0.5f), new Vector2(0f, row.Fill), ChartColors.Pick(0));
             Text value = Cell(block, new Vector2(0.73f, 0.86f), ChartFormat.Value(row.Unit, row.Value));
             value.font = UiFactory.FontOf(UiFontRole.Strong);
-            if (row.Change.HasValue && ChartFormat.Magnitude(row.Unit, row.Change.Value) != "0")
+            string moved = row.Change.HasValue ? ChartFormat.Magnitude(row.Unit, row.Change.Value) : "0";
+            if (moved != "0" && moved != "$0")
             {
                 Delta(block, new Vector2(0.86f, 1f), row);
             }

@@ -8,7 +8,6 @@ namespace GS.Unity.UI
     internal static class CauseBars
     {
         private const int Most = 4;
-        private const string Money = "defisit";
 
         public static void Add(RectTransform column, SectionContext context, string topic, string title)
         {
@@ -16,7 +15,7 @@ namespace GS.Unity.UI
             var factors = report
                 ?.Factors.Where(item => item.Label != topic + " akhir tahun lalu")
                 .OrderByDescending(item => Math.Abs(item.Impact))
-                .Take(Most)
+                .Take(topic == GrowthRow.Topic ? int.MaxValue : Most)
                 .ToList();
             if (factors == null || factors.Count == 0)
             {
@@ -28,9 +27,11 @@ namespace GS.Unity.UI
             foreach (CauseFactor factor in factors)
             {
                 var row = new BarValue(ChartData.Name(factor.Label), factor.Impact, (float)(factor.Impact / peak));
-                row.Unit = topic == Money ? ChartUnit.Amount : ChartUnit.Percent;
+                row.Unit = IsMoney(topic) ? ChartUnit.Dollar : ChartUnit.Percent;
                 BarRows.Diverge(column, row);
             }
         }
+
+        private static bool IsMoney(string topic) => topic == "defisit" || topic == "output";
     }
 }

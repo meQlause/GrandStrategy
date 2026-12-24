@@ -15,7 +15,17 @@ namespace GS.Unity.UI
                 ShowWhy = id => ShowExplainTooltip(id, "stabilitas"),
                 Applied = OnPolicyApplied,
                 OpenProvince = id => _sheets.OpenProvince(id),
+                OpenGrowth = () => OpenKenapa(Growth),
                 Changed = active => _bottomBar.SetActive(active),
+            };
+
+        private static HudIndicatorDef Growth { get; } =
+            new HudIndicatorDef
+            {
+                id = GrowthRow.Topic,
+                label = "Pertumbuhan",
+                topic = GrowthRow.Topic,
+                format = "percent",
             };
 
         private HudTopBarEvents TopBarEvents() =>
@@ -72,6 +82,11 @@ namespace GS.Unity.UI
         {
             string head = _topBar.SummaryOf(def);
             var lines = new StringBuilder(head);
+            if (def.format == "dollar" && MoneyText.IsDollar)
+            {
+                lines.Append("\n").Append(MoneyText.Basis);
+            }
+
             foreach (
                 CauseRow row in _readings.Rows(def).OrderByDescending(item => System.Math.Abs(item.Impact)).Take(3)
             )

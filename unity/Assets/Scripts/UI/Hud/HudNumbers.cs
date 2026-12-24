@@ -8,6 +8,7 @@ namespace GS.Unity.UI
     {
         private const string Percent = "percent";
         private const string Compact = "compact";
+        private const string Dollar = "dollar";
         private const float ArrowRatio = 0.7f;
         private const float ArrowGap = 4f;
 
@@ -20,6 +21,8 @@ namespace GS.Unity.UI
                     return HudFormat.Percent(value);
                 case Compact:
                     return HudFormat.Compact(value, rules.compactSuffixes, rules.compactStep);
+                case Dollar:
+                    return MoneyText.Short(value);
                 default:
                     return HudFormat.WithSign(value, 1).TrimStart('+');
             }
@@ -40,6 +43,8 @@ namespace GS.Unity.UI
                     return HudFormat.WithSign(delta * 100.0, 1);
                 case Compact:
                     return sign + HudFormat.Compact(delta, rules.compactSuffixes, rules.compactStep);
+                case Dollar:
+                    return MoneyText.Change(delta);
                 default:
                     return HudFormat.WithSign(delta, 1);
             }

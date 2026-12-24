@@ -21,6 +21,7 @@ namespace GS.Unity.UI
             _context = new SectionContext(setup.Session, setup.Map, RefreshBody)
             {
                 OpenProvince = id => setup.OpenProvince?.Invoke(id),
+                OpenGrowth = () => setup.OpenGrowth?.Invoke(),
             };
             _cards.Add(Create());
         }

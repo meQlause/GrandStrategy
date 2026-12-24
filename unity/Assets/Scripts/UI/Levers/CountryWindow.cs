@@ -35,7 +35,7 @@ namespace GS.Unity.UI
 
             _window.Clear();
             SectionKit.Heading(_window.Body, "Dibanding kita");
-            Versus("Output", ChartKeys.Output, ChartUnit.Amount);
+            Versus("Output", ChartKeys.Output, ChartUnit.Dollar);
             Versus("Militer", ChartKeys.Category("militer"), ChartUnit.Score);
             Versus("Stabilitas", ChartKeys.Stability, ChartUnit.Score);
             DiplomacyRows.Add(_window.Body, _context);

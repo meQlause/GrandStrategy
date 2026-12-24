@@ -10,6 +10,8 @@ namespace GS.Unity.UI
     {
         private static readonly Color Unknown = new Color(0.5f, 0.5f, 0.5f, 0.4f);
 
+        private const double PeoplePerWorker = 30000.0;
+
         private readonly GameSession _session;
         private readonly MapModeCatalog _catalog;
         private float _low;
@@ -132,6 +134,11 @@ namespace GS.Unity.UI
         {
             MapModeDef def = _catalog.Of(MapOverlayMode.Ekonomi);
             double people = Amount(snap, def.peopleStock);
+            if (_session.Sim.Dollars.IsActive && people > 0.0)
+            {
+                return (float)(_session.Sim.Dollars.Yearly(snap.CountryId) / (people * PeoplePerWorker));
+            }
+
             if (people <= 0.0)
             {
                 return 0f;

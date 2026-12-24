@@ -19,7 +19,8 @@ namespace GS.Unity.UI
                 string id = operation.OperationId;
                 var move = new DiplomacyMove(DiplomacyMoveKind.RunEspionage, target, id);
                 var odds = context.Sim.EspionageOdds(context.Player, target, id);
-                string line = odds == null ? string.Empty : $"Peluang {odds.SuccessChance:P0}";
+                string chance = odds == null ? string.Empty : $"Peluang {odds.SuccessChance:P0} · ";
+                string line = chance + MoneyText.Cost(context, operation.MoneyCost);
                 DiplomacyRows.Move(column, context, move, new ActionSpec(Icon(id), ChartData.Name(id), line));
             }
         }

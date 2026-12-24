@@ -49,6 +49,8 @@ namespace GS.Sim.Tests
         {
             Simulation sim = Start(false);
             Assert.That(sim.ReadFocusRecipes(), Is.Not.Empty);
+            Assert.That(sim.IntegrationMoney("tidak_ada"), Is.Zero);
+            Assert.That(sim.BasePrice("pangan"), Is.GreaterThan(0.0));
             Assert.That(sim.ReadIntegrationPolicies(), Is.Not.Empty);
             Assert.That(sim.OrganizationRules.Types, Is.Not.Empty);
             Assert.That(sim.ResearchDirections(Home).All(item => item.Directions.Count > 1), Is.True);

@@ -185,3 +185,11 @@ Lainnya:
 - PDB Tiongkok: https://fred.stlouisfed.org/data/MKTGDPCNA646NWDB
 - Deflator PDB AS: https://fred.stlouisfed.org/data/GDPDEF
 - PDB Taiwan (IMF): https://pps-net.org/gdp/taiwanprovinceofchina
+
+## 10. Status pemasangan (2026-12-24)
+
+- Tampilan dolar di Unity selesai: bilah atas, layar Ekonomi, Kenapa (output, saldo, pertumbuhan), grafik, Bandingkan, Statistik, warna peta per kapita, serta biaya uang pada operasi intel, bantuan perang, dan integrasi.
+- Sebelum tahun pertama ditutup, laju pertumbuhan tidak ditampilkan karena belum dihitung.
+- Harga dunia ditampilkan sebagai indeks 2000 = 100 dan baru muncul setelah ada lebih dari satu catatan.
+- Output di bilah atas adalah laju saat ini, sedangkan Statistik dan grafik memakai tahun yang sudah ditutup. Keduanya bisa berbeda beberapa persen.
+- Analyzer dijalankan dengan SDK 10 dan `AnalysisLevel=8.0` karena SDK 8.0.427 di `global.json` tidak terpasang.

@@ -13,6 +13,14 @@ namespace GS.Sim
         public IReadOnlyList<string> ReadIntegrationPolicies() =>
             _content.ProvinceFocus?.Life.IntegrationPolicies.Keys.ToList() ?? new List<string>();
 
+        public double BasePrice(string stockId) => _models.Finance.Rules.Money.Prices[stockId];
+
+        public double IntegrationMoney(string policyId) =>
+            _content.ProvinceFocus != null
+            && _content.ProvinceFocus.Life.IntegrationPolicies.TryGetValue(policyId, out var policy)
+                ? policy.MoneyCost
+                : 0.0;
+
         public IReadOnlyList<string> ReadFocusRecipes() =>
             _content.ProvinceFocus?.Recipes.Keys.ToList() ?? new List<string>();
 

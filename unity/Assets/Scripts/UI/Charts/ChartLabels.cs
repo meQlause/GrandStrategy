@@ -56,7 +56,8 @@ namespace GS.Unity.UI
             {
                 float wanted = Level(scale, spec, item.Last) * tall;
                 used = Mathf.Min(wanted, used - Gap);
-                var box = new Vector4(5f, used - 8f, 40f, used + 8f);
+                float right = ChartFormat.IsMoney(spec.Unit) ? 50f : 40f;
+                var box = new Vector4(5f, used - 8f, right, used + 8f);
                 RectTransform area = SectionKit.Area(plot, "End", new Vector4(1f, 0f, 1f, 0f), box);
                 Text text = SectionKit.Write(area, ChartFormat.Value(spec.Unit, item.Last), Size);
                 text.font = UiFactory.FontOf(UiFontRole.Strong);

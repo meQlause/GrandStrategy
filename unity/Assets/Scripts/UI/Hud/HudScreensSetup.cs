@@ -17,5 +17,7 @@ namespace GS.Unity.UI
         public Action<string> OpenProvince { get; set; }
 
         public Action<int> Changed { get; set; }
+
+        public Action OpenGrowth { get; set; }
     }
 }

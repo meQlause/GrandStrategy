@@ -10,6 +10,8 @@ namespace GS.Unity.UI
         Number,
         Rank,
         Score,
+        Dollar,
+        DollarLong,
     }
 
     internal static class ChartFormat
@@ -25,6 +27,10 @@ namespace GS.Unity.UI
                     return (value * 100.0).ToString(Math.Abs(value) < 0.1 ? "0.#" : "0", Culture) + "%";
                 case ChartUnit.Amount:
                     return Amount(value);
+                case ChartUnit.Dollar:
+                    return MoneyText.Short(value);
+                case ChartUnit.DollarLong:
+                    return MoneyText.Long(value);
                 case ChartUnit.Score:
                     return (value * 100.0).ToString("0", Culture);
                 case ChartUnit.Rank:
@@ -36,6 +42,11 @@ namespace GS.Unity.UI
 
         public static string Signed(ChartUnit unit, double value)
         {
+            if (IsMoney(unit))
+            {
+                return MoneyText.Change(value);
+            }
+
             string sign = value > 0.0 ? "+" : "−";
             double size = Math.Abs(value);
             double shown = unit == ChartUnit.Percent || unit == ChartUnit.Score ? size * 100.0 : size;
@@ -45,6 +56,8 @@ namespace GS.Unity.UI
         }
 
         public static string Magnitude(ChartUnit unit, double delta) => Signed(unit, delta).TrimStart('+', '−', '-');
+
+        public static bool IsMoney(ChartUnit unit) => unit == ChartUnit.Dollar || unit == ChartUnit.DollarLong;
 
         private static string Amount(double value)
         {

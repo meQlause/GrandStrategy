@@ -12,6 +12,7 @@ namespace GS.Unity.UI
         private const float LegendHeight = 20f;
         private const float AxisWidth = 40f;
         private const float EndWidth = 34f;
+        private const float MoneyEndWidth = 52f;
 
         private readonly ChartSpec _spec;
         private readonly IReadOnlyList<ChartSeries> _series;
@@ -84,7 +85,7 @@ namespace GS.Unity.UI
             }
 
             var full = new Vector4(0f, 0f, 1f, 1f);
-            var inner = new Vector4(AxisWidth, 18f, -EndWidth, -8f);
+            var inner = new Vector4(AxisWidth, 18f, -(ChartFormat.IsMoney(_spec.Unit) ? MoneyEndWidth : EndWidth), -8f);
             RectTransform plot = SectionKit.Area(_well, "Plot", full, inner);
             ChartLabels.Grid(plot, _scale, _spec);
             var lines = new GameObject("Lines", typeof(RectTransform), typeof(LineGraphic));

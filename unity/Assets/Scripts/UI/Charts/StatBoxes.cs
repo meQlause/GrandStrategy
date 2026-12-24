@@ -29,14 +29,17 @@ namespace GS.Unity.UI
         {
             var full = new Vector4(0f, 0f, 1f, 1f);
             RectTransform top = SectionKit.Area(well, "Name", full, new Vector4(9f, 26f, -4f, -4f));
-            SectionKit.Write(top, stat.Name, 12f).color = UiPalette.Muted;
+            Text name = SectionKit.Write(top, stat.Name, 12f);
+            name.color = UiPalette.Muted;
+            name.horizontalOverflow = HorizontalWrapMode.Overflow;
             RectTransform bottom = SectionKit.Area(well, "Value", full, new Vector4(9f, 5f, -4f, -20f));
             Text value = SectionKit.Write(bottom, ChartFormat.Value(stat.Unit, stat.Value), 19f);
             value.font = UiFactory.FontOf(UiFontRole.Strong);
             value.horizontalOverflow = HorizontalWrapMode.Overflow;
             if (stat.Change.HasValue && System.Math.Abs(stat.Change.Value) > 0.00001)
             {
-                Change(bottom, stat, value.preferredWidth / UiMetrics.Scale);
+                bool isWide = stat.Unit == ChartUnit.DollarLong;
+                Change(isWide ? top : bottom, stat, (isWide ? name : value).preferredWidth / UiMetrics.Scale);
             }
         }
 
@@ -45,12 +48,14 @@ namespace GS.Unity.UI
             double change = stat.Change.Value;
             var full = new Vector4(0f, 0f, 1f, 1f);
             RectTransform area = SectionKit.Area(bottom, "Change", full, new Vector4(taken + 18f, -1f, 0f, -1f));
-            Text text = SectionKit.Write(area, ChartFormat.Magnitude(stat.Unit, change), 12f);
+            Text text = SectionKit.Write(area, ChartFormat.Magnitude(Compact(stat.Unit), change), 12f);
             text.font = UiFactory.FontOf(UiFontRole.Strong);
             text.color = HudNumbers.Tone(change, stat.IsInverse);
             text.horizontalOverflow = HorizontalWrapMode.Overflow;
             Mark(area, change, text.color);
         }
+
+        private static ChartUnit Compact(ChartUnit unit) => unit == ChartUnit.DollarLong ? ChartUnit.Dollar : unit;
 
         private static void Mark(RectTransform area, double change, Color tone)
         {

@@ -40,7 +40,7 @@ namespace GS.Unity.UI
                 ChartData.Series(context, ChartKeys.Exports, "Ekspor"),
                 ChartData.Series(context, ChartKeys.Imports, "Impor"),
             };
-            LineChart.Add(column, new ChartSpec(title, ChartUnit.Amount), trade);
+            LineChart.Add(column, new ChartSpec(title, ChartUnit.Dollar), trade);
         }
 
         private static void Intelligence(RectTransform column, SectionContext context)

@@ -22,32 +22,37 @@ namespace GS.Unity.UI
 
         private static void Budget(RectTransform column, SectionContext context)
         {
+            GrowthRow.Add(column, context);
             FinanceReading now = context.Sim.FinanceNow(context.Country);
-            var revenue = Live(context, ("Pendapatan", ChartKeys.Revenue), now.Revenue);
-            var spending = Live(context, ("Belanja", ChartKeys.Spending), now.Revenue + now.Deficit);
+            double scale = context.Sim.Dollars.Now(context.Country, 1.0);
+            var revenue = Live(context, ("Pendapatan", ChartKeys.Revenue), now.Revenue * scale);
+            var spending = Live(context, ("Belanja", ChartKeys.Spending), (now.Revenue + now.Deficit) * scale);
             spending.IsInverse = true;
+            bool hasRecord = context.Sim.Chart(context.Country, ChartKeys.Deficit).Count > 0;
             double last = ChartData.Latest(context, context.Country, ChartKeys.Deficit);
-            var balance = new BarValue("Saldo", -now.Deficit, 0f)
-            {
-                Unit = ChartUnit.Amount,
-                Change = last - now.Deficit,
-            };
+            var balance = new BarValue("Saldo", -now.Deficit * scale, 0f) { Unit = ChartUnit.DollarLong };
+            balance.Change = hasRecord ? last - (now.Deficit * scale) : (double?)null;
             StatBoxes.Add(column, new[] { revenue, spending, balance });
-            var spec = new ChartSpec("Output dibanding tetangga", ChartUnit.Amount);
+            var spec = new ChartSpec("Output dibanding tetangga", ChartUnit.Dollar);
             LineChart.Add(column, spec, ChartData.Compare(context, ChartKeys.Output));
             var areas = context.Snapshot?.Finance.Spending.Keys.ToList() ?? new List<string>();
             var series = areas
                 .Select(id => ChartData.Series(context, ChartKeys.Spend(id), ChartData.Name(id)))
                 .OrderByDescending(item => item.Last)
                 .ToList();
-            var shares = new ChartSpec("Belanja negara", ChartUnit.Amount) { IsStacked = true };
+            var shares = new ChartSpec("Belanja negara", ChartUnit.Dollar) { IsStacked = true };
             LineChart.Add(column, shares, series);
         }
 
         private static BarValue Live(SectionContext context, (string Name, string Metric) spec, double value)
         {
-            double last = ChartData.Latest(context, context.Country, spec.Metric);
-            return new BarValue(spec.Name, value, 0f) { Unit = ChartUnit.Amount, Change = value - last };
+            var box = new BarValue(spec.Name, value, 0f) { Unit = ChartUnit.DollarLong };
+            if (context.Sim.Chart(context.Country, spec.Metric).Count > 0)
+            {
+                box.Change = value - ChartData.Latest(context, context.Country, spec.Metric);
+            }
+
+            return box;
         }
 
         private static void Debt(RectTransform column, SectionContext context)
@@ -77,7 +82,7 @@ namespace GS.Unity.UI
                 ChartData.Series(context, ChartKeys.Exports, "Ekspor"),
                 ChartData.Series(context, ChartKeys.Imports, "Impor"),
             };
-            LineChart.Add(column, new ChartSpec("Ekspor dan impor", ChartUnit.Amount), flows);
+            LineChart.Add(column, new ChartSpec("Ekspor dan impor", ChartUnit.Dollar), flows);
             Balance(column, context);
             Partners(column, context);
         }
@@ -96,7 +101,7 @@ namespace GS.Unity.UI
             for (int index = 0; index < goods.Count; index++)
             {
                 var row = new BarValue(ChartData.Name(goods[index]), values[index], (float)(values[index] / peak));
-                row.Unit = ChartUnit.Amount;
+                row.Unit = ChartUnit.Dollar;
                 BarRows.Diverge(column, row);
             }
         }
@@ -121,24 +126,15 @@ namespace GS.Unity.UI
         {
             var goods = ChartData
                 .Prefixed(context, ChartKeys.Price(string.Empty))
-                .Select(id => ChartData.Series(context, ChartKeys.Price(id), ChartData.Name(id)))
-                .Where(series => series.Points.Count > 1)
+                .Where(id => context.Sim.Chart(context.Country, ChartKeys.Price(id)).Count > 1)
                 .ToList();
             if (goods.Count == 0)
             {
                 return;
             }
 
-            SectionKit.Heading(column, "Harga dunia, 12 bulan");
-            var moves = goods.Select(item => item.Change / Math.Max(item.Last - item.Change, 1e-9)).ToList();
-            double peak = Math.Max(moves.Max(Math.Abs), 1e-9);
-            for (int index = 0; index < goods.Count; index++)
-            {
-                var row = new BarValue(goods[index].Label, moves[index], (float)(moves[index] / peak));
-                row.Unit = ChartUnit.Percent;
-                row.IsInverse = true;
-                BarRows.Diverge(column, row);
-            }
+            SectionKit.Heading(column, "Harga dunia (2000 = 100)");
+            PriceRows.Add(column, context, goods);
         }
     }
 }

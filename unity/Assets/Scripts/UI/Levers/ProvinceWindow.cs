@@ -78,11 +78,14 @@ namespace GS.Unity.UI
 
         private void Choice(string icon, string id, bool isChosen, System.Func<bool> apply)
         {
-            var spec = new ActionSpec(
-                icon,
-                ChartData.Name(id),
-                isChosen ? "Sedang berlaku" : "Pilih untuk provinsi ini"
-            );
+            string line = isChosen ? "Sedang berlaku" : "Pilih untuk provinsi ini";
+            double money = _context.Sim.IntegrationMoney(id);
+            if (money > 0.0)
+            {
+                line += " · " + MoneyText.Cost(_context, money) + "/tahun";
+            }
+
+            var spec = new ActionSpec(icon, ChartData.Name(id), line);
             if (!isChosen)
             {
                 spec.Run = () =>

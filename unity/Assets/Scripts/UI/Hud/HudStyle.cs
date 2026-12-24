@@ -57,6 +57,8 @@ namespace GS.Unity.UI
     public sealed class HudFormatRules
     {
         public string[] compactSuffixes;
+        public string[] dollarSuffixes;
+        public string[] dollarNames;
         public double compactStep;
         public int trendMonths;
         public int chainDepth;

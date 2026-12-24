@@ -44,6 +44,8 @@
   },
   "format": {
     "compactSuffixes": ["", " rb", " jt", " M", " T"],
+    "dollarSuffixes": ["", " rb", " jt", " M", " T"],
+    "dollarNames": ["", " ribu", " juta", " miliar", " triliun"],
     "compactStep": 1000,
     "trendMonths": 12,
     "chainDepth": 3,
@@ -52,8 +54,8 @@
   "indicators": [
     { "id": "stabilitas", "label": "Stabilitas", "topic": "stabilitas", "format": "percent", "lever": "tax:income", "leverLabel": "Pajak penghasilan", "inverse": false },
     { "id": "kepuasan", "label": "Kepuasan", "topic": "kepuasan", "format": "percent", "lever": "tax:income", "leverLabel": "Pajak penghasilan", "inverse": false },
-    { "id": "output", "label": "Output", "topic": "", "format": "compact", "lever": "", "leverLabel": "", "inverse": false },
-    { "id": "anggaran", "label": "Anggaran", "topic": "defisit", "format": "compact", "lever": "", "leverLabel": "", "inverse": false },
+    { "id": "output", "label": "Output", "topic": "", "format": "dollar", "lever": "", "leverLabel": "", "inverse": false },
+    { "id": "anggaran", "label": "Saldo anggaran", "topic": "defisit", "format": "dollar", "lever": "", "leverLabel": "", "inverse": false },
     { "id": "kepercayaan", "label": "Kepercayaan", "topic": "kepercayaan", "format": "percent", "lever": "tax:income", "leverLabel": "Pajak penghasilan", "inverse": false },
     { "id": "modal_politik", "label": "Modal politik", "topic": "", "format": "number", "lever": "", "leverLabel": "", "inverse": false }
   ],

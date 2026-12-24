@@ -53,7 +53,8 @@ namespace GS.Unity.UI
             WarMove move = option.Move;
             WarMoveText text = WarMoveText.From(move);
             string key = $"move:{move.Kind}:{move.TargetId}:{move.Terms}";
-            var spec = new ActionSpec(text.Icon, $"{text.Title} · {context.NameOf(move.TargetId)}", text.Line)
+            string line = option.Money > 0.0 ? MoneyText.Cost(context, option.Money) + " · " + text.Line : text.Line;
+            var spec = new ActionSpec(text.Icon, $"{text.Title} · {context.NameOf(move.TargetId)}", line)
             {
                 Cost = option.Cost.ToString("0.0#", ChartFormat.Culture) + " MP",
                 Lock = option.CanAfford ? string.Empty : "Modal politik kurang",

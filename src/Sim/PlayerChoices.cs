@@ -36,7 +36,7 @@ namespace GS.Sim
 
             return _actors
                 .War.PlayerMoves(_models.ById[countryId], Year())
-                .Select(item => new WarOption(item, government!.Capital))
+                .Select(item => new WarOption(item, government!.Capital, MoneyFor(item)))
                 .ToList();
         }
 
@@ -96,6 +96,19 @@ namespace GS.Sim
                 case Kind.HoldEvents:
                     HoldsEvents = command.Flag;
                     break;
+            }
+        }
+
+        private double MoneyFor(Candidate candidate)
+        {
+            switch (candidate.Edit.War!.Kind)
+            {
+                case WarMoveKind.SendAid:
+                    return _models.War.Rules.Aid.Package.Money;
+                case WarMoveKind.ProxySupply:
+                    return _models.War.Rules.Proxy.Money;
+                default:
+                    return 0.0;
             }
         }
 

@@ -13,6 +13,7 @@ namespace GS.Unity.UI
             { "anggaran", (1, 0) },
             { "kepercayaan", (1, 1) },
             { "modal_politik", (0, 2) },
+            { GrowthRow.Topic, (1, 0) },
         };
 
         public static (int Screen, int Tab) LeverPlace(string indicator) =>
@@ -31,11 +32,12 @@ namespace GS.Unity.UI
                     }
 
                     return (ChartUnit.Percent, lines.ToArray());
+                case GrowthRow.Topic:
                 case "output":
-                    return (ChartUnit.Amount, new[] { (ChartKeys.Output, "Output") });
+                    return (ChartUnit.Dollar, new[] { (ChartKeys.Output, "Output") });
                 case "anggaran":
                     return (
-                        ChartUnit.Amount,
+                        ChartUnit.Dollar,
                         new[] { (ChartKeys.Revenue, "Pendapatan"), (ChartKeys.Spending, "Belanja") }
                     );
                 case "kepercayaan":

@@ -102,15 +102,23 @@ namespace GS.Unity.UI
             }
         }
 
-        private static string Outcome(ChoiceName choice)
+        private string Outcome(ChoiceName choice)
         {
             var parts = choice
-                .Stocks.Select(item =>
-                    $"{ChartData.Name(item.Key)} {(item.Value > 0 ? "+" : "−")}{System.Math.Abs(item.Value)}"
-                )
+                .Stocks.Select(item => Effect(item.Key, item.Value))
                 .Concat(choice.Targets.Select(target => "memengaruhi " + ChartData.Name(target).ToLowerInvariant()));
             string joined = string.Join(", ", parts);
             return joined.Length > 0 ? joined : "Tanpa akibat langsung";
+        }
+
+        private string Effect(string stockId, double amount)
+        {
+            if (stockId == "uang" && MoneyText.IsDollar)
+            {
+                return "Dana " + MoneyText.Change(_context.Sim.Dollars.Now(_context.Player, amount));
+            }
+
+            return $"{ChartData.Name(stockId)} {(amount > 0 ? "+" : "−")}{System.Math.Abs(amount)}";
         }
 
         private static RawImage Picture(RectTransform card, out VideoPlayer player)

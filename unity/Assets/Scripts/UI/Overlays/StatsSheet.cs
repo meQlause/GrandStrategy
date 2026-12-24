@@ -70,9 +70,13 @@ namespace GS.Unity.UI
 
             SectionKit.Heading(_window.Body, NameOf(countryId));
             SheetList.Line(_window, "Peringkat", country.Ranking.Rank.ToString());
-            SheetList.Line(_window, "Output", HudNumbers.Value("compact", country.Finance.Output));
+            SheetList.Line(
+                _window,
+                "Output",
+                MoneyText.Long(_session.Sim.Dollars.Year(country, country.Finance.Output)) + "/tahun"
+            );
             SheetList.Line(_window, "Stabilitas", HudNumbers.Value("percent", country.Society.Stability));
-            SheetList.Line(_window, "Utang", HudNumbers.Value("compact", country.Finance.Debt));
+            SheetList.Line(_window, "Utang", MoneyText.Long(_session.Sim.Dollars.Year(country, country.Finance.Debt)));
             SheetList.Line(_window, "Mutu barang sipil", HudNumbers.Value("percent", country.Finance.CivilQuality));
             SheetList.Line(_window, "Lansia", HudNumbers.Value("percent", country.ElderlyShare));
         }

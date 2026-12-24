@@ -49,7 +49,7 @@ namespace GS.Unity.UI
         private void Chart()
         {
             string[] metrics = { ChartKeys.Output, ChartKeys.Rank, ChartKeys.Category("militer"), ChartKeys.Exports };
-            ChartUnit[] units = { ChartUnit.Amount, ChartUnit.Rank, ChartUnit.Score, ChartUnit.Amount };
+            ChartUnit[] units = { ChartUnit.Dollar, ChartUnit.Rank, ChartUnit.Score, ChartUnit.Dollar };
             string[] titles = { "Output sejak 2000", "Peringkat sejak 2000", "Kekuatan militer", "Ekspor sejak 2000" };
             var spec = new ChartSpec(titles[_filter], units[_filter]) { Height = 170f };
             LineChart.Add(_window.Body, spec, ChartData.Compare(_context, metrics[_filter]));
@@ -59,7 +59,7 @@ namespace GS.Unity.UI
         {
             var columns = new[]
             {
-                Bar("Output", ChartKeys.Output, ChartUnit.Amount),
+                Bar("Output", ChartKeys.Output, ChartUnit.Dollar),
                 Bar("Militer", ChartKeys.Category("militer"), ChartUnit.Score),
                 Bar("Stabilitas", ChartKeys.Stability, ChartUnit.Score),
                 Bar("Teknologi", ChartKeys.Category("teknologi"), ChartUnit.Score),

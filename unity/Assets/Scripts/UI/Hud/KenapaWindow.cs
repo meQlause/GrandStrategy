@@ -33,12 +33,15 @@ namespace GS.Unity.UI
         public void Show(HudIndicatorDef def)
         {
             Current = def;
-            string value = HudNumbers.Value(def.format, _readings.Value(def));
-            _window.Open("kenapa", string.Format(HudStyle.Current.texts.why, def.label.ToLowerInvariant(), value));
-            _window.Clear();
+            bool isGrowth = def.id == GrowthRow.Topic;
+            Open(def, isGrowth);
             Chart(def);
             Causes(def);
-            Outlook(def);
+            if (!isGrowth)
+            {
+                Outlook(def);
+            }
+
             Button levers = UiFactory.ActionButton(
                 _window.Body,
                 "OpenLevers",
@@ -53,6 +56,20 @@ namespace GS.Unity.UI
 
         public void Hide() => _window.Hide();
 
+        private void Open(HudIndicatorDef def, bool isGrowth)
+        {
+            bool isPending = isGrowth && !GrowthRow.IsKnown(_context);
+            string value = isGrowth ? GrowthRow.Rate(_context) : Long(def, _readings.Value(def));
+            string subject = def.label.ToLowerInvariant();
+            string title = isPending ? $"Kenapa {subject}?" : string.Format(HudStyle.Current.texts.why, subject, value);
+            _window.Open("kenapa", title);
+            _window.Clear();
+            if (isPending)
+            {
+                SectionKit.Note(_window.Body, "Laju dihitung setelah tahun pertama selesai.");
+            }
+        }
+
         private void Leave()
         {
             (int screen, int tab) = KenapaContent.LeverPlace(Current.id);
@@ -64,14 +81,19 @@ namespace GS.Unity.UI
         {
             var chart = KenapaContent.Chart(_context, def.id);
             var series = chart.Lines.Select(line => ChartData.Series(_context, line.Metric, line.Label)).ToList();
-            LineChart.Add(_window.Body, new ChartSpec(def.label + " sejak 2000", chart.Unit), series);
+            string subject = def.id == GrowthRow.Topic ? "Output" : def.label;
+            LineChart.Add(_window.Body, new ChartSpec(subject + " sejak 2000", chart.Unit), series);
         }
+
+        private static string Long(HudIndicatorDef def, double value) =>
+            def.format == "dollar" ? MoneyText.Long(value) : HudNumbers.Value(def.format, value);
 
         private void Causes(HudIndicatorDef def)
         {
             if (!string.IsNullOrEmpty(def.topic))
             {
-                CauseBars.Add(_window.Body, _context, def.topic, "Penyebab, 12 bulan terakhir");
+                string title = def.id == GrowthRow.Topic ? "Penyusun laju tahun ini" : "Penyebab, 12 bulan terakhir";
+                CauseBars.Add(_window.Body, _context, def.topic, title);
             }
         }
 
