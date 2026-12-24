@@ -17,9 +17,8 @@ namespace GS.Unity.UI
         {
             FinanceReading finance = card.Finance;
             bool isLate = finance.Unpaid > 0.0;
-            string part = finance.Revenue > 0.0
-                ? ChartFormat.Value(ChartUnit.Percent, finance.Interest / finance.Revenue)
-                : "0%";
+            string part =
+                finance.Revenue > 0.0 ? ChartFormat.Value(ChartUnit.Percent, finance.Interest / finance.Revenue) : "0%";
             string mood = finance.IsInCrisis ? "sedang krisis" : "keadaan normal";
             Color rate = finance.IsInCrisis ? UiPalette.Bad : UiPalette.Text;
             _facts.Show(0, (ChartFormat.Value(ChartUnit.Percent, finance.InterestRate), mood), rate);

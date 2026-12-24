@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using GS.Core;
 using GS.Data;
-using GS.War;
 using Lands = System.Collections.Generic.Dictionary<string, GS.Sim.ProvinceLandReading>;
 
 namespace GS.Sim
@@ -41,11 +40,8 @@ namespace GS.Sim
         {
             double span = Math.Log(rules.IncomeHigh / rules.IncomeLow);
             double wealth = Clamp(Math.Log(Math.Max(income, 1e-9) / rules.IncomeLow) / span);
-            return Clamp(
-                (rules.IncomeWeight * wealth)
-                    + (rules.EducationWeight * profile.Education)
-                    + (rules.HealthWeight * profile.Health)
-            );
+            double schooling = rules.EducationWeight * profile.Education;
+            return Clamp((rules.IncomeWeight * wealth) + schooling + (rules.HealthWeight * profile.Health));
         }
 
         internal static double Space(double people, double level, ProvinceLandRules rules)
@@ -62,6 +58,26 @@ namespace GS.Sim
 
         private static double Clamp(double value) => Math.Min(1.0, Math.Max(0.0, value));
 
+        private static ProvinceLandReading Started(string provinceId, double level, double space, double ruin)
+        {
+            return new ProvinceLandReading
+            {
+                ProvinceId = provinceId,
+                Development = level,
+                LastDevelopment = level,
+                Footprint = space,
+                LastFootprint = space,
+                Ruin = ruin,
+                LastRuin = ruin,
+            };
+        }
+
+        private static double Income(string provinceId, ModelSet models)
+        {
+            string home = models.War.Map.Home(provinceId);
+            return models.Content.Growth.Income.GetValueOrDefault(home) * models.Growth.Level(provinceId);
+        }
+
         private void Settle(string provinceId, double people, ModelSet models)
         {
             ProvinceProfileValues? profile = models.Focus!.Life.Integration.ProfileOf(provinceId);
@@ -75,9 +91,7 @@ namespace GS.Sim
             double ruin = Clamp(models.War.Damage.Read(provinceId, _rules.RuinStock));
             if (!_lands.TryGetValue(provinceId, out ProvinceLandReading? land))
             {
-                double start = StageTarget(provinceId, level, models);
-                _lands[provinceId] = Started(provinceId, (level, space, ruin, start));
-                _lands[provinceId].OwnerId = models.War.Map.Owner(provinceId);
+                Begin(Started(provinceId, level, space, ruin), models);
                 return;
             }
 
@@ -94,6 +108,14 @@ namespace GS.Sim
             land.Stage = isFrozen && stage > land.Stage ? land.Stage : CityStage.Near(land.Stage, stage, _rules.Stage);
         }
 
+        private void Begin(ProvinceLandReading land, ModelSet models)
+        {
+            land.OwnerId = models.War.Map.Owner(land.ProvinceId);
+            land.Stage = StageTarget(land.ProvinceId, land.Development, models);
+            land.LastStage = land.Stage;
+            _lands[land.ProvinceId] = land;
+        }
+
         private double StageTarget(string provinceId, double level, ModelSet models)
         {
             string owner = models.War.Map.Owner(provinceId);
@@ -104,30 +126,5 @@ namespace GS.Sim
 
         private double Moved(double current, double target, bool isFrozen) =>
             isFrozen && target > current ? current : Near(current, target, _rules);
-
-        private static ProvinceLandReading Started(
-            string provinceId,
-            (double Level, double Space, double Ruin, double Stage) start
-        )
-        {
-            return new ProvinceLandReading
-            {
-                ProvinceId = provinceId,
-                Development = start.Level,
-                LastDevelopment = start.Level,
-                Footprint = start.Space,
-                LastFootprint = start.Space,
-                Ruin = start.Ruin,
-                LastRuin = start.Ruin,
-                Stage = start.Stage,
-                LastStage = start.Stage,
-            };
-        }
-
-        private static double Income(string provinceId, ModelSet models)
-        {
-            string home = models.War.Map.Home(provinceId);
-            return models.Content.Growth.Income.GetValueOrDefault(home) * models.Growth.Level(provinceId);
-        }
     }
 }

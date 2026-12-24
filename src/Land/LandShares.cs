@@ -2,7 +2,7 @@ using System;
 
 namespace GS.Land
 {
-    public readonly struct LandShares
+    public readonly struct LandShares : IEquatable<LandShares>
     {
         private LandShares(double core, double urban, double suburb, double clear)
         {
@@ -20,7 +20,11 @@ namespace GS.Land
 
         public double Clear { get; }
 
-        public static LandShares Of(LandNeed need, double openCells, ShareRules rules)
+        public static bool operator ==(LandShares left, LandShares right) => left.Equals(right);
+
+        public static bool operator !=(LandShares left, LandShares right) => !left.Equals(right);
+
+        public static LandShares From(LandNeed need, double openCells, ShareRules rules)
         {
             ShareRules tuning = rules ?? throw new ArgumentNullException(nameof(rules));
             double level = need.Development;
@@ -40,5 +44,15 @@ namespace GS.Land
             double part = Math.Clamp((value - from) / Math.Max(1e-9, until - from), 0.0, 1.0);
             return part * part * (3.0 - (2.0 * part));
         }
+
+        public bool Equals(LandShares other) =>
+            Math.Abs(Core - other.Core) <= 1e-12
+            && Math.Abs(Urban - other.Urban) <= 1e-12
+            && Math.Abs(Suburb - other.Suburb) <= 1e-12
+            && Math.Abs(Clear - other.Clear) <= 1e-12;
+
+        public override bool Equals(object? obj) => obj is LandShares other && Equals(other);
+
+        public override int GetHashCode() => HashCode.Combine(Core, Urban, Suburb, Clear);
     }
 }

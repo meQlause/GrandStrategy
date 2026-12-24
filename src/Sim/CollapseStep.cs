@@ -56,12 +56,9 @@ namespace GS.Sim
                 }
             }
 
-            foreach (CollapseState state in _states.Values.Where(item => item.Rebels.Count > 0))
+            foreach (CollapseState state in _states.Values.Where(HasLostWar))
             {
-                if (!_models.IsLive(state.CountryId))
-                {
-                    Fall(state, year);
-                }
+                Fall(state, year);
             }
         }
 
@@ -72,8 +69,13 @@ namespace GS.Sim
             return lines;
         }
 
+        private static string Line(int year, string countryId, string text) =>
+            FormattableString.Invariant($"{year} keruntuhan: {countryId} {text}");
+
         private CollapseStage StageOf(string countryId) =>
             _states.TryGetValue(countryId, out CollapseState? state) ? state.Stage : CollapseStage.Calm;
+
+        private bool HasLostWar(CollapseState state) => state.Rebels.Count > 0 && !_models.IsLive(state.CountryId);
 
         private CapitalFight? FightOf(string countryId) => _states.GetValueOrDefault(countryId)?.Fight;
 
@@ -185,8 +187,5 @@ namespace GS.Sim
                 _lines.Add(Line(year, state.CountryId, isBreaking ? "di ambang pecah" : "daerah bergolak"));
             }
         }
-
-        private static string Line(int year, string countryId, string text) =>
-            FormattableString.Invariant($"{year} keruntuhan: {countryId} {text}");
     }
 }

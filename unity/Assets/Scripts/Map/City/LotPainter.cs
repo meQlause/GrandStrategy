@@ -104,7 +104,13 @@ namespace GS.Unity.Map
 
             bool isGreen = plan.Use == LotUse.Park || plan.Stage >= GreenStage;
             bool isPaved = plan.Use >= LotUse.Mid;
-            return isGreen ? isPaved ? "padGreen" : "lawn" : isPaved ? "pad" : "yard";
+            return isGreen
+                ? isPaved
+                    ? "padGreen"
+                    : "lawn"
+                : isPaved
+                    ? "pad"
+                    : "yard";
         }
 
         private void Raise(CityLot lot, LotPlan plan, CityPalette palette)

@@ -36,9 +36,7 @@ namespace GS.Unity.UI
             ActionRow.Add(column, spec);
         }
 
-        private static SectionEntry Live(
-            SectionSlot slot,
-            Func<RectTransform, SectionContext, IInsightView> open
-        ) => new SectionEntry(slot, open);
+        private static SectionEntry Live(SectionSlot slot, Func<RectTransform, SectionContext, IInsightView> open) =>
+            new SectionEntry(slot, open);
     }
 }

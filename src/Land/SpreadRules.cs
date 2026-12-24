@@ -27,7 +27,5 @@ namespace GS.Land
         public double TownSpan { get; set; }
 
         public double TownJitter { get; set; }
-
-        public double[] CityDelays { get; set; } = System.Array.Empty<double>();
     }
 }

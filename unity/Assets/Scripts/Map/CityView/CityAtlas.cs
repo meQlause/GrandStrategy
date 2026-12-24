@@ -50,10 +50,7 @@ namespace GS.Unity.Map
             }
 
             WorldCityEntry city = _cities[site.CityIndex];
-            var spot = new Vector2(
-                (city.uvX - 0.5f) * WorldMap25D.MapWidth,
-                (city.uvY - 0.5f) * WorldMap25D.MapHeight
-            );
+            var spot = new Vector2((city.uvX - 0.5f) * WorldMap25D.MapWidth, (city.uvY - 0.5f) * WorldMap25D.MapHeight);
             return new CityCenter(spot, city.tier);
         }
     }

@@ -105,13 +105,7 @@ namespace GS.Sim
             }
             else if (_field.Book.Fronts.Count > 1)
             {
-                foreach (Front front in _field.Book.Fronts.Where(item => IsBoundFront(item, _field.Countries)).ToList())
-                {
-                    if (_field.Book.Fronts.Contains(front))
-                    {
-                        FrontFight.Run(_field, front, weeks);
-                    }
-                }
+                RunFronts(weeks);
             }
 
             if (info.Fires(TickTier.Monthly))

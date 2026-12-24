@@ -87,9 +87,7 @@ namespace GS.Unity.Map
         {
             MapState state = _context.State;
             bool isReplaced = _context.CityReach > 0f && _context.Replaced.Contains(network.id);
-            return !isReplaced
-                && state.Passes(snap, network.requires)
-                && link.Rank < state.Count(snap, network.links);
+            return !isReplaced && state.Passes(snap, network.requires) && link.Rank < state.Count(snap, network.links);
         }
 
         private void Lay(CityLink link, MapNetwork network, CountrySnapshot snap)

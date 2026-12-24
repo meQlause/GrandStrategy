@@ -134,8 +134,7 @@ namespace GS.Unity.Map
 
         private bool IsFit(Vector2 spot)
         {
-            return _ground.CoastAt(spot) >= _config.snapShore
-                && CitySlope.SteepAt(_ground, spot) <= _config.snapSteep;
+            return _ground.CoastAt(spot) >= _config.snapShore && CitySlope.SteepAt(_ground, spot) <= _config.snapSteep;
         }
     }
 }

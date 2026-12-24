@@ -28,7 +28,6 @@ namespace GS.Tests.Land
                 TownFirst = 5.0,
                 TownSpan = 22.0,
                 TownJitter = 0.4,
-                CityDelays = new[] { 3.0, 1.0, 0.0 },
             };
 
         public static ShareRules Shares() =>
@@ -60,9 +59,8 @@ namespace GS.Tests.Land
             for (int cell = 0; cell < count; cell++)
             {
                 int col = cell % Width;
-                bool isSea = col < 2 || col >= Width - 2;
-                provinces[cell] = (ushort)(isSea ? 0 : (col < Width / 2 ? Left : Right));
-                harsh[cell] = (byte)(col >= 60 && col < 66 ? byte.MaxValue : 0);
+                provinces[cell] = ProvinceOf(col);
+                harsh[cell] = IsMountain(col) ? byte.MaxValue : byte.MinValue;
                 appeal[cell] = (byte)(col < 6 ? 200 : 40);
             }
 
@@ -92,5 +90,17 @@ namespace GS.Tests.Land
         }
 
         public static ushort[] Codes(long seed) => Plan(seed).Encode() ?? Array.Empty<ushort>();
+
+        private static bool IsMountain(int col) => col >= 60 && col < 66;
+
+        private static ushort ProvinceOf(int col)
+        {
+            if (col < 2 || col >= Width - 2)
+            {
+                return 0;
+            }
+
+            return (ushort)(col < Width / 2 ? Left : Right);
+        }
     }
 }

@@ -18,7 +18,7 @@ namespace GS.Land
             _noise = new CellNoise(seed);
         }
 
-        public List<TownSite> Find(SpreadField field)
+        public IReadOnlyList<TownSite> Find(SpreadField field)
         {
             SpreadField reached = field ?? throw new ArgumentNullException(nameof(field));
             var sites = new List<TownSite>();

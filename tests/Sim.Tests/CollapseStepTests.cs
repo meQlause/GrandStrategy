@@ -19,6 +19,12 @@ namespace GS.Tests.Sim
         private ModelSet _models = null!;
         private CollapseStep _collapse = null!;
 
+        private RevoltRules Rules => _models.Content.Collapse!.Revolt;
+
+        private string Troops => _models.War.Rules.Stocks.TroopsId;
+
+        private string People => _models.Content.World.Population.PopulationStockId;
+
         [SetUp]
         public void Build()
         {
@@ -33,7 +39,7 @@ namespace GS.Tests.Sim
         [Test]
         public void ManyProvincesRiseTogetherAfterTheWarning()
         {
-            int before = _models.War.Map.OwnedBy(Parent).Count();
+            int before = _models.War.Map.OwnedBy(Parent).Count;
             Ruin(12);
             Assert.That(_collapse.Read(Parent).Stage, Is.EqualTo(CollapseStage.Breaking));
             Assert.That(_collapse.Read(Parent).MonthsLeft, Is.EqualTo(1));
@@ -43,8 +49,8 @@ namespace GS.Tests.Sim
             Assert.That(reading.Stage, Is.EqualTo(CollapseStage.InternalWar));
             Assert.That(reading.Rebels, Has.Count.EqualTo(Rules.MaxFactions));
             Assert.That(_models.War.Book.FrontsOf(Parent), Has.Count.EqualTo(Rules.MaxFactions));
-            Assert.That(_models.War.Map.OwnedBy(Parent).Count(), Is.EqualTo(1));
-            Assert.That(reading.Rebels.Sum(id => _models.War.Map.OwnedBy(id).Count()), Is.EqualTo(before - 1));
+            Assert.That(_models.War.Map.OwnedBy(Parent).Count, Is.EqualTo(1));
+            Assert.That(reading.Rebels.Sum(id => _models.War.Map.OwnedBy(id).Count), Is.EqualTo(before - 1));
             Assert.That(reading.RebelTroops, Is.GreaterThan(0.0));
         }
 
@@ -132,12 +138,6 @@ namespace GS.Tests.Sim
             Assert.That(_collapse.Read(Parent).IsCapitalFight, Is.True);
             Assert.That(_collapse.Read(Parent).RebelTroops, Is.Zero);
         }
-
-        private RevoltRules Rules => _models.Content.Collapse!.Revolt;
-
-        private string Troops => _models.War.Rules.Stocks.TroopsId;
-
-        private string People => _models.Content.World.Population.PopulationStockId;
 
         private void Ruin(int months)
         {

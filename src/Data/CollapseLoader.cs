@@ -15,11 +15,9 @@ namespace GS.Data
             }
 
             JToken stages = Section(root, "stages");
-            var rules = new CollapseRules(
-                LoadArrears(Section(root, "arrears")),
-                LoadEffects(Section(root, "effects")),
-                LoadRevolt(Section(root, "revolt"))
-            )
+            ArrearsRules arrears = LoadArrears(Section(root, "arrears"));
+            ArrearsEffects effects = LoadEffects(Section(root, "effects"));
+            var rules = new CollapseRules(arrears, effects, LoadRevolt(Section(root, "revolt")))
             {
                 UnpaidArmy = ContentCheck.Fraction(stages, "unpaidArmy", Owner),
                 RestlessRegions = ContentCheck.Fraction(stages, "restlessRegions", Owner),

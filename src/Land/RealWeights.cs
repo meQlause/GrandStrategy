@@ -5,7 +5,7 @@ namespace GS.Land
 {
     public static class RealWeights
     {
-        public static double[] Of(LandOrder order, IReadOnlyList<ProvinceSeat> seats, ShareRules rules)
+        public static double[] From(LandOrder order, IReadOnlyList<ProvinceSeat> seats, ShareRules rules)
         {
             LandOrder ranks = order ?? throw new ArgumentNullException(nameof(order));
             IReadOnlyList<ProvinceSeat> list = seats ?? throw new ArgumentNullException(nameof(seats));

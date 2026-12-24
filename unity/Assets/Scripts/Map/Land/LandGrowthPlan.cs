@@ -17,7 +17,7 @@ namespace GS.Unity.Map
             _shares = config.ShareRules();
             _maxCost = config.spread.maxCost;
             _order = plan.OrderFor(seats.List.Count);
-            _weights = RealWeights.Of(_order, seats.List, _shares);
+            _weights = RealWeights.From(_order, seats.List, _shares);
             Seats = seats;
             Sites = plan.Sites;
             Costs = plan.Encode();
@@ -38,8 +38,8 @@ namespace GS.Unity.Map
         public Vector4 LimitsOf(int seat, LandNeed need)
         {
             var weighted = new LandNeed(need.Development, need.Footprint * _weights[seat], need.Ruin);
-            LandShares shares = LandShares.Of(weighted, _order.OpenCells(seat + 1), _shares);
-            LandLimits limits = LandLimits.Of(_order, seat + 1, shares);
+            LandShares shares = LandShares.From(weighted, _order.OpenCells(seat + 1), _shares);
+            LandLimits limits = LandLimits.From(_order, seat + 1, shares);
             return new Vector4(
                 (float)(limits.Core / _maxCost),
                 (float)(limits.Urban / _maxCost),

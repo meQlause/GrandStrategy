@@ -12,13 +12,7 @@ namespace GS.Unity.Map
         {
             Vector2 along = axis * half.x;
             Vector2 across = CityLine.Side(axis) * half.y;
-            return new[]
-            {
-                spot - along - across,
-                spot + along - across,
-                spot + along + across,
-                spot - along + across,
-            };
+            return new[] { spot - along - across, spot + along - across, spot + along + across, spot - along + across };
         }
 
         public static Vector2[] Cut(Vector2 spot, Vector2 axis, Vector2 half, float share)

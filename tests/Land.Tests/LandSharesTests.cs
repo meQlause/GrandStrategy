@@ -13,7 +13,7 @@ namespace GS.Tests.Land
         {
             for (int step = 0; step <= 100; step++)
             {
-                LandShares shares = Of(step % 11 / 10.0, step * step);
+                LandShares shares = SharesAt((step % 11) / 10.0, step * step);
                 Assert.That(shares.Core, Is.LessThanOrEqualTo(shares.Urban));
                 Assert.That(shares.Urban, Is.LessThanOrEqualTo(shares.Suburb));
                 Assert.That(shares.Suburb, Is.LessThanOrEqualTo(shares.Clear));
@@ -24,15 +24,15 @@ namespace GS.Tests.Land
         [Test]
         public void MorePeopleOrMoreWealthNeverShrinksTheCity()
         {
-            Assert.That(Of(0.6, 4000.0).Urban, Is.GreaterThan(Of(0.6, 1000.0).Urban));
-            Assert.That(Of(0.9, 1000.0).Urban, Is.GreaterThanOrEqualTo(Of(0.5, 1000.0).Urban));
+            Assert.That(SharesAt(0.6, 4000.0).Urban, Is.GreaterThan(SharesAt(0.6, 1000.0).Urban));
+            Assert.That(SharesAt(0.9, 1000.0).Urban, Is.GreaterThanOrEqualTo(SharesAt(0.5, 1000.0).Urban));
         }
 
         [Test]
         public void ARichEmptyProvinceKeepsMostOfItsNature()
         {
-            LandShares empty = Of(1.0, 50.0);
-            LandShares crowded = Of(1.0, 15000.0);
+            LandShares empty = SharesAt(1.0, 50.0);
+            LandShares crowded = SharesAt(1.0, 15000.0);
             Assert.That(empty.Urban, Is.LessThan(0.05));
             Assert.That(empty.Clear, Is.LessThan(0.5));
             Assert.That(crowded.Urban, Is.GreaterThan(0.3));
@@ -52,12 +52,12 @@ namespace GS.Tests.Land
         public void RealBuiltLandDecidesHowPeopleSpreadInsideACountry()
         {
             LandOrder order = LandFixture.Plan(1).OrderFor(2);
-            double[] weights = RealWeights.Of(order, LandFixture.Seats(), LandFixture.Shares());
+            double[] weights = RealWeights.From(order, LandFixture.Seats(), LandFixture.Shares());
             Assert.That(weights[0], Is.GreaterThan(1.0));
             Assert.That(weights[1], Is.LessThan(1.0));
         }
 
-        private static LandShares Of(double development, double footprint) =>
-            LandShares.Of(new LandNeed(development, footprint, 0.0), OpenCells, LandFixture.Shares());
+        private static LandShares SharesAt(double development, double footprint) =>
+            LandShares.From(new LandNeed(development, footprint, 0.0), OpenCells, LandFixture.Shares());
     }
 }

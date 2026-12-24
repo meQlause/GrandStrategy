@@ -37,7 +37,6 @@ namespace GS.Unity.Map
                 TownFirst = spread.townFirst,
                 TownSpan = spread.townSpan,
                 TownJitter = spread.townJitter,
-                CityDelays = Array.ConvertAll(spread.cityDelays, item => (double)item),
             };
         }
 

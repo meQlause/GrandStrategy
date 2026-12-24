@@ -99,9 +99,7 @@ namespace GS.Unity.Map
                 float size = Mathf.Lerp(_config.towerLow, _config.towerHigh, dense) * (0.72f + (0.6f * lot.LookRoll));
                 float height = size * (1f + (_config.towerStage * Mathf.Max(0, stage - 1)));
                 bool isFarm =
-                    scene.FarmTier >= _config.farmTier
-                    && stage > 1
-                    && CityHash.At(lot.Spot, FarmSalt) < FarmShare;
+                    scene.FarmTier >= _config.farmTier && stage > 1 && CityHash.At(lot.Spot, FarmSalt) < FarmShare;
                 return new LotPlan(isFarm ? LotUse.Farm : LotUse.Tower, stage, height);
             }
 

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace GS.Economy
@@ -19,8 +20,6 @@ namespace GS.Economy
         }
 
         private double PromisedShare(FinanceState state) =>
-            _rules.Spending.Categories.Sum(item =>
-                state.Policy.Budget.TryGetValue(item.CategoryId, out double share) ? share : 0.0
-            );
+            _rules.Spending.Categories.Sum(item => state.Policy.Budget.GetValueOrDefault(item.CategoryId));
     }
 }

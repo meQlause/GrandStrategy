@@ -32,11 +32,7 @@ namespace GS.Unity.UI
             _modal = new EventModal(root, context.Theme, context.ReturnToMenu);
             var own = new SectionContext(_session, map, () => { }, true);
             _countryName = () => own.NameOf(own.Player);
-            _legacy = new LegacyWindow(root, own)
-            {
-                Replay = Replay,
-                Leave = context.ReturnToMenu,
-            };
+            _legacy = new LegacyWindow(root, own) { Replay = Replay, Leave = context.ReturnToMenu };
             BuildGallery();
             _session.StateChanged += OnStateChanged;
         }

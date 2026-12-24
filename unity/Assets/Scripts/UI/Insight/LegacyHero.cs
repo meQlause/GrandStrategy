@@ -43,9 +43,10 @@ namespace GS.Unity.UI
         private static string Line(LegacyScore score, int year)
         {
             int span = year - FirstYear + 1;
-            string peak = score.PeakYears > 0
-                ? $"Memimpin dunia selama {score.PeakYears} dari {span} tahun."
-                : $"Belum pernah memimpin dunia dalam {span} tahun.";
+            string peak =
+                score.PeakYears > 0
+                    ? $"Memimpin dunia selama {score.PeakYears} dari {span} tahun."
+                    : $"Belum pernah memimpin dunia dalam {span} tahun.";
             return $"{peak} Peringkat kekuatan terakhir #{score.Last.Rank}.";
         }
     }

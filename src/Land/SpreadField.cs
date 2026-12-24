@@ -83,7 +83,7 @@ namespace GS.Land
         private double Rough(int cell)
         {
             int row = cell / _survey.Width / _rules.RoughCells;
-            int patch = (row * _survey.Width) + (cell % _survey.Width / _rules.RoughCells);
+            int patch = (row * _survey.Width) + ((cell % _survey.Width) / _rules.RoughCells);
             double mixed = (_noise.Unit(cell) + _noise.Unit(patch + _survey.CellCount)) * 0.5;
             return 1.0 + (_rules.Roughness * ((2.0 * mixed) - 1.0));
         }

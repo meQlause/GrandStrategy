@@ -6,15 +6,13 @@ namespace GS.Land
     {
         private readonly ushort[] _provinces;
         private readonly byte[] _built;
-        private readonly byte[] _harsh;
-        private readonly byte[] _appeal;
+        private readonly LandGround _ground;
 
         public LandSurvey(int width, ushort[] provinces, byte[] built, LandGround ground)
         {
             _provinces = provinces ?? throw new ArgumentNullException(nameof(provinces));
             _built = built ?? throw new ArgumentNullException(nameof(built));
-            _harsh = ground.Harsh;
-            _appeal = ground.Appeal;
+            _ground = ground ?? throw new ArgumentNullException(nameof(ground));
             Width = width;
             Height = provinces.Length / width;
         }
@@ -29,9 +27,9 @@ namespace GS.Land
 
         public int BuiltAt(int cell) => _built[cell];
 
-        public int HarshAt(int cell) => _harsh[cell];
+        public int HarshAt(int cell) => _ground.HarshAt(cell);
 
-        public int AppealAt(int cell) => _appeal[cell];
+        public int AppealAt(int cell) => _ground.AppealAt(cell);
 
         public int Shift(int cell, int cols, int rows)
         {

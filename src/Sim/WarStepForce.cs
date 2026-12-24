@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using GS.Core;
 using GS.War;
 
@@ -20,6 +21,15 @@ namespace GS.Sim
             double morale = country.Modifiers.Resolve(CollapseEffects.Loyalty, 1.0);
             double troops = country.Ledger.Get(Rules.Stocks.TroopsId) * morale;
             return people > 0.0 ? troops / Math.Max(1e-9, people * troopsPerPerson) : 1.0;
+        }
+
+        private void RunFronts(double weeks)
+        {
+            var bound = _field.Book.Fronts.Where(item => IsBoundFront(item, _field.Countries)).ToList();
+            foreach (Front front in bound.Where(item => _field.Book.Fronts.Contains(item)))
+            {
+                FrontFight.Run(_field, front, weeks);
+            }
         }
     }
 }

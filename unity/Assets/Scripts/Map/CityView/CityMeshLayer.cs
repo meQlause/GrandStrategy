@@ -159,7 +159,13 @@ namespace GS.Unity.Map
             job.Detail = chunk.Wanted;
             job.Stamp = Time.unscaledTime;
             job.Before = chunk.IsBuilt && chunk.Shown == chunk.Wanted ? chunk.Signs : null;
-            var work = new CityWork { Chunk = chunk, Layout = layout, Job = job, Scenes = _scenes.Now };
+            var work = new CityWork
+            {
+                Chunk = chunk,
+                Layout = layout,
+                Job = job,
+                Scenes = _scenes.Now,
+            };
             work.KeepSign = sign;
             _works.Start(work);
         }

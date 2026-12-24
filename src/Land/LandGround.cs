@@ -2,16 +2,19 @@ using System;
 
 namespace GS.Land
 {
-    public readonly struct LandGround
+    public sealed class LandGround
     {
+        private readonly byte[] _harsh;
+        private readonly byte[] _appeal;
+
         public LandGround(byte[] harsh, byte[] appeal)
         {
-            Harsh = harsh ?? throw new ArgumentNullException(nameof(harsh));
-            Appeal = appeal ?? throw new ArgumentNullException(nameof(appeal));
+            _harsh = harsh ?? throw new ArgumentNullException(nameof(harsh));
+            _appeal = appeal ?? throw new ArgumentNullException(nameof(appeal));
         }
 
-        public byte[] Harsh { get; }
+        public int HarshAt(int cell) => _harsh[cell];
 
-        public byte[] Appeal { get; }
+        public int AppealAt(int cell) => _appeal[cell];
     }
 }

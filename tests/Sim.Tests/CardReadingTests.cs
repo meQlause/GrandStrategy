@@ -49,6 +49,14 @@ namespace GS.Tests.Sim
         }
 
         [Test]
+        public void AHealthyCountryShowsNoSignOfCollapse()
+        {
+            CollapseReading reading = Started(60).ReadCollapse(Player);
+            Assert.That(reading.Stage, Is.EqualTo(CollapseStage.Calm));
+            Assert.That(reading.HasFallen, Is.False);
+        }
+
+        [Test]
         public void GroupSizesAndPowerAreShares()
         {
             NationCard card = Started(60).ReadNationCard(Player)!;
@@ -83,7 +91,8 @@ namespace GS.Tests.Sim
                 }
             }
 
-            return sim.Countries.SelectMany(country => sim.Stocks.Select(stock => country.Ledger.Get(stock.StockId)))
+            return sim
+                .Countries.SelectMany(country => sim.Stocks.Select(stock => country.Ledger.Get(stock.StockId)))
                 .ToList();
         }
 

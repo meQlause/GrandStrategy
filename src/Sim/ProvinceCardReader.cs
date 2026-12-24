@@ -66,10 +66,8 @@ namespace GS.Sim
         private static Amounts Damage(ModelSet models, string provinceId)
         {
             var kinds = models.War.Rules.Combat.Field.Damage;
-            return kinds.ToDictionary(
-                kind => kind.StockId,
-                kind => Math.Clamp(models.War.Damage.Read(provinceId, kind.StockId), 0.0, 1.0)
-            );
+            double Read(string stockId) => Math.Clamp(models.War.Damage.Read(provinceId, stockId), 0.0, 1.0);
+            return kinds.ToDictionary(kind => kind.StockId, kind => Read(kind.StockId));
         }
 
         private static Amounts Production(ModelSet models, ProvinceEconomy focus, string provinceId)
@@ -80,10 +78,9 @@ namespace GS.Sim
                 return new Amounts();
             }
 
-            return focus.Rules.RecipeIds.ToDictionary(
-                recipe => recipe,
-                recipe => Part(focus.Contribution(provinceId, recipe), focus.Capacity(country, recipe))
-            );
+            double Share(string recipe) =>
+                Part(focus.Contribution(provinceId, recipe), focus.Capacity(country, recipe));
+            return focus.Rules.RecipeIds.ToDictionary(recipe => recipe, Share);
         }
 
         private static double Part(double local, double whole) => whole > 0.0 ? local / whole : 0.0;

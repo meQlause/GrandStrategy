@@ -77,7 +77,16 @@ namespace GS.Unity.UI
             UiFrame.AddRule(block, slot, new Vector4(-0.5f, 20f, 0.5f, 26f), UiPalette.BronzeFill);
             bool isFirst = year == FirstYear;
             bool isLast = spot > LastSpot;
-            var box = new Vector4(isFirst ? 0f : isLast ? -60f : -30f, 2f, isFirst ? 60f : isLast ? 0f : 30f, 20f);
+            var box = new Vector4(
+                isFirst ? 0f
+                    : isLast ? -60f
+                    : -30f,
+                2f,
+                isFirst ? 60f
+                    : isLast ? 0f
+                    : 30f,
+                20f
+            );
             RectTransform area = SectionKit.Area(block, "Year", slot, box);
             TextAnchor align =
                 isFirst ? TextAnchor.MiddleLeft

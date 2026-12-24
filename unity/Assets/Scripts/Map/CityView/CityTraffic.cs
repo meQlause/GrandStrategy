@@ -79,7 +79,10 @@ namespace GS.Unity.Map
         {
             CityTrackConfig tracks = _config.tracks;
             bool isMaglev = item.track == "maglev";
-            float side = isMaglev ? tracks.maglevSide : item.track == "rail" ? tracks.railSide : 0f;
+            float side =
+                isMaglev ? tracks.maglevSide
+                : item.track == "rail" ? tracks.railSide
+                : 0f;
             float[] heights = isMaglev
                 ? CityHeights.Maglev(line, ground, tracks)
                 : CityHeights.Road(line, ground, tracks);

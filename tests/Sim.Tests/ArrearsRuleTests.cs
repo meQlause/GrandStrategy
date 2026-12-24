@@ -43,12 +43,7 @@ namespace GS.Tests.Sim
         [TestCase(0.95, false, CollapseStage.UnpaidArmy, CollapseStage.RestlessRegions)]
         [TestCase(0.95, true, CollapseStage.RestlessRegions, CollapseStage.Breaking)]
         [TestCase(0.95, false, CollapseStage.Breaking, CollapseStage.RestlessRegions)]
-        public void StagesFollowArrearsAndTheOtherConditions(
-            double arrears,
-            bool canBreak,
-            CollapseStage before,
-            CollapseStage after
-        )
+        public void StagesFollowArrears(double arrears, bool canBreak, CollapseStage before, CollapseStage after)
         {
             Assert.That(StageRule.Next(before, arrears, canBreak, Rules), Is.EqualTo(after));
         }

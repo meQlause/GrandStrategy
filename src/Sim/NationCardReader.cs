@@ -36,14 +36,15 @@ namespace GS.Sim
 
         private static List<GroupCard> Groups(SocietyReading society) =>
             society
-                .Satisfaction.Select(item => new GroupCard(
-                    item.Key,
-                    society.Shares.GetValueOrDefault(item.Key),
-                    society.Power.GetValueOrDefault(item.Key),
-                    item.Value
-                ))
+                .Satisfaction.Select(item => Group(society, item.Key, item.Value))
                 .OrderByDescending(item => item.Power)
                 .ToList();
+
+        private static GroupCard Group(SocietyReading society, string groupId, double satisfaction)
+        {
+            double share = society.Shares.GetValueOrDefault(groupId);
+            return new GroupCard(groupId, share, society.Power.GetValueOrDefault(groupId), satisfaction);
+        }
 
         private static bool Involves(OccupationReading item, string countryId) =>
             item.OccupierId == countryId || item.OccupiedId == countryId;
