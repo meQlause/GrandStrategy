@@ -51,6 +51,9 @@ namespace GS.Sim
             return Math.Min(1.0, rules.CarbonTax.BaseRiskExposure + warming + risk);
         }
 
+        public static double HeatStress(ClimateRules rules, Reading state, string countryId, Map map) =>
+            Math.Max(0.0, 1.0 - Factors(rules, state, countryId, map).Farm);
+
         public static void Apply(ClimateRules rules, ClimateReading state, Country country, ModelSet models)
         {
             (double farmFactor, double coastalFactor) = Factors(rules, state, country.CountryId, models.War.Map);

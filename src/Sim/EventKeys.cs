@@ -12,6 +12,7 @@ namespace GS.Sim
         public const string ProvinceShare = "pangsa_penduduk_provinsi";
         public const string ProvinceDamage = "kerusakan_provinsi";
         public const string GlobalTemperature = "suhu_global";
+        public const string HeatStress = "tekanan_panas";
         public const string SeaLevel = "muka_laut";
         public const string CoastalShare = "pangsa_pesisir";
         public const string AutomationLevel = "tingkat_otomasi";

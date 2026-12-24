@@ -37,6 +37,9 @@ namespace GS.Sim
 
         public ClimateStep Fork() => new ClimateStep(this);
 
+        public double HeatStress(string countryId, TerritoryMap map) =>
+            _rules.IsActive ? ClimateImpact.HeatStress(_rules, Read(), countryId, map) : 0.0;
+
         public ClimateReading Read() => new ClimateReading(Co2, TemperatureDelta, SeaLevelMeters, AnnualEmissions);
 
         public void CloseYear(IReadOnlyList<Country> live, ModelSet models)

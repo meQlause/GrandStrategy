@@ -110,18 +110,13 @@ namespace GS.Events
         {
             bool isCooling = _cooldowns.IsCooling(definition.Family, scopeId, tick, definition.Trigger.Cooldown);
             bool isFull = _pending.Count(item => item.ScopeId == scopeId) >= _catalog.Tuning.MaxPending;
-            if (isCooling || isFull || HasPending(definition, scopeId) || !Rolls(definition, scopeId, tick))
+            if (isCooling || isFull || HasPending(definition, scopeId))
             {
                 return false;
             }
 
-            return definition.Trigger.Holds(state, scopeId);
-        }
-
-        private bool Rolls(EventDefinition definition, string scopeId, long tick)
-        {
-            SeededRandom random = EventInstancer.Stream(_seed, definition.EventId, scopeId, tick);
-            return random.NextDouble() < definition.Trigger.Weight;
+            double roll = EventInstancer.Stream(_seed, definition.EventId, scopeId, tick).NextDouble();
+            return roll < definition.Trigger.Weight && roll < definition.Trigger.Chance(state, scopeId);
         }
 
         private bool HasPending(EventDefinition definition, string scopeId)

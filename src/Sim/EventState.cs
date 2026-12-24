@@ -41,6 +41,7 @@ namespace GS.Sim
                     scope => _models.War.Damage.MaxNonRadiation(_models.War.Map, Chooser(scope))
                 },
                 { EventKeys.GlobalTemperature, _ => _models.Climate.TemperatureDelta },
+                { EventKeys.HeatStress, scope => _models.Climate.HeatStress(Chooser(scope), _models.War.Map) },
                 { EventKeys.SeaLevel, _ => _models.Climate.SeaLevelMeters },
                 { EventKeys.CoastalShare, scope => ClimateImpact.CoastalShare(_models.War.Map, Chooser(scope)) },
                 {

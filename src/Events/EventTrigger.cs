@@ -22,5 +22,10 @@ namespace GS.Events
         {
             return Conditions.All(condition => condition.Holds(state, scopeId));
         }
+
+        public double Chance(IEventState state, string scopeId)
+        {
+            return Conditions.Aggregate(Weight, (chance, item) => chance * item.Severity(state, scopeId));
+        }
     }
 }

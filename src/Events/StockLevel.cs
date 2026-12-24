@@ -14,7 +14,12 @@ namespace GS.Events
 
         public double Share(double stock, double annualOutput)
         {
-            double ratio = annualOutput > 0.0 ? stock / annualOutput : 0.0;
+            if (annualOutput <= 0.0)
+            {
+                return 1.0;
+            }
+
+            double ratio = stock / annualOutput;
             return ratio / (ratio + Half);
         }
     }

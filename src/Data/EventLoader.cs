@@ -114,7 +114,15 @@ namespace GS.Data
                 throw new InvalidDataException(owner + " condition operation must be 'above' or 'below'");
             }
 
-            return new EventCondition(metric, operation == "above", ContentCheck.Number(entry, "value", owner));
+            bool isAbove = operation == "above";
+            double value = ContentCheck.Number(entry, "value", owner);
+            double worst = entry["worst"] == null ? value : ContentCheck.Number(entry, "worst", owner);
+            if (isAbove ? worst < value : worst > value)
+            {
+                throw new InvalidDataException(owner + " condition 'worst' must lie beyond its 'value'");
+            }
+
+            return new EventCondition(metric, isAbove, value, worst);
         }
 
         private static ProceduralSpec? LoadProcedural(JToken item, string owner)
