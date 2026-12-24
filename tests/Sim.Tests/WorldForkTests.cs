@@ -55,6 +55,7 @@ namespace GS.Tests.Sim
             "TierRunner._decay",
             "TierRunner._scaledIds",
             "TradeSetup",
+            "TroubleReading",
         };
 
         private static readonly HashSet<string> ReadOnlyByKey = new HashSet<string> { "ModifierSet._resolved" };
