@@ -120,6 +120,7 @@ namespace GS.Unity.Map
             foreach (CrisisScene scene in _director.Live)
             {
                 scene.Square = Mathf.Max(1f, scene.Case.Scene.square) * _lens.SquareHead;
+                scene.CampSpan = scene.Case.Scene.camp * _lens.SquareHead;
                 bool isWaiting = finder != null && !scene.HasStreets && scene.Case.Scene.square > 0f;
                 if (isResized || isWaiting || !scene.IsPlaced)
                 {

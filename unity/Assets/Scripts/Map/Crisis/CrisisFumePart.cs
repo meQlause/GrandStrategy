@@ -34,15 +34,14 @@ namespace GS.Unity.Map
             for (; _due >= 1f; _due -= 1f)
             {
                 int index = Random.Range(0, count);
-                Vector2 spot = Middle + CrisisLayouts.Slot(Config, index, count, Scene.Seed) * SpanOf();
-                if (Tools.Places.IsLand(spot))
+                if (TrySlot(index, count, out CrisisSlot slot) && Tools.Places.IsLand(slot.Spot))
                 {
-                    Puff(Tools.Places.Ground(spot, Config.lift * Unit), size);
+                    Puff(Tools.Places.Ground(slot.Spot, Config.lift * Unit), size);
                 }
             }
         }
 
-        private float SpanOf() => Config.layout == "scatter" && Config.radius <= 1f ? Scene.Reach : Unit;
+        protected override float SpanOf() => Config.layout == "scatter" && Config.radius <= 1f ? Scene.Reach : Unit;
 
         private void Puff(Vector3 spot, float size)
         {

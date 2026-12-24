@@ -11,36 +11,47 @@ namespace GS.Unity.Map
         private const int FreeSides = 16;
         private const int FreeSpots = 96;
         private const float WetCost = 8f;
-        private const float SearchSquares = 5f;
+        private const float SearchReach = 1.1f;
+        private const float SideCost = 0.06f;
+        private const float BlockWidth = 0.14f;
+        private const float FullBlock = 0.11f;
+        private const float EmptyCost = 0.6f;
+        private const float TowerWeight = -0.02f;
         private const float RunSquares = 5.5f;
         private const float LeastTurn = 32f;
         private const float Wobble = 0.16f;
         private const int Smoothing = 2;
 
         private readonly CrisisPlaces _places;
-        private readonly List<CityStreet> _streets = new List<CityStreet>();
+        private readonly CityFind _find = new CityFind();
+        private readonly CrisisTownPlanner _planner;
+        private readonly Dictionary<Vector2Int, float> _blocks = new Dictionary<Vector2Int, float>();
         private readonly List<Vector2> _run = new List<Vector2>();
 
         public CrisisPaths(CrisisPlaces places)
         {
             _places = places;
+            _planner = new CrisisTownPlanner(places);
         }
 
         public void Settle(CrisisScene scene, CityStreetFinder finder, IReadOnlyList<CrisisScene> others)
         {
-            if (finder == null || !finder.TryFind(scene.Home, scene.Square * SearchSquares, _streets))
+            if (finder == null || !finder.TryFind(scene.Home, SearchReach, _find))
             {
                 Roam(scene);
+                scene.Town = scene.HasStreets ? scene.Town : _planner.Plan(scene, null);
                 return;
             }
 
             scene.Spot = scene.HasStreets ? scene.Spot : BestCorner(scene, others);
             scene.HasStreets = true;
             scene.Lines.Clear();
-            foreach (CityStreet street in _streets)
+            foreach (CityStreet street in _find.Streets)
             {
                 Trace(scene, street);
             }
+
+            scene.Town = _planner.Plan(scene, _find.Copy());
         }
 
         private void Roam(CrisisScene scene)
@@ -70,14 +81,16 @@ namespace GS.Unity.Map
 
         private Vector2 BestCorner(CrisisScene scene, IReadOnlyList<CrisisScene> others)
         {
+            Settled();
             Vector2 best = scene.Home;
             float lowest = float.MaxValue;
-            foreach (CityStreet street in _streets)
+            foreach (CityStreet street in _find.Streets)
             {
+                float side = street.Kind == StreetKind.Local ? SideCost : 0f;
                 foreach (Vector2 point in street.Line)
                 {
-                    float cost = Vector2.Distance(point, scene.Home) * 1.5f;
-                    cost += Crowding(point, scene, others) + Wetness(point, scene.Square);
+                    float cost = side + Vector2.Distance(point, scene.Home) * 1.5f;
+                    cost += Crowding(point, scene, others) + Wetness(point, scene.Square) + Emptiness(point);
                     if (cost < lowest)
                     {
                         lowest = cost;
@@ -88,6 +101,26 @@ namespace GS.Unity.Map
 
             return best;
         }
+
+        private void Settled()
+        {
+            _blocks.Clear();
+            foreach (CityHouse house in _find.Houses)
+            {
+                Vector2Int block = BlockOf(house.Spot);
+                _blocks.TryGetValue(block, out float weight);
+                _blocks[block] = weight + (house.Use == LotUse.Tower ? TowerWeight : house.Half);
+            }
+        }
+
+        private float Emptiness(Vector2 point)
+        {
+            _blocks.TryGetValue(BlockOf(point), out float weight);
+            return (1f - Mathf.Clamp01(weight / FullBlock)) * EmptyCost;
+        }
+
+        private static Vector2Int BlockOf(Vector2 spot) =>
+            new Vector2Int(Mathf.RoundToInt(spot.x / BlockWidth), Mathf.RoundToInt(spot.y / BlockWidth));
 
         private Vector2 FreeSpot(CrisisScene scene)
         {

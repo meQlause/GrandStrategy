@@ -62,6 +62,7 @@ namespace GS.Unity.Map
         public string place = string.Empty;
         public string color = string.Empty;
         public float square;
+        public float camp;
         public float traffic = 1f;
         public CrisisPartConfig[] parts = Array.Empty<CrisisPartConfig>();
     }
@@ -73,10 +74,12 @@ namespace GS.Unity.Map
         public string layout = string.Empty;
         public string tone = string.Empty;
         public string side = string.Empty;
+        public string site = string.Empty;
         public string[] models = Array.Empty<string>();
         public string[] choices = Array.Empty<string>();
         public int least;
         public int most;
+        public int across;
         public float inner;
         public float radius;
         public float angle;

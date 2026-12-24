@@ -9,6 +9,10 @@ namespace GS.Unity.Map
         private const float WakeRate = 5f;
         private const float DeepGap = 0.35f;
         private const int DeepSteps = 12;
+        private const float ArcReach = 3.4f;
+        private const float ArcBack = 1.7f;
+        private const float ArcStep = 0.62f;
+        private const float SweepShare = 0.4f;
 
         private static readonly Vector4 Wake = new Vector4(0.92f, 0.97f, 1f, 0.5f);
 
@@ -83,11 +87,14 @@ namespace GS.Unity.Map
         private void Patrol(int index, int count, CrisisLens lens)
         {
             Vector2 side = CityLine.Side(_outward);
-            float cycle = lens.Time * 0.05f + index * 0.31f;
-            float sweep = Mathf.PingPong(cycle, 1f) - 0.5f;
-            Vector2 heading = Mathf.Repeat(cycle, 2f) < 1f ? side : -side;
-            float across = (index - (count - 1) * 0.5f + sweep) * 1.3f;
-            Vector2 spot = _sea + (_outward * 1.1f + side * across) * _length;
+            float cycle = lens.Time * 0.035f + index * 0.37f;
+            float sweep = Mathf.SmoothStep(-0.5f, 0.5f, Mathf.PingPong(cycle, 1f)) * SweepShare;
+            float turn = (index - (count - 1) * 0.5f + sweep) * ArcStep;
+            Vector2 spoke = _outward * Mathf.Cos(turn) + side * Mathf.Sin(turn);
+            Vector2 along = CityLine.Side(spoke);
+            Vector2 heading = Mathf.Repeat(cycle, 2f) < 1f ? along : -along;
+            float reach = ArcReach + (Noise(index, 73) - 0.5f) * 0.5f;
+            Vector2 spot = _sea + (spoke * reach - _outward * ArcBack) * _length;
             if (Tools.Places.IsLand(spot))
             {
                 return;

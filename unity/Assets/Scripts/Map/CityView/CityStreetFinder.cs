@@ -17,7 +17,7 @@ namespace GS.Unity.Map
             _scenes = scenes;
         }
 
-        public bool TryFind(Vector2 spot, float reach, List<CityStreet> found)
+        public bool TryFind(Vector2 spot, float reach, CityFind found)
         {
             found.Clear();
             _metros.Clear();
@@ -31,16 +31,28 @@ namespace GS.Unity.Map
                 }
             }
 
-            return found.Count > 0;
+            return found.Streets.Count > 0;
         }
 
-        private void Collect(CityLayout layout, Vector2 spot, float reach, List<CityStreet> found)
+        private void Collect(CityLayout layout, Vector2 spot, float reach, CityFind found)
         {
+            found.Widths = layout.Plot.Config.streets.widths;
             foreach (CityStreet street in layout.Streets)
             {
                 if (IsNear(street, spot, reach) && IsBuilt(layout, street))
                 {
-                    found.Add(street);
+                    found.Streets.Add(street);
+                }
+            }
+
+            var decider = new LotDecider(layout.Plot.Config.density);
+            foreach (CityLot lot in layout.Lots)
+            {
+                CityScene scene = (lot.Spot - spot).sqrMagnitude < reach * reach ? SceneOf(lot.Seat) : null;
+                LotUse use = scene != null ? decider.Decide(lot, scene).Use : LotUse.None;
+                if (use != LotUse.None)
+                {
+                    found.Houses.Add(new CityHouse(lot, use));
                 }
             }
         }
@@ -60,9 +72,10 @@ namespace GS.Unity.Map
 
         private bool IsBuilt(CityLayout layout, CityStreet street)
         {
-            int seat = layout.Plot.Ground.SeatAt(street.Line[street.Line.Count / 2]);
-            CityScene scene = seat > 0 && seat < _scenes.Length ? _scenes[seat] : null;
+            CityScene scene = SceneOf(layout.Plot.Ground.SeatAt(street.Line[street.Line.Count / 2]));
             return scene != null && scene.Inside(street.Birth) > 0f;
         }
+
+        private CityScene SceneOf(int seat) => seat > 0 && seat < _scenes.Length ? _scenes[seat] : null;
     }
 }

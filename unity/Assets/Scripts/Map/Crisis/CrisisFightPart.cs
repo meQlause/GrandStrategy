@@ -1,25 +1,30 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace GS.Unity.Map
 {
     internal sealed class CrisisFightPart : CrisisPart
     {
-        private const float Spacing = 0.95f;
-        private const float RankGap = 1.15f;
+        private const float FrontFill = 0.9f;
+        private const float RearFill = 0.25f;
+        private const float StreetLift = 0.0026f;
+        private const float VehicleReach = 0.62f;
         private const float TiltReach = 2.6f;
         private const float RoundTime = 0.16f;
-        private const float VehicleHeads = 3.6f;
+        private const float VehicleHeads = 1.7f;
         private const float GunHeight = 0.5f;
         private const float RoundSize = 0.05f;
 
         private readonly string[] _vehicles = { "ifv", "recon_light", "apc_wheeled" };
+        private readonly List<Vector2> _own = new List<Vector2>();
+        private readonly List<Vector2> _foe = new List<Vector2>();
         private float _rounds;
         private float _shells;
 
         public CrisisFightPart(CrisisPartConfig config, CrisisScene scene, CrisisTools tools)
             : base(config, scene, tools) { }
 
-        private Vector2 Ahead => CityLine.Turn(Config.angle * Mathf.Deg2Rad);
+        private Vector2 Way => CityLine.Turn(Config.angle * Mathf.Deg2Rad);
 
         protected override void Step(CrisisLens lens)
         {
@@ -29,79 +34,83 @@ namespace GS.Unity.Map
                 return;
             }
 
-            int each = Tools.Budget.Take(Mathf.RoundToInt(amount) * 2) / 2;
-            for (int index = 0; index < each; index++)
+            _own.Clear();
+            _foe.Clear();
+            int most = Tools.Budget.Take(Mathf.RoundToInt(amount) * 2);
+            List<Vector2> stands = Scene.Town.Stands;
+            for (int index = 0; index < stands.Count && _own.Count + _foe.Count < most; index++)
             {
-                Post(index, each, true, lens);
-                Post(index, each, false, lens);
+                Post(index, stands[index], lens);
             }
 
             Vehicles(true, lens);
             Vehicles(false, lens);
-            Exchange(each, lens);
+            Exchange(lens);
         }
 
-        private Vector2 PlaceOf(int index, int count, bool isOwn)
+        private float Ahead(Vector2 spot)
         {
-            int across = Mathf.Max(1, (count + 1) / 2);
-            float left = (index % across - (across - 1) * 0.5f) * Spacing + (Noise(index, 53) - 0.5f) * 0.4f;
-            float back = Config.inner + index / across * RankGap + Noise(index, 59) * 0.4f;
-            return LineOf(left, isOwn ? -back : back);
+            Vector2 local = (spot - Scene.Spot) / Unit;
+            float left = Vector2.Dot(local, CityLine.Side(Way));
+            return Vector2.Dot(local, Way) + Mathf.Sin(left * 0.35f + Scene.Seed) * 0.5f + Scene.Tilt * TiltReach;
         }
 
-        private Vector2 LineOf(float left, float ahead)
+        private void Post(int index, Vector2 spot, CrisisLens lens)
         {
-            float bend = Mathf.Sin(left * 0.35f + Scene.Seed) * 0.5f;
-            float shift = -Scene.Tilt * TiltReach;
-            return Scene.Spot + (CityLine.Side(Ahead) * left + Ahead * (ahead + bend + shift)) * Unit;
-        }
+            float ahead = Ahead(spot);
+            float depth = Mathf.Abs(ahead) - Config.inner;
+            float held = Mathf.Clamp01(depth * 2f) * Mathf.Clamp01((Config.radius - depth) * 2f);
+            if (held <= 0f || Noise(index, 53) > Mathf.Lerp(FrontFill, RearFill, depth / Config.radius))
+            {
+                return;
+            }
 
-        private void Post(int index, int count, bool isOwn, CrisisLens lens)
-        {
-            Vector2 spot = PlaceOf(index, count, isOwn);
+            bool isOwn = ahead < 0f;
             float duck = Mathf.Clamp01(Mathf.Sin(lens.Time * 0.8f + index * 1.7f + (isOwn ? 0f : 2f)) * 3f) * 0.2f;
             var pose = new CrisisPose
             {
-                Spot = Tools.Places.Ground(spot, RankGap * 0.002f),
-                Size = lens.Head * lens.People * (1f - duck),
-                Yaw = CrisisPose.YawFacing(isOwn ? Ahead : -Ahead) + (Noise(index, 61) - 0.5f) * 30f,
+                Spot = Tools.Places.Ground(spot, StreetLift),
+                Size = lens.Head * lens.People * (1f - duck) * held * Config.size,
+                Yaw = CrisisPose.YawFacing(isOwn ? Way : -Way) + (Noise(index, 61) - 0.5f) * 40f,
                 IsShaded = true,
             };
             Tools.Draw.Add(isOwn ? "soldier" : "rebel", pose);
+            (isOwn ? _own : _foe).Add(spot);
         }
 
         private void Vehicles(bool isOwn, CrisisLens lens)
         {
             string country = isOwn || Scene.Case.OtherId.Length == 0 ? Scene.Case.CountryId : Scene.Case.OtherId;
-            int count = isOwn ? 3 : 1;
-            for (int index = 0; index < count; index++)
+            int left = isOwn ? 3 : 1;
+            foreach (TownPost post in Scene.Town.Ring(Config.radius * VehicleReach * Unit))
             {
-                float left = (index - (count - 1) * 0.5f) * Config.radius * 0.62f;
-                Vector2 spot = LineOf(left, (isOwn ? -1f : 1f) * (Config.inner + RankGap * 3.2f));
-                float turn = Mathf.Sin(lens.Time * 0.3f + index) * 0.12f;
-                Vector2 way = Ahead + CityLine.Side(Ahead) * turn;
-                Tools.Units.Add(
-                    _vehicles[index % _vehicles.Length],
-                    country,
-                    new UnitPose
-                    {
-                        Position = Tools.Places.Ground(spot),
-                        Heading = isOwn ? way : -way,
-                        Length = lens.Head * VehicleHeads * lens.People,
-                    }
-                );
+                float ahead = Ahead(post.Spot);
+                if (left == 0 || ahead < 0f != isOwn || Mathf.Abs(ahead) < Config.inner)
+                {
+                    continue;
+                }
+
+                left--;
+                var pose = new UnitPose
+                {
+                    Position = Tools.Places.Ground(post.Spot, StreetLift),
+                    Heading = -post.Heading,
+                    Length = lens.Head * VehicleHeads * lens.People,
+                };
+                Tools.Units.Add(_vehicles[left % _vehicles.Length], country, pose);
             }
         }
 
-        private void Exchange(int each, CrisisLens lens)
+        private void Exchange(CrisisLens lens)
         {
             _rounds += lens.Delta * Config.rate * Scene.Power;
-            for (; _rounds >= 1f && each > 0; _rounds -= 1f)
+            for (; _rounds >= 1f && _own.Count > 0 && _foe.Count > 0; _rounds -= 1f)
             {
                 bool isOwn = Random.value < 0.5f;
-                Vector2 from = PlaceOf(Random.Range(0, each), each, isOwn);
-                Vector2 until = PlaceOf(Random.Range(0, each), each, !isOwn) + Random.insideUnitCircle * lens.Head;
-                Fire(from, until, lens.Head);
+                List<Vector2> shooters = isOwn ? _own : _foe;
+                List<Vector2> targets = isOwn ? _foe : _own;
+                Vector2 until = targets[Random.Range(0, targets.Count)] + Random.insideUnitCircle * lens.Head;
+                Fire(shooters[Random.Range(0, shooters.Count)], until, lens.Head);
             }
 
             _shells += lens.Delta * Config.speed * Scene.Power;
@@ -109,8 +118,9 @@ namespace GS.Unity.Map
             {
                 _shells = 0f;
                 float left = (Random.value - 0.5f) * Config.radius * 1.6f;
-                float ahead = Random.Range(-1f, 1f) * Config.inner;
-                Tools.Effects.Explosion(Tools.Places.Ground(LineOf(left, ahead)), lens.Head * Random.Range(1f, 1.8f));
+                float ahead = Random.Range(-1f, 1f) * Config.inner - Scene.Tilt * TiltReach;
+                Vector2 spot = Scene.Spot + (CityLine.Side(Way) * left + Way * ahead) * Unit;
+                Tools.Effects.Explosion(Tools.Places.Ground(spot), lens.Head * Random.Range(1f, 1.8f));
             }
         }
 

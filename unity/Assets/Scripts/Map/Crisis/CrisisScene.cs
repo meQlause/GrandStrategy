@@ -35,7 +35,9 @@ namespace GS.Unity.Map
         public Vector2 Home { get; }
         public Vector2 Spot { get; set; }
         public List<WarLine> Lines { get; } = new List<WarLine>();
+        public CrisisTown Town { get; set; }
         public float Square { get; set; }
+        public float CampSpan { get; set; }
         public float Power { get; private set; }
         public float Progress { get; private set; }
         public float Tilt { get; private set; }

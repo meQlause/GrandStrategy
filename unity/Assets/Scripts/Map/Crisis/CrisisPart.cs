@@ -10,6 +10,7 @@ namespace GS.Unity.Map
         private const float EndFade = 0.12f;
 
         private readonly bool _isChosen;
+        private readonly CrisisSlots _slots;
 
         protected CrisisPart(CrisisPartConfig config, CrisisScene scene, CrisisTools tools)
         {
@@ -17,15 +18,25 @@ namespace GS.Unity.Map
             Scene = scene;
             Tools = tools;
             _isChosen = config.choices.Length == 0;
+            _slots = new CrisisSlots(config, scene);
         }
 
         protected CrisisPartConfig Config { get; }
         protected CrisisScene Scene { get; }
         protected CrisisTools Tools { get; }
 
-        protected Vector2 Middle => Scene.Spot + CityLine.Turn(Config.angle * Mathf.Deg2Rad) * (Config.offset * Unit);
+        protected Vector2 Middle
+        {
+            get
+            {
+                Vector2 heart = Config.site == "camp" ? Scene.Town.Camp : Scene.Spot;
+                return heart + CityLine.Turn(Config.angle * Mathf.Deg2Rad) * (Config.offset * Unit);
+            }
+        }
 
         protected float Unit { get; private set; }
+
+        protected bool IsBuilt => _slots.IsBuilt;
 
         protected float Presence
         {
@@ -54,6 +65,8 @@ namespace GS.Unity.Map
                     return new CrisisFightPart(config, scene, tools);
                 case "fleet":
                     return new CrisisFleetPart(config, scene, tools);
+                case "peak":
+                    return new CrisisPeakPart(config, scene, tools);
                 case "trek":
                     return new CrisisTrekPart(config, scene, tools);
                 default:
@@ -63,13 +76,24 @@ namespace GS.Unity.Map
 
         public void Update(CrisisLens lens)
         {
-            Unit = lens.SquareHead;
+            Resize(lens);
             Step(lens);
         }
 
         public virtual void Reserve(CrisisLens lens, List<Vector3> pads) { }
 
         protected abstract void Step(CrisisLens lens);
+
+        protected virtual float SpanOf() => Unit;
+
+        protected void Resize(CrisisLens lens)
+        {
+            Unit = lens.SquareHead;
+            _slots.Unit = Unit;
+            _slots.Span = SpanOf();
+        }
+
+        protected bool TrySlot(int index, int count, out CrisisSlot slot) => _slots.TryFind(index, count, out slot);
 
         protected float Amount() => Mathf.Lerp(Config.least, Config.most, Scene.Power) * Presence;
 

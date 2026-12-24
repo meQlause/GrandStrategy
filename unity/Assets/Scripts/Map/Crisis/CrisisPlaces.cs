@@ -9,7 +9,8 @@ namespace GS.Unity.Map
         private const float DryLand = 0.02f;
         private const float CityGap = 0.35f;
         private const float WidestProvince = 3.2f;
-        private const float TallScore = 40f;
+        private const float TallScore = 110f;
+        private const float TownGap = 0.5f;
         private const float GateLimit = -0.4f;
         private const float GateCost = 0.12f;
         private const float LeastTrek = 0.8f;
@@ -171,7 +172,9 @@ namespace GS.Unity.Map
         }
 
         private Vector2 Highest(string provinceId, Vector2 near) =>
-            Best(provinceId, near, spot => _map.Surface.HeightAt(spot.x, spot.y) * TallScore);
+            Best(provinceId, near, spot => Rise(spot) - Mathf.Max(0f, TownGap - Vector2.Distance(spot, near)) * TallScore);
+
+        private float Rise(Vector2 spot) => IsDry(spot) ? _map.Surface.HeightAt(spot.x, spot.y) * TallScore : 0f;
 
         private Vector2 Field(string provinceId, Vector2 near) =>
             Best(provinceId, near, spot => Vector2.Distance(spot, near) > CityGap && IsDry(spot) ? 1f : 0f);

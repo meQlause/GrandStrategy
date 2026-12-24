@@ -9,6 +9,8 @@ namespace GS.Unity.Map
         private const float HopShare = 0.17f;
         private const float SwayDegrees = 7f;
         private const float PadLift = 0.0006f;
+        private const float LotPad = 0.001f;
+        private const float StiffShare = 0.2f;
         private const string ShoreLayout = "shore";
         private const float ShoreReach = 0.17f;
 
@@ -24,11 +26,12 @@ namespace GS.Unity.Map
                 return;
             }
 
+            Resize(lens);
             int count = Mathf.RoundToInt(Mathf.Lerp(Config.least, Config.most, Scene.Case.Severity));
-            for (int index = 0; index < count; index++)
+            for (int index = 0; index < count && TrySlot(index, count, out CrisisSlot slot); index++)
             {
-                Vector2 spot = SpotOf(index, count);
-                pads.Add(new Vector3(spot.x, spot.y, Config.pad * lens.SquareHead));
+                float wide = IsBuilt ? LotPad : Config.pad * lens.SquareHead;
+                pads.Add(new Vector3(slot.Spot.x, slot.Spot.y, wide));
             }
         }
 
@@ -46,44 +49,27 @@ namespace GS.Unity.Map
             int laid = Mathf.RoundToInt(Mathf.Lerp(Config.least, Config.most, Scene.Case.Severity));
             float least = Config.isLandmark ? Config.points * lens.UnitsPerPoint : 0f;
             float size = Mathf.Max(lens.Head * Config.size, least);
-            for (int index = 0; index < count; index++)
+            for (int index = 0; index < count && TrySlot(index, Mathf.Max(laid, count), out CrisisSlot slot); index++)
             {
-                float grown = Mathf.Clamp01(amount - index);
-                Show(index, SpotOf(index, Mathf.Max(laid, count)), size * shown * grown, lens.Time);
+                float grown = shown * Mathf.Clamp01(amount - index);
+                Show(index, slot, (IsBuilt ? slot.Half * 2f * Config.size : size) * grown, lens.Time);
             }
         }
 
-        private Vector2 SpotOf(int index, int count)
-        {
-            Vector2 local = CrisisLayouts.Slot(Config, index, count, Scene.Seed) * Unit;
-            return (Config.layout == "arc" ? Scene.Spot : Middle) + local;
-        }
-
-        private void Show(int index, Vector2 spot, float size, float time)
+        private void Show(int index, CrisisSlot slot, float size, float time)
         {
             bool isShore = Config.layout == ShoreLayout;
-            float coast = Tools.Places.CoastGap(spot);
-            if ((Config.layout != "center" && coast <= 0f) || (isShore && coast > ShoreReach))
+            float coast = Tools.Places.CoastGap(slot.Spot);
+            bool isWet = Config.layout != "center" && coast <= 0f;
+            if (Config.models.Length > 0 && !isWet && (!isShore || coast <= ShoreReach))
             {
-                return;
-            }
-
-            Vector3 ground = Tools.Places.Ground(spot);
-            if (Config.pad > 0f && Config.padModel.Length > 0)
-            {
-                var pad = new CrisisPose { Spot = ground + Vector3.up * PadLift, Yaw = Noise(index, 23) * 360f };
-                pad.Size = Config.pad * Mathf.Min(Unit, size);
-                Tools.Draw.Add(Config.padModel, pad);
-            }
-
-            if (Config.models.Length > 0)
-            {
-                Tools.Draw.Add(Model(index), PoseOf(index, ground, size, time), Side());
+                Tools.Draw.Add(Model(index), PoseOf(index, slot, size, time), Side());
             }
         }
 
-        private CrisisPose PoseOf(int index, Vector3 ground, float size, float time)
+        private CrisisPose PoseOf(int index, CrisisSlot slot, float size, float time)
         {
+            Vector3 ground = Tools.Places.Ground(slot.Spot);
             float phase = Noise(index, 11) * Mathf.PI * 2f;
             float hop = IsCrowd ? Mathf.Abs(Mathf.Sin(time * Config.rate * Mathf.PI + phase)) * HopShare * size : 0f;
             float own = size * (1f + (Noise(index, 13) - 0.5f) * SizeSpread);
@@ -92,18 +78,26 @@ namespace GS.Unity.Map
                 Spot = ground + Vector3.up * (hop + PadLift * 4f),
                 Hop = hop,
                 Size = own,
-                Yaw = YawOf(index, new Vector2(ground.x, ground.z)),
+                Yaw = YawOf(index, slot.Heading),
                 Roll = IsCrowd ? Mathf.Sin(time * Config.rate + phase) * SwayDegrees : 0f,
                 IsShaded = true,
             };
         }
 
-        private float YawOf(int index, Vector2 spot)
+        private float YawOf(int index, Vector2 heading)
         {
             float jitter = (Noise(index, 19) - 0.5f) * (Config.isFacing ? 40f : 360f);
-            return Config.isFacing ? CrisisPose.YawFacing(Scene.Spot - spot) + jitter : FreeYaw(jitter);
+            switch (Config.layout)
+            {
+                case "cordon":
+                    return CrisisPose.YawFacing(heading) + jitter * StiffShare;
+                case "houses":
+                case "rows":
+                    return CrisisPose.YawAlong(heading) + jitter * StiffShare * StiffShare;
+                default:
+                    float free = Config.isLandmark ? jitter * StiffShare * StiffShare : jitter;
+                    return Config.isFacing ? CrisisPose.YawFacing(heading) + jitter : free;
+            }
         }
-
-        private float FreeYaw(float jitter) => Config.layout == "rows" || Config.isLandmark ? jitter * 0.04f : jitter;
     }
 }

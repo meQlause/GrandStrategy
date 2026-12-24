@@ -78,7 +78,7 @@ Shader "GrandStrategy/AtlasCrisisLit"
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS + lean);
                 float3 team = _TeamColor.rgb * (0.85 + 0.15 * input.color.rgb);
                 output.color = AtlasToWorking(lerp(input.color.rgb, team, isTeam));
-                output.glow = isLamp * Lamp(input.color.rgb, origin);
+                output.glow = isLamp * lerp(Lamp(input.color.rgb, origin), 1.5, step(4.5, kind));
                 return output;
             }
 

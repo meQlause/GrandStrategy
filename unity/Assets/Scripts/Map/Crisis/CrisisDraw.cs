@@ -38,9 +38,10 @@ namespace GS.Unity.Map
 
         public bool IsSeen(Vector3 spot) => _batch.IsSeen(spot);
 
-        public void Add(string model, CrisisPose pose, Color? team = null)
+        public void Add(string model, CrisisPose pose, Color? team = null) => Add(_models.Get(model), pose, team);
+
+        public void Add(PropMesh mesh, CrisisPose pose, Color? team = null)
         {
-            PropMesh mesh = _models.Get(model);
             if (mesh == null || pose.Size <= 0f || !_batch.IsSeen(pose.Spot))
             {
                 return;
