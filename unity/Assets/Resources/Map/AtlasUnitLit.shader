@@ -14,6 +14,8 @@ Shader "GrandStrategy/AtlasUnitLit"
         _Wear ("Wear, Dirt, Macro Variation, Rim Power", Vector) = (0.45, 0.5, 0.16, 3)
         _RimStrength ("Rim Strength", Float) = 0.18
         _Ground ("Ground: Origin, Fixed, Drape", Float) = 0
+        _Scatter ("Scatter: None, City, Forest", Float) = 0
+        _Growth ("City Growth", Range(0, 1.1)) = 1
     }
     SubShader
     {
@@ -40,6 +42,18 @@ Shader "GrandStrategy/AtlasUnitLit"
             TEXTURE2D(_MatIdTex); SAMPLER(sampler_MatIdTex);
             TEXTURE2D(_EraTex); SAMPLER(sampler_EraTex);
             float4 _LightDir;
+            TEXTURE2D(_LcTex); SAMPLER(sampler_LcTex);
+            TEXTURE2D(_CoastSdfTex); SAMPLER(sampler_CoastSdfTex);
+            TEXTURE2D(_AtlasMacroTex); SAMPLER(sampler_AtlasMacroTex);
+            TEXTURE2D(_IdTex); SAMPLER(sampler_IdTex);
+            TEXTURE2D(_PaletteTex); SAMPLER(sampler_PaletteTex);
+            float4 _SeaCoast;
+            float4 _TerrLook;
+            float4 _PolFill;
+            float4 _PolShade;
+            float _PolMode;
+            float _ScatterShore;
+            float _ScatterKeep;
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _Team;
@@ -49,6 +63,13 @@ Shader "GrandStrategy/AtlasUnitLit"
                 float4 _Wear;
                 float _RimStrength;
                 float _Ground;
+                float _Scatter;
+                float _Growth;
+                float _Soft;
+                float _SeaCut;
+                float _RegionTint;
+                float4 _CoverMask;
+                float4 _CoverRange;
             CBUFFER_END
 
             struct Attributes
@@ -57,6 +78,7 @@ Shader "GrandStrategy/AtlasUnitLit"
                 float3 normalOS : NORMAL;
                 float4 tangentOS : TANGENT;
                 float2 uv : TEXCOORD0;
+                float3 anchor : TEXCOORD1;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -71,24 +93,80 @@ Shader "GrandStrategy/AtlasUnitLit"
 
             float3 PlaceOnGround(float3 ws)
             {
+                float3 placed = ws;
                 if (_Ground < 0.5)
                 {
-                    return SnapToGround(ws);
+                    placed = SnapToGround(ws);
                 }
-                if (_Ground > 1.5)
+                else if (_Ground > 1.5)
                 {
-                    ws.y += PropGroundHeight(ws.xz) - GetObjectToWorldMatrix()._m13;
+                    placed.y += PropGroundHeight(ws.xz) - GetObjectToWorldMatrix()._m13;
                 }
+                return placed;
+            }
+
+            float Reveal(float2 xz, float ground, float threshold)
+            {
+                float2 uv = xz * _PropHeightMap.xy + 0.5;
+                float amount = _Growth;
+                bool onLand = ground >= _SeaCut;
+                if (_Scatter > 1.5)
+                {
+                    float4 lc = SAMPLE_TEXTURE2D_LOD(_LcTex, sampler_LcTex, uv, 0);
+                    float span = max(_CoverRange.y - _CoverRange.x, 0.001);
+                    amount = saturate((dot(lc, _CoverMask) - _CoverRange.x) / span) * _ScatterKeep;
+                    float shore = SAMPLE_TEXTURE2D_LOD(_CoastSdfTex, sampler_CoastSdfTex, uv, 0).r * 2.0 - 1.0;
+                    onLand = shore * _SeaCoast.x >= _ScatterShore;
+                }
+                return onLand ? saturate((amount - threshold) / max(_Soft, 0.001)) : 0.0;
+            }
+
+            float3 Scattered(float3 ws, float3 anchor, out float shown)
+            {
+                float3 center = TransformObjectToWorld(float3(anchor.y, 0.0, anchor.z));
+                float ground = PropGroundHeight(center.xz);
+                float reveal = Reveal(center.xz, ground, anchor.x);
+                shown = reveal > 0.02 ? 1.0 : 0.0;
+                ws.y = ground + (ws.y - GetObjectToWorldMatrix()._m13) * sqrt(reveal);
                 return ws;
+            }
+
+            float3 MapTint(float3 col, float3 positionWS)
+            {
+                float2 uv = positionWS.xz * _PropHeightMap.xy + 0.5;
+                float3 macro = SAMPLE_TEXTURE2D(_AtlasMacroTex, sampler_AtlasMacroTex, uv).rgb;
+                float3 chroma = macro / max(dot(macro, float3(0.299, 0.587, 0.114)), 0.05);
+                col = lerp(col, col * chroma, _RegionTint);
+                float2 enc = SAMPLE_TEXTURE2D_LOD(_IdTex, sampler_IdTex, uv, 0).rg;
+                float idx = AtlasDecodeId(enc);
+                if (idx >= 0.5 && _PolMode >= 0.5)
+                {
+                    float2 spot = float2((idx + 0.5) / 256.0, 0.5);
+                    float3 pal = SAMPLE_TEXTURE2D_LOD(_PaletteTex, sampler_PaletteTex, spot, 0).rgb;
+                    float fade = smoothstep(_PolFill.z, _PolFill.w, distance(_WorldSpaceCameraPos, positionWS));
+                    float luma = dot(col, float3(0.299, 0.587, 0.114));
+                    float ratio = luma / max(dot(pal, float3(0.299, 0.587, 0.114)), 0.02);
+                    col = lerp(col, pal * clamp(ratio, _PolShade.x, _PolShade.y), lerp(_PolFill.y, _PolFill.x, fade));
+                }
+                return AtlasSaturate(col * _TerrLook.y, _TerrLook.x);
             }
 
             Varyings vert(Attributes input)
             {
                 UNITY_SETUP_INSTANCE_ID(input);
                 Varyings output = (Varyings)0;
-                float3 ws = PlaceOnGround(TransformObjectToWorld(input.positionOS.xyz));
+                float3 ws = TransformObjectToWorld(input.positionOS.xyz);
+                float shown = 1.0;
+                if (_Scatter > 0.5)
+                {
+                    ws = Scattered(ws, input.anchor, shown);
+                }
+                else
+                {
+                    ws = PlaceOnGround(ws);
+                }
                 output.positionWS = ws;
-                output.positionCS = TransformWorldToHClip(ws);
+                output.positionCS = shown > 0.5 ? TransformWorldToHClip(ws) : float4(0, 0, 0, 0);
                 output.uv = input.uv;
                 output.normalWS = TransformObjectToWorldNormal(input.normalOS);
                 output.tangentWS = float4(TransformObjectToWorldDir(input.tangentOS.xyz), input.tangentOS.w * GetOddNegativeScale());
@@ -152,6 +230,10 @@ Shader "GrandStrategy/AtlasUnitLit"
                 float rim = pow(1.0 - saturate(dot(nGeo, view)), _Wear.w) * _RimStrength;
                 float3 lit = diffuse + specColor * spec * (0.4 + 0.6 * ndl) + col * metal * ambient * 0.5;
                 lit += col * rm.z * 4.0 + AtlasToWorking(_RimColor.rgb) * rim;
+                if (_Scatter > 0.5)
+                {
+                    lit = MapTint(lit, input.positionWS);
+                }
                 return half4(lit, 1.0);
             }
             ENDHLSL

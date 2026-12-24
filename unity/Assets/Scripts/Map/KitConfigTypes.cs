@@ -53,6 +53,15 @@ namespace GS.Unity.Map
     }
 
     [Serializable]
+    public sealed class ScatterConfig
+    {
+        public float blockSize;
+        public int[] cityRings = Array.Empty<int>();
+        public int clumpsPerSide;
+        public float clumpJitter;
+    }
+
+    [Serializable]
     public sealed class CityKitConfig
     {
         public string defaultStyle = string.Empty;

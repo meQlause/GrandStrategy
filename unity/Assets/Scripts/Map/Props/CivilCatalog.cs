@@ -31,6 +31,11 @@ namespace GS.Unity.Map
             return Array.Find(models, entry => entry.replaces == wanted && IsEnabled(entry));
         }
 
+        public CivilEntry Named(string id)
+        {
+            return Array.Find(models, entry => entry.id == id);
+        }
+
         private static bool IsEnabled(CivilEntry entry)
         {
             bool isHeld = Array.Exists(Held, prefix => entry.id.StartsWith(prefix, StringComparison.Ordinal));

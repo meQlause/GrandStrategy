@@ -26,6 +26,7 @@ namespace GS.Unity.Map
         private readonly Material _patchMaterial;
         private readonly FutureStyleRule _future;
         private readonly ViewCull _cull;
+        private readonly CivilTowns _towns;
 
         public CityLayer(CityLayerContext context)
         {
@@ -38,6 +39,7 @@ namespace GS.Unity.Map
             _session = context.Session;
             _future = context.Future;
             _cull = context.Cull;
+            _towns = new CivilTowns(_assets.Config, UnitStyleConfig.Load());
             foreach (WorldCityEntry city in _cities)
             {
                 _positions.Add(context.Map.UvToWorld(city.uvX, city.uvY));
@@ -146,9 +148,23 @@ namespace GS.Unity.Map
             }
 
             string style = _future.Applies(snapshot) ? FutureStyle : _styles.StyleOf(city.countryId);
-            slot.ShowKit(style + tier, _assets.CityPrefab(style, tier), _config);
+            Dress(slot, style, tier);
             slot.SetGrowth(_growth.Of(tier, snapshot));
             slot.Root.SetActive(true);
+        }
+
+        private void Dress(CitySlot slot, string style, int tier)
+        {
+            string key =
+                "city_" + style + "_" + _config.tierModels[Mathf.Clamp(tier, 0, _config.tierModels.Length - 1)];
+            CivilTown town = _towns.Find(key, tier);
+            if (town != null)
+            {
+                slot.ShowTown(town, _towns);
+                return;
+            }
+
+            slot.ShowKit(style + tier, _assets.CityPrefab(style, tier), _config);
         }
 
         private void Ground(CitySlot slot, int cityIndex, int level, int tier)

@@ -15,6 +15,21 @@ namespace GS.Unity.Map
             _materials = new CivilMaterials(_catalog, style, kit);
         }
 
+        public static PropMesh LoadLod(CivilEntry entry, int lod)
+        {
+            var prefab = Resources.Load<GameObject>(CivilCatalog.Folder + entry.id + "_lod" + lod);
+            if (prefab == null)
+            {
+                return null;
+            }
+
+            GameObject temp = Object.Instantiate(prefab);
+            temp.transform.SetPositionAndRotation(Vector3.zero, prefab.transform.rotation);
+            Mesh mesh = Merge(temp, entry.id + "_lod" + lod);
+            Object.Destroy(temp);
+            return Fit(mesh, entry);
+        }
+
         public PropMesh Load(string oldModel)
         {
             CivilEntry entry = _catalog.Replacing(oldModel);
@@ -35,21 +50,6 @@ namespace GS.Unity.Map
 
             var skin = new CivilSkin(entry, lods, _materials);
             return new PropMesh(lods[0].Mesh, lods[0].Pre, skin);
-        }
-
-        private static PropMesh LoadLod(CivilEntry entry, int lod)
-        {
-            var prefab = Resources.Load<GameObject>(CivilCatalog.Folder + entry.id + "_lod" + lod);
-            if (prefab == null)
-            {
-                return null;
-            }
-
-            GameObject temp = Object.Instantiate(prefab);
-            temp.transform.SetPositionAndRotation(Vector3.zero, prefab.transform.rotation);
-            Mesh mesh = Merge(temp, entry.id + "_lod" + lod);
-            Object.Destroy(temp);
-            return Fit(mesh, entry);
         }
 
         private static Mesh Merge(GameObject root, string name)

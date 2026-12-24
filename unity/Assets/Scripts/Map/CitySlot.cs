@@ -6,6 +6,9 @@ namespace GS.Unity.Map
     internal sealed class CitySlot
     {
         private readonly Dictionary<string, GameObject> _kits = new Dictionary<string, GameObject>();
+        private readonly Dictionary<string, Material[]> _townLooks = new Dictionary<string, Material[]>();
+        private Material[] _look;
+        private float _growth = 1f;
         private readonly Material _material;
         private readonly Transform _holder;
         private GameObject _current;
@@ -42,6 +45,12 @@ namespace GS.Unity.Map
                 _kits[key] = kit;
             }
 
+            _look = null;
+            Swap(kit);
+        }
+
+        private void Swap(GameObject kit)
+        {
             if (_current != kit && _current != null)
             {
                 _current.SetActive(false);
@@ -54,9 +63,28 @@ namespace GS.Unity.Map
             }
         }
 
+        public void ShowTown(CivilTown town, CivilTowns towns)
+        {
+            if (!_kits.TryGetValue(town.Name, out GameObject kit))
+            {
+                Material[] look = System.Array.ConvertAll(town.Materials, item => new Material(item));
+                kit = towns.Spawn(town, _holder, look);
+                _kits[town.Name] = kit;
+                _townLooks[town.Name] = look;
+            }
+
+            Swap(kit);
+            _look = _townLooks[town.Name];
+        }
+
         public void SetGrowth(float growth)
         {
+            _growth = growth;
             _material.SetFloat("_Growth", growth);
+            foreach (Material material in _look ?? System.Array.Empty<Material>())
+            {
+                material.SetFloat("_Growth", _growth);
+            }
         }
 
         public void SetSnap(float snap)

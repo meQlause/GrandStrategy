@@ -85,6 +85,14 @@ namespace GS.Unity.Map
             return CreateDecal(Config.city.decal);
         }
 
+        public void ApplyCover(Material material, bool isPlantation)
+        {
+            ForestKitConfig forest = Config.forest;
+            material.SetTexture("_LcTex", _landCover);
+            material.SetVector("_CoverMask", isPlantation ? new Vector4(0f, 0f, 1f, 0f) : new Vector4(1f, 1f, 0f, 0f));
+            material.SetVector("_CoverRange", new Vector4(forest.coverLow, forest.coverHigh, 1f, 0f));
+        }
+
         public static Mesh FindLod(GameObject prefab, bool isHigh)
         {
             string suffix = isHigh ? Lod0Suffix : Lod1Suffix;
@@ -139,14 +147,6 @@ namespace GS.Unity.Map
             material.SetFloat("_UrbanTiling", decal.tiling);
             material.SetFloat("_UrbanSlice", decal.slice);
             return material;
-        }
-
-        private void ApplyCover(Material material, bool isPlantation)
-        {
-            ForestKitConfig forest = Config.forest;
-            material.SetTexture("_LcTex", _landCover);
-            material.SetVector("_CoverMask", isPlantation ? new Vector4(0f, 0f, 1f, 0f) : new Vector4(1f, 1f, 0f, 0f));
-            material.SetVector("_CoverRange", new Vector4(forest.coverLow, forest.coverHigh, 1f, 0f));
         }
 
         private void LoadForestMeshes()

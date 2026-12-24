@@ -1,5 +1,11 @@
 {
   "heightSeaCut": 0.03,
+  "scatter": {
+    "blockSize": 0.24,
+    "cityRings": [1, 2, 3],
+    "clumpsPerSide": 4,
+    "clumpJitter": 0.6
+  },
   "city": {
     "defaultStyle": "europe",
     "styles": [

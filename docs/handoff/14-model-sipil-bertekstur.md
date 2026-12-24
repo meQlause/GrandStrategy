@@ -53,3 +53,14 @@ Semua 114 model dinilai ulang dan di-bake ulang. Nama file, nama bagian (`parts`
 ### Dugaan masalah pada unit militer yang sudah terpasang (perlu dicek di Unity)
 - FBX `mbt_gen3` menghadap +X (Blender), sedangkan `ifv`, `spg`, `uav_male`, dan `frigate` menghadap +Y, padahal semua `yawOffset` di `unit_style.json` 180. Kemungkinan selain tank bergerak menyamping (nilai yang cocok menurut hitungan: 270).
 - Karena hanya `MeshFilter` pertama yang dimuat, `spg` kemungkinan tampil tanpa turret dan laras, dan `infantry_squad` hanya satu prajurit.
+
+### Status pemasangan di Unity (2026-12-24)
+
+- Kendaraan, hub, energi, industri, jaringan, dan pedesaan memakai model baru; model lama jadi cadangan.
+- Kota: satu blok disebar heksagonal (7, 19, atau 37 blok menurut tingkat), digabung jadi satu mesh per LOD. Pertumbuhan tampil sebagai blok yang muncul dari tengah ke luar.
+- Hutan: rumpun disebar 4x4 dalam satu petak. Rumpun hilang menurut peta tutupan lahan dan garis pantai, sama seperti petak lama.
+- Ukuran penyebaran ada di `scatter` dalam `Resources/Map/citykit.json`.
+- Arah hadap kendaraan baru benar (maju = +X). Model lama ternyata menghadap terbalik.
+- Belum diganti: `energy_wind_farm`, `energy_wind_offshore`, `part_*`. Potongan jaringan `_curve`, `_junction`, `_bridge` belum punya pasangan di `map_assets.json`.
+- Perlu keputusan: `pod_vactrain` 2,3 kali lebih panjang dari yang lama, `rural_vertical_farm` 5 kali lebih lebar, kereta lain lebih pendek (0,33 sampai 0,69), dan `airport_regional` landasannya di sisi berlawanan.
+- Belum diukur di ponsel. Ukuran APK belum dicek.

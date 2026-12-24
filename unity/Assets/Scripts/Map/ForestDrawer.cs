@@ -11,12 +11,14 @@ namespace GS.Unity.Map
         private readonly Material[] _materials = new Material[KindCount];
         private readonly List<ForestTileView> _views = new List<ForestTileView>();
         private readonly float _nearScale;
+        private readonly CivilWoods _woods;
         private int _triangles;
 
         public ForestDrawer(KitAssets assets, Transform parent, KitProfile profile)
         {
             _assets = assets;
             _nearScale = profile.lod0Scale;
+            _woods = new CivilWoods(assets, UnitStyleConfig.Load());
             for (int kind = 0; kind < KindCount; kind++)
             {
                 _materials[kind] = assets.CreateForestMaterial(kind == 1);
@@ -53,6 +55,16 @@ namespace GS.Unity.Map
 
         private void ShowTile(ForestTileView view, ForestTile tile, float scale, bool isNear)
         {
+            CivilWood wood = _woods.Find(tile.Group);
+            if (wood != null)
+            {
+                Mesh clumps = isNear ? wood.Near : wood.Far;
+                Material leaves = isNear ? wood.NearMaterial : wood.FarMaterial;
+                view.Show(new Vector3(tile.X, 0f, tile.Z), scale, clumps, leaves);
+                _triangles += (int)(clumps.GetIndexCount(0) / 3);
+                return;
+            }
+
             int kind = _assets.ForestGroups.IsPlantation(tile.Group) ? 1 : 0;
             Mesh mesh = isNear ? _assets.ForestLod0[tile.Group] : _assets.ForestLod1[tile.Group];
             view.Show(new Vector3(tile.X, 0f, tile.Z), scale, mesh, _materials[kind]);
@@ -62,6 +74,8 @@ namespace GS.Unity.Map
         private void ApplyLevel(float scale, float keep)
         {
             ForestKitConfig forest = _assets.Config.forest;
+            Shader.SetGlobalFloat("_ScatterShore", forest.shoreUnits);
+            Shader.SetGlobalFloat("_ScatterKeep", keep);
             foreach (Material material in _materials)
             {
                 material.SetFloat("_SnapSize", forest.snapKit * scale);

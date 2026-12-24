@@ -12,6 +12,7 @@ namespace GS.Unity.Map
         public KitDetailConfig detail = new KitDetailConfig();
         public CityKitConfig city = new CityKitConfig();
         public ForestKitConfig forest = new ForestKitConfig();
+        public ScatterConfig scatter = new ScatterConfig();
 
         public static KitConfig Parse(string json)
         {
