@@ -38,13 +38,14 @@ namespace GS.Unity.UI
         public static void Declare(RectTransform column, SectionContext context, string target)
         {
             bool isArmed = context.Confirm == "war:" + target;
+            Action declare = context.Ordering(world => world.Player.DeclareWar(context.Player, target));
             var spec = new ActionSpec(
                 "front",
                 isArmed ? "Tekan sekali lagi untuk perang" : "Nyatakan perang",
                 $"Membuka front melawan {context.NameOf(target)}"
             )
             {
-                Run = () => context.Ask("war:" + target, () => context.Sim.Player.DeclareWar(context.Player, target)),
+                Run = () => context.Ask("war:" + target, declare),
             };
             ActionRow.Add(column, spec);
         }
@@ -59,7 +60,8 @@ namespace GS.Unity.UI
             {
                 Cost = option.Cost.ToString("0.0#", ChartFormat.Culture) + " MP",
                 Lock = option.CanAfford ? string.Empty : "Modal politik kurang",
-                Run = () => context.Ask(key, () => context.Sim.Choices.TakeWarMove(context.Player, move)),
+                Run = () =>
+                    context.Ask(key, context.Ordering(world => world.Choices.TakeWarMove(context.Player, move))),
             };
             if (context.Confirm == key)
             {
@@ -115,11 +117,9 @@ namespace GS.Unity.UI
             ActionSpec spec
         )
         {
+            string proposer = reply.Offer.ProposerId;
             spec.Run = () =>
-            {
-                context.Sim.Choices.AnswerPeace(context.Player, reply.Offer.ProposerId, reply.IsAccepted);
-                context.Refresh();
-            };
+                context.Order(world => world.Choices.AnswerPeace(context.Player, proposer, reply.IsAccepted));
             ActionRow.Add(column, spec);
         }
     }

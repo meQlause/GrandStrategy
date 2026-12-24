@@ -11,6 +11,7 @@ namespace GS.Unity.Map
         private readonly GameSession _session;
         private readonly Dictionary<string, ProvinceLandReading> _lands = new Dictionary<string, ProvinceLandReading>();
         private long _year = -1;
+        private int _campaign;
 
         public LandClock(GameSession session)
         {
@@ -20,7 +21,7 @@ namespace GS.Unity.Map
             OnJump();
         }
 
-        public float Part => (float)(_session.Week % TickScheduler.WeeksPerYear) / TickScheduler.WeeksPerYear;
+        public float Part => (float)(_session.Date % TickScheduler.WeeksPerYear) / TickScheduler.WeeksPerYear;
 
         public float SeaLevel { get; private set; }
 
@@ -55,7 +56,7 @@ namespace GS.Unity.Map
 
         private void OnJump()
         {
-            if (!_session.IsBusy)
+            if (_campaign != _session.Campaign)
             {
                 Adopt();
             }
@@ -68,6 +69,7 @@ namespace GS.Unity.Map
                 return;
             }
 
+            _campaign = _session.Campaign;
             _year = _session.Week / TickScheduler.WeeksPerYear;
             SeaLevel = (float)_session.Sim.Climate.SeaLevelMeters;
             foreach (ProvinceLandReading land in _session.Sim.ReadProvinceLands())

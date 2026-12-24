@@ -24,11 +24,7 @@ namespace GS.Unity.UI
                 var spec = new ActionSpec("peringatan", ChartData.Name(id), "Jalan keluar dari krisis utang")
                 {
                     Cost = option.Cost.ToString("0.0#", ChartFormat.Culture) + " MP",
-                    Run = () =>
-                    {
-                        context.Sim.Choices.ChooseCrisis(context.Player, id);
-                        context.Refresh();
-                    },
+                    Run = () => context.Order(world => world.Choices.ChooseCrisis(context.Player, id)),
                 };
                 ActionRow.Add(column, spec);
             }

@@ -37,7 +37,7 @@ namespace GS.Unity.UI
             string key = $"diplomacy:{move.Kind}:{move.TargetId}:{move.ExtraId}";
             spec.Run = () =>
             {
-                bool isSent = context.Sim.ProposeDiplomacy(context.Player, move);
+                bool isSent = context.Session.Order(world => world.ProposeDiplomacy(context.Player, move));
                 context.Say(isSent ? key : string.Empty);
             };
             if (context.Confirm == key)
@@ -87,11 +87,7 @@ namespace GS.Unity.UI
             ActionSpec spec
         )
         {
-            spec.Run = () =>
-            {
-                context.Sim.RespondDiplomacyOffer(reply.OfferId, reply.IsAccepted);
-                context.Refresh();
-            };
+            spec.Run = () => context.Order(world => world.RespondDiplomacyOffer(reply.OfferId, reply.IsAccepted));
             ActionRow.Add(column, spec);
         }
     }

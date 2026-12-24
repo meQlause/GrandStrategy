@@ -10,7 +10,7 @@ namespace GS.Unity.Audio
     {
         private readonly GameSession _session;
         private readonly SoundBoard _board;
-        private readonly HashSet<WarEvent> _heardWars = new HashSet<WarEvent>();
+        private HashSet<string> _heardWars = new HashSet<string>();
         private readonly HashSet<string> _heardChoices = new HashSet<string>();
         private YearSnapshotEventArgs? _year;
         private string _date;
@@ -77,14 +77,26 @@ namespace GS.Unity.Audio
         private void AddWars(List<string> cues)
         {
             IEnumerable<WarEvent> closed = _year?.WarEvents ?? Enumerable.Empty<WarEvent>();
-            foreach (WarEvent entry in closed.Concat(_session.Sim.PendingWarEvents()))
+            var current = new HashSet<string>();
+            var sameKind = closed.Concat(_session.Sim.PendingWarEvents()).GroupBy(Describe);
+            foreach (IGrouping<string, WarEvent> group in sameKind)
             {
-                if (_heardWars.Add(entry))
+                foreach ((WarEvent entry, int index) in group.Select((entry, index) => (entry, index)))
                 {
-                    cues.Add(WarCues.Name(entry, _session.PlayerCountryId));
+                    string key = group.Key + index;
+                    current.Add(key);
+                    if (!_heardWars.Contains(key))
+                    {
+                        cues.Add(WarCues.Name(entry, _session.PlayerCountryId));
+                    }
                 }
             }
+
+            _heardWars = current;
         }
+
+        private static string Describe(WarEvent entry) =>
+            $"{entry.Year}:{entry.Kind}:{entry.CountryId}:{entry.OtherId}:{entry.ProvinceId}:";
 
         private void AddChoices(List<string> cues)
         {

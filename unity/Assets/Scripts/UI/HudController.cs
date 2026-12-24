@@ -49,18 +49,12 @@ namespace GS.Unity.UI
             gameObject
                 .AddComponent<SoundWatcher>()
                 .Watch(_session, (_map, _camera), () => _screens.IsOpen && _screens.Active == EconomyScreen);
-            _session.StateChanged += Refresh;
-            WatchTurns();
+            WatchClock();
             Refresh();
         }
 
         public void ShowCountryCard(WorldCountryEntry entry)
         {
-            if (_session.IsBusy)
-            {
-                return;
-            }
-
             UiSound.Cue("peta:pilih");
             _session.SelectedCountryId = entry.id;
             _map.SetSelected(entry.id);
@@ -76,11 +70,6 @@ namespace GS.Unity.UI
 
         public void ShowExplainTooltip(string countryId, string topic)
         {
-            if (_session.IsBusy)
-            {
-                return;
-            }
-
             CloseOverlays();
             _tooltip.ShowTopic(countryId, topic);
         }
@@ -175,6 +164,12 @@ namespace GS.Unity.UI
 
         private void Refresh()
         {
+            RefreshWindows();
+            _chrome.Refresh();
+        }
+
+        private void RefreshWindows()
+        {
             CountrySnapshot player = _session.ReadCountry(_session.PlayerCountryId);
             string name =
                 _map.Table != null && _map.Table.TryById(_session.PlayerCountryId, out WorldCountryEntry entry)
@@ -190,10 +185,7 @@ namespace GS.Unity.UI
             _bottomBar.Show(_session);
             Fade.IsEnabled = !_theme.LowGraphicsMode;
             _sheets?.Refresh();
-
             _screens.RefreshBody();
-
-            _chrome.Refresh();
         }
     }
 }

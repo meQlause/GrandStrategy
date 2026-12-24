@@ -1,11 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using GS.Sim;
 
 namespace GS.Unity.UI
 {
     internal static class LeverEffects
     {
+        private const string Waiting = "…";
+
         private static readonly string[] Metrics =
         {
             HudMetricIds.Stability,
@@ -14,40 +17,13 @@ namespace GS.Unity.UI
             HudMetricIds.DebtLoad,
         };
 
-        private static readonly Dictionary<string, string[]> Cache = new Dictionary<string, string[]>();
-
-        private static Simulation _owner;
-        private static long _week = -1;
-
-        public static string[] ForLevel(SectionContext context, string target, int level)
-        {
-            if (_owner != context.Sim || _week != context.Sim.CurrentWeek)
-            {
-                Cache.Clear();
-                _owner = context.Sim;
-                _week = context.Sim.CurrentWeek;
-            }
-
-            string key = $"{target}:{level}";
-            if (!Cache.TryGetValue(key, out string[] cells))
-            {
-                cells = Read(context, new Dictionary<string, int> { { target, level } });
-                Cache[key] = cells;
-            }
-
-            return cells;
-        }
+        public static string[] ForLevel(SectionContext context, string target, int level) =>
+            Read(context, new Dictionary<string, int> { { target, level } });
 
         public static string[] Read(SectionContext context, IReadOnlyDictionary<string, int> changes)
         {
-            PolicyProjection projection = context.Sim.Player.Hud.ProjectInForce(changes);
-            var cells = new string[Metrics.Length];
-            for (int index = 0; index < Metrics.Length; index++)
-            {
-                cells[index] = Effect(projection, Metrics[index]);
-            }
-
-            return cells;
+            bool isKnown = context.Session.Forecasts.TryRead(changes, out PolicyProjection projection);
+            return Metrics.Select(metric => isKnown ? Effect(projection, metric) : Waiting).ToArray();
         }
 
         public static string Cost(SectionContext context, IReadOnlyDictionary<string, int> changes) =>

@@ -12,8 +12,7 @@ namespace GS.Unity.Sim
         private readonly Dictionary<string, CollapseReading> _collapses = new Dictionary<string, CollapseReading>();
         private readonly Dictionary<string, IReadOnlyList<string>> _held =
             new Dictionary<string, IReadOnlyList<string>>();
-        private Simulation _owner;
-        private long _week = -1;
+        private int _stamp = -1;
 
         public InsightBook(GameSession session)
         {
@@ -31,8 +30,6 @@ namespace GS.Unity.Sim
         public IReadOnlyList<string> ProvincesOf(string countryId) =>
             Find(_held, countryId, id => _session.Sim.ProvincesOf(id)) ?? Array.Empty<string>();
 
-        public void Forget() => _week = -1;
-
         private T Find<T>(Dictionary<string, T> cards, string key, Func<string, T> read)
             where T : class
         {
@@ -41,12 +38,8 @@ namespace GS.Unity.Sim
                 return null;
             }
 
-            if (!_session.IsBusy)
-            {
-                Renew();
-            }
-
-            if (!cards.TryGetValue(key, out T card) && !_session.IsBusy)
+            Renew();
+            if (!cards.TryGetValue(key, out T card))
             {
                 card = read(key);
                 cards[key] = card;
@@ -57,13 +50,12 @@ namespace GS.Unity.Sim
 
         private void Renew()
         {
-            if (_owner == _session.Sim && _week == _session.Sim.CurrentWeek)
+            if (_stamp == _session.Stamp)
             {
                 return;
             }
 
-            _owner = _session.Sim;
-            _week = _session.Sim.CurrentWeek;
+            _stamp = _session.Stamp;
             _nations.Clear();
             _provinces.Clear();
             _held.Clear();

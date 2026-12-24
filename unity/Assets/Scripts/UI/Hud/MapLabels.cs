@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using GS.Sim;
 using GS.Unity.Map;
 using UnityEngine;
 
@@ -15,6 +16,7 @@ namespace GS.Unity.UI
         private SectionContext _context;
         private Camera _camera;
         private RectTransform _root;
+        private YearSnapshotEventArgs _shownYear;
 
         public static MapLabels Build(Transform root, SectionContext context)
         {
@@ -28,6 +30,12 @@ namespace GS.Unity.UI
 
         public void Refresh(Action openArmy)
         {
+            if (_shownYear != null && _shownYear == _context.Session.LatestYear)
+            {
+                return;
+            }
+
+            _shownYear = _context.Session.LatestYear;
             HudUi.Clear(_root);
             _tags.Clear();
             if (_context.Sim == null || !_context.Map.Table.TryById(_context.Player, out WorldCountryEntry home))

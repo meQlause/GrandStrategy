@@ -46,6 +46,14 @@ namespace GS.Unity.UI
             Refresh();
         }
 
+        public Action Ordering(Func<Simulation, bool> act) => () => Session.Order(act);
+
+        public void Order(Func<Simulation, bool> act)
+        {
+            Session.Order(act);
+            Refresh();
+        }
+
         public void Say(string key)
         {
             Confirm = key;

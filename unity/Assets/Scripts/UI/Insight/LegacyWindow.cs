@@ -24,7 +24,7 @@ namespace GS.Unity.UI
 
         public void Open(LegacyMode mode, string story = "")
         {
-            if (_context.Sim == null || _context.Session.IsBusy)
+            if (_context.Sim == null)
             {
                 return;
             }

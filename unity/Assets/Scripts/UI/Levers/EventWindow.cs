@@ -79,9 +79,9 @@ namespace GS.Unity.UI
 
         private void Pick(PendingChoice pending, string choiceId)
         {
-            _context.Sim.Choices.ChooseEvent(pending.InstanceId, choiceId);
             Hide();
-            _context.Refresh();
+            _context.Order(world => world.Choices.ChooseEvent(pending.InstanceId, choiceId));
+            _context.Session.ReleaseEvents();
         }
 
         private void Hide()

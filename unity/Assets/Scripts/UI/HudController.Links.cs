@@ -41,7 +41,8 @@ namespace GS.Unity.UI
             new HudBottomBarEvents
             {
                 Pick = ToggleScreen,
-                Advance = Advance,
+                Toggle = Toggle,
+                Shift = Shift,
                 Levers = OpenAllLevers,
                 Compare = OpenCompare,
             };

@@ -9,19 +9,13 @@ namespace GS.Unity.UI
     {
         private static readonly string[] Names = { "Negara", "Ekonomi", "Militer", "Riset", "Dunia" };
 
-        private static readonly (string Label, int Weeks)[] Turns =
-        {
-            ("+1 minggu", 1),
-            ("+1 bulan", 4),
-            ("+1 tahun", 52),
-        };
-
         private static readonly float[] PhoneWidths = { 94f, 104f, 94f, 82f, 90f };
 
         private static readonly float[] WideWidths = { 128f, 130f, 112f, 110f, 112f };
 
         private readonly Image[] _faces = new Image[Names.Length];
         private readonly Image[] _marks = new Image[Names.Length];
+        private readonly HudSpeedBar _pace = new HudSpeedBar();
         private Text _year;
         private Text _week;
 
@@ -30,8 +24,6 @@ namespace GS.Unity.UI
         public static int Count => Names.Length;
 
         private static float[] Widths => UiMetrics.IsWide ? WideWidths : PhoneWidths;
-
-        private static float TurnWidth => UiMetrics.IsWide ? 90f : 64f;
 
         public void Build(Transform root, HudBottomBarEvents events)
         {
@@ -59,14 +51,15 @@ namespace GS.Unity.UI
             }
 
             BuildDate(bar);
-            BuildTurns(bar, events.Advance);
+            _pace.Build(bar, events.Toggle, events.Shift);
         }
 
         public void Show(GameSession session)
         {
             _year.text = session.YearText();
-            _week.text = "minggu " + session.WeekOfYear() + (session.IsBusy ? "..." : string.Empty);
-            _week.color = session.IsBusy ? UiPalette.BronzeLight : UiPalette.Muted;
+            _week.text = "minggu " + session.WeekOfYear();
+            _week.color = session.IsPaused ? UiPalette.Muted : UiPalette.BronzeLight;
+            _pace.Show(session);
         }
 
         public void SetActive(int active)
@@ -120,8 +113,6 @@ namespace GS.Unity.UI
             UiPlace.Set(button.GetComponent<RectTransform>(), corner, box);
         }
 
-        private static float TurnLeft => (Turns.Length * (TurnWidth + 5f)) + 1f;
-
         private void BuildDate(RectTransform bar)
         {
             var corner = new Vector4(1f, 0f, 1f, 1f);
@@ -129,7 +120,7 @@ namespace GS.Unity.UI
                 bar,
                 "Date",
                 corner,
-                new Vector4(-TurnLeft - 56f, 0f, -TurnLeft - 8f, 0f)
+                new Vector4(-HudSpeedBar.Width - 56f, 0f, -HudSpeedBar.Width - 8f, 0f)
             );
             _year = LeverArt.Write(box, string.Empty, 16f, new Vector4(0f, 18f, 0f, 0f));
             _year.font = UiFactory.FontOf(UiFontRole.Title);
@@ -138,27 +129,6 @@ namespace GS.Unity.UI
             _week.alignment = TextAnchor.MiddleRight;
             _week.color = UiPalette.Muted;
             _week.horizontalOverflow = HorizontalWrapMode.Overflow;
-        }
-
-        private static void BuildTurns(RectTransform bar, Action<int> advance)
-        {
-            for (int index = 0; index < Turns.Length; index++)
-            {
-                int weeks = Turns[index].Weeks;
-                Button turn = UiFactory.ActionButton(
-                    bar,
-                    "Turn" + weeks,
-                    Turns[index].Label,
-                    () => advance(weeks),
-                    null,
-                    null,
-                    UiMetrics.Font(12.5f)
-                );
-                float right = -6f - ((Turns.Length - 1 - index) * (TurnWidth + 5f));
-                var corner = new Vector4(1f, 0f, 1f, 1f);
-                var box = new Vector4(right - TurnWidth, 8f, right, -8f);
-                UiPlace.Set(turn.GetComponent<RectTransform>(), corner, box);
-            }
         }
     }
 }

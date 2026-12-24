@@ -42,13 +42,6 @@ namespace GS.Unity.UI
             string shape = $"{_province}:{card.OwnerId}:{card.ControllerId}:{card.CanIntegrate}";
             if (shape != _built)
             {
-                if (_context.Session.IsBusy)
-                {
-                    _window.Clear();
-                    _built = string.Empty;
-                    return;
-                }
-
                 _built = shape;
                 _window.Clear();
                 _view = new ProvinceView(_window.Body, _context, card, Open);

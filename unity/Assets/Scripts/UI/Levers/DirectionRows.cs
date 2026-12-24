@@ -31,11 +31,9 @@ namespace GS.Unity.UI
             var spec = new ActionSpec("riset", ChartData.Name(direction), line);
             if (!isChosen)
             {
+                (string branch, int tier) = (choice.BranchId, choice.Tier);
                 spec.Run = () =>
-                {
-                    context.Sim.ChooseResearchDirection(context.Player, choice.BranchId, choice.Tier, direction);
-                    context.Refresh();
-                };
+                    context.Order(world => world.ChooseResearchDirection(context.Player, branch, tier, direction));
             }
 
             ActionRow.Add(column, spec);

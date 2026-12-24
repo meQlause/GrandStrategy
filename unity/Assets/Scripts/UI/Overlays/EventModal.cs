@@ -19,10 +19,12 @@ namespace GS.Unity.UI
         {
             _theme = theme;
             _returnToMenu = returnToMenu;
-            _window = new SheetWindow(root, false) { Closed = () => _player?.Stop() };
+            _window = new SheetWindow(root, false) { Closed = Stop };
         }
 
         public bool IsOpen => _window.IsOpen;
+
+        public Action Closed { get; set; }
 
         public void Show(string title, string body, string clipFile)
         {
@@ -33,6 +35,12 @@ namespace GS.Unity.UI
             SheetList.Line(_window, body);
             SheetList.Action(_window, ("Ack", "buka_tutup", "Mengerti"), _window.Hide);
             SheetList.Action(_window, ("ToMenu", "negara", "Menu utama"), Leave);
+        }
+
+        private void Stop()
+        {
+            _player?.Stop();
+            Closed?.Invoke();
         }
 
         private void Leave()

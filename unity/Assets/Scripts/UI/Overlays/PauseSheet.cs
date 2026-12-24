@@ -6,20 +6,22 @@ namespace GS.Unity.UI
 {
     internal sealed class PauseSheet
     {
+        private const string Reason = "menu";
+
         private readonly PauseContext _context;
         private readonly SheetWindow _window;
 
         public PauseSheet(Transform root, PauseContext context)
         {
             _context = context;
-            _window = new SheetWindow(root, true);
+            _window = new SheetWindow(root, true) { Closed = () => context.Session.Release(Reason) };
         }
 
         public bool IsOpen => _window.IsOpen;
 
         public void Open()
         {
-            _context.Session.IsPaused = true;
+            _context.Session.Hold(Reason);
             _window.Open("menu", "Menu jeda & setelan");
             Draw();
         }

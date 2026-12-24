@@ -6,7 +6,9 @@ namespace GS.Unity.UI
     {
         public Action<int> Pick { get; set; }
 
-        public Action<int> Advance { get; set; }
+        public Action Toggle { get; set; }
+
+        public Action<int> Shift { get; set; }
 
         public Action Levers { get; set; }
 

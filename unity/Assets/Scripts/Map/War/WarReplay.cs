@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using GS.Sim;
 using GS.Unity.Sim;
 using UnityEngine;
 
@@ -10,7 +11,7 @@ namespace GS.Unity.Map
         private readonly GameSession _session;
         private readonly WarReplayConfig _config;
         private readonly List<WarFrame> _frames = new List<WarFrame>();
-        private object _source;
+        private int _campaign;
         private List<WarMoment> _upcoming;
         private float _shown;
         private float _rate;
@@ -36,27 +37,32 @@ namespace GS.Unity.Map
 
         public void Record()
         {
-            if (!ReferenceEquals(_source, _session.Sim) || _session.Sim.CurrentWeek < _frames[^1].Week)
+            if (_campaign != _session.Campaign || _session.Week <= _frames[^1].Week)
             {
                 Restart();
                 return;
             }
 
-            _frames.Add(Read());
-            _upcoming = _frames.Count == 2 ? null : _upcoming;
+            _upcoming = _frames.Count == 1 ? null : _upcoming;
+            foreach (WeekView week in _session.Step.Weeks)
+            {
+                _frames.Add(new WarFrame(week.Week, week.Fronts, week.MovedGround));
+            }
         }
 
         public void Commit()
         {
-            if (!ReferenceEquals(_source, _session.Sim))
+            if (_campaign != _session.Campaign)
             {
                 Restart();
                 return;
             }
 
             float weeks = _frames.Count - 1 - _shown;
+            float speed = _session.Speed.weeks;
             IsShort = weeks > _config.shortFrom;
-            _rate = Mathf.Max(0.05f, weeks / _config.Seconds(weeks));
+            float level = weeks * speed / Mathf.Max(1, _session.Step.Weeks.Count);
+            _rate = Mathf.Max(Mathf.Min(level, speed * _config.catchUp), weeks / _config.longestLag);
         }
 
         public void Advance(float delta)
@@ -93,16 +99,16 @@ namespace GS.Unity.Map
 
         private void Pause(WarMoment moment)
         {
-            if (moment.Involves(_session.PlayerCountryId))
+            if (!IsShort && moment.Involves(_session.PlayerCountryId))
             {
-                _hold = Mathf.Max(_hold, IsShort ? _config.holdShort : _config.holdLong);
+                _hold = Mathf.Max(_hold, _config.hold / Mathf.Max(1f, _session.Speed.weeks));
                 _shown = 0f;
             }
         }
 
         private void Restart()
         {
-            _source = _session.Sim;
+            _campaign = _session.Campaign;
             _frames.Clear();
             _frames.Add(Read());
             _shown = 0f;

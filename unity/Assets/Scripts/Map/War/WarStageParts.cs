@@ -6,18 +6,10 @@ namespace GS.Unity.Map
     [Serializable]
     public sealed class WarReplayConfig
     {
-        public float weekSeconds = 1.8f;
-        public float monthSeconds = 3.4f;
-        public float yearSeconds = 8f;
         public float shortFrom = 8f;
-        public float holdLong = 3f;
-        public float holdShort = 1.3f;
-
-        public float Seconds(float weeks)
-        {
-            float month = Mathf.Lerp(weekSeconds, monthSeconds, (weeks - 1f) / 3f);
-            return weeks <= 4f ? month : Mathf.Lerp(monthSeconds, yearSeconds, (weeks - 4f) / 48f);
-        }
+        public float hold = 3f;
+        public float catchUp = 2f;
+        public float longestLag = 4f;
     }
 
     [Serializable]

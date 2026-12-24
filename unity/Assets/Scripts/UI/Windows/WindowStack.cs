@@ -11,7 +11,6 @@ namespace GS.Unity.UI
         private readonly List<RaycastResult> _hits = new List<RaycastResult>();
 
         public Transform Dock { get; set; }
-        public Func<bool> IsHeld { get; set; }
 
         private void Update()
         {
@@ -36,7 +35,7 @@ namespace GS.Unity.UI
                 _open[index].Dim(UiMetrics.IsWide && index < _open.Count - 1);
             }
 
-            if (Input.GetKeyDown(KeyCode.Escape) && !IsHeld())
+            if (Input.GetKeyDown(KeyCode.Escape))
             {
                 _open[_open.Count - 1].Close?.Invoke();
             }

@@ -1,0 +1,19 @@
+{
+  "speeds": [
+    { "name": "1×", "weeks": 1.0 },
+    { "name": "2×", "weeks": 2.0 },
+    { "name": "4×", "weeks": 4.0 },
+    { "name": "8×", "weeks": 8.0 },
+    { "name": "Maks", "weeks": 26.0 }
+  ],
+  "stepsPerSecond": 4.0,
+  "stepsAhead": 2,
+  "yearsAhead": 2,
+  "leadFactor": 1.5,
+  "leadSeconds": 0.5,
+  "slowestShare": 0.02,
+  "longestFrameSeconds": 0.1,
+  "windowSeconds": 1.0,
+  "mapSeconds": 3.0,
+  "pauseOn": ["event", "peace", "pact", "war", "crisis"]
+}

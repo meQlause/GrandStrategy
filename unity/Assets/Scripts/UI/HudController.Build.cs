@@ -8,14 +8,13 @@ namespace GS.Unity.UI
     {
         private void BuildCanvas()
         {
-            var canvasGo = new GameObject("HudCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(HudRaycaster));
+            var canvasGo = new GameObject("HudCanvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvasGo.transform.SetParent(transform, false);
             canvasGo.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
             var scaler = canvasGo.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
-            _raycaster = canvasGo.GetComponent<HudRaycaster>();
             Transform root = SafeRoot(canvasGo.transform);
             _readings = new HudReadings(_session);
             _summary = new QuickSummary(root);
@@ -34,7 +33,6 @@ namespace GS.Unity.UI
             _panels.Chronicle = new ChroniclePanelController(root, _session);
             WindowStack stack = root.gameObject.AddComponent<WindowStack>();
             stack.Dock = root.Find("BottomBar");
-            stack.IsHeld = () => _session.IsBusy;
         }
 
         private static Transform SafeRoot(Transform canvas)

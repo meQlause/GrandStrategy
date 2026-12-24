@@ -132,8 +132,14 @@ namespace GS.Unity.UI
 
             string playerId = _session.PlayerCountryId;
             bool isOn = _session.Sim.Player.IsAutomated(playerId, Domains[Active]);
-            _session.Sim.Player.SetAutomation(playerId, Domains[Active], !isOn);
+            _session.Order(world => Automate(world, (playerId, Domains[Active]), !isOn));
             RefreshBody();
+        }
+
+        private static bool Automate(Simulation world, (string Country, AdvisorDomain Domain) desk, bool isOn)
+        {
+            world.Player.SetAutomation(desk.Country, desk.Domain, isOn);
+            return true;
         }
     }
 }

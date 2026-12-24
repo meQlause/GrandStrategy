@@ -88,7 +88,10 @@ namespace GS.Unity.UI
 
         public bool Apply()
         {
-            if (_staged.Count == 0 || !_context.Sim.Player.ApplyPolicy(_context.Player, _staged))
+            if (
+                _staged.Count == 0
+                || !_context.Session.Order(world => world.Player.ApplyPolicy(_context.Player, _staged))
+            )
             {
                 return false;
             }

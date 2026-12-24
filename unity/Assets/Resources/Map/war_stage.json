@@ -1,11 +1,9 @@
 {
   "replay": {
-    "weekSeconds": 1.8,
-    "monthSeconds": 3.4,
-    "yearSeconds": 8.0,
     "shortFrom": 8.0,
-    "holdLong": 3.0,
-    "holdShort": 1.3
+    "hold": 3.0,
+    "catchUp": 2.0,
+    "longestLag": 4.0
   },
   "ground": {
     "climbCost": 2.4,

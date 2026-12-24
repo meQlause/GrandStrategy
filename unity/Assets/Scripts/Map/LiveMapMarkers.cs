@@ -23,6 +23,7 @@ namespace GS.Unity.Map
         private readonly List<Vector3> _pinGround = new List<Vector3>();
         private readonly Dictionary<string, Vector3> _beaconGround = new Dictionary<string, Vector3>();
         private Camera _camera;
+        private YearSnapshotEventArgs _shownYear;
 
         public bool LowGraphicsMode { get; set; }
         public bool HasWarBeacons { get; private set; } = true;
@@ -46,7 +47,7 @@ namespace GS.Unity.Map
                 _powerMat = new Material(sh) { color = new Color(0.86f, 0.64f, 0.16f, 1f) };
             }
 
-            _session.StateChanged += RefreshMarkers;
+            _session.StateChanged += FollowYear;
             RefreshMarkers();
         }
 
@@ -96,7 +97,7 @@ namespace GS.Unity.Map
                 return;
             }
 
-            float angle = (_session.Week % 52) * (360f / 52f);
+            float angle = (float)(_session.Date % 52.0) * (360f / 52f);
             _sun.transform.rotation = Quaternion.Euler(
                 48f + 12f * Mathf.Sin(angle * Mathf.Deg2Rad),
                 -32f + angle * 0.15f,
@@ -104,8 +105,17 @@ namespace GS.Unity.Map
             );
         }
 
+        private void FollowYear()
+        {
+            if (_shownYear != _session.LatestYear)
+            {
+                RefreshMarkers();
+            }
+        }
+
         private void RefreshMarkers()
         {
+            _shownYear = _session.LatestYear;
             if (_map == null || _map.Table == null || _session.LatestYear == null)
             {
                 return;

@@ -9,6 +9,7 @@ namespace GS.Unity.UI
     public sealed class CampaignPanelsController
     {
         private const int LastYear = 2500;
+        private const string Reason = "kabar";
 
         private readonly GameSession _session;
         private readonly StatsSheet _stats;
@@ -29,7 +30,10 @@ namespace GS.Unity.UI
             _stats = new StatsSheet(root, _session, map);
             _pause = new PauseSheet(root, context);
             _gallery = new SheetWindow(root, true);
-            _modal = new EventModal(root, context.Theme, context.ReturnToMenu);
+            _modal = new EventModal(root, context.Theme, context.ReturnToMenu)
+            {
+                Closed = () => _session.Release(Reason),
+            };
             var own = new SectionContext(_session, map, () => { }, true);
             _countryName = () => own.NameOf(own.Player);
             _legacy = new LegacyWindow(root, own) { Replay = Replay, Leave = context.ReturnToMenu };
@@ -72,13 +76,12 @@ namespace GS.Unity.UI
 
         private void Show(string title, string body, string clipFile)
         {
-            _session.IsPaused = true;
+            _session.Hold(Reason);
             _modal.Show(title, body, clipFile);
         }
 
         private void OnStateChanged()
         {
-            _stats.Refresh();
             YearSnapshotEventArgs year = _session.LatestYear;
             if (year == null || year.Year <= _lastCheckedYear)
             {
@@ -86,6 +89,7 @@ namespace GS.Unity.UI
             }
 
             _lastCheckedYear = year.Year;
+            _stats.Refresh();
             CountrySnapshot player = _session.ReadCountry(_session.PlayerCountryId);
             if (!ReportEnd(year.Year, player) && !ReportWar(year.Year, player))
             {
@@ -98,7 +102,7 @@ namespace GS.Unity.UI
             if (!_isOver && (player == null || player.War.Held == 0 || Collapse()?.HasFallen == true))
             {
                 _isOver = true;
-                _session.IsPaused = true;
+                _session.Pause();
                 _story = FallStory(year);
                 _legacy.Open(LegacyMode.Fallen, _story);
                 return true;
@@ -110,7 +114,7 @@ namespace GS.Unity.UI
             }
 
             _hasEnded = true;
-            _session.IsPaused = true;
+            _session.Pause();
             _legacy.Open(LegacyMode.Ending);
             return true;
         }

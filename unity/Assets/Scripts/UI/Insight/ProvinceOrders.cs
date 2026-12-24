@@ -46,7 +46,7 @@ namespace GS.Unity.UI
                 _focusLine.text = Effect(card.FocusId);
             }
 
-            if (_unity != null && !_context.Session.IsBusy)
+            if (_unity != null)
             {
                 string policy = _context.Sim.ReadProvinceIntegration(_province) ?? string.Empty;
                 _unity.Show(policy, true);
@@ -67,18 +67,9 @@ namespace GS.Unity.UI
         private static string Change(double share) => ChartFormat.Signed(ChartUnit.Percent, share) + "%";
 
         private void SetFocus(string focusId) =>
-            Give(() => _context.Sim.SetProvinceFocus(_context.Player, _province, focusId));
+            _context.Order(world => world.SetProvinceFocus(_context.Player, _province, focusId));
 
         private void SetPolicy(string policyId) =>
-            Give(() => _context.Sim.SetProvinceIntegration(_context.Player, _province, policyId));
-
-        private void Give(Func<bool> order)
-        {
-            if (!_context.Session.IsBusy && order())
-            {
-                _context.Session.Insight.Forget();
-                _context.Refresh();
-            }
-        }
+            _context.Order(world => world.SetProvinceIntegration(_context.Player, _province, policyId));
     }
 }
