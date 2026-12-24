@@ -1,0 +1,52 @@
+using GS.Core;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace GS.Unity.UI
+{
+    internal static class NotchTrack
+    {
+        public static void Add(RectTransform track, SectionContext context, string target, LeverRange range)
+        {
+            int current = context.Draft.Current(target);
+            int shown = context.Draft.Shown(target);
+            float share = 1f / range.Levels.Count;
+            for (int index = 0; index < range.Levels.Count; index++)
+            {
+                int picked = index;
+                Button hit = LeverArt.Hit(track, "Opt_" + index, () => context.Draft.Pick(target, picked));
+                var slot = new Vector4(index * share, 0f, (index + 1) * share, 1f);
+                UiPlace.Set(hit.GetComponent<RectTransform>(), slot, Vector4.zero);
+                Image notch = LeverArt.Piece(hit.transform, Sprite(index, current, shown));
+                var middle = new Vector4(0f, 0.5f, 1f, 0.5f);
+                UiPlace.Set(notch.rectTransform, middle, new Vector4(1f, -11.2f, -1f, 11.2f));
+                if (index == current)
+                {
+                    Marker(hit.transform);
+                }
+            }
+        }
+
+        private static void Marker(Transform slot)
+        {
+            Image mark = LeverArt.Piece(slot, "takik_penanda");
+            var middle = new Vector4(0.5f, 0.5f, 0.5f, 0.5f);
+            UiPlace.Set(mark.rectTransform, middle, new Vector4(-5f, -20f, 5f, -13f));
+        }
+
+        private static string Sprite(int index, int current, int shown)
+        {
+            if (index <= current && index <= shown)
+            {
+                return "takik_isi";
+            }
+
+            if (index <= shown)
+            {
+                return "takik_naik";
+            }
+
+            return index <= current ? "takik_turun" : "takik_kosong";
+        }
+    }
+}

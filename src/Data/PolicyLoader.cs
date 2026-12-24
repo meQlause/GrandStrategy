@@ -76,6 +76,7 @@ namespace GS.Data
             {
                 ("civilLiberty", GovernanceKeys.CivilLiberty),
                 ("qualityStandard", FinanceKeys.QualityStandard),
+                ("corporate_rate", FiscalPolicy.CorporateTax),
             };
             foreach ((string key, string target) in defaults)
             {

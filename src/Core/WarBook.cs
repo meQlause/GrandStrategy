@@ -76,9 +76,9 @@ namespace GS.Core
             _offers.Add(offer);
         }
 
-        public void ClearOffers()
+        public void Withdraw(PeaceOffer offer)
         {
-            _offers.Clear();
+            _offers.Remove(offer);
         }
     }
 }

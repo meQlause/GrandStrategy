@@ -127,6 +127,9 @@ namespace GS.Sim
                 case PlayerCommandKind.OfferPeace:
                     player.OfferPeaceDirect(command.CountryId, command.TargetId);
                     break;
+                default:
+                    player.Choices.Replay(command);
+                    break;
             }
         }
     }

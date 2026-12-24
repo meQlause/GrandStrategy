@@ -7,7 +7,7 @@ using GS.Research;
 
 namespace GS.Sim
 {
-    internal sealed class ResearchStep
+    internal sealed partial class ResearchStep
     {
         private readonly ResearchCatalog _catalog;
         private readonly long _seed;
@@ -67,21 +67,6 @@ namespace GS.Sim
             BrainDrainStep.Update(live, _states, _catalog, models);
 
         public double BrainDrain(string countryId) => TryState(countryId, out var state) ? state!.Abroad : 0.0;
-
-        public bool ChooseDirection(string countryId, string branchId, int tier, string direction)
-        {
-            ResearchBranch? branch = _catalog.Branch(branchId);
-            bool picked =
-                branch != null
-                && _states.TryGetValue(countryId, out ResearchState? state)
-                && ResearchVariantChooser.Choose(branch, state, tier, direction);
-            if (picked)
-            {
-                SetPower(countryId, _catalog.Power(_states[countryId]));
-            }
-
-            return picked;
-        }
 
         public void Month(IReadOnlyList<Country> countries, FinanceModel? finance = null, AiRules? aiRules = null)
         {

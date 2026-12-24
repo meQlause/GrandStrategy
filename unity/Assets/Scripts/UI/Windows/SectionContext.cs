@@ -19,7 +19,34 @@ namespace GS.Unity.UI
             Session = session;
             Map = map;
             Refresh = refresh;
+            Draft = new LeverDraft(this);
         }
+
+        public LeverDraft Draft { get; }
+
+        public Action<string> OpenProvince { get; set; }
+
+        public string Confirm { get; private set; } = string.Empty;
+
+        public void Ask(string key, Action run)
+        {
+            bool isConfirmed = Confirm == key;
+            Confirm = isConfirmed ? string.Empty : key;
+            if (isConfirmed)
+            {
+                run();
+            }
+
+            Refresh();
+        }
+
+        public void Say(string key)
+        {
+            Confirm = key;
+            Refresh();
+        }
+
+        public void Forget() => Confirm = string.Empty;
 
         public GameSession Session { get; }
 

@@ -49,6 +49,7 @@ namespace GS.Sim
             _rankings = new RankingBook(_content.Rankings);
             _secession = new SecessionStep(_models, seed, RegisterCountry, _actors.ResetForRevival);
             _player = new PlayerDesk(_models, _actors, () => _week, _rankings);
+            HoldPlayerEvents();
         }
 
         public event EventHandler<YearSnapshotEventArgs>? YearCompleted;
@@ -65,6 +66,8 @@ namespace GS.Sim
 
         public bool ChooseResearchDirection(string id, string branch, int tier, string dir) =>
             _player.ChooseResearch(id, branch, tier, dir);
+
+        public PlayerChoices Choices => _player.Choices;
 
         public void Run(int years) => RunWeeks((long)years * TickScheduler.WeeksPerYear);
 
@@ -137,6 +140,15 @@ namespace GS.Sim
 
         private CountryRun NewRun(Country country) =>
             new CountryRun(country, _models, _actors.Desk(country.CountryId), _weather);
+
+        private void HoldPlayerEvents()
+        {
+            if (_events != null)
+            {
+                _events.IsHeld = id => _player.PlayerCountryId == id && _player.Choices.HoldsEvents;
+                _player.Choices.Events = _events;
+            }
+        }
 
         private void RegisterCountry(Country created, string parentId, SecessionRules rules)
         {

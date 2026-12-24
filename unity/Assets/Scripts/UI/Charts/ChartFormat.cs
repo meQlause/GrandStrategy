@@ -14,7 +14,7 @@ namespace GS.Unity.UI
 
     internal static class ChartFormat
     {
-        private static readonly CultureInfo Local = CultureInfo.GetCultureInfo("id-ID");
+        public static readonly CultureInfo Culture = CultureInfo.GetCultureInfo("id-ID");
         private static readonly string[] Suffixes = { "", " rb", " jt", " M", " T" };
 
         public static string Value(ChartUnit unit, double value)
@@ -22,15 +22,15 @@ namespace GS.Unity.UI
             switch (unit)
             {
                 case ChartUnit.Percent:
-                    return (value * 100.0).ToString(Math.Abs(value) < 0.1 ? "0.#" : "0", Local) + "%";
+                    return (value * 100.0).ToString(Math.Abs(value) < 0.1 ? "0.#" : "0", Culture) + "%";
                 case ChartUnit.Amount:
                     return Amount(value);
                 case ChartUnit.Score:
-                    return (value * 100.0).ToString("0", Local);
+                    return (value * 100.0).ToString("0", Culture);
                 case ChartUnit.Rank:
-                    return "#" + value.ToString("0", Local);
+                    return "#" + value.ToString("0", Culture);
                 default:
-                    return value.ToString(Math.Abs(value) < 10.0 ? "0.##" : "#,0", Local);
+                    return value.ToString(Math.Abs(value) < 10.0 ? "0.##" : "#,0", Culture);
             }
         }
 
@@ -39,7 +39,8 @@ namespace GS.Unity.UI
             string sign = value > 0.0 ? "+" : "−";
             double size = Math.Abs(value);
             double shown = unit == ChartUnit.Percent || unit == ChartUnit.Score ? size * 100.0 : size;
-            string text = unit == ChartUnit.Amount ? Amount(size) : shown.ToString("0.#", Local);
+            string text = unit == ChartUnit.Amount ? Amount(size) : shown.ToString("0.#", Culture);
+            sign = text == "0" ? string.Empty : sign;
             return sign + text;
         }
 
@@ -56,7 +57,7 @@ namespace GS.Unity.UI
             }
 
             string sign = value < 0.0 ? "−" : string.Empty;
-            return sign + size.ToString(size < 10.0 ? "0.#" : "#,0", Local) + Suffixes[step];
+            return sign + size.ToString(size < 10.0 ? "0.#" : "#,0", Culture) + Suffixes[step];
         }
     }
 }

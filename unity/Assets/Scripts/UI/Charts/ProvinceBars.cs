@@ -1,6 +1,7 @@
 using System.Linq;
 using GS.Sim;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace GS.Unity.UI
 {
@@ -29,6 +30,10 @@ namespace GS.Unity.UI
                 row.Unit = ChartUnit.Percent;
                 row.Change = item.Series.Change;
                 BarRows.Share(column, row);
+                string id = item.Id;
+                var last = (RectTransform)column.GetChild(column.childCount - 1);
+                Button hit = LeverArt.Hit(last, "Province_" + id, () => context.OpenProvince?.Invoke(id));
+                UiFactory.Stretch(hit.GetComponent<RectTransform>());
             }
         }
     }

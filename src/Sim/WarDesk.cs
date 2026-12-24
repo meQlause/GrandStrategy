@@ -7,12 +7,15 @@ using Steps = System.Collections.Generic.IReadOnlyDictionary<string, int>;
 
 namespace GS.Sim
 {
-    internal sealed class WarDesk
+    internal sealed partial class WarDesk
     {
         private readonly ModelSet _models;
         private readonly Func<string, Government> _governments;
         private readonly DecisionDesk _decisions;
         private readonly long _seed;
+        private readonly HashSet<PeaceOffer> _awaiting = new HashSet<PeaceOffer>();
+
+        public Func<string, bool> IsManual { get; set; } = _ => false;
 
         public WarDesk(ModelSet models, Func<string, Government> governments, DecisionDesk decisions, long seed)
         {
@@ -29,12 +32,18 @@ namespace GS.Sim
 
         public void Decide(Country country, ForecastPlan plan)
         {
-            WarStep war = _models.War;
-            if (!war.IsActive)
+            if (!_models.War.IsActive)
             {
                 return;
             }
 
+            var screened = Moves(country, plan.Key.Year).Where(item => KeepMove(item, plan.Partners)).ToList();
+            Consider(country, plan, screened);
+        }
+
+        private IReadOnlyList<Candidate> Moves(Country country, int year)
+        {
+            WarStep war = _models.War;
             string id = country.CountryId;
             NuclearRules nuclear = war.Rules.Combat.Field.Nuclear;
             bool hasTech =
@@ -47,11 +56,9 @@ namespace GS.Sim
                 .WithAid(AidTargets(war, country))
                 .WithProxy(ProxyTargets(war, country))
                 .WithIdentity(country.Identity)
-                .WithYear(plan.Key.Year);
+                .WithYear(year);
             Steps steps = _models.Finance.Policy(id).Steps;
-            var built = WarCandidates.Build(context, steps, Scale(id));
-            var screened = built.Where(item => KeepMove(item, plan.Partners)).ToList();
-            Consider(country, plan, screened);
+            return WarCandidates.Build(context, steps, Scale(id));
         }
 
         public void Resolve(int year)
@@ -60,8 +67,9 @@ namespace GS.Sim
             var countries = _models.Countries.ToList();
             foreach (PeaceOffer offer in war.Book.Offers.ToList())
             {
-                if (!_models.IsLive(offer.TargetId))
+                if (!_models.IsLive(offer.TargetId) || IsForPlayer(offer))
                 {
+                    Age(offer);
                     continue;
                 }
 
@@ -69,9 +77,8 @@ namespace GS.Sim
                 var options = WarCandidates.Accept(offer);
                 ForecastPlan plan = ForecastPlans.For(_models, countries[index], new StreamKey(_seed, year, index));
                 Consider(countries[index], plan, options);
+                war.Book.Withdraw(offer);
             }
-
-            war.Book.ClearOffers();
         }
 
         private static bool KeepMove(Candidate candidate, ISet<string> partners)
@@ -149,17 +156,17 @@ namespace GS.Sim
             Verdict? verdict = _decisions.Decide(country, all, plan);
             if (verdict != null)
             {
-                Adopt(country, _governments(country.CountryId), verdict, plan.Key.Year);
+                Adopt(country, verdict.Chosen, verdict.Motives, plan.Key.Year);
             }
         }
 
-        private void Adopt(Country country, Government government, Verdict verdict, int year)
+        private bool Adopt(Country country, Candidate chosen, IReadOnlyList<ScoreTerm> motives, int year)
         {
-            Candidate chosen = verdict.Chosen;
+            Government government = _governments(country.CountryId);
             WarMove? move = chosen.Edit.War;
             if (move == null || !government.TrySpend(chosen.Cost, CapitalReasons.War))
             {
-                return;
+                return false;
             }
 
             string id = country.CountryId;
@@ -170,13 +177,15 @@ namespace GS.Sim
             }
             else
             {
-                _models.War.Apply(move, id, verdict.Motives);
+                _models.War.Apply(move, id, motives);
             }
 
             if (chosen.Edit.Changes.Count > 0)
             {
                 government.Queue.Add(new PolicyEdit(chosen.Edit.Changes, null), chosen.DelayMonths);
             }
+
+            return true;
         }
     }
 }

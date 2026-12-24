@@ -52,6 +52,14 @@ namespace GS.Sim
             return LeverProjector.Run(_models, _actors, id, (changes, delay));
         }
 
+        public PolicyProjection? ProjectInForce(Steps changes)
+        {
+            string? id = _player.PlayerCountryId;
+            return id == null || !_models.ById.ContainsKey(id)
+                ? null
+                : LeverProjector.Run(_models, _actors, id, (changes, 0));
+        }
+
         internal void Record(TickInfo info)
         {
             string? id = _player.PlayerCountryId;

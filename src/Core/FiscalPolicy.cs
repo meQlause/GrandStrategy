@@ -10,7 +10,9 @@ namespace GS.Core
     {
         public const string IncomeTax = "tax:income";
         public const string ConsumptionTax = "tax:consumption";
+        public const string CorporateTax = "tax:corporate";
         public const string BudgetPrefix = "budget:";
+        private const double NeutralCorporateLevel = 0.5;
 
         private readonly PolicyLevels _levels;
         private readonly Amounts _corporate;
@@ -22,7 +24,7 @@ namespace GS.Core
             _corporate = corporate;
             _informal = informal;
             InitialDebt = initialDebt;
-            Taxes = new TaxRates(levels.Value(IncomeTax), levels.Value(ConsumptionTax), corporate, informal);
+            Taxes = new TaxRates(levels.Value(IncomeTax), levels.Value(ConsumptionTax), Scaled(levels), informal);
             var values = levels.Values();
             Budget = Pick(values, item => item.Key.StartsWith(BudgetPrefix, StringComparison.Ordinal))
                 .ToDictionary(item => item.Key.Substring(BudgetPrefix.Length), item => item.Value);
@@ -53,6 +55,17 @@ namespace GS.Core
         public FiscalPolicy WithDebt(double initialDebt)
         {
             return new FiscalPolicy(_levels, _corporate, _informal, initialDebt);
+        }
+
+        private Amounts Scaled(PolicyLevels levels)
+        {
+            if (!levels.Ranges.ContainsKey(CorporateTax))
+            {
+                return _corporate;
+            }
+
+            double scale = levels.Value(CorporateTax) / NeutralCorporateLevel;
+            return _corporate.ToDictionary(item => item.Key, item => Math.Min(1.0, item.Value * scale));
         }
 
         private static IEnumerable<Pair> Pick(Amounts values, Func<Pair, bool> keep)

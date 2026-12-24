@@ -447,7 +447,7 @@ namespace GS.Unity.UI
             _modalPanel.SetActive(true);
         }
 
-        private static string MatchClipForText(string text)
+        internal static string MatchClipForText(string text)
         {
             string lower = (text ?? string.Empty).ToLowerInvariant();
             for (int i = 0; i < ClipCatalog.Length; i++)

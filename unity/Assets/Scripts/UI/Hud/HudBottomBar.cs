@@ -15,7 +15,7 @@ namespace GS.Unity.UI
 
         public static int Count => Names.Length;
 
-        public void Build(Transform root, Action<int> onPick, Action onCompare)
+        public void Build(Transform root, Action<int> onPick, Action onCompare, Action onLevers)
         {
             HudStyle style = HudStyle.Current;
             RectTransform bar = HudUi.Block(root, "BottomBar", style.colors.panel);
@@ -41,6 +41,7 @@ namespace GS.Unity.UI
                 _marks[index] = mark.GetComponent<Image>();
             }
 
+            Tool(bar, "AllLevers", "semua_tuas", onLevers);
             Tool(bar, "Compare", "bandingkan", onCompare);
         }
 

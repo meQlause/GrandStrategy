@@ -9,7 +9,7 @@ using Steps = System.Collections.Generic.IReadOnlyDictionary<string, int>;
 
 namespace GS.Sim
 {
-    public sealed class PlayerDesk
+    public sealed partial class PlayerDesk
     {
         private readonly ModelSet _models;
         private readonly ActorStep _actors;
@@ -22,11 +22,14 @@ namespace GS.Sim
             _actors = actors;
             _week = week;
             Hud = new HudDesk(models, actors, this, rankings);
+            Choices = new PlayerChoices(models, actors, week, _commands.Add);
         }
 
         public string? PlayerCountryId { get; private set; }
 
         public HudDesk Hud { get; }
+
+        public PlayerChoices Choices { get; }
 
         public bool IsAutomated(string countryId, AdvisorDomain domain) =>
             _actors.Automation.IsAutomated(countryId, domain);
@@ -142,29 +145,6 @@ namespace GS.Sim
 
         internal bool ChooseResearchDirect(string id, string branch, int tier, string direction) =>
             _models.Research?.ChooseDirection(id, branch, tier, direction) ?? false;
-
-        internal bool DeclareWarDirect(string id, string target)
-        {
-            if (id == target || !_models.IsLive(id) || !_models.IsLive(target) || _models.War.Book.IsAtWar(id))
-            {
-                return false;
-            }
-
-            var move = new WarMove(WarMoveKind.Declare, target, PeaceTerms.StatusQuo);
-            _models.War.Apply(move, id, new List<ScoreTerm>());
-            return true;
-        }
-
-        internal bool OfferPeaceDirect(string id, string target)
-        {
-            if (_models.War.Book.FrontOf(id)?.Other(id) != target)
-            {
-                return false;
-            }
-
-            _models.War.Offer(new WarMove(WarMoveKind.Propose, target, PeaceTerms.StatusQuo), id);
-            return true;
-        }
 
         internal bool ApplyPolicyInternal(string countryId, Steps changes, out Dictionary<string, int> valid)
         {

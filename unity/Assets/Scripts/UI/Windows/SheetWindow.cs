@@ -39,6 +39,17 @@ namespace GS.Unity.UI
 
         public Action Closed { get; set; }
 
+        public WindowFoot AddFoot()
+        {
+            const float footHeight = 48f;
+            RectTransform foot = UiFactory.Panel(_root, "Foot", UiPalette.Panel);
+            var bottom = new Vector4(0f, 0f, 1f, 0f);
+            UiPlace.Set(foot, bottom, new Vector4(3f, 3f, -3f, footHeight));
+            var area = _scroll.GetComponent<RectTransform>();
+            UiPlace.Set(area, new Vector4(0f, 0f, 1f, 1f), new Vector4(15f, footHeight + 4f, -15f, -HeadHeight - 6f));
+            return new WindowFoot(foot);
+        }
+
         public bool IsOpen => _root.gameObject.activeSelf;
 
         public void Open(string icon, string title)

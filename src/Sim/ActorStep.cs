@@ -7,7 +7,7 @@ using Amounts = System.Collections.Generic.IReadOnlyDictionary<string, double>;
 
 namespace GS.Sim
 {
-    internal sealed class ActorStep
+    internal sealed partial class ActorStep
     {
         private readonly ModelSet _models;
         private readonly ActorRules _rules;
@@ -30,7 +30,10 @@ namespace GS.Sim
             _leaders = new LeaderStep(_rules.Leaders, random);
             _decisions = new DecisionDesk(models, id => _governments[id], id => _sources[id]);
             _diplomacy = new DiplomacyDesk(models, id => _governments[id], _decisions, seed);
-            _war = new WarDesk(models, id => _governments[id], _decisions, seed);
+            _war = new WarDesk(models, id => _governments[id], _decisions, seed)
+            {
+                IsManual = id => !Automation!.IsAutomated(id, AdvisorDomain.Military),
+            };
             foreach (Country country in models.Countries)
             {
                 Register(country);
@@ -39,6 +42,7 @@ namespace GS.Sim
 
         public DecisionDesk Decisions => _decisions;
         public DiplomacyDesk Diplomacy => _diplomacy;
+        public WarDesk War => _war;
         public DomainAutomation Automation { get; } = new DomainAutomation();
 
         public bool TryGovernment(string countryId, out Government? government) =>
@@ -170,30 +174,6 @@ namespace GS.Sim
         {
             var inputs = new MetricInputs(_models, country.CountryId, false);
             return OutlookReader.Metrics(country, inputs, _rules.Scoring.Forecast.Assets);
-        }
-
-        private void Decide(Country country, StreamKey key, bool isInCrisis, ForecastPlan plan)
-        {
-            string id = country.CountryId;
-            var stance = new Stance(_models.Society.Read(id).Direction, _governments[id].Leader.DelayScale);
-            var filter = new CandidateFilter(isInCrisis, plan.Partners);
-            var built = CandidateBuilder.Build(_rules.Policy, _models.Finance.Policy(id).Steps, stance, filter);
-            var allowed = built.Where(item => Automation.AllowsCandidate(id, item)).ToList();
-            var all = CandidateScreen.Apply(allowed, plan, _rules.Scoring.Forecast.Scale.Think.MaxCandidates);
-            if (_decisions.Decide(country, all, plan) is Verdict verdict)
-            {
-                Adopt(_governments[id], verdict, new EventStamp(key.Year, id));
-            }
-        }
-
-        private void Adopt(Government government, Verdict verdict, EventStamp stamp)
-        {
-            Candidate chosen = verdict.Chosen;
-            if (chosen.Label.Kind != CandidateKind.Keep && government.TrySpend(chosen))
-            {
-                government.Queue.Add(chosen.Edit, chosen.DelayMonths);
-                _events[stamp.CountryId].Add(ActorEvent.Adopted(stamp, verdict));
-            }
         }
     }
 }

@@ -58,6 +58,7 @@ namespace GS.Data
             {
                 FiscalPolicy.IncomeTax,
                 FiscalPolicy.ConsumptionTax,
+                FiscalPolicy.CorporateTax,
                 MigrationKeys.Immigration,
                 MilitaryKeys.Mobilization,
                 MilitaryKeys.Quality,

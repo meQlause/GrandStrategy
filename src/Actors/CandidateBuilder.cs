@@ -39,6 +39,11 @@ namespace GS.Actors
 
         private static bool KeepLever(string target, ISet<string>? partners)
         {
+            if (target == FiscalPolicy.CorporateTax)
+            {
+                return false;
+            }
+
             return partners == null
                 || !target.StartsWith(TradeKeys.Sanction, StringComparison.Ordinal)
                 || partners.Contains(target.Substring(TradeKeys.Sanction.Length));

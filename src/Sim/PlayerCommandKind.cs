@@ -12,5 +12,10 @@ namespace GS.Sim
         SetAutomation,
         DeclareWar,
         OfferPeace,
+        WarMove,
+        AnswerPeace,
+        CrisisChoice,
+        ChooseEvent,
+        HoldEvents,
     }
 }

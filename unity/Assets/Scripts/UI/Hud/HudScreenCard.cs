@@ -20,7 +20,7 @@ namespace GS.Unity.UI
         private readonly GameSession _session;
         private readonly WorldMap25D _map;
         private ScreenWindow _window;
-        private PolicyPanelController _policy;
+        private LeverPanel _policy;
         private int _tab;
 
         public HudScreenCard(GameSession session, WorldMap25D map)
@@ -30,6 +30,8 @@ namespace GS.Unity.UI
         }
 
         public Action Closed { get; set; }
+
+        public Action<string> OpenProvince { get; set; }
 
         public int Active { get; private set; } = -1;
 
@@ -42,8 +44,11 @@ namespace GS.Unity.UI
             _window.Head.Automation.onClick.AddListener(ToggleAutomation);
             _window.Head.Close.onClick.AddListener(Close);
             _window.Root.gameObject.AddComponent<WindowBackKey>().Pressed = Close;
-            var context = new SectionContext(_session, _map, RefreshBody);
-            _policy = new PolicyPanelController(context, _window, onApplied);
+            var context = new SectionContext(_session, _map, RefreshBody)
+            {
+                OpenProvince = id => OpenProvince?.Invoke(id),
+            };
+            _policy = new LeverPanel(context, _window, onApplied);
             _window.Root.gameObject.SetActive(false);
         }
 

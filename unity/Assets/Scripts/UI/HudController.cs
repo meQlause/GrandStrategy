@@ -22,8 +22,7 @@ namespace GS.Unity.UI
         private HudDrawer _drawer;
         private HudTooltipPanel _tooltip;
         private HudAdvisorCard _advisor;
-        private KenapaWindow _kenapa;
-        private CompareWindow _compare;
+        private HudSheets _sheets;
         private QuickSummary _summary;
         private ChronicleToast _toast;
         private readonly HudPanels _panels = new HudPanels();
@@ -54,7 +53,14 @@ namespace GS.Unity.UI
         {
             _session.SelectedCountryId = entry.id;
             _map.SetSelected(entry.id);
-            OpenScreen(_screenCard.Active < 0 ? 0 : _screenCard.Active);
+            if (entry.id == _session.PlayerCountryId)
+            {
+                OpenScreen(_screenCard.Active < 0 ? 0 : _screenCard.Active);
+                return;
+            }
+
+            PrepareSheet();
+            _sheets.OpenCountry();
         }
 
         public void ShowExplainTooltip(string countryId, string topic)
@@ -112,8 +118,12 @@ namespace GS.Unity.UI
             _advisor = new HudAdvisorCard();
             _advisor.Build(root, ShowAdvisor);
             _bottomBar = new HudBottomBar();
-            _bottomBar.Build(root, ToggleScreen, OpenCompare);
-            _screenCard = new HudScreenCard(_session, _map) { Closed = () => _bottomBar.SetActive(-1) };
+            _bottomBar.Build(root, ToggleScreen, OpenCompare, OpenAllLevers);
+            _screenCard = new HudScreenCard(_session, _map)
+            {
+                Closed = () => _bottomBar.SetActive(-1),
+                OpenProvince = id => _sheets.OpenProvince(id),
+            };
             _screenCard.Build(root, id => ShowExplainTooltip(id, "stabilitas"), OnPolicyApplied);
             _tooltip = new HudTooltipPanel(_session);
             _drawer = new HudDrawer(_session, _panels, CloseOverlays, ShowAdvisor);
@@ -123,22 +133,35 @@ namespace GS.Unity.UI
 
         private void BuildSheets(Transform root)
         {
-            var own = new SectionContext(_session, _map, Refresh, true);
-            _kenapa = new KenapaWindow(root, own, _readings)
+            var setup = new HudSheetsSetup
             {
-                Closed = () => _topBar.Select(string.Empty),
-                OpenLevers = OpenLevers,
+                Session = _session,
+                Map = _map,
+                Readings = _readings,
+                Refresh = Refresh,
             };
-            _compare = new CompareWindow(root, own);
+            _sheets = new HudSheets(root, setup);
+            _sheets.Kenapa.Closed = () => _topBar.Select(string.Empty);
+            _sheets.Kenapa.OpenLevers = OpenLevers;
         }
 
         private void OpenCompare()
         {
+            PrepareSheet();
+            _sheets.OpenCompare();
+        }
+
+        private void OpenAllLevers()
+        {
+            PrepareSheet();
+            _sheets.OpenLevers();
+        }
+
+        private void PrepareSheet()
+        {
             _theme?.PlayClick();
             CloseOverlays();
             _screenCard.Close();
-            _kenapa.Hide();
-            _compare.Open();
         }
 
         private void OpenLevers(int screen, int tab)
@@ -187,9 +210,9 @@ namespace GS.Unity.UI
             _theme?.PlayClick();
             CloseOverlays();
             _screenCard.Close();
-            _compare.Hide();
+            _sheets.HideAll();
             _topBar.Select(def.id);
-            _kenapa.Show(def);
+            _sheets.Kenapa.Show(def);
         }
 
         private void OpenChronicle()
@@ -225,12 +248,7 @@ namespace GS.Unity.UI
 
         private void OpenScreen(int index)
         {
-            if (_kenapa.IsOpen)
-            {
-                _kenapa.Hide();
-            }
-
-            _compare.Hide();
+            _sheets.HideAll();
             _screenCard.Open(index);
             _bottomBar.SetActive(index);
         }
@@ -265,15 +283,7 @@ namespace GS.Unity.UI
             }
 
             _topBar.Refresh(name, subtitle);
-            if (_kenapa.IsOpen)
-            {
-                _kenapa.Show(_kenapa.Current);
-            }
-
-            if (_compare.IsOpen)
-            {
-                _compare.Refresh();
-            }
+            _sheets?.Refresh();
 
             if (_screenCard.IsOpen)
             {

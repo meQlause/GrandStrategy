@@ -36,9 +36,20 @@ namespace GS.Unity.Sim
             PlayerCountryId = string.IsNullOrEmpty(playerCountryId) ? "idn" : playerCountryId;
             SelectedCountryId = PlayerCountryId;
             Sim.SetPlayerCountry(PlayerCountryId);
+            HandOverControl();
             Sim.YearCompleted += OnYearCompleted;
             Sim.RunWeeks(1);
             StateChanged?.Invoke();
+        }
+
+        private void HandOverControl()
+        {
+            foreach (AdvisorDomain domain in Enum.GetValues(typeof(AdvisorDomain)))
+            {
+                Sim.Player.SetAutomation(PlayerCountryId, domain, false);
+            }
+
+            Sim.Choices.HoldEvents(true);
         }
 
         public void StepWeek() => AdvanceWeeks(1);

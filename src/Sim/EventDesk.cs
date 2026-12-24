@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -9,6 +10,8 @@ namespace GS.Sim
 {
     internal sealed class EventDesk
     {
+        private const int HoldWeeks = 12;
+
         private readonly ModelSet _models;
         private readonly EventEngine _engine;
         private readonly EventReach _reach;
@@ -18,6 +21,7 @@ namespace GS.Sim
         private readonly long _seed;
         private readonly int _horizonYears;
         private readonly Dictionary<string, int> _indexById;
+        private readonly List<HeldEvent> _held = new List<HeldEvent>();
         private List<EventRecord> _records = new List<EventRecord>();
 
         public EventDesk(ModelSet models, DecisionDesk decisions, EventCatalog catalog, long seed)
@@ -34,6 +38,25 @@ namespace GS.Sim
             _state = new EventState(models, _reach, catalog.Tuning);
             _effects = new EventEffects(models, _engine, _reach);
             RequireReadable(catalog);
+        }
+
+        public Func<string, bool> IsHeld { get; set; } = _ => false;
+
+        public IReadOnlyList<PendingChoice> Pending(long week) =>
+            _held.Select(held => new PendingChoice(held, week)).ToList();
+
+        public bool Choose(string instanceId, string choiceId, long week)
+        {
+            HeldEvent? held = _held.FirstOrDefault(item => item.Instance.InstanceId == instanceId);
+            EventChoice? choice = held?.Instance.Definition.Choices.FirstOrDefault(item => item.ChoiceId == choiceId);
+            if (held == null || choice == null || !_models.IsLive(held.Record.CountryId))
+            {
+                return false;
+            }
+
+            _held.Remove(held);
+            Settle(held.Instance, held.Record, choice, week);
+            return true;
         }
 
         public void Register(string countryId)
@@ -56,6 +79,7 @@ namespace GS.Sim
         {
             _state.Begin(research);
             _engine.Expire(week);
+            CloseOverdue(week, year);
             foreach (EventInstance instance in _engine.Spawn(_state, week))
             {
                 Handle(instance, week, year);
@@ -92,7 +116,28 @@ namespace GS.Sim
 
             Country country = _models.ById[chooser];
             var record = new EventRecord(chooser, instance.ScopeId, instance.Definition.EventId, instance.Draw.Label);
-            EventChoice? picked = Pick(instance, country, year);
+            if (IsHeld(chooser) && instance.Definition.Choices.Count > 0)
+            {
+                _held.Add(new HeldEvent(instance, record, week + HoldWeeks));
+                return;
+            }
+
+            Settle(instance, record, Pick(instance, country, year), week);
+        }
+
+        private void CloseOverdue(long week, int year)
+        {
+            foreach (HeldEvent held in _held.Where(item => item.Deadline <= week).ToList())
+            {
+                _held.Remove(held);
+                Country country = _models.ById[held.Record.CountryId];
+                EventChoice? picked = _models.IsLive(country.CountryId) ? Pick(held.Instance, country, year) : null;
+                Settle(held.Instance, held.Record, picked, week);
+            }
+        }
+
+        private void Settle(EventInstance instance, EventRecord record, EventChoice? picked, long week)
+        {
             if (picked == null)
             {
                 _engine.Dismiss(instance.InstanceId);
@@ -101,7 +146,7 @@ namespace GS.Sim
             {
                 record.ChoiceName = picked.Name;
                 EventResolution result = _engine.Choose(instance.InstanceId, picked.ChoiceId, week);
-                _effects.Settle(result, country, picked);
+                _effects.Settle(result, _models.ById[record.CountryId], picked);
             }
 
             _records.Add(record);
