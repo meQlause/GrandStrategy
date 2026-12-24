@@ -1,7 +1,7 @@
 # Perbatasan dan laut tahun 2000
 
 Tujuan: tetangga darat dan laut tiap provinsi mengikuti peta asli per 1 Januari 2000 (D-02, D-15, D-97).
-Status 24 Des 2026: **BELUM SELESAI, jangan dipasang dulu.** Yang tersisa: negara komputer lebih jarang mencaplok (disetujui Ardial, sedang dikerjakan di cabang ini). Cabang `perbatasan-tahun-2000`, di atas `ekonomi-dolar` 446cfb6. Isinya perbatasan darat, 28 laut, pembetulan pemisahan wilayah, dan bahan bakar pendaratan yang lebih hemat, semuanya disetujui Ardial. C# di `src/` ikut berubah, jadi DLL perlu dibangun ulang. **Belum dijalankan:** tes lewat NUnit asli, linter, Unity, ponsel.
+Status 24 Des 2026: **SELESAI, siap dipasang di PC.** Cabang `perbatasan-tahun-2000`, di atas `ekonomi-dolar` 446cfb6. Isinya perbatasan darat, 28 laut, pembetulan pemisahan wilayah, bahan bakar pendaratan yang lebih hemat, dan negara komputer yang jarang mencaplok (D-163), semuanya disetujui Ardial. C# di `src/` ikut berubah, jadi DLL perlu dibangun ulang. **Belum dijalankan:** tes lewat NUnit asli, linter, Unity, ponsel.
 
 ## 1. Sebab kelirunya
 
@@ -24,7 +24,7 @@ Bagian itu dihapus. Konverter sekarang membaca `sources/world2000/normalized/bor
 | Isi ke data game | `python tools/world2000/convert_world2000.py` |
 | Periksa | `python sources/world2000/check_borders.py` |
 
-Dari data game, hanya `countries.json` (`neighbours` dan `seaZones`) dan `war.json` (daftar `naval.zones` dan `fuelCost`) yang berubah, di `data/world2000` dan `data/world2000_subset`. `fuelCost` juga diubah di `data/proto3/war.json`, karena konverter menyalin aturan perang dari sana. Jumlah provinsi tetap 256. `centre` dan `units` di `borders_2000.json` bisa dipakai untuk panah serangan dan tekstur ID provinsi.
+Dari data game, hanya `countries.json` (`neighbours` dan `seaZones`) dan `war.json` (`naval.zones`, `fuelCost`, dan `settlement`) yang berubah, di `data/world2000` dan `data/world2000_subset`. `fuelCost` juga diubah di `data/proto3/war.json`, karena konverter menyalin aturan perang dari sana. Jumlah provinsi tetap 256. `centre` dan `units` di `borders_2000.json` bisa dipakai untuk panah serangan dan tekstur ID provinsi.
 
 ## 3. Aturan yang dipakai
 
@@ -53,38 +53,37 @@ Dari data game, hanya `countries.json` (`neighbours` dan `seaZones`) dan `war.js
 3. **Taiwan, Somaliland, Siprus Utara:** Taiwan negara sendiri seperti di daftar game, dua lainnya ikut Somalia dan Siprus.
 4. **Wilayah seberang laut** seperti Guyana Prancis, Ceuta, dan Melilla tidak memberi tetangga. Kalau Guyana Prancis dihitung, Brasil bisa menyerang Prancis lewat darat.
 5. **Krimea di gambar peta.** Tekstur ID (`world_z0_id.png`) mewarnainya sebagai Rusia. Datanya sudah benar, gambarnya belum.
-6. **Seberapa sering negara diserang dan dicaplok**, lihat bagian 8. Belum diputuskan, jadi belum diubah.
 
 ## 6. Pemeriksaan
 
 - 299 pasangan negara cocok dengan daftar batas CIA World Factbook. Empat beda disengaja dan dicatat di `factbook_land_borders.json`. Pencocokan memakai edisi masa kini yang dipetakan ke negara tahun 2000, karena edisi 2000 tidak bisa dibuka dari cloud.
 - Konverter dijalankan ulang: berkas data selain `countries.json` dan `war.json` isinya sama.
 - Data yang sama dan seed yang sama dijalankan dua kali: hasilnya sama persis. Di `proto3` hanya `fuelCost` yang berubah.
-- Tes proyek dijalankan di cloud lewat pengganti NUnit kecil buatan sendiri: 752 lulus, 0 gagal (Core 124, Data 123, Trade 29, Actors 51, War 40, Economy 64, Events 15, Research 25, Society 44, Sim 222, Console 15).
-- Peta 16 negara (`world2000_subset`): perang 3 kali per percobaan sebelum, 2 sampai 3 sesudah. Output 2025 $42,6 sampai $49,5 triliun sebelum, $36,5 sampai $43,5 triliun sesudah.
-- Waktu hitung per minggu: naik sekitar 6% pada 6 tahun pertama, diukur di komputer cloud. Ukur di ponsel dengan `tools/bench`.
+- Tes proyek dijalankan di cloud lewat pengganti NUnit kecil buatan sendiri: 756 lulus, 0 gagal (Core 124, Data 123, Trade 29, Actors 51, War 40, Economy 64, Events 15, Research 25, Society 44, Sim 226, Console 15).
+- Peta 16 negara (`world2000_subset`): perang 3 kali per percobaan sebelum, 1 sampai 5 sesudah. Output 2025 $42,6 sampai $49,5 triliun sebelum, $46,5 sampai $50,9 triliun sesudah.
+- Waktu hitung per minggu: naik sekitar 11% pada 6 tahun pertama, diukur di komputer cloud. Ukur di ponsel dengan `tools/bench`.
 
-Simulasi 192 negara, seed 1, 2, 3 selama 50 tahun. Kolom kedua hanya membetulkan perbatasan darat dan pemisahan wilayah dengan empat laut lama, kolom ketiga menambah 28 laut, kolom terakhir juga menghemat bahan bakar dan itulah isi cabang ini:
+Simulasi 192 negara, seed 1, 2, 3 selama 50 tahun. Kolom ketiga memakai perbatasan, 28 laut, pembetulan pemisahan wilayah, dan bahan bakar hemat. Kolom terakhir menambah aturan bagian 9 dan itulah isi cabang ini:
 
-| Hal | Sebelum | Darat dan pemisahan | Ditambah 28 laut | Isi cabang |
-|---|---|---|---|---|
-| Perang yang dimulai sampai 2050 | 57 sampai 63 | 75 sampai 83 | 81 sampai 82 | 89 sampai 99 |
-| Di antaranya antartetangga darat di dunia nyata | 8 sampai 11 | 62 sampai 70 | 64 sampai 67 | 67 sampai 68 |
-| Di antaranya tidak terhubung darat maupun laut dekat | 41 sampai 46 | 11 sampai 13 | 0 | 0 |
-| Perang yang berlangsung 8 tahun atau lebih | 11 sampai 16 | 11 sampai 14 | 10 sampai 12 | 1 sampai 3 |
-| Provinsi direbut | 50 sampai 53 | 93 sampai 101 | 85 sampai 102 | 115 sampai 134 |
-| Negara yang masih hidup 2025 | 155 | 142 sampai 147 | 142 sampai 148 | 131 sampai 135 |
-| Negara yang masih hidup 2050 | 146 sampai 149 | 128 sampai 137 | 128 sampai 134 | 111 sampai 116 |
-| Output dunia 2025 | $69,0 sampai $69,7 triliun | $68,7 sampai $69,5 triliun | $60,2 sampai $69,6 triliun | $68,0 sampai $68,8 triliun |
-| Output dunia 2050 | $130 sampai $143 triliun | $148 sampai $151 triliun | $117 sampai $149 triliun | $160 sampai $168 triliun |
-| Amerika Serikat 2025 | $21,7 sampai $22,5 triliun | $21,8 sampai $22,4 triliun | $12,8 sampai $22,7 triliun | $20,5 sampai $21,7 triliun |
-| Dagang per output dunia 2025 | 15,7 sampai 16,2% | 15,5 sampai 16,0% | 16,8 sampai 17,7% | 16,7 sampai 17,9% |
-| Krisis utang 2025 | 29 sampai 33 negara | 28 sampai 37 negara | 29 sampai 35 negara | 24 sampai 28 negara |
-| Indonesia 2025 | $410 sampai $430 miliar | $410 sampai $430 miliar | $410 sampai $440 miliar | $390 sampai $430 miliar |
-| Tiongkok 2050 | $16 sampai $18 triliun | $14 sampai $18 triliun | $22 sampai $24 triliun | $19 sampai $23 triliun |
-| Jerman 2050 | $4,9 sampai $5,2 triliun | $2,0 sampai $3,0 triliun | $3,4 sampai $3,5 triliun, di seed 1 direbut Prancis | $2,8 sampai $4,1 triliun |
+| Hal | Sebelum | Tanpa aturan mencaplok | Isi cabang |
+|---|---|---|---|
+| Perang yang dimulai sampai 2050 | 57 sampai 63 | 89 sampai 99 | 45 sampai 48 |
+| Di antaranya antartetangga darat di dunia nyata | 8 sampai 11 | 67 sampai 68 | 36 sampai 40 |
+| Di antaranya tidak terhubung darat maupun laut dekat | 41 sampai 46 | 0 | 0 |
+| Perang yang berlangsung 8 tahun atau lebih | 11 sampai 16 | 1 sampai 3 | 1 sampai 5 |
+| Provinsi direbut selama perang | 50 sampai 53 | 115 sampai 134 | 53 sampai 54 |
+| Negara dicaplok sampai hilang | 47 sampai 48 | 83 sampai 93 | 0 |
+| Negara yang masih hidup 2025 / 2050 | 155 / 146 sampai 149 | 131 sampai 135 / 111 sampai 116 | 192 / 192 |
+| Output dunia 2025 | $69,0 sampai $69,7 triliun | $68,0 sampai $68,8 triliun | $71,5 sampai $72,9 triliun |
+| Output dunia 2050 | $130 sampai $143 triliun | $160 sampai $168 triliun | $160 sampai $166 triliun |
+| Amerika Serikat 2025 | $21,7 sampai $22,5 triliun | $20,5 sampai $21,7 triliun | $21,1 sampai $22,7 triliun |
+| Dagang per output dunia 2025 | 15,7 sampai 16,2% | 16,7 sampai 17,9% | 15,3 sampai 16,0% |
+| Krisis utang 2025 | 29 sampai 33 negara | 24 sampai 28 negara | 43 sampai 48 negara |
+| Indonesia 2025 | $410 sampai $430 miliar | $390 sampai $430 miliar | $420 sampai $450 miliar |
+| Tiongkok 2050 | $16 sampai $18 triliun | $19 sampai $23 triliun | $20 sampai $25 triliun |
+| Jerman 2050 | $4,9 sampai $5,2 triliun | $2,8 sampai $4,1 triliun | $4,5 sampai $5,0 triliun |
 
-Seed 4 dan 5 dengan isi cabang: output 2025 $70,0 dan $73,5 triliun, negara yang masih hidup 2050 114 dan 113.
+Output 2025 sekitar 4% di atas setelan awal $69 triliun, dan krisis utang naik dari sekitar 20% ke 24% negara yang hidup, karena negara kecil tidak lagi hilang.
 
 Ekonomi tidak disetel ulang.
 
@@ -100,14 +99,32 @@ Pendaratan memakan bahan bakar `fuelCost` × armada tiap minggu. Dengan nilai la
 
 Atas persetujuan Ardial, `fuelCost` menjadi 0,02. Perang laut sekarang selesai dan output 2025 kembali.
 
-Akibatnya negara lebih sering direbut: yang masih hidup tahun 2050 tinggal 111 sampai 116. Di seed 3 Indonesia menyerang India pada 2044 dan direbut seluruhnya pada 2048 (tanpa pemain). Membuat negara komputer lebih jarang menyerang dan mencaplok sudah ditanyakan ke Ardial dan belum dijawab. Jangan diubah sebelum ada jawabannya.
+Dengan perang yang bisa selesai, negara lebih sering direbut. Itu ditangani di bagian 9.
 
-## 9. Pemasangan
+## 9. Negara komputer jarang mencaplok (D-163)
+
+Ardial memilih "Lebih jarang" pada 24 Des 2026. Sebab lamanya ada dua:
+
+- Mesin keputusan menilai wilayah dari `ResourceShare`, yang jumlahnya 1 di setiap negara. Liechtenstein jadi bernilai sebesar satu negara penuh, dan hampir semua perang dimulai karena itu.
+- Kemenangan total selalu berakhir dengan pencaplokan, padahal sebagian besar negara hanya punya satu provinsi.
+
+Sekarang:
+
+- **Nilai wilayah** (`Sphere`, `HomeScale.Land`) sebanding dengan ukuran ekonomi negara asalnya.
+- **Akhir perang** (`Victory`): negara komputer mengambil ganti rugi, menandatangani gencatan senjata, lalu mundur. Negara yang kalah tetap ada dan dihitung sebagai pengaruh pemenang sampai gencatan senjata habis, jadi perang masih punya alasan.
+- **Pencaplokan** terjadi bila lawan yang sama sudah kalah total berulang kali (`defeatsToAnnex`), atau kedua pihak berasal dari negara yang sama.
+- **Pemain** tetap mencaplok setelah menang total, seperti sebelumnya. Bila pemain yang kalah total dari negara komputer, aturan yang sama berlaku: pemain membayar ganti rugi dan negaranya tetap ada.
+
+Angkanya di `settlement` dalam `tools/world2000/war_tuning.json`, disalin konverter ke `war.json`. `proto3` tidak punya bagian itu, jadi di sana kemenangan total tetap berarti pencaplokan.
+
+Dua percobaan 100 tahun: 75 dan 91 perang, dan 3 negara dicaplok di masing-masing, yang pertama pada 2051. Dengan `defeatsToAnnex` 2, dalam 50 tahun ada 4 sampai 6 negara yang dicaplok. Angka 3 dipakai karena paling dekat dengan dunia nyata.
+
+## 10. Pemasangan
 
 1. Gabungkan cabang ini setelah `ekonomi-dolar`. Bila `countries.json` atau `war.json` konflik, ambil versi mana pun lalu jalankan konverter dan `check_borders.py`.
 2. Jalankan tes, linter, lalu `tools/sync/sync_sim_dlls.ps1`.
 3. Simpanan lama memutar ulang perintah, jadi berakhir di dunia yang berbeda.
-4. Tes baru: `World2000BorderTests`, `SecessionScaleTests`, `ProvinceScaleTests`.
+4. Tes baru: `World2000BorderTests`, `SecessionScaleTests`, `ProvinceScaleTests`, `VictoryTests`.
 
 ## Sumber
 
