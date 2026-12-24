@@ -4,7 +4,7 @@ Catatan serah-terima dipecah per fase/periode. Dokumen ini hanya ringkasan statu
 
 ## Status saat ini (per log terakhir, 2026-12-11)
 - Simulasi: prototipe konsol C# (3 negara fiktif, `data/proto3`) lengkap sampai irisan 5c, B3–B7 dan skala 192 negara. Data dunia nyata 2000 ada di `data/world2000` (192 negara) dan `data/world2000_subset` (16 negara).
-- Unity 6 (`unity/`): peta 2.5D, kampanye turn-based (D-147), HUD touch-first, build APK Android sudah berjalan (APK v1–v19). Migrasi URP (D-149/D-153) dan peta HD offline (irisan 2a–2c, D-153/D-154) sudah selesai.
+- Unity 6 (`unity/`): peta 2.5D, waktu berjalan terus dengan jeda dan kecepatan (D-168), HUD touch-first, build APK Android sudah berjalan (APK v1–v19). Migrasi URP (D-149/D-153) dan peta HD offline (irisan 2a–2c, D-153/D-154) sudah selesai.
 - Sisa yang tercatat: pita sian samar di tepi bingkai laut pada zoom jauh; pengiriman L2/L3 lewat Play Asset Delivery (butuh AAB) belum dikerjakan.
 - Model peta sipil bertekstur (114 model, 3 LOD) ada di `unity/Assets/Models/CivilKit` sejak 2026-12-23, belum dipasang di game; lihat [14](14-model-sipil-bertekstur.md).
 - Lint penuh: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/lint/lint.ps1` (3–5 menit; jalankan di background).
@@ -36,4 +36,5 @@ DLL `GS.*.dll` di `unity/Assets/Plugins/GS/` dan JSON skenario di `unity/Assets/
 21. [Keruntuhan negara karena bangkrut](21-keruntuhan.md)
 22. [Tuas ekonomi baru](22-tuas-ekonomi.md)
 23. [Semua nilai simulasi tampil di layar](23-nilai-simulasi-di-layar.md)
+24. [Waktu berjalan terus (realtime)](24-waktu-realtime.md)
 25. [Kota prosedural per provinsi](25-kota-prosedural.md)

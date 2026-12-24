@@ -46,7 +46,9 @@ Catatan:
 ### 3.3 Real-time dengan pause
 - Waktu dunia maju otomatis sesuai kecepatan yang dipilih; pemain bisa pause kapan saja dan memberi perintah saat pause. **[DISEPAKATI]**
 - Beberapa tingkat kecepatan, dari sangat lambat (menikmati perang) hingga sangat cepat (masa damai). Nilai konkret tidak ditentukan di sini.
-- Pada pause, pemain dapat membaca ledger, tooltip penelusuran sebab, dan memberi perintah; perintah berlaku dari tick berikutnya.
+- **Waktu berjalan terus [DISEPAKATI, D-168]:** tidak ada tombol giliran. Simulasi menghitung beberapa minggu di depan tanggal yang tampil, di utas lain, jadi layar tidak menunggu. Bila hitungan belum siap, tanggal melambat dan animasi tetap jalan.
+- Perintah boleh diberikan saat pause maupun saat waktu berjalan, dan berlaku mulai minggu yang sedang tampil **[USULAN, D-168e]**. Minggu yang sudah dihitung di depan dibuang dan dihitung ulang dengan perintah itu.
+- Waktu menjeda sendiri saat ada kabar yang menunggu pemain **[USULAN, D-168f]**.
 - Simulasi tidak bergantung pada frame rate: kecepatan hanya mengatur *seberapa sering tick dijalankan per detik nyata*; hasil tiap tick identik pada kecepatan apa pun (penting untuk determinisme).
 
 ### 3.4 Masalah pacing dan "lompat sampai kejadian penting"
@@ -121,7 +123,7 @@ Aturan: jika ingin menambah sistem yang butuh jadwal baru, nyatakan sebagai rese
 
 ## 7. Masuk prototipe?
 - **Masuk**: tick (mingguan atau tier sederhana), seed, determinisme, run headless 500 tahun, statistik. Simpan/muat state minimal agar fondasinya benar sejak awal.
-- **Ditunda**: real-time dengan kecepatan & UI pause, "lompat sampai penting" (di prototipe konsol cukup jalan penuh), replay log perintah, kompatibilitas versi save.
+- **Ditunda**: "lompat sampai penting" (di prototipe konsol cukup jalan penuh), replay log perintah, kompatibilitas versi save.
 
 ## 8. Pertanyaan terbuka
 - Apakah mingguan final (diminta pengguna) atau dua tier cukup? Diputuskan setelah prototipe.

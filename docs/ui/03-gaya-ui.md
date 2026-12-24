@@ -196,7 +196,7 @@ Bingkai, tombol, medali, dan tekstur dibuat khusus untuk game ini, jadi tidak ad
 | Jendela samping | lebar 372, mulai di (820, 78) | lebar 352, menempel di kanan, peta tetap terlihat |
 
 - **Bilah atas**: emblem + nama negara dan peringkat, enam indikator (stabilitas, kepuasan, output, anggaran, kepercayaan, modal politik). Tiap indikator: ikon, nama, angka, perubahan, garis kecil. Modal politik memakai empat belah ketupat. Tekan indikator untuk membuka jendela Kenapa.
-- **Bilah bawah**: Negara, Ekonomi, Militer, Riset, Dunia, pemisah, Semua tuas, Bandingkan, lalu tanggal dan tiga tombol giliran (+1 minggu, +1 bulan, +1 tahun; D-147). Dua tombol tambahan itu alat bantu dan bukan layar keenam. Di ponsel keduanya hanya ikon.
+- **Bilah bawah**: Negara, Ekonomi, Militer, Riset, Dunia, pemisah, Semua tuas, Bandingkan, lalu tanggal, tombol Jeda atau Jalan, dan kecepatan dengan tombol kurang dan tambah (D-168). Dua tombol tambahan itu alat bantu dan bukan layar keenam. Di ponsel keduanya hanya ikon.
 - **Pantauan**: Provinsi, Pasukan, Riset berjalan, Perjanjian. Tiap baris membuka jendelanya.
 - **Penasihat, Statistik, Log, Cari negara, Menu Jeda, dan mode peta** tetap ada (laci "Lainnya", [01-menus](01-menus.md) bagian 4). Mockup belum menggambar tempatnya. Tentukan di Bagian 4, dan jangan hapus fungsinya sebelum itu.
 

@@ -99,7 +99,7 @@ Di ponsel (landscape, D-108 **[USULAN]**) HUD hanya menampilkan yang esensial: t
 | Elemen | Menampilkan / mengatur | Dasar |
 |---|---|---|
 | Tanggal | Tanggal dunia (tahun 2000–2500) | D-03 |
-| Pause & kecepatan | Pause kapan saja; beberapa tingkat kecepatan; perintah diberikan saat pause, berlaku tick berikutnya | docs/03 3.3 (DISEPAKATI) |
+| Pause & kecepatan | Pause kapan saja; beberapa tingkat kecepatan; perintah diberikan saat pause atau saat waktu berjalan, berlaku mulai minggu yang tampil. Jeda sendiri saat ada kabar yang menunggu pemain | docs/03 3.3, D-168 |
 | Lompat sampai penting | Tombol: jalan cepat sampai kejadian penting lalu pause otomatis | D-12 (USULAN); pemicu = data (perang, krisis utang, pemimpin baru, kebijakan selesai transisi, riset selesai, saran mendesak, bencana, negara baru) |
 | Indikator kunci | Uang/neraca singkat, kepercayaan pemberi pinjaman (D-68), Stabilitas (D-70), posisi Arah Negara (D-72), peringkat & status kekuatan (D-85), modal politik (D-67) | tiap angka punya tooltip "mengapa" |
 | Pemimpin & agenda (L) | Nama pemimpin, 1–2 sifat, agenda jangka menengah dan kemajuannya | D-69 |

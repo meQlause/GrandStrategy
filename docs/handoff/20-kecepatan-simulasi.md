@@ -2,6 +2,8 @@
 
 Status 24 Des 2026: **kode ada di `main`, belum dipasang di PC.** C# di `src/` berubah, jadi DLL perlu dibangun ulang. **Belum dijalankan:** Unity, tes lewat NUnit asli, linter penuh, CSharpier, ponsel.
 
+**Bagian 3 dan bagian Unity di bagian 2 sudah diganti** oleh [24-waktu-realtime](24-waktu-realtime.md): `AdvanceInBackground`, `IsBusy`, dan `HudRaycaster` tidak ada lagi.
+
 Tujuannya: maju satu minggu atau satu bulan tidak lagi menghentikan layar, dengan hasil simulasi yang sama persis.
 
 ## 1. Penyebabnya
