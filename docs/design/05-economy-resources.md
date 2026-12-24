@@ -267,6 +267,7 @@ Organisasi internasional berjenis ekonomi (rincian di [11](11-actors-decisions.m
 - **Permintaan menggerakkan produksi.** Belanja negara membeli barang, dan produksi pangan, energi, serta mineral menyesuaikan diri dengan stok dan pesanan.
 - **Dagang dua arah.** Negara saling menukar barang menurut ukuran, jarak, dan keterbukaan, di samping impor karena kekurangan (3.3, 3.12). Sanksi, blokade, larangan, dan tarif memotongnya.
 - **Utang dan cadangan** tetap dalam dolar saat produktivitas naik, jadi pertumbuhan meringankan utang lama.
+- **Melunasi utang [USULAN, D-168]:** pemerintah menilai turunnya utang sebagai hal baik, jadi negara yang pertumbuhannya melambat berhemat sebelum masuk krisis. Pemimpin yang hemat lebih kuat melakukannya, pemimpin populis lebih lemah.
 
 ## 4. Bagaimana dibangun dari building block
 

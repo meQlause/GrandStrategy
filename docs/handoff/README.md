@@ -37,3 +37,4 @@ DLL `GS.*.dll` di `unity/Assets/Plugins/GS/` dan JSON skenario di `unity/Assets/
 22. [Tuas ekonomi baru](22-tuas-ekonomi.md)
 23. [Semua nilai simulasi tampil di layar](23-nilai-simulasi-di-layar.md)
 25. [Kota prosedural per provinsi](25-kota-prosedural.md)
+26. [Penduduk dan ekonomi sampai 2500](26-penduduk-dan-ekonomi-panjang.md)
