@@ -217,10 +217,34 @@
     "fleetStock": "armada",
     "fuelPerFleet": 0.25,
     "zones": [
-      "atlantik",
-      "pasifik",
-      "hindia",
-      "mediterania"
+      "atlantik_utara",
+      "laut_utara",
+      "laut_baltik",
+      "laut_barents",
+      "laut_tengah_barat",
+      "laut_adriatik_ionia",
+      "laut_tengah_timur",
+      "laut_hitam",
+      "karibia",
+      "atlantik_amerika_selatan",
+      "atlantik_afrika_barat",
+      "teluk_guinea",
+      "atlantik_afrika_selatan",
+      "hindia_barat",
+      "laut_merah",
+      "teluk_persia",
+      "laut_arab",
+      "teluk_benggala",
+      "hindia_timur",
+      "laut_cina_selatan",
+      "laut_nusantara",
+      "laut_cina_timur",
+      "laut_jepang",
+      "pasifik_utara",
+      "pasifik_barat",
+      "pasifik_selatan",
+      "pasifik_amerika_tengah",
+      "pasifik_amerika_selatan"
     ],
     "maxAccessLoss": 0.42,
     "focusExposure": {
@@ -237,7 +261,7 @@
       "attackPenalty": 0.35,
       "shoreDefence": 0.4,
       "fleetWear": 0.02,
-      "fuelCost": 0.2
+      "fuelCost": 0.02
     }
   },
   "missiles": {
@@ -413,5 +437,18 @@
     "militaryDefectWeight": 0.35,
     "initialStability": 0.45,
     "relationPenalty": -0.6
+  },
+  "settlement": {
+    "truceYears": 10,
+    "defeatsToAnnex": 3,
+    "influence": 0.5,
+    "reparations": 0.1,
+    "reparationStocks": [
+      "uang",
+      "barang_industri",
+      "mineral",
+      "energi",
+      "pangan"
+    ]
   }
 }

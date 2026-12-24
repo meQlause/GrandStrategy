@@ -1,0 +1,22 @@
+{
+  "layers": [
+    {
+      "name": "ne_10m_admin_1_states_provinces",
+      "use": "shape and place of every province, land borders, coast length"
+    },
+    {
+      "name": "ne_10m_geography_marine_polys",
+      "use": "which sea each coast belongs to"
+    }
+  ],
+  "provider": "Natural Earth (naturalearthdata.com), via github.com/nvkelso/natural-earth-vector v5.1.2",
+  "downloaded": "2026-12-24",
+  "licence": "Public domain. \"You may use the maps in any manner, including modifying the content and design\"; commercial use allowed, no attribution required.",
+  "check": {
+    "name": "CIA World Factbook, field Land boundaries",
+    "provider": "github.com/factbook/factbook.json, commit 144d697",
+    "licence": "Public domain (US government work), repository CC0 1.0",
+    "use": "only to check the country pairs, see check_borders.py"
+  },
+  "not_used": "CShapes 2.0 (historical borders, ETH Zurich) covers the year 2000 but its licence, CC BY-NC-SA, forbids commercial use."
+}

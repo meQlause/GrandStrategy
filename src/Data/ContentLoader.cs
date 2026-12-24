@@ -92,10 +92,12 @@ namespace GS.Data
             var known = new HashSet<string>(zones);
             foreach (Country country in countries)
             {
-                foreach (Province province in country.Provinces.Where(item => item.Traits.SeaZone != null))
+                foreach (Province province in country.Provinces)
                 {
-                    string zone = province.Traits.SeaZone!;
-                    ContentCheck.Known(known, zone, "province " + province.ProvinceId + " sea zone");
+                    foreach (string zone in province.Traits.SeaZones)
+                    {
+                        ContentCheck.Known(known, zone, "province " + province.ProvinceId + " sea zone");
+                    }
                 }
             }
         }

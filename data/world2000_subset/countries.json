@@ -69,7 +69,10 @@
         "neighbours": [
           "aus_p2"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "pasifik_selatan",
+          "hindia_timur"
+        ]
       },
       {
         "id": "aus_p2",
@@ -88,6 +91,9 @@
         },
         "neighbours": [
           "aus_p1"
+        ],
+        "seaZones": [
+          "hindia_timur"
         ]
       }
     ]
@@ -160,9 +166,12 @@
           }
         },
         "neighbours": [
-          "bra_p2"
+          "bra_p2",
+          "bra_p3"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "atlantik_amerika_selatan"
+        ]
       },
       {
         "id": "bra_p2",
@@ -182,6 +191,9 @@
         "neighbours": [
           "bra_p1",
           "bra_p3"
+        ],
+        "seaZones": [
+          "atlantik_amerika_selatan"
         ]
       },
       {
@@ -200,7 +212,11 @@
           }
         },
         "neighbours": [
+          "bra_p1",
           "bra_p2"
+        ],
+        "seaZones": [
+          "atlantik_amerika_selatan"
         ]
       }
     ]
@@ -276,10 +292,12 @@
         },
         "neighbours": [
           "chn_p2",
-          "rus_p1",
-          "ind_p1"
+          "chn_p3",
+          "rus_p3"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "laut_cina_timur"
+        ]
       },
       {
         "id": "chn_p2",
@@ -299,6 +317,10 @@
         "neighbours": [
           "chn_p1",
           "chn_p3"
+        ],
+        "seaZones": [
+          "laut_cina_selatan",
+          "laut_cina_timur"
         ]
       },
       {
@@ -317,7 +339,11 @@
           }
         },
         "neighbours": [
-          "chn_p2"
+          "chn_p1",
+          "chn_p2",
+          "ind_p1",
+          "ind_p3",
+          "rus_p2"
         ]
       }
     ]
@@ -393,9 +419,12 @@
         },
         "neighbours": [
           "fra_p2",
-          "deu_p1"
+          "deu_p2"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "atlantik_utara",
+          "laut_utara"
+        ]
       },
       {
         "id": "fra_p2",
@@ -414,6 +443,10 @@
         },
         "neighbours": [
           "fra_p1"
+        ],
+        "seaZones": [
+          "laut_tengah_barat",
+          "atlantik_utara"
         ]
       }
     ]
@@ -486,10 +519,12 @@
           }
         },
         "neighbours": [
-          "deu_p2",
-          "fra_p1"
+          "deu_p2"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "laut_baltik",
+          "laut_utara"
+        ]
       },
       {
         "id": "deu_p2",
@@ -507,7 +542,8 @@
           }
         },
         "neighbours": [
-          "deu_p1"
+          "deu_p1",
+          "fra_p1"
         ]
       }
     ]
@@ -583,9 +619,12 @@
         },
         "neighbours": [
           "ind_p2",
-          "chn_p1"
+          "ind_p3",
+          "chn_p3"
         ],
-        "seaZone": "hindia"
+        "seaZones": [
+          "laut_arab"
+        ]
       },
       {
         "id": "ind_p2",
@@ -605,6 +644,10 @@
         "neighbours": [
           "ind_p1",
           "ind_p3"
+        ],
+        "seaZones": [
+          "laut_arab",
+          "teluk_benggala"
         ]
       },
       {
@@ -623,7 +666,12 @@
           }
         },
         "neighbours": [
-          "ind_p2"
+          "ind_p1",
+          "ind_p2",
+          "chn_p3"
+        ],
+        "seaZones": [
+          "teluk_benggala"
         ]
       }
     ]
@@ -696,9 +744,14 @@
           }
         },
         "neighbours": [
-          "idn_p2"
+          "idn_p2",
+          "idn_p3"
         ],
-        "seaZone": "hindia"
+        "seaZones": [
+          "laut_nusantara",
+          "hindia_timur",
+          "laut_cina_selatan"
+        ]
       },
       {
         "id": "idn_p2",
@@ -716,8 +769,13 @@
           }
         },
         "neighbours": [
-          "idn_p1",
-          "idn_p3"
+          "idn_p1"
+        ],
+        "seaZones": [
+          "teluk_benggala",
+          "hindia_timur",
+          "laut_cina_selatan",
+          "laut_nusantara"
         ]
       },
       {
@@ -736,7 +794,13 @@
           }
         },
         "neighbours": [
-          "idn_p2"
+          "idn_p1"
+        ],
+        "seaZones": [
+          "laut_nusantara",
+          "hindia_timur",
+          "pasifik_barat",
+          "laut_cina_selatan"
         ]
       }
     ]
@@ -809,9 +873,14 @@
           }
         },
         "neighbours": [
-          "jpn_p2"
+          "jpn_p2",
+          "jpn_p3"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "laut_jepang",
+          "pasifik_barat",
+          "pasifik_utara"
+        ]
       },
       {
         "id": "jpn_p2",
@@ -829,8 +898,12 @@
           }
         },
         "neighbours": [
-          "jpn_p1",
-          "jpn_p3"
+          "jpn_p1"
+        ],
+        "seaZones": [
+          "laut_cina_timur",
+          "pasifik_barat",
+          "laut_jepang"
         ]
       },
       {
@@ -849,7 +922,11 @@
           }
         },
         "neighbours": [
-          "jpn_p2"
+          "jpn_p1"
+        ],
+        "seaZones": [
+          "laut_jepang",
+          "pasifik_utara"
         ]
       }
     ]
@@ -924,7 +1001,10 @@
         "neighbours": [
           "kor_p2"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "laut_cina_timur",
+          "laut_jepang"
+        ]
       },
       {
         "id": "kor_p2",
@@ -943,6 +1023,10 @@
         },
         "neighbours": [
           "kor_p1"
+        ],
+        "seaZones": [
+          "laut_cina_timur",
+          "laut_jepang"
         ]
       }
     ]
@@ -1015,9 +1099,9 @@
           }
         },
         "neighbours": [
-          "nga_p2"
-        ],
-        "seaZone": "atlantik"
+          "nga_p2",
+          "nga_p3"
+        ]
       },
       {
         "id": "nga_p2",
@@ -1037,6 +1121,9 @@
         "neighbours": [
           "nga_p1",
           "nga_p3"
+        ],
+        "seaZones": [
+          "teluk_guinea"
         ]
       },
       {
@@ -1055,7 +1142,11 @@
           }
         },
         "neighbours": [
+          "nga_p1",
           "nga_p2"
+        ],
+        "seaZones": [
+          "teluk_guinea"
         ]
       }
     ]
@@ -1130,10 +1221,13 @@
           }
         },
         "neighbours": [
-          "rus_p2",
-          "chn_p1"
+          "rus_p2"
         ],
-        "seaZone": "pasifik"
+        "seaZones": [
+          "laut_barents",
+          "laut_hitam",
+          "laut_baltik"
+        ]
       },
       {
         "id": "rus_p2",
@@ -1152,7 +1246,11 @@
         },
         "neighbours": [
           "rus_p1",
-          "rus_p3"
+          "rus_p3",
+          "chn_p3"
+        ],
+        "seaZones": [
+          "laut_barents"
         ]
       },
       {
@@ -1171,7 +1269,12 @@
           }
         },
         "neighbours": [
-          "rus_p2"
+          "rus_p2",
+          "chn_p1"
+        ],
+        "seaZones": [
+          "laut_jepang",
+          "pasifik_utara"
         ]
       }
     ]
@@ -1244,7 +1347,10 @@
           }
         },
         "neighbours": [],
-        "seaZone": "hindia"
+        "seaZones": [
+          "laut_merah",
+          "teluk_persia"
+        ]
       }
     ]
   },
@@ -1318,7 +1424,9 @@
         "neighbours": [
           "zaf_p2"
         ],
-        "seaZone": "hindia"
+        "seaZones": [
+          "hindia_barat"
+        ]
       },
       {
         "id": "zaf_p2",
@@ -1337,6 +1445,10 @@
         },
         "neighbours": [
           "zaf_p1"
+        ],
+        "seaZones": [
+          "hindia_barat",
+          "atlantik_afrika_selatan"
         ]
       }
     ]
@@ -1411,7 +1523,10 @@
         "neighbours": [
           "tur_p2"
         ],
-        "seaZone": "mediterania"
+        "seaZones": [
+          "laut_tengah_timur",
+          "laut_hitam"
+        ]
       },
       {
         "id": "tur_p2",
@@ -1430,6 +1545,10 @@
         },
         "neighbours": [
           "tur_p1"
+        ],
+        "seaZones": [
+          "laut_hitam",
+          "laut_tengah_timur"
         ]
       }
     ]
@@ -1506,7 +1625,10 @@
         "neighbours": [
           "gbr_p2"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "atlantik_utara",
+          "laut_utara"
+        ]
       },
       {
         "id": "gbr_p2",
@@ -1525,6 +1647,10 @@
         },
         "neighbours": [
           "gbr_p1"
+        ],
+        "seaZones": [
+          "atlantik_utara",
+          "laut_utara"
         ]
       }
     ]
@@ -1601,7 +1727,10 @@
         "neighbours": [
           "usa_p2"
         ],
-        "seaZone": "atlantik"
+        "seaZones": [
+          "atlantik_utara",
+          "karibia"
+        ]
       },
       {
         "id": "usa_p2",
@@ -1621,6 +1750,9 @@
         "neighbours": [
           "usa_p1",
           "usa_p3"
+        ],
+        "seaZones": [
+          "karibia"
         ]
       },
       {
@@ -1640,6 +1772,10 @@
         },
         "neighbours": [
           "usa_p2"
+        ],
+        "seaZones": [
+          "pasifik_utara",
+          "pasifik_amerika_tengah"
         ]
       }
     ]

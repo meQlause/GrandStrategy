@@ -153,7 +153,7 @@ namespace GS.Sim
         {
             SecessionRules rules = _models.Focus!.Rules.Life.Secession!;
             Country revived = _models.ById[homeId];
-            double share = SecessionNaming.PopShare(_models.War.Map, parent.CountryId, provinces, _models.Focus.Life);
+            double share = SecessionNaming.PopShare(_models, parent.CountryId, provinces);
             double fraction = Math.Min(1.0, rules.StockShareScale * share);
             SecessionNaming.ClearStocks(revived.Ledger, rules);
             SecessionNaming.TransferStocks(parent.Ledger, fraction, rules, revived.Ledger);
@@ -172,7 +172,7 @@ namespace GS.Sim
             SecessionRules rules = _models.Focus!.Rules.Life.Secession!;
             var key = new StreamKey(_seed, year, (int)(StableKey.Hash(triggerId) & 0x7FFFFFFF));
             string newId = SecessionNaming.NextId(_models, key, rules);
-            double share = SecessionNaming.PopShare(_models.War.Map, parent.CountryId, provinces, _models.Focus.Life);
+            double share = SecessionNaming.PopShare(_models, parent.CountryId, provinces);
             double fraction = Math.Min(1.0, rules.StockShareScale * share);
             StockLedger ledger = SecessionNaming.TransferStocks(parent.Ledger, fraction, rules, null);
             var capacities = parent.Capacities.ToDictionary(pair => pair.Key, pair => pair.Value * share);

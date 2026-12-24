@@ -47,6 +47,8 @@ namespace GS.Core
 
         public CivilWarRules CivilWar { get; private set; } = CivilWarRules.None;
 
+        public SettlementRules Settlement { get; private set; } = SettlementRules.None;
+
         public WarRules WithAid(AidRules aid)
         {
             WarRules copy = Copy(Terms);
@@ -90,6 +92,13 @@ namespace GS.Core
             return copy;
         }
 
+        public WarRules WithSettlement(SettlementRules settlement)
+        {
+            WarRules copy = Copy(Terms);
+            copy.Settlement = settlement ?? SettlementRules.None;
+            return copy;
+        }
+
         private static CombatRules EmptyCombat()
         {
             var supply = new SupplyRules(0.0, 0.0, 0.0, 0.0);
@@ -115,6 +124,7 @@ namespace GS.Core
                 Identity = Identity,
                 Proxy = Proxy,
                 CivilWar = CivilWar,
+                Settlement = Settlement,
             };
         }
     }

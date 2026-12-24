@@ -47,9 +47,8 @@ namespace GS.Actors
             TerritoryMap map = world.Map;
             var held = map.HeldBy(world.SelfId).ToList();
             var land = held.SelectMany(id => map.Province(id).NeighbourIds);
-            var zones = held.Select(id => map.Province(id).Traits.SeaZone)
-                .Where(zone => zone != null && world.Rules.Combat.Field.Naval.Zones.Contains(zone))
-                .Select(zone => zone!)
+            var zones = held.SelectMany(id => map.Province(id).Traits.SeaZones)
+                .Where(world.Rules.Combat.Field.Naval.Zones.Contains)
                 .Distinct();
             var sea = zones.SelectMany(map.CoastalIn);
             return land.Concat(sea)

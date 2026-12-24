@@ -31,7 +31,8 @@ namespace GS.Data
                 .WithAnnexation(AnnexationLoader.Load(root, stockIds))
                 .WithUpkeep(UpkeepLoader.Load(root, stockIds))
                 .WithProxy(ProxyLoader.Load(root, stockIds))
-                .WithCivilWar(CivilWarLoader.Load(root));
+                .WithCivilWar(CivilWarLoader.Load(root))
+                .WithSettlement(SettlementLoader.Load(root, stockIds));
         }
 
         public static void Check(WarRules rules, LeverRange? quality, LeverRange? mobilization)

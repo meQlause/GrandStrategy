@@ -10,6 +10,8 @@ namespace GS.Core
         private readonly List<Front> _fronts = new List<Front>();
         private readonly List<PeaceOffer> _offers = new List<PeaceOffer>();
         private readonly Dictionary<Pair, int> _truces = new Dictionary<Pair, int>();
+        private readonly Dictionary<Pair, int> _victories = new Dictionary<Pair, int>();
+        private readonly Dictionary<Pair, int> _defeats = new Dictionary<Pair, int>();
 
         public IReadOnlyList<Front> Fronts => _fronts;
 
@@ -25,7 +27,37 @@ namespace GS.Core
                 copy._truces[truce.Key] = truce.Value;
             }
 
+            foreach (KeyValuePair<Pair, int> victory in _victories)
+            {
+                copy._victories[victory.Key] = victory.Value;
+            }
+
+            foreach (KeyValuePair<Pair, int> defeat in _defeats)
+            {
+                copy._defeats[defeat.Key] = defeat.Value;
+            }
+
             return copy;
+        }
+
+        public void MarkVictory(string winnerId, string loserId, int untilYear)
+        {
+            MarkTruce(winnerId, loserId, untilYear);
+            _victories.Remove((loserId, winnerId));
+            _victories[(winnerId, loserId)] = untilYear;
+            _defeats[(winnerId, loserId)] = DefeatsBy(winnerId, loserId) + 1;
+        }
+
+        public int DefeatsBy(string winnerId, string loserId)
+        {
+            return _defeats.TryGetValue((winnerId, loserId), out int count) ? count : 0;
+        }
+
+        public IEnumerable<string> BeatenBy(string winnerId, int year)
+        {
+            return _victories
+                .Where(item => item.Key.Item1 == winnerId && year < item.Value)
+                .Select(item => item.Key.Item2);
         }
 
         public void MarkTruce(string firstId, string secondId, int untilYear)

@@ -135,19 +135,16 @@ namespace GS.Core
 
         private void AddCoastal(Province province)
         {
-            string? zone = province.Traits.SeaZone;
-            if (zone == null)
+            foreach (string zone in province.Traits.SeaZones)
             {
-                return;
-            }
+                if (!_seaZones.TryGetValue(zone, out List<string>? ports))
+                {
+                    ports = new List<string>();
+                    _seaZones[zone] = ports;
+                }
 
-            if (!_seaZones.TryGetValue(zone, out List<string>? ports))
-            {
-                ports = new List<string>();
-                _seaZones[zone] = ports;
+                ports.Add(province.ProvinceId);
             }
-
-            ports.Add(province.ProvinceId);
         }
 
         private void EnsureMutable()

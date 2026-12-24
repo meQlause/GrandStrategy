@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Amounts = System.Collections.Generic.IReadOnlyDictionary<string, double>;
 
 namespace GS.Core
@@ -42,6 +43,8 @@ namespace GS.Core
         public StockLedger Ledger { get; }
 
         public Amounts Capacities { get; }
+
+        public double Scale => Capacities.Values.Sum();
 
         public IReadOnlyList<Province> Provinces { get; }
 

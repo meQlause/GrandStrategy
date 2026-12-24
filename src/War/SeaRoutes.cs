@@ -28,22 +28,24 @@ namespace GS.War
             var ports = new ZonePorts();
             foreach (string provinceId in world.HeldBy(holderId))
             {
-                string? zone = world.Province(provinceId).Traits.SeaZone;
-                if (zone == null || !zones.Contains(zone))
+                foreach (string zone in world.Province(provinceId).Traits.SeaZones.Where(zones.Contains))
                 {
-                    continue;
+                    AddPort(ports, zone, provinceId);
                 }
-
-                if (!ports.TryGetValue(zone, out List<string>? list))
-                {
-                    list = new List<string>();
-                    ports[zone] = list;
-                }
-
-                list.Add(provinceId);
             }
 
             return ports;
+        }
+
+        private static void AddPort(ZonePorts ports, string zone, string provinceId)
+        {
+            if (!ports.TryGetValue(zone, out List<string>? list))
+            {
+                list = new List<string>();
+                ports[zone] = list;
+            }
+
+            list.Add(provinceId);
         }
 
         private static List<SeaRoute> BuildRoutes(TerritoryMap world, ZonePorts origins, string targetId)
