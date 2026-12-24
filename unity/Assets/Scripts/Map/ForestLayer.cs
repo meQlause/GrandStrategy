@@ -26,6 +26,11 @@ namespace GS.Unity.Map
 
         public int TileCount => _tiles.Count;
 
+        internal LandGrowth Land
+        {
+            set => _planner.Land = value;
+        }
+
         internal void Refresh(ViewCull cull, Vector3 target, float zoom)
         {
             ForestKitConfig forest = _config.forest;

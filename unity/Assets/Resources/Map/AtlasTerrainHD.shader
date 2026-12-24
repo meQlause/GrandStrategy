@@ -29,6 +29,7 @@ Shader "GrandStrategy/AtlasTerrainHD"
             #include "Assets/Shaders/Include/AtlasCommon.hlsl"
             #include "Assets/Shaders/Include/AtlasSeaLib.hlsl"
             #include "Assets/Shaders/Include/AtlasTerrainLib.hlsl"
+            #include "Assets/Shaders/Include/AtlasLandUseLib.hlsl"
 
             TEXTURE2D(_TileLc0); SAMPLER(sampler_TileLc0);
             TEXTURE2D(_TileLc1); SAMPLER(sampler_TileLc1);
@@ -91,8 +92,13 @@ Shader "GrandStrategy/AtlasTerrainHD"
                 float4 lc0;
                 float4 lc1;
                 SampleLandCover(tuv, wp, lc0, lc1);
+                float4 land = LandUseAt(input.uv);
+                float left = ForestLeft(land, wp);
+                lc0.z = saturate(lc0.z + (lc0.x + lc0.y) * (1.0 - left) * _LandLook.z);
+                lc0.xy *= left;
+                builtUp = max(builtUp, land.r);
                 float3 col = LandBase(BiomeColor(lc0, lc1), AtlasToDisplay(shadeTex.rgb), terrain.b, wp);
-                float influence = saturate(SampleBuiltBlur(tuv) * _StyleStreet.w);
+                float influence = max(saturate(SampleBuiltBlur(tuv) * _StyleStreet.w), land.g);
                 float crop = lc0.z * (_StyleFieldA.y + _StyleFieldMean.w * influence);
                 col = StyleFields(col, wp, saturate(crop * 1.3), pixel);
                 float forest = saturate((lc0.x + lc0.y) * 1.2) * (1.0 - _StyleForestA.x * influence);

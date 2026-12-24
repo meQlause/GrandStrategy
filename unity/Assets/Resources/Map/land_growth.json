@@ -1,0 +1,68 @@
+{
+  "spread": {
+    "protectedFrom": 225,
+    "harshCost": 6.0,
+    "appealGain": 0.45,
+    "roughness": 0.9,
+    "roughCells": 5,
+    "builtFrom": 8,
+    "builtDelay": 12.0,
+    "maxCost": 96.0,
+    "townSpacing": 11,
+    "townGap": 9.0,
+    "townFirst": 5.0,
+    "townSpan": 22.0,
+    "townJitter": 0.4,
+    "cityDelays": [
+      1.8,
+      1.0,
+      0.0
+    ]
+  },
+  "shares": {
+    "urbanMax": 0.7,
+    "gain": 0.035,
+    "floorMax": 0.12,
+    "floorFrom": 0.35,
+    "floorTo": 0.9,
+    "floorDensity": 1.0,
+    "realMix": 0.7,
+    "realWeightMax": 2.5,
+    "coreShare": 0.45,
+    "suburbBase": 0.3,
+    "suburbGain": 0.6,
+    "clearBase": 0.4,
+    "clearGain": 1.2,
+    "clearMax": 0.85
+  },
+  "look": {
+    "stripCount": 8,
+    "minShift": 0.0005,
+    "blurCells": 3,
+    "softCost": 0.012,
+    "edgeNoise": 0.02,
+    "noiseScale": 0.9,
+    "suburbLow": 0.38,
+    "suburbHigh": 0.62,
+    "coreLift": 0.38,
+    "ruinFade": 0.6,
+    "parkShare": 0.72,
+    "parkScale": 14.0,
+    "cropGain": 0.75
+  },
+  "survey": {
+    "slopeFrom": 0.02,
+    "slopeTo": 0.12,
+    "snowFrom": 0.15,
+    "snowTo": 0.6,
+    "bareWeight": 0.6,
+    "wetWeight": 0.45,
+    "lakeFrom": 0.55,
+    "coldFrom": 56,
+    "coldTo": 70,
+    "coldWeight": 0.95,
+    "coastWeight": 0.35,
+    "riverWeight": 0.35,
+    "cropWeight": 0.4
+  }
+}

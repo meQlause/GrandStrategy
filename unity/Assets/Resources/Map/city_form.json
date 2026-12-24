@@ -1,0 +1,3966 @@
+{
+  "metro": {
+    "joinDistance": 0.3,
+    "radius": 1.3,
+    "snapReach": 0.4,
+    "snapStep": 0.05,
+    "snapShore": 0.08,
+    "snapSteep": 0.38,
+    "cityLink": 6.0,
+    "townLink": 2.2,
+    "linkRatio": 0.92,
+    "seaLimit": 0.45,
+    "seam": 0.012,
+    "warp": 0.12,
+    "warpScale": 2.2,
+    "tierPull": 0.12
+  },
+  "route": {
+    "cell": 0.05,
+    "margin": 0.6,
+    "slope": 3,
+    "steep": 7,
+    "sea": 14,
+    "rough": 0.5,
+    "roughScale": 9,
+    "shore": 0.02,
+    "smooth": 6,
+    "sample": 0.012,
+    "merge": 0.03
+  },
+  "field": {
+    "cell": 0.04,
+    "probe": 0.03,
+    "shoreWeight": 1.3,
+    "shoreReach": 0.1,
+    "slopeWeight": 4,
+    "slopeMax": 1.6,
+    "roadWeight": 1.8,
+    "roadReach": 0.06,
+    "centerWeight": 1.0,
+    "centerReach": 0.13,
+    "gridWeight": 0.5,
+    "gridReach": 0.6,
+    "blur": 2
+  },
+  "streets": {
+    "shore": 0.035,
+    "steepLocal": 0.55,
+    "steepMain": 0.75,
+    "step": 0.008,
+    "maxLocal": 160,
+    "maxMain": 400,
+    "mainGap": 0.13,
+    "pocketStep": 0.2,
+    "localGapNear": 0.036,
+    "localGapFar": 0.052,
+    "gapReach": 0.7,
+    "startGap": 0.8,
+    "stopGap": 0.62,
+    "minLength": 1.6,
+    "parallel": 0.72,
+    "widths": [
+      0.0046,
+      0.0085,
+      0.011
+    ],
+    "reachMax": 1.35
+  },
+  "lots": {
+    "occupancy": 0.00125,
+    "roadPad": 0.0002,
+    "setback": 0.0018,
+    "gap": 0.0012,
+    "slide": 0.0025,
+    "bigHalf": 0.0125,
+    "smallHalf": 0.006,
+    "bigSpan": 0.016,
+    "smallSpan": 0.011,
+    "shore": 0.012,
+    "infillStep": 0.0065,
+    "infillNear": 0.018,
+    "infillFar": 0.034,
+    "infillDelay": 0.03,
+    "parkScale": 22,
+    "parkFrom": 0.7
+  },
+  "density": {
+    "tierWeight": [
+      0.55,
+      0.84,
+      1.0,
+      1.12
+    ],
+    "levelBase": 0.22,
+    "levelGain": 0.78,
+    "edgePower": 1.5,
+    "centerGain": 0.62,
+    "centerReach": 0.24,
+    "nodeGain": 0.3,
+    "nodeScale": 7,
+    "nodeFrom": 0.6,
+    "towerFrom": 0.36,
+    "towerSpan": 0.36,
+    "midFrom": 0.095,
+    "midSpan": 0.22,
+    "stageCenter": 0.9,
+    "stageCenterFrom": 0.45,
+    "groveFrom": 0.62,
+    "stageJitter": 1.5,
+    "stageNode": 0.6,
+    "parkShare": 0.6,
+    "parkStage": 0.12,
+    "fillBase": 0.5,
+    "fillGain": 0.7,
+    "houseLow": 0.0046,
+    "houseHigh": 0.007,
+    "midLow": 0.0095,
+    "midGain": 0.016,
+    "towerLow": 0.026,
+    "towerHigh": 0.08,
+    "towerStage": 0.23,
+    "farmTier": 4
+  },
+  "giants": {
+    "sizeLow": 0.04,
+    "sizeHigh": 0.062,
+    "reachMax": 0.62,
+    "span": 0.035,
+    "spacing": 0.21,
+    "spacingJitter": 0.1,
+    "max": 10,
+    "stageFrom": 3.0,
+    "centerGain": 1.4,
+    "jitter": 0.25,
+    "insideFrom": 0.22,
+    "height": 0.145,
+    "riseFrom": 4.0,
+    "riseGain": 0.4,
+    "trees": 26
+  },
+  "shore": {
+    "level": 0.004,
+    "sample": 0.009,
+    "smooth": 4,
+    "insideFrom": 0.03,
+    "inland": 0.0035,
+    "width": 0.0075,
+    "height": 0.0035,
+    "seaGain": 0.01,
+    "seaLevelFrom": 0.5,
+    "treeEvery": 3
+  },
+  "sea": {
+    "spacing": 0.0405,
+    "near": 0.055,
+    "far": 0.3,
+    "stageFrom": 3.0,
+    "levelFrom": 0.75,
+    "insideFrom": 0.25,
+    "stageGain": 0.36,
+    "edgeGain": 0.35,
+    "depthCost": 1.5,
+    "clumpScale": 5.5,
+    "size": 0.43,
+    "height": 0.006,
+    "bridgeShare": 0.75,
+    "bridgeWidth": 0.004
+  },
+  "tracks": {
+    "bridgeStage": 1.2,
+    "bridgeHeight": 0.012,
+    "bridgeWidth": 0.014,
+    "bridgeEvery": 8,
+    "towerHeight": 0.034,
+    "railWidth": 0.0032,
+    "railSide": 0.0105,
+    "railTier": 1,
+    "maglevTier": 4,
+    "maglevStage": 2.6,
+    "maglevHeight": 0.026,
+    "maglevWidth": 0.0058,
+    "maglevSide": -0.011,
+    "pylonEvery": 6,
+    "lift": 0.0016
+  },
+  "nature": {
+    "chunk": 1.0,
+    "treeStepFull": 0.0145,
+    "treeStepLite": 0.021,
+    "treeLow": 0.0062,
+    "treeHigh": 0.0098,
+    "coverFrom": 0.22,
+    "coverTo": 0.62,
+    "coverNoise": 0.3,
+    "noiseScale": 14,
+    "loneShare": 0.008,
+    "loneCrop": 0.05,
+    "steepMax": 1.5,
+    "shore": 0.022,
+    "roadGap": 0.014,
+    "regrow": 0.45,
+    "regrowFrom": 2.4,
+    "regrowTo": 4.2,
+    "regrowTier": 4,
+    "villageStep": 0.17,
+    "villageSteep": 0.45,
+    "villageBase": 0.12,
+    "laneStep": 0.0068,
+    "laneWidth": 0.0032,
+    "laneBend": 0.35,
+    "laneMax": 6,
+    "villageFill": 0.5,
+    "villageHalf": 0.0048,
+    "villageLag": 1.6
+  },
+  "view": {
+    "zoomMax": 0.05,
+    "fullDistance": 2.4,
+    "liteDistance": 4.2,
+    "fullDistanceMobile": 1.5,
+    "liteDistanceMobile": 2.8,
+    "maxTriangles": 1500000,
+    "maxTrianglesMobile": 300000,
+    "layouts": 48,
+    "workers": 2,
+    "workersMobile": 1,
+    "uploads": 1,
+    "growSeconds": 1.2,
+    "restSeconds": 1.5,
+    "sceneSlack": 0.012,
+    "groundFade": 0.75,
+    "farmBranch": "pertanian",
+    "railBranch": "kereta_api",
+    "traffic": [
+      {
+        "model": "veh_car",
+        "track": "road",
+        "length": 0.0062,
+        "speed": 0.05,
+        "perLength": 1.6,
+        "lateral": 0.0028,
+        "tierFrom": 0,
+        "tierTo": 9
+      },
+      {
+        "model": "veh_truck",
+        "track": "road",
+        "length": 0.0088,
+        "speed": 0.038,
+        "perLength": 0.5,
+        "lateral": 0.0028,
+        "tierFrom": 0,
+        "tierTo": 9
+      },
+      {
+        "model": "veh_bus",
+        "track": "road",
+        "length": 0.009,
+        "speed": 0.038,
+        "perLength": 0.3,
+        "lateral": 0.0028,
+        "tierFrom": 0,
+        "tierTo": 9
+      },
+      {
+        "model": "train_freight",
+        "track": "rail",
+        "length": 0.05,
+        "speed": 0.05,
+        "perLength": 0.12,
+        "lateral": 0,
+        "tierFrom": 1,
+        "tierTo": 1
+      },
+      {
+        "model": "train_electric",
+        "track": "rail",
+        "length": 0.05,
+        "speed": 0.08,
+        "perLength": 0.12,
+        "lateral": 0,
+        "tierFrom": 2,
+        "tierTo": 9
+      },
+      {
+        "model": "train_maglev",
+        "track": "maglev",
+        "length": 0.055,
+        "speed": 0.25,
+        "perLength": 0.16,
+        "lateral": 0,
+        "tierFrom": 4,
+        "tierTo": 9
+      }
+    ],
+    "reachScale": 0.55,
+    "windowSize": 0.0036,
+    "replaced": [
+      "road",
+      "highway",
+      "rail",
+      "rail_highspeed",
+      "maglev",
+      "vactrain"
+    ]
+  },
+  "colors": [
+    {
+      "name": "shell",
+      "hex": [
+        "#F5F6F1",
+        "#E9EEF0"
+      ]
+    },
+    {
+      "name": "shellDark",
+      "hex": [
+        "#C3D3D8"
+      ]
+    },
+    {
+      "name": "white",
+      "hex": [
+        "#F5F6F1"
+      ]
+    },
+    {
+      "name": "grey",
+      "hex": [
+        "#B6BBC0"
+      ]
+    },
+    {
+      "name": "dark",
+      "hex": [
+        "#5D6670"
+      ]
+    },
+    {
+      "name": "green",
+      "hex": [
+        "#74B24C"
+      ]
+    },
+    {
+      "name": "greenDeep",
+      "hex": [
+        "#57963F"
+      ]
+    },
+    {
+      "name": "lawn",
+      "hex": [
+        "#9CC867",
+        "#8CC05C"
+      ]
+    },
+    {
+      "name": "solar",
+      "hex": [
+        "#2B4A78"
+      ]
+    },
+    {
+      "name": "wood",
+      "hex": [
+        "#2F8A3C",
+        "#3F9340",
+        "#4C9C41",
+        "#5AA643"
+      ]
+    },
+    {
+      "name": "glassA",
+      "hex": [
+        "#6C9DBE",
+        "#4E80A6",
+        "#8DB6C6",
+        "#7A8FA3",
+        "#A9C3CC"
+      ]
+    },
+    {
+      "name": "glassB",
+      "hex": [
+        "#7FC0CC",
+        "#9CCFD0",
+        "#6FAFC6",
+        "#B7D9D6"
+      ]
+    },
+    {
+      "name": "glassC",
+      "hex": [
+        "#6FD0D6",
+        "#86BFE6",
+        "#A8E0E0",
+        "#7AA8E0"
+      ]
+    },
+    {
+      "name": "glassD",
+      "hex": [
+        "#8FE3E8",
+        "#A9C8F5",
+        "#C7B8F2",
+        "#F2D9A6"
+      ]
+    },
+    {
+      "name": "glow",
+      "hex": [
+        "#8FF2FF",
+        "#FFDF8A"
+      ]
+    },
+    {
+      "name": "farm",
+      "hex": [
+        "#8FD46A"
+      ]
+    },
+    {
+      "name": "tree",
+      "hex": [
+        "#4F9A45",
+        "#66AE4B",
+        "#3F8B3E"
+      ]
+    },
+    {
+      "name": "pad",
+      "hex": [
+        "#D8D2C4",
+        "#CFC9BB"
+      ]
+    },
+    {
+      "name": "padGreen",
+      "hex": [
+        "#B9D08E"
+      ]
+    },
+    {
+      "name": "yard",
+      "hex": [
+        "#C9C79A",
+        "#D3CBAA"
+      ]
+    },
+    {
+      "name": "rubble",
+      "hex": [
+        "#9A9184"
+      ]
+    },
+    {
+      "name": "road",
+      "hex": [
+        "#868B92"
+      ]
+    },
+    {
+      "name": "roadLate",
+      "hex": [
+        "#9FB4B8"
+      ]
+    },
+    {
+      "name": "curb",
+      "hex": [
+        "#EFE8DA"
+      ]
+    },
+    {
+      "name": "lane",
+      "hex": [
+        "#D9D0BE"
+      ]
+    },
+    {
+      "name": "laneGreen",
+      "hex": [
+        "#DCE6D2"
+      ]
+    },
+    {
+      "name": "railBed",
+      "hex": [
+        "#9A8F80"
+      ]
+    },
+    {
+      "name": "rail",
+      "hex": [
+        "#5E5A57"
+      ]
+    },
+    {
+      "name": "wallStone",
+      "hex": [
+        "#CFC8B8"
+      ]
+    },
+    {
+      "name": "calmWall",
+      "hex": [
+        "#CFA06A",
+        "#F5F6F1",
+        "#F5F6F1",
+        "#E9EEF0"
+      ]
+    },
+    {
+      "name": "calmRoof",
+      "hex": [
+        "#74B24C",
+        "#2B4A78",
+        "#74B24C"
+      ]
+    },
+    {
+      "name": "path",
+      "hex": [
+        "#D9D0BE"
+      ]
+    }
+  ],
+  "styles": [
+    {
+      "name": "nusantara",
+      "uses": [
+        ""
+      ],
+      "houses": "",
+      "colors": [
+        {
+          "name": "roof",
+          "hex": [
+            "#C4553A",
+            "#D9764A",
+            "#B4493A",
+            "#E0925E",
+            "#CB6A48",
+            "#8F9FA8"
+          ]
+        },
+        {
+          "name": "wall",
+          "hex": [
+            "#F3E8D0",
+            "#EBD9B8",
+            "#F6EFE2",
+            "#D9E2DC"
+          ]
+        },
+        {
+          "name": "mid",
+          "hex": [
+            "#EDE4D3",
+            "#DCD3C4",
+            "#C8D2D6",
+            "#E6C39C",
+            "#F4F0E6"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "east_asia",
+      "uses": [],
+      "houses": "",
+      "colors": [
+        {
+          "name": "roof",
+          "hex": [
+            "#6E7F8E",
+            "#86685A",
+            "#59697A",
+            "#A9775C",
+            "#8E9AA2",
+            "#4F6A7C"
+          ]
+        },
+        {
+          "name": "wall",
+          "hex": [
+            "#F2ECDF",
+            "#E4DCCB",
+            "#DDE3E4",
+            "#F5F3EC"
+          ]
+        },
+        {
+          "name": "mid",
+          "hex": [
+            "#E6E2D8",
+            "#CFD6D9",
+            "#DAD2C2",
+            "#F2F0EA"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "south",
+      "uses": [],
+      "houses": "",
+      "colors": [
+        {
+          "name": "roof",
+          "hex": [
+            "#B9A48A",
+            "#A8774F",
+            "#C98B55",
+            "#9DA6AA",
+            "#B56242",
+            "#CDBB9A"
+          ]
+        },
+        {
+          "name": "wall",
+          "hex": [
+            "#D9B68A",
+            "#E3C9A0",
+            "#CFA377",
+            "#EBDDC2"
+          ]
+        },
+        {
+          "name": "mid",
+          "hex": [
+            "#E3D2B4",
+            "#D8BE97",
+            "#D3D0C6",
+            "#E8DEC9"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "mena",
+      "uses": [],
+      "houses": "flat",
+      "colors": [
+        {
+          "name": "roof",
+          "hex": [
+            "#DCC6A0",
+            "#CDB48C",
+            "#E6D6B8",
+            "#BFA27A"
+          ]
+        },
+        {
+          "name": "wall",
+          "hex": [
+            "#D2B182",
+            "#C29C6C",
+            "#E0C79C",
+            "#B98E62"
+          ]
+        },
+        {
+          "name": "mid",
+          "hex": [
+            "#D9BE92",
+            "#E8D8B8",
+            "#C9A776",
+            "#EFE6D2"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "europe",
+      "uses": [],
+      "houses": "",
+      "colors": [
+        {
+          "name": "roof",
+          "hex": [
+            "#B5583F",
+            "#9C4B3A",
+            "#7C6A62",
+            "#C7704C",
+            "#6B7680",
+            "#A8644A"
+          ]
+        },
+        {
+          "name": "wall",
+          "hex": [
+            "#EFE6D6",
+            "#E2D3BA",
+            "#F4EFE6",
+            "#D9CDBB"
+          ]
+        },
+        {
+          "name": "mid",
+          "hex": [
+            "#E6DDCD",
+            "#D5C6AE",
+            "#EADFD0",
+            "#C9C6C0"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "americas",
+      "uses": [
+        "oceania"
+      ],
+      "houses": "",
+      "colors": [
+        {
+          "name": "roof",
+          "hex": [
+            "#8A6F61",
+            "#A0705A",
+            "#6F7A84",
+            "#B98768",
+            "#7F8C94",
+            "#99574A"
+          ]
+        },
+        {
+          "name": "wall",
+          "hex": [
+            "#EFE9DD",
+            "#E3DAC9",
+            "#DCE3E6",
+            "#F4F1EA"
+          ]
+        },
+        {
+          "name": "mid",
+          "hex": [
+            "#D8D4CB",
+            "#C9CED2",
+            "#E2D8C8",
+            "#BFA58E"
+          ]
+        }
+      ]
+    }
+  ],
+  "shapes": [
+    {
+      "role": "house",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 2,
+      "weight": 1,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.86,
+          "deep": 0.86,
+          "isSunk": true,
+          "side": [
+            "wall"
+          ],
+          "top": [
+            "roof"
+          ]
+        },
+        {
+          "form": "hip",
+          "low": 1,
+          "high": 1.75,
+          "cut": 0.45,
+          "side": [
+            "roof"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "house",
+      "style": "flat",
+      "stageFrom": 0,
+      "stageTo": 2,
+      "weight": 1,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.88,
+          "deep": 0.88,
+          "high": 1.5,
+          "isSunk": true,
+          "side": [
+            "wall"
+          ],
+          "top": [
+            "roof"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "atX": 0.4,
+          "wide": 0.35,
+          "deep": 0.5,
+          "low": 1,
+          "high": 2.4,
+          "rollFrom": 0.5,
+          "side": [
+            "wall"
+          ],
+          "top": [
+            "roof"
+          ],
+          "skins": [
+            "windows"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "house",
+      "style": "",
+      "stageFrom": 2,
+      "stageTo": 2,
+      "weight": 1,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.86,
+          "deep": 0.86,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "green"
+          ]
+        },
+        {
+          "form": "hip",
+          "low": 1,
+          "high": 1.6,
+          "cut": 0.45,
+          "side": [
+            "calmRoof"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "house",
+      "style": "",
+      "stageFrom": 3,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "cut": 0.5,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "green",
+            "shell"
+          ],
+          "skins": [
+            "windows"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "house",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 2,
+      "weight": 1,
+      "isLite": true,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.9,
+          "deep": 0.9,
+          "high": 1.3,
+          "isSunk": true,
+          "side": [
+            "wall"
+          ],
+          "top": [
+            "roof"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "house",
+      "style": "",
+      "stageFrom": 3,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": true,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.9,
+          "deep": 0.9,
+          "high": 1.1,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "green"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "mid",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 1,
+      "weight": 0.3,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "atY": -0.58,
+          "deep": 0.42,
+          "isSunk": true,
+          "side": [
+            "mid"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "atY": 0.58,
+          "deep": 0.42,
+          "high": 0.82,
+          "isSunk": true,
+          "side": [
+            "mid"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "atX": -0.66,
+          "wide": 0.34,
+          "deep": 0.2,
+          "high": 0.85,
+          "isSunk": true,
+          "side": [
+            "mid"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "atX": 0.3,
+          "wide": 0.6,
+          "deep": 0.16,
+          "high": 0,
+          "rise": 0.0015,
+          "side": [
+            "lawn"
+          ],
+          "top": [
+            "lawn"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "mid",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 1,
+      "weight": 0.3,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "atY": -0.45,
+          "deep": 0.5,
+          "isSunk": true,
+          "side": [
+            "mid"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "atX": 0.5,
+          "atY": 0.45,
+          "wide": 0.5,
+          "deep": 0.45,
+          "high": 0.65,
+          "isSunk": true,
+          "side": [
+            "mid"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "atX": 0.3,
+          "atY": -0.45,
+          "wide": 0.25,
+          "deep": 0.22,
+          "low": 1,
+          "high": 1,
+          "rise": 0.003,
+          "side": [
+            "grey"
+          ],
+          "top": [
+            "grey"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "mid",
+      "style": "",
+      "stageFrom": 2,
+      "stageTo": 9,
+      "weight": 0.3,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "atY": -0.58,
+          "deep": 0.42,
+          "isSunk": true,
+          "side": [
+            "calmWall"
+          ],
+          "top": [
+            "calmRoof"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "atY": 0.58,
+          "deep": 0.42,
+          "high": 0.82,
+          "isSunk": true,
+          "side": [
+            "calmWall"
+          ],
+          "top": [
+            "calmRoof"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "atX": -0.66,
+          "wide": 0.34,
+          "deep": 0.2,
+          "high": 0.85,
+          "isSunk": true,
+          "side": [
+            "calmWall"
+          ],
+          "top": [
+            "calmRoof"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "atX": 0.3,
+          "wide": 0.6,
+          "deep": 0.16,
+          "high": 0,
+          "rise": 0.0015,
+          "side": [
+            "lawn"
+          ],
+          "top": [
+            "lawn"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "mid",
+      "style": "",
+      "stageFrom": 2,
+      "stageTo": 9,
+      "weight": 0.3,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "atY": -0.45,
+          "deep": 0.5,
+          "isSunk": true,
+          "side": [
+            "calmWall"
+          ],
+          "top": [
+            "calmRoof"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "atX": 0.5,
+          "atY": 0.45,
+          "wide": 0.5,
+          "deep": 0.45,
+          "high": 0.65,
+          "isSunk": true,
+          "side": [
+            "calmWall"
+          ],
+          "top": [
+            "calmRoof"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "atX": 0.3,
+          "atY": -0.45,
+          "wide": 0.25,
+          "deep": 0.22,
+          "low": 1,
+          "high": 1,
+          "rise": 0.003,
+          "side": [
+            "grey"
+          ],
+          "top": [
+            "grey"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "mid",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 1,
+      "weight": 0.4,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "atX": -0.52,
+          "wide": 0.44,
+          "deep": 0.95,
+          "isSunk": true,
+          "side": [
+            "mid"
+          ],
+          "top": [
+            "roof"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "atX": 0.52,
+          "wide": 0.44,
+          "deep": 0.95,
+          "high": 0.85,
+          "isSunk": true,
+          "side": [
+            "mid"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "windows"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "mid",
+      "style": "",
+      "stageFrom": 2,
+      "stageTo": 9,
+      "weight": 0.4,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.95,
+          "deep": 0.95,
+          "cut": 0.6,
+          "steps": 3,
+          "taper": 0.75,
+          "high": 1.1,
+          "isSunk": true,
+          "scale": 0.97,
+          "side": [
+            "calmWall"
+          ],
+          "top": [
+            "green",
+            "greenDeep",
+            "solar"
+          ],
+          "skins": [
+            "windows"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "mid",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 1,
+      "weight": 1,
+      "isLite": true,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.92,
+          "deep": 0.92,
+          "isSunk": true,
+          "side": [
+            "mid"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "windows"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "mid",
+      "style": "",
+      "stageFrom": 2,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": true,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.92,
+          "deep": 0.92,
+          "isSunk": true,
+          "side": [
+            "calmWall"
+          ],
+          "top": [
+            "calmRoof"
+          ],
+          "skins": [
+            "windows"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "tower",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 0,
+      "weight": 1,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 1,
+          "deep": 1,
+          "high": 0,
+          "rise": 0.007,
+          "isSunk": true,
+          "side": [
+            "shell"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.58,
+          "deep": 0.46,
+          "high": 0.6,
+          "side": [
+            "shell"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.22,
+          "deep": 0.16,
+          "low": 0.6,
+          "high": 0.6,
+          "rise": 0.004,
+          "side": [
+            "grey"
+          ],
+          "top": [
+            "grey"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "tower",
+      "style": "",
+      "stageFrom": 1,
+      "stageTo": 1,
+      "weight": 0.35,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 1,
+          "deep": 1,
+          "high": 0,
+          "rise": 0.007,
+          "isSunk": true,
+          "side": [
+            "shell"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.58,
+          "deep": 0.58,
+          "cut": 0.45,
+          "high": 0.62,
+          "side": [
+            "glassA"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "glass"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.46,
+          "deep": 0.46399999999999997,
+          "cut": 0.45,
+          "low": 0.62,
+          "high": 0.9,
+          "side": [
+            "glassA"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "glass"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.25,
+          "deep": 0.2552,
+          "low": 0.9,
+          "high": 1,
+          "side": [
+            "glassA"
+          ],
+          "top": [
+            "dark"
+          ],
+          "skins": [
+            "glass"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.05,
+          "deep": 0.05,
+          "sides": 3,
+          "low": 1,
+          "high": 1.18,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "white"
+          ],
+          "rollFrom": 0.55
+        }
+      ]
+    },
+    {
+      "role": "tower",
+      "style": "",
+      "stageFrom": 1,
+      "stageTo": 1,
+      "weight": 0.35,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 1,
+          "deep": 1,
+          "high": 0,
+          "rise": 0.007,
+          "isSunk": true,
+          "side": [
+            "shell"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.58,
+          "deep": 0.42,
+          "cut": 0,
+          "high": 0.62,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.46,
+          "deep": 0.336,
+          "cut": 0,
+          "low": 0.62,
+          "high": 0.9,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.25,
+          "deep": 0.1848,
+          "low": 0.9,
+          "high": 1,
+          "side": [
+            "glassA"
+          ],
+          "top": [
+            "dark"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.05,
+          "deep": 0.05,
+          "sides": 3,
+          "low": 1,
+          "high": 1.18,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "white"
+          ],
+          "rollFrom": 0.55
+        }
+      ]
+    },
+    {
+      "role": "tower",
+      "style": "",
+      "stageFrom": 1,
+      "stageTo": 1,
+      "weight": 0.3,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 1,
+          "deep": 1,
+          "high": 0,
+          "rise": 0.007,
+          "isSunk": true,
+          "side": [
+            "shell"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.58,
+          "deep": 0.58,
+          "cut": 0,
+          "high": 0.62,
+          "side": [
+            "glassA"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "glass"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.46,
+          "deep": 0.46399999999999997,
+          "cut": 0,
+          "low": 0.62,
+          "high": 0.9,
+          "side": [
+            "glassA"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "glass"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.25,
+          "deep": 0.2552,
+          "low": 0.9,
+          "high": 1,
+          "side": [
+            "glassA"
+          ],
+          "top": [
+            "dark"
+          ],
+          "skins": [
+            "glass"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.05,
+          "deep": 0.05,
+          "sides": 3,
+          "low": 1,
+          "high": 1.18,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "white"
+          ],
+          "rollFrom": 0.55
+        }
+      ]
+    },
+    {
+      "role": "tower",
+      "style": "",
+      "stageFrom": 2,
+      "stageTo": 2,
+      "weight": 0.5,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.95,
+          "deep": 0.95,
+          "cut": 0.5,
+          "high": 0,
+          "rise": 0.008,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "lawn"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.62,
+          "deep": 0.53,
+          "cut": 0.7,
+          "steps": 5,
+          "taper": 0.34,
+          "gap": 0.012,
+          "side": [
+            "glassB"
+          ],
+          "top": [
+            "green"
+          ],
+          "skins": [
+            "glass"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.24,
+          "deep": 0.2,
+          "cut": 0.5,
+          "low": 1,
+          "high": 1,
+          "rise": 0.004,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "solar"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "tower",
+      "style": "",
+      "stageFrom": 2,
+      "stageTo": 2,
+      "weight": 0.5,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.95,
+          "deep": 0.95,
+          "cut": 0.5,
+          "high": 0,
+          "rise": 0.008,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "lawn"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.62,
+          "deep": 0.62,
+          "sides": 8,
+          "steps": 6,
+          "taper": 0.42,
+          "twist": 0.16,
+          "gap": 0.012,
+          "side": [
+            "glassB"
+          ],
+          "top": [
+            "green"
+          ],
+          "skins": [
+            "glass"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "tower",
+      "style": "",
+      "stageFrom": 3,
+      "stageTo": 4,
+      "weight": 0.33,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 1.02,
+          "sides": 8,
+          "high": 0,
+          "rise": 0.006,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "lawn"
+          ]
+        },
+        {
+          "form": "shell",
+          "side": [
+            "glassC",
+            "glassC",
+            "white",
+            "glassC",
+            "glassC",
+            "shell"
+          ],
+          "skins": [
+            "glass",
+            "glass",
+            "windows",
+            "glass",
+            "glass",
+            "plain"
+          ],
+          "radii": [
+            1,
+            0.92,
+            0.8,
+            0.82,
+            0.66,
+            0.38,
+            0
+          ],
+          "heights": [
+            0,
+            0.2,
+            0.45,
+            0.62,
+            0.82,
+            0.94,
+            1
+          ],
+          "sides": 9,
+          "atX": -0.42,
+          "wide": 0.36,
+          "deep": 0.36
+        },
+        {
+          "form": "shell",
+          "side": [
+            "glassC",
+            "glassC",
+            "white",
+            "glassC",
+            "glassC",
+            "shell"
+          ],
+          "skins": [
+            "glass",
+            "glass",
+            "windows",
+            "glass",
+            "glass",
+            "plain"
+          ],
+          "radii": [
+            1,
+            0.92,
+            0.8,
+            0.82,
+            0.66,
+            0.38,
+            0
+          ],
+          "heights": [
+            0,
+            0.2,
+            0.45,
+            0.62,
+            0.82,
+            0.94,
+            1
+          ],
+          "sides": 9,
+          "atX": 0.42,
+          "wide": 0.36,
+          "deep": 0.36,
+          "high": 0.8
+        },
+        {
+          "form": "prism",
+          "wide": 0.42,
+          "deep": 0.12,
+          "low": 0.35,
+          "high": 0.35,
+          "rise": 0.004,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "green"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.42,
+          "deep": 0.12,
+          "low": 0.6,
+          "high": 0.6,
+          "rise": 0.004,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "green"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "tower",
+      "style": "",
+      "stageFrom": 3,
+      "stageTo": 4,
+      "weight": 0.33,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 1.02,
+          "sides": 8,
+          "high": 0,
+          "rise": 0.006,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "lawn"
+          ]
+        },
+        {
+          "form": "shell",
+          "side": [
+            "glassC",
+            "glassC",
+            "white",
+            "glassC",
+            "glassC",
+            "shell"
+          ],
+          "skins": [
+            "glass",
+            "glass",
+            "windows",
+            "glass",
+            "glass",
+            "plain"
+          ],
+          "radii": [
+            1,
+            0.92,
+            0.8,
+            0.82,
+            0.66,
+            0.38,
+            0
+          ],
+          "heights": [
+            0,
+            0.2,
+            0.45,
+            0.62,
+            0.82,
+            0.94,
+            1
+          ],
+          "sides": 9,
+          "wide": 0.57,
+          "deep": 0.57,
+          "twist": 0.22,
+          "high": 1.12
+        },
+        {
+          "form": "ring",
+          "wide": 0.95,
+          "deep": 0.72,
+          "sides": 16,
+          "low": 0.8,
+          "high": 0.8,
+          "rise": 0.0025,
+          "rollFrom": 0.55,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "glow"
+          ],
+          "skins": [
+            "glow"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "tower",
+      "style": "",
+      "stageFrom": 3,
+      "stageTo": 4,
+      "weight": 0.34,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 1.02,
+          "sides": 8,
+          "high": 0,
+          "rise": 0.006,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "lawn"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.62,
+          "deep": 0.62,
+          "sides": 6,
+          "steps": 4,
+          "taper": 0.42,
+          "twist": 0.12,
+          "gap": 0.02,
+          "side": [
+            "glassC"
+          ],
+          "top": [
+            "green"
+          ],
+          "skins": [
+            "glass"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "tower",
+      "style": "",
+      "stageFrom": 5,
+      "stageTo": 9,
+      "weight": 0.4,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 1.02,
+          "sides": 8,
+          "high": 0,
+          "rise": 0.006,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "lawn"
+          ]
+        },
+        {
+          "form": "shell",
+          "copies": 3,
+          "spread": 0.5,
+          "wide": 0.3,
+          "deep": 0.3,
+          "vary": 0.45,
+          "high": 1.25,
+          "side": [
+            "glassD",
+            "glassD",
+            "white",
+            "glassD",
+            "glassD",
+            "shell"
+          ],
+          "skins": [
+            "glass",
+            "glass",
+            "windows",
+            "glass",
+            "glass",
+            "plain"
+          ],
+          "radii": [
+            1,
+            0.92,
+            0.8,
+            0.82,
+            0.66,
+            0.38,
+            0
+          ],
+          "heights": [
+            0,
+            0.2,
+            0.45,
+            0.62,
+            0.82,
+            0.94,
+            1
+          ],
+          "sides": 9
+        },
+        {
+          "form": "prism",
+          "sides": 12,
+          "wide": 0.8,
+          "low": 0.42,
+          "high": 0.42,
+          "rise": 0.005,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "green"
+          ],
+          "skins": [
+            "glow"
+          ]
+        },
+        {
+          "form": "prism",
+          "sides": 12,
+          "wide": 0.66,
+          "low": 0.72,
+          "high": 0.72,
+          "rise": 0.005,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "green"
+          ],
+          "skins": [
+            "glow"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "tower",
+      "style": "",
+      "stageFrom": 5,
+      "stageTo": 9,
+      "weight": 0.3,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 1.02,
+          "sides": 8,
+          "high": 0,
+          "rise": 0.006,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "lawn"
+          ]
+        },
+        {
+          "form": "shell",
+          "side": [
+            "glassD",
+            "glassD",
+            "white",
+            "glassD",
+            "glassD",
+            "shell"
+          ],
+          "skins": [
+            "glass",
+            "glass",
+            "windows",
+            "glass",
+            "glass",
+            "plain"
+          ],
+          "radii": [
+            1,
+            0.92,
+            0.8,
+            0.82,
+            0.66,
+            0.38,
+            0
+          ],
+          "heights": [
+            0,
+            0.2,
+            0.45,
+            0.62,
+            0.82,
+            0.94,
+            1
+          ],
+          "sides": 9,
+          "wide": 0.5,
+          "deep": 0.5,
+          "twist": 0.3,
+          "high": 1.4
+        },
+        {
+          "form": "ring",
+          "wide": 1.05,
+          "deep": 0.7,
+          "sides": 18,
+          "low": 0.55,
+          "high": 0.55,
+          "rise": 0.0035,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "green",
+            "green",
+            "white"
+          ]
+        },
+        {
+          "form": "ring",
+          "wide": 0.85,
+          "deep": 0.62,
+          "sides": 18,
+          "low": 0.95,
+          "high": 0.95,
+          "rise": 0.003,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "glow"
+          ],
+          "skins": [
+            "glow"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "tower",
+      "style": "",
+      "stageFrom": 5,
+      "stageTo": 9,
+      "weight": 0.3,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 1.02,
+          "sides": 8,
+          "high": 0,
+          "rise": 0.006,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "lawn"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.7,
+          "deep": 0.7,
+          "sides": 5,
+          "steps": 7,
+          "taper": 0.5,
+          "twist": 0.2,
+          "high": 1.2,
+          "gap": 0.02,
+          "side": [
+            "glassD",
+            "white"
+          ],
+          "top": [
+            "green",
+            "lawn"
+          ],
+          "skins": [
+            "glass",
+            "windows"
+          ]
+        },
+        {
+          "form": "shell",
+          "wide": 0.16,
+          "deep": 0.16,
+          "low": 1.2,
+          "high": 1.45,
+          "side": [
+            "glow"
+          ],
+          "skins": [
+            "glow"
+          ],
+          "radii": [
+            1,
+            0
+          ],
+          "heights": [
+            0,
+            1
+          ],
+          "sides": 5
+        }
+      ]
+    },
+    {
+      "role": "tower",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 1,
+      "weight": 1,
+      "isLite": true,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.56,
+          "deep": 0.5,
+          "isSunk": true,
+          "high": 0.95,
+          "side": [
+            "glassA"
+          ],
+          "top": [
+            "grey"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "prism",
+          "isSunk": true,
+          "high": 0,
+          "rise": 0.006,
+          "side": [
+            "shell"
+          ],
+          "top": [
+            "grey"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "tower",
+      "style": "",
+      "stageFrom": 2,
+      "stageTo": 2,
+      "weight": 1,
+      "isLite": true,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.56,
+          "deep": 0.5,
+          "cut": 0.5,
+          "isSunk": true,
+          "side": [
+            "glassB"
+          ],
+          "top": [
+            "green"
+          ],
+          "skins": [
+            "glass"
+          ],
+          "scale": 0.8
+        }
+      ]
+    },
+    {
+      "role": "tower",
+      "style": "",
+      "stageFrom": 3,
+      "stageTo": 4,
+      "weight": 1,
+      "isLite": true,
+      "parts": [
+        {
+          "form": "shell",
+          "wide": 0.55,
+          "deep": 0.55,
+          "sides": 6,
+          "isSunk": true,
+          "radii": [
+            1,
+            0.8,
+            0.6,
+            0
+          ],
+          "heights": [
+            0,
+            0.45,
+            0.85,
+            1.08
+          ],
+          "side": [
+            "glassC",
+            "white",
+            "shell"
+          ],
+          "skins": [
+            "glass",
+            "windows",
+            "plain"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "tower",
+      "style": "",
+      "stageFrom": 5,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": true,
+      "parts": [
+        {
+          "form": "shell",
+          "wide": 0.6,
+          "deep": 0.6,
+          "sides": 6,
+          "isSunk": true,
+          "radii": [
+            1,
+            0.8,
+            0.55,
+            0
+          ],
+          "heights": [
+            0,
+            0.45,
+            0.95,
+            1.3
+          ],
+          "side": [
+            "glassD",
+            "white",
+            "shell"
+          ],
+          "skins": [
+            "glass",
+            "windows",
+            "plain"
+          ]
+        },
+        {
+          "form": "prism",
+          "sides": 8,
+          "wide": 0.95,
+          "low": 0.55,
+          "high": 0.55,
+          "rise": 0.004,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "green"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "farm",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "high": 0,
+          "rise": 0.004,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "lawn"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.72,
+          "deep": 0.72,
+          "cut": 0.35,
+          "steps": 6,
+          "high": 0.7,
+          "gap": 0.034,
+          "side": [
+            "farm"
+          ],
+          "top": [
+            "white"
+          ],
+          "skins": [
+            "farm"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.5,
+          "deep": 0.5,
+          "cut": 0.3,
+          "low": 0.7,
+          "high": 0.7,
+          "rise": 0.003,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "solar"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "farm",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": true,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.72,
+          "deep": 0.72,
+          "high": 0.7,
+          "isSunk": true,
+          "side": [
+            "farm"
+          ],
+          "top": [
+            "solar"
+          ],
+          "skins": [
+            "farm"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "eco",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 0.45,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.27,
+          "deep": 0.17,
+          "copies": 5,
+          "spread": 0.62,
+          "turn": 1.5708,
+          "high": 1.25,
+          "vary": 0.3,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "green",
+            "solar"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "tree",
+          "atX": 0,
+          "atY": 0,
+          "wide": 0.36,
+          "high": 0,
+          "rise": 0.0095,
+          "side": [
+            "tree"
+          ]
+        },
+        {
+          "form": "tree",
+          "atX": 0.3,
+          "atY": 0.1,
+          "wide": 0.3,
+          "high": 0,
+          "rise": 0.008,
+          "side": [
+            "tree"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "eco",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 0.3,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "shell",
+          "copies": 3,
+          "spread": 0.5,
+          "wide": 0.33,
+          "deep": 0.33,
+          "sides": 8,
+          "vary": 0.25,
+          "high": 1.4,
+          "radii": [
+            1,
+            1,
+            0.7,
+            0
+          ],
+          "heights": [
+            0,
+            0.5,
+            0.85,
+            1
+          ],
+          "side": [
+            "white",
+            "glassC",
+            "glassC"
+          ],
+          "skins": [
+            "windows",
+            "glass",
+            "glass"
+          ]
+        },
+        {
+          "form": "tree",
+          "atX": 0.65,
+          "atY": 0.65,
+          "wide": 0.36,
+          "high": 0,
+          "rise": 0.0095,
+          "side": [
+            "tree"
+          ]
+        },
+        {
+          "form": "tree",
+          "atX": -0.65,
+          "atY": 0.5,
+          "wide": 0.36,
+          "high": 0,
+          "rise": 0.0095,
+          "side": [
+            "tree"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "eco",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 0.25,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.72,
+          "deep": 0.5,
+          "cut": 0.7,
+          "steps": 3,
+          "taper": 0.7,
+          "high": 2.6,
+          "isSunk": true,
+          "side": [
+            "shell"
+          ],
+          "top": [
+            "green",
+            "greenDeep",
+            "solar"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "tree",
+          "atX": -0.8,
+          "atY": 0.7,
+          "wide": 0.36,
+          "high": 0,
+          "rise": 0.0095,
+          "side": [
+            "tree"
+          ]
+        },
+        {
+          "form": "tree",
+          "atX": 0.8,
+          "atY": 0.7,
+          "wide": 0.36,
+          "high": 0,
+          "rise": 0.0095,
+          "side": [
+            "tree"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "eco",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": true,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.6,
+          "deep": 0.45,
+          "high": 1.6,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "green"
+          ],
+          "skins": [
+            "windows"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "float",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 0.22,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "sides": 6,
+          "wide": 1,
+          "high": 1,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "lawn"
+          ]
+        },
+        {
+          "form": "tree",
+          "copies": 4,
+          "spread": 0.5,
+          "wide": 0.2,
+          "low": 1,
+          "high": 1,
+          "rise": 0.007,
+          "side": [
+            "tree"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "float",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 0.25,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "sides": 6,
+          "wide": 1,
+          "high": 1,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "shell"
+          ]
+        },
+        {
+          "form": "shell",
+          "wide": 0.62,
+          "sides": 10,
+          "low": 1,
+          "high": 2.7,
+          "radii": [
+            1,
+            0.86,
+            0.5,
+            0
+          ],
+          "heights": [
+            0,
+            0.5,
+            0.87,
+            1
+          ],
+          "side": [
+            "glassC"
+          ],
+          "skins": [
+            "glass"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "float",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 0.33,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "sides": 6,
+          "wide": 1,
+          "high": 1,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "lawn"
+          ]
+        },
+        {
+          "form": "prism",
+          "copies": 3,
+          "spread": 0.48,
+          "wide": 0.24,
+          "deep": 0.3,
+          "cut": 0.5,
+          "low": 1,
+          "high": 4.2,
+          "vary": 0.4,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "green",
+            "solar"
+          ],
+          "skins": [
+            "windows"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "float",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 4,
+      "weight": 0.2,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "sides": 6,
+          "wide": 1,
+          "high": 1,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "shell"
+          ]
+        },
+        {
+          "form": "shell",
+          "side": [
+            "glassC",
+            "glassC",
+            "white",
+            "glassC",
+            "glassC",
+            "shell"
+          ],
+          "skins": [
+            "glass",
+            "glass",
+            "windows",
+            "glass",
+            "glass",
+            "plain"
+          ],
+          "radii": [
+            1,
+            0.92,
+            0.8,
+            0.82,
+            0.66,
+            0.38,
+            0
+          ],
+          "heights": [
+            0,
+            0.2,
+            0.45,
+            0.62,
+            0.82,
+            0.94,
+            1
+          ],
+          "sides": 9,
+          "wide": 0.42,
+          "deep": 0.42,
+          "low": 1,
+          "high": 13,
+          "vary": 0.4
+        }
+      ]
+    },
+    {
+      "role": "float",
+      "style": "",
+      "stageFrom": 5,
+      "stageTo": 9,
+      "weight": 0.2,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "sides": 6,
+          "wide": 1,
+          "high": 1,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "shell"
+          ]
+        },
+        {
+          "form": "shell",
+          "side": [
+            "glassD",
+            "glassD",
+            "white",
+            "glassD",
+            "glassD",
+            "shell"
+          ],
+          "skins": [
+            "glass",
+            "glass",
+            "windows",
+            "glass",
+            "glass",
+            "plain"
+          ],
+          "radii": [
+            1,
+            0.92,
+            0.8,
+            0.82,
+            0.66,
+            0.38,
+            0
+          ],
+          "heights": [
+            0,
+            0.2,
+            0.45,
+            0.62,
+            0.82,
+            0.94,
+            1
+          ],
+          "sides": 9,
+          "wide": 0.46,
+          "deep": 0.46,
+          "low": 1,
+          "high": 20,
+          "vary": 0.45
+        },
+        {
+          "form": "ring",
+          "wide": 0.8,
+          "deep": 0.55,
+          "sides": 14,
+          "low": 8,
+          "high": 8,
+          "rise": 0.002,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "glow"
+          ],
+          "skins": [
+            "glow"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "float",
+      "style": "",
+      "stageFrom": 5,
+      "stageTo": 9,
+      "weight": 0.12,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "sides": 6,
+          "wide": 1,
+          "high": 1,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "lawn"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.8,
+          "sides": 9,
+          "steps": 5,
+          "taper": 0.8,
+          "bend": 1.3,
+          "low": 1,
+          "high": 9,
+          "side": [
+            "glassD",
+            "white"
+          ],
+          "top": [
+            "green"
+          ],
+          "skins": [
+            "glass"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "float",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": true,
+      "parts": [
+        {
+          "form": "prism",
+          "sides": 6,
+          "wide": 1,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "lawn",
+            "shell"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.4,
+          "deep": 0.4,
+          "low": 1,
+          "high": 6,
+          "vary": 0.8,
+          "side": [
+            "glassC"
+          ],
+          "top": [
+            "green"
+          ],
+          "skins": [
+            "glass"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "giant",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.74,
+          "sides": 18,
+          "steps": 8,
+          "taper": 0.86,
+          "bend": 1.5,
+          "twist": 0.17,
+          "isSunk": true,
+          "side": [
+            "glassC",
+            "glassC",
+            "white"
+          ],
+          "top": [
+            "green",
+            "greenDeep"
+          ],
+          "skins": [
+            "glass"
+          ]
+        },
+        {
+          "form": "shell",
+          "side": [
+            "glassC",
+            "glassC",
+            "white",
+            "glassC",
+            "glassC",
+            "shell"
+          ],
+          "skins": [
+            "glass",
+            "glass",
+            "windows",
+            "glass",
+            "glass",
+            "plain"
+          ],
+          "radii": [
+            1,
+            0.92,
+            0.8,
+            0.82,
+            0.66,
+            0.38,
+            0
+          ],
+          "heights": [
+            0,
+            0.2,
+            0.45,
+            0.62,
+            0.82,
+            0.94,
+            1
+          ],
+          "sides": 9,
+          "wide": 0.13,
+          "deep": 0.13,
+          "low": 0.96,
+          "high": 1.36
+        }
+      ]
+    },
+    {
+      "role": "giant",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "shell",
+          "wide": 1,
+          "sides": 18,
+          "twist": 0.1,
+          "high": 1.12,
+          "isSunk": true,
+          "radii": [
+            0.6,
+            0.518,
+            0.445,
+            0.383,
+            0.33,
+            0.288,
+            0.257,
+            0.235,
+            0.223,
+            0.221,
+            0.23,
+            0.248,
+            0.277
+          ],
+          "heights": [
+            0.0,
+            0.08333333333333333,
+            0.16666666666666666,
+            0.25,
+            0.3333333333333333,
+            0.4166666666666667,
+            0.5,
+            0.5833333333333334,
+            0.6666666666666666,
+            0.75,
+            0.8333333333333334,
+            0.9166666666666666,
+            1.0
+          ],
+          "side": [
+            "glassC",
+            "glassC",
+            "white",
+            "glassC"
+          ],
+          "skins": [
+            "glass",
+            "glass",
+            "windows",
+            "glass"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.28,
+          "sides": 18,
+          "low": 1.12,
+          "high": 1.12,
+          "rise": 0.001,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "green"
+          ]
+        },
+        {
+          "form": "ring",
+          "wide": 0.4,
+          "deep": 0.22,
+          "sides": 18,
+          "low": 0.75,
+          "high": 0.75,
+          "rise": 0.003,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "white",
+            "green"
+          ]
+        },
+        {
+          "form": "ring",
+          "wide": 0.44,
+          "deep": 0.4,
+          "sides": 18,
+          "low": 0.77,
+          "high": 0.77,
+          "rise": 0.003,
+          "side": [
+            "glow"
+          ],
+          "top": [
+            "glow"
+          ],
+          "skins": [
+            "glow"
+          ]
+        },
+        {
+          "form": "shell",
+          "side": [
+            "glassC",
+            "glassC",
+            "white",
+            "glassC",
+            "glassC",
+            "shell"
+          ],
+          "skins": [
+            "glass",
+            "glass",
+            "windows",
+            "glass",
+            "glass",
+            "plain"
+          ],
+          "radii": [
+            1,
+            0.92,
+            0.8,
+            0.82,
+            0.66,
+            0.38,
+            0
+          ],
+          "heights": [
+            0,
+            0.2,
+            0.45,
+            0.62,
+            0.82,
+            0.94,
+            1
+          ],
+          "sides": 9,
+          "wide": 0.12,
+          "deep": 0.12,
+          "low": 1.12,
+          "high": 1.45
+        }
+      ]
+    },
+    {
+      "role": "giant",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.67,
+          "sides": 18,
+          "high": 0,
+          "rise": 0.007,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "white"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "shell",
+          "wide": 0.62,
+          "sides": 18,
+          "high": 0.19,
+          "side": [
+            "glassC",
+            "glassC",
+            "glassC",
+            "white"
+          ],
+          "skins": [
+            "glass",
+            "glass",
+            "glass",
+            "plain"
+          ],
+          "radii": [
+            1,
+            0.966,
+            0.866,
+            0.707,
+            0.5,
+            0.259,
+            0
+          ],
+          "heights": [
+            0,
+            0.259,
+            0.5,
+            0.707,
+            0.866,
+            0.966,
+            1
+          ]
+        },
+        {
+          "form": "shell",
+          "side": [
+            "glassC",
+            "glassC",
+            "white",
+            "glassC",
+            "glassC",
+            "shell"
+          ],
+          "skins": [
+            "glass",
+            "glass",
+            "windows",
+            "glass",
+            "glass",
+            "plain"
+          ],
+          "radii": [
+            1,
+            0.92,
+            0.8,
+            0.82,
+            0.66,
+            0.38,
+            0
+          ],
+          "heights": [
+            0,
+            0.2,
+            0.45,
+            0.62,
+            0.82,
+            0.94,
+            1
+          ],
+          "sides": 9,
+          "copies": 6,
+          "spread": 0.86,
+          "wide": 0.1,
+          "deep": 0.1,
+          "high": 0.62,
+          "vary": 0.45
+        }
+      ]
+    },
+    {
+      "role": "giant",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "copies": 6,
+          "spread": 0.77,
+          "wide": 0.075,
+          "sides": 6,
+          "high": 0.42,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "white"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "ring",
+          "wide": 0.92,
+          "deep": 0.62,
+          "sides": 24,
+          "low": 0.4,
+          "high": 0.5,
+          "side": [
+            "glassC"
+          ],
+          "top": [
+            "white",
+            "green",
+            "green",
+            "green"
+          ],
+          "skins": [
+            "glass"
+          ]
+        },
+        {
+          "form": "ring",
+          "wide": 0.95,
+          "deep": 0.9,
+          "sides": 24,
+          "low": 0.5,
+          "high": 0.51,
+          "side": [
+            "glow"
+          ],
+          "top": [
+            "glow"
+          ],
+          "skins": [
+            "glow"
+          ]
+        },
+        {
+          "form": "shell",
+          "side": [
+            "glassC",
+            "glassC",
+            "white",
+            "glassC",
+            "glassC",
+            "shell"
+          ],
+          "skins": [
+            "glass",
+            "glass",
+            "windows",
+            "glass",
+            "glass",
+            "plain"
+          ],
+          "radii": [
+            1,
+            0.92,
+            0.8,
+            0.82,
+            0.66,
+            0.38,
+            0
+          ],
+          "heights": [
+            0,
+            0.2,
+            0.45,
+            0.62,
+            0.82,
+            0.94,
+            1
+          ],
+          "sides": 9,
+          "wide": 0.24,
+          "deep": 0.24,
+          "twist": 0.15,
+          "high": 1.2
+        }
+      ]
+    },
+    {
+      "role": "giant",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "arch",
+          "wide": 0.8,
+          "deep": 0.2,
+          "high": 0.95,
+          "side": [
+            "glassC",
+            "white",
+            "glassC"
+          ],
+          "top": [
+            "green",
+            "white"
+          ],
+          "skins": [
+            "glass"
+          ]
+        },
+        {
+          "form": "arch",
+          "turn": 1.5708,
+          "wide": 0.55,
+          "deep": 0.14,
+          "high": 0.6,
+          "side": [
+            "glassC",
+            "white"
+          ],
+          "top": [
+            "greenDeep",
+            "white"
+          ],
+          "skins": [
+            "glass"
+          ]
+        },
+        {
+          "form": "shell",
+          "side": [
+            "glassC",
+            "glassC",
+            "white",
+            "glassC",
+            "glassC",
+            "shell"
+          ],
+          "skins": [
+            "glass",
+            "glass",
+            "windows",
+            "glass",
+            "glass",
+            "plain"
+          ],
+          "radii": [
+            1,
+            0.92,
+            0.8,
+            0.82,
+            0.66,
+            0.38,
+            0
+          ],
+          "heights": [
+            0,
+            0.2,
+            0.45,
+            0.62,
+            0.82,
+            0.94,
+            1
+          ],
+          "sides": 9,
+          "wide": 0.12,
+          "deep": 0.12,
+          "high": 0.45
+        }
+      ]
+    },
+    {
+      "role": "giant",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.68,
+          "deep": 0.68,
+          "cut": 0.22,
+          "steps": 7,
+          "taper": 0.9,
+          "scale": 0.9,
+          "isSunk": true,
+          "side": [
+            "white",
+            "glassC"
+          ],
+          "top": [
+            "green",
+            "lawn"
+          ],
+          "skins": [
+            "windows",
+            "glass"
+          ]
+        },
+        {
+          "form": "shell",
+          "wide": 0.05,
+          "sides": 4,
+          "low": 1,
+          "high": 1.2,
+          "radii": [
+            1,
+            0.2
+          ],
+          "heights": [
+            0,
+            1
+          ],
+          "side": [
+            "glow"
+          ],
+          "skins": [
+            "glow"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "giant",
+      "style": "",
+      "stageFrom": 0,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "prism",
+          "wide": 0.25,
+          "sides": 6,
+          "high": 1.1,
+          "scale": 0.88,
+          "isSunk": true,
+          "side": [
+            "glassC"
+          ],
+          "top": [
+            "green"
+          ],
+          "skins": [
+            "glass"
+          ]
+        },
+        {
+          "form": "shell",
+          "wide": 0.22,
+          "sides": 6,
+          "low": 1.1,
+          "high": 1.35,
+          "radii": [
+            1,
+            0.12
+          ],
+          "heights": [
+            0,
+            1
+          ],
+          "side": [
+            "glassC"
+          ],
+          "skins": [
+            "glass"
+          ]
+        },
+        {
+          "form": "prism",
+          "copies": 5,
+          "spread": 0.42,
+          "wide": 0.18,
+          "sides": 6,
+          "high": 0.85,
+          "vary": 0.55,
+          "scale": 0.88,
+          "twist": 0.1,
+          "isSunk": true,
+          "side": [
+            "white",
+            "glassC"
+          ],
+          "top": [
+            "green"
+          ],
+          "skins": [
+            "windows",
+            "glass"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "giant",
+      "style": "",
+      "stageFrom": 5,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "shell",
+          "copies": 4,
+          "spread": 0.62,
+          "wide": 0.17,
+          "deep": 0.17,
+          "high": 1.5,
+          "vary": 0.2,
+          "isSunk": true,
+          "side": [
+            "glassD",
+            "glassD",
+            "white",
+            "glassD",
+            "glassD",
+            "shell"
+          ],
+          "skins": [
+            "glass",
+            "glass",
+            "windows",
+            "glass",
+            "glass",
+            "plain"
+          ],
+          "radii": [
+            1,
+            0.92,
+            0.8,
+            0.82,
+            0.66,
+            0.38,
+            0
+          ],
+          "heights": [
+            0,
+            0.2,
+            0.45,
+            0.62,
+            0.82,
+            0.94,
+            1
+          ],
+          "sides": 9
+        },
+        {
+          "form": "ring",
+          "wide": 0.84,
+          "deep": 0.5,
+          "sides": 24,
+          "low": 0.45,
+          "high": 0.5,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "green",
+            "green",
+            "white"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "ring",
+          "wide": 0.76,
+          "deep": 0.46,
+          "sides": 24,
+          "low": 0.85,
+          "high": 0.9,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "green",
+            "white"
+          ],
+          "skins": [
+            "windows"
+          ]
+        },
+        {
+          "form": "ring",
+          "wide": 0.8,
+          "deep": 0.76,
+          "sides": 24,
+          "low": 0.9,
+          "high": 0.91,
+          "side": [
+            "glow"
+          ],
+          "top": [
+            "glow"
+          ],
+          "skins": [
+            "glow"
+          ]
+        },
+        {
+          "form": "prism",
+          "wide": 0.42,
+          "sides": 14,
+          "steps": 6,
+          "taper": 0.85,
+          "bend": 1.4,
+          "high": 0.75,
+          "isSunk": true,
+          "side": [
+            "glassD"
+          ],
+          "top": [
+            "green"
+          ],
+          "skins": [
+            "glass"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "giant",
+      "style": "",
+      "stageFrom": 5,
+      "stageTo": 9,
+      "weight": 1,
+      "isLite": false,
+      "parts": [
+        {
+          "form": "shell",
+          "wide": 0.3,
+          "sides": 16,
+          "high": 1.9,
+          "isSunk": true,
+          "radii": [
+            1,
+            0.55,
+            0.36,
+            0.3,
+            0.26,
+            0.5,
+            0.62,
+            0.5,
+            0.2,
+            0.06,
+            0
+          ],
+          "heights": [
+            0,
+            0.1,
+            0.25,
+            0.45,
+            0.62,
+            0.68,
+            0.72,
+            0.76,
+            0.8,
+            0.92,
+            1
+          ],
+          "side": [
+            "glassD",
+            "glassD",
+            "white",
+            "glassD"
+          ],
+          "skins": [
+            "glass",
+            "glass",
+            "windows",
+            "glass"
+          ]
+        },
+        {
+          "form": "ring",
+          "wide": 0.9,
+          "deep": 0.62,
+          "sides": 28,
+          "low": 0.62,
+          "high": 0.68,
+          "side": [
+            "glassD"
+          ],
+          "top": [
+            "green",
+            "green",
+            "white"
+          ],
+          "skins": [
+            "glass"
+          ]
+        },
+        {
+          "form": "prism",
+          "copies": 4,
+          "spread": 0.45,
+          "wide": 0.36,
+          "deep": 0.035,
+          "low": 0.64,
+          "high": 0.66,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "white"
+          ]
+        },
+        {
+          "form": "prism",
+          "copies": 8,
+          "spread": 0.76,
+          "wide": 0.1,
+          "sides": 6,
+          "high": 0.3,
+          "vary": 0.6,
+          "isSunk": true,
+          "side": [
+            "white"
+          ],
+          "top": [
+            "green"
+          ],
+          "skins": [
+            "windows"
+          ]
+        }
+      ]
+    }
+  ]
+}

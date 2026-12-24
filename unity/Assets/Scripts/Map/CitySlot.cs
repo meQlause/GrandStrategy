@@ -87,6 +87,14 @@ namespace GS.Unity.Map
             }
         }
 
+        public void SetKitVisible(bool isVisible)
+        {
+            if (_holder.gameObject.activeSelf != isVisible)
+            {
+                _holder.gameObject.SetActive(isVisible);
+            }
+        }
+
         public void SetSnap(float snap)
         {
             _material.SetFloat("_SnapSize", snap);

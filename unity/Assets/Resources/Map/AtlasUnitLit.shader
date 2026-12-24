@@ -36,6 +36,7 @@ Shader "GrandStrategy/AtlasUnitLit"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Assets/Shaders/Include/AtlasCommon.hlsl"
             #include "Assets/Shaders/Include/AtlasPropHeight.hlsl"
+            #include "Assets/Shaders/Include/AtlasLandUseLib.hlsl"
 
             TEXTURE2D(_MaskTex); SAMPLER(sampler_MaskTex);
             TEXTURE2D(_NormalTex); SAMPLER(sampler_NormalTex);
@@ -116,6 +117,7 @@ Shader "GrandStrategy/AtlasUnitLit"
                     float4 lc = SAMPLE_TEXTURE2D_LOD(_LcTex, sampler_LcTex, uv, 0);
                     float span = max(_CoverRange.y - _CoverRange.x, 0.001);
                     amount = saturate((dot(lc, _CoverMask) - _CoverRange.x) / span) * _ScatterKeep;
+                    amount *= ForestLeft(LandUseAt(uv), xz);
                     float shore = SAMPLE_TEXTURE2D_LOD(_CoastSdfTex, sampler_CoastSdfTex, uv, 0).r * 2.0 - 1.0;
                     onLand = shore * _SeaCoast.x >= _ScatterShore;
                 }

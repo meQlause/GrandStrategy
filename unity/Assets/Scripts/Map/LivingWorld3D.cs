@@ -17,6 +17,8 @@ namespace GS.Unity.Map
         private MapPropsLayer _props;
         private PropLocator _locator;
         private ForestLayer _forests;
+        private LandGrowth _land;
+        private CityMeshLayer _towns;
         private KitConfig _kit;
         private ForestField _field;
         private MapCameraConfig _limits;
@@ -89,7 +91,44 @@ namespace GS.Unity.Map
             };
             _cities = new CityLayer(context);
             _props = new MapPropsLayer(context, _cities);
-            _forests = _field != null ? new ForestLayer(assets, _field, grounding, transform) : null;
+            StartLand(context);
+        }
+
+        private void StartLand(CityLayerContext context)
+        {
+            _land = LandGrowth.Start(context.Map, context.Session);
+            _towns = CityMeshLayer.Start(_land, context, _props);
+            if (_field != null)
+            {
+                _forests = new ForestLayer(context.Assets, _field, context.Grounding, transform) { Land = _land };
+            }
+        }
+
+        private void OnDestroy()
+        {
+            _land?.Close();
+        }
+
+        private void RefreshTowns()
+        {
+            if (_towns != null)
+            {
+                _towns.Refresh(_camera.View.transform.position, _camera.Zoom);
+                _cities.IsGroundOnly = _towns.IsShown;
+                _props.SetCities(_towns);
+            }
+        }
+
+        private void RefreshForests()
+        {
+            bool isReplaced = _towns != null && _towns.HasTrees;
+            if (isReplaced)
+            {
+                _forests?.Clear();
+                return;
+            }
+
+            _forests?.Refresh(_cull, _camera.Target, _camera.Zoom);
         }
 
         private void Update()
@@ -99,11 +138,13 @@ namespace GS.Unity.Map
                 return;
             }
 
+            _land?.Tick();
             _cull.Update(_camera.View, GroundRect());
             if (LowGraphicsMode || _camera.Zoom > ZoomRevealThreshold)
             {
                 _cities.HideAll();
                 _forests?.Clear();
+                _towns?.Hide();
                 _props.Reset();
                 return;
             }
@@ -112,11 +153,13 @@ namespace GS.Unity.Map
             if (_refreshTimer <= 0f)
             {
                 _refreshTimer = RefreshSeconds;
+                RefreshTowns();
                 _cities.Refresh(_camera.Zoom);
                 _props.Refresh(_camera.Zoom);
-                _forests?.Refresh(_cull, _camera.Target, _camera.Zoom);
+                RefreshForests();
             }
 
+            _towns?.Tick();
             _props.Animate(Time.unscaledTime);
         }
 

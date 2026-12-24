@@ -41,7 +41,7 @@ namespace GS.Unity.Map
         private float RadiusOf(WorldCityEntry entry)
         {
             int tier = Mathf.Clamp(entry.tier - 1, 0, _context.TierRadius.Length - 1);
-            return _context.TierRadius[tier] * _context.Scale;
+            return _context.TierRadius[tier] * Mathf.Max(_context.Scale, _context.CityReach);
         }
 
         private void FillOccupancy(CityLayer cities, CityPoint point)

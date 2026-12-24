@@ -73,6 +73,12 @@
   ],
   "levels": [
     {
+      "maxZoom": 0.02,
+      "scale": 0.3,
+      "moverScale": 1.5,
+      "plumeScale": 1.0
+    },
+    {
       "maxZoom": 0.07,
       "scale": 0.8,
       "moverScale": 1.5,

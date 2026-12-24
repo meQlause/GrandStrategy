@@ -27,6 +27,11 @@ namespace GS.Unity.Map
                 AddMover(mover, time);
             }
 
+            foreach (PropMover mover in registry.Traffic)
+            {
+                AddTraveller(mover, time);
+            }
+
             foreach (PropRotor rotor in registry.Rotors)
             {
                 if (!_batch.IsSeen(rotor.Hub))
@@ -86,6 +91,24 @@ namespace GS.Unity.Map
 
             Matrix4x4 world = Matrix4x4.TRS(position, Quaternion.Euler(0f, yaw, 0f), Vector3.one * mover.Scale);
             _batch.Add(mover.Mesh, mover.IsFree ? _materials.Free : _materials.Net, world);
+        }
+
+        private void AddTraveller(PropMover mover, float time)
+        {
+            int spans = mover.Path.Length - 1;
+            float length = Mathf.Max((mover.Path[1] - mover.Path[0]).magnitude * spans, 0.0001f);
+            float place = Mathf.PingPong((time * mover.Speed / length) + mover.Phase, 1f) * spans;
+            int index = Mathf.Min((int)place, spans - 1);
+            Vector3 heading = (mover.Path[index + 1] - mover.Path[index]).normalized;
+            float turn = Mathf.Repeat((time * mover.Speed / length) + mover.Phase, 2f) < 1f ? 1f : -1f;
+            Vector3 right = new Vector3(heading.z, 0f, -heading.x) * turn;
+            Vector3 position = Vector3.Lerp(mover.Path[index], mover.Path[index + 1], place - index);
+            position += right * mover.Lateral;
+            if (_batch.IsSeen(position))
+            {
+                Quaternion facing = Quaternion.LookRotation(heading * turn) * Quaternion.Euler(0f, -90f, 0f);
+                _batch.Add(mover.Mesh, _materials.Free, Matrix4x4.TRS(position, facing, Vector3.one * mover.Scale));
+            }
         }
 
         private float Height(PropMover mover, float along)

@@ -23,6 +23,8 @@ namespace GS.Unity.Map
 
         public int MaxTiles { get; set; } = int.MaxValue;
 
+        internal LandGrowth Land { get; set; }
+
         public float ScaleFor(Rect window, float baseScale)
         {
             float ratio = Mathf.Sqrt(Mathf.Max(Expected(window, baseScale) / MaxTiles, 1f));
@@ -87,7 +89,8 @@ namespace GS.Unity.Map
             float centerZ = (index.y + 0.5f) * cell - WorldMap25D.MapHeight * 0.5f;
             bool isInside =
                 Mathf.Abs(centerX) < WorldMap25D.MapWidth * 0.5f && Mathf.Abs(centerZ) < WorldMap25D.MapHeight * 0.5f;
-            if (!isInside || !Accepts(centerX, centerZ, cell, out int group))
+            bool isCity = Land != null && Land.UrbanAt(centerX, centerZ) > cell / WorldMap25D.MapHeight;
+            if (!isInside || isCity || !Accepts(centerX, centerZ, cell, out int group))
             {
                 return;
             }

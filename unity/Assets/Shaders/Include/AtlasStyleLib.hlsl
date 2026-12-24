@@ -21,6 +21,7 @@ float4 _StyleLight;
 float4 _StyleDark;
 float4 _StyleUrbanA;
 float4 _StyleUrbanB;
+float _CityNear;
 float4 _StyleStreet;
 float4 _StyleFade;
 float4 _StyleWater;
@@ -133,7 +134,7 @@ float3 StyleUrban(float3 col, float2 wp, float built, float pixel)
     float3 roof = _StyleRoof[min((int)(WrapHash(id, 21.0) * 4.0), 3)].rgb;
     roof = lerp(roof, _StyleStreet.rgb, street);
     float chance = step(WrapHash(id, 22.0), 0.35 + 0.65 * core);
-    float cover = lerp(town * _StyleUrbanA.z, town * chance, fade);
+    float cover = lerp(town * _StyleUrbanA.z, town * chance, fade) * (1.0 - _CityNear);
     col = lerp(col, _StyleStreet.rgb, town * _StyleUrbanA.x);
     return lerp(col, lerp(_StyleRoof[0].rgb, roof, fade), cover);
 }

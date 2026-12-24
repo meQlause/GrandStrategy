@@ -58,6 +58,8 @@ namespace GS.Unity.Map
             return _shown[slot];
         }
 
+        public bool IsGroundOnly { get; set; }
+
         public void Select(Rect window)
         {
             _window.Collect(_positions, window, window);
@@ -147,8 +149,12 @@ namespace GS.Unity.Map
                 slot.BoundState = state;
             }
 
-            string style = _future.Applies(snapshot) ? FutureStyle : _styles.StyleOf(city.countryId);
-            Dress(slot, style, tier);
+            slot.SetKitVisible(!IsGroundOnly);
+            if (!IsGroundOnly)
+            {
+                Dress(slot, _future.Applies(snapshot) ? FutureStyle : _styles.StyleOf(city.countryId), tier);
+            }
+
             slot.SetGrowth(_growth.Of(tier, snapshot));
             slot.Root.SetActive(true);
         }

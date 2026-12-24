@@ -7,6 +7,7 @@ namespace GS.Unity.Map
         public PropMesh Mesh;
         public Vector3 From;
         public Vector3 End;
+        public Vector3[] Path;
         public float Speed;
         public float Phase;
         public float Scale;

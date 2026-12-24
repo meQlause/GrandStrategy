@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace GS.Unity.Map
@@ -21,6 +23,8 @@ namespace GS.Unity.Map
         public AuditLog Audit { get; set; }
         public float[] TierRadius { get; set; }
         public float Scale { get; set; }
+        public float CityReach { get; set; }
+        public IReadOnlyCollection<string> Replaced { get; set; } = Array.Empty<string>();
         public Rect Window { get; set; }
         public Rect Visible { get; set; }
         public int Level { get; set; }

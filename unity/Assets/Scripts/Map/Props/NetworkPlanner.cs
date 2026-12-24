@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using GS.Sim;
 using UnityEngine;
 
@@ -85,7 +86,10 @@ namespace GS.Unity.Map
         private bool IsLaid(MapNetwork network, CityLink link, CountrySnapshot snap)
         {
             MapState state = _context.State;
-            return state.Passes(snap, network.requires) && link.Rank < state.Count(snap, network.links);
+            bool isReplaced = _context.CityReach > 0f && _context.Replaced.Contains(network.id);
+            return !isReplaced
+                && state.Passes(snap, network.requires)
+                && link.Rank < state.Count(snap, network.links);
         }
 
         private void Lay(CityLink link, MapNetwork network, CountrySnapshot snap)

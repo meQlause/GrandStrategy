@@ -35,9 +35,18 @@ namespace GS.Unity.Map
             {
                 _context.Occupancy.Add(aligned.Position.x, aligned.Position.z, site.footprint * scale);
                 _context.Audit?.Record(aligned.Position, isSea, site.id);
+                KeepGround(aligned.Position, isSea ? 0f : site.footprint * scale);
             }
 
             return placed;
+        }
+
+        private void KeepGround(Vector3 position, float radius)
+        {
+            if (radius > 0f)
+            {
+                _context.Registry.Grounds.Add(new Vector3(position.x, position.z, radius));
+            }
         }
 
         public void Emit(MapSite site, SitePlacement place)

@@ -43,6 +43,7 @@ Shader "GrandStrategy/AtlasKitLit"
             #pragma multi_compile_local _ _KIT_PAD
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Assets/Shaders/Include/AtlasCommon.hlsl"
+            #include "Assets/Shaders/Include/AtlasLandUseLib.hlsl"
 
             TEXTURE2D(_LcTex); SAMPLER(sampler_LcTex);
             TEXTURE2D(_CoastSdfTex); SAMPLER(sampler_CoastSdfTex);
@@ -135,6 +136,7 @@ Shader "GrandStrategy/AtlasKitLit"
                 float2 uv = xz * _PropHeightMap.xy + 0.5;
                 float4 lc = SAMPLE_TEXTURE2D_LOD(_LcTex, sampler_LcTex, uv, 0);
                 float cover = saturate((dot(lc, _CoverMask) - _CoverRange.x) / max(_CoverRange.y - _CoverRange.x, 0.001));
+                cover *= ForestLeft(LandUseAt(uv), xz);
                 return cover * _CoverRange.z;
             #else
                 return _Growth;

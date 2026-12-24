@@ -84,6 +84,16 @@ namespace GS.Unity.Map
             _lastLevel = -1;
         }
 
+        public void SetCities(CityMeshLayer cities)
+        {
+            if (_plan.CityReach != cities.NearReach)
+            {
+                _plan.CityReach = cities.NearReach;
+                _plan.Replaced = cities.Replaced;
+                Reset();
+            }
+        }
+
         public void Refresh(float zoom)
         {
             int level = LevelOf(zoom);
