@@ -49,6 +49,7 @@ REGION_MAP = {
 
 TUNING = Path(__file__).with_name("economy_tuning.json")
 GROWTH = Path(__file__).with_name("growth_tuning.json")
+WAR = Path(__file__).with_name("war_tuning.json")
 BORDERS = Path("sources/world2000/normalized/borders_2000.json")
 
 
@@ -401,6 +402,7 @@ def build_scenario(raw_countries, base_data_dir, out_dir):
 
     war_base = json.loads((base_data_dir / "war.json").read_text(encoding="utf-8"))
     war_base["naval"]["zones"] = borders["zones"]
+    war_base.update(json.loads(WAR.read_text(encoding="utf-8")))
     for item in war_base["upkeep"]["items"]:
         item["moneyPerUnit"] = round(item["moneyPerUnit"] * tuning["upkeep"], 4)
         item["energyPerUnit"] = round(item["energyPerUnit"] * tuning["upkeep"], 4)

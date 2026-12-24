@@ -437,5 +437,18 @@
     "militaryDefectWeight": 0.35,
     "initialStability": 0.45,
     "relationPenalty": -0.6
+  },
+  "settlement": {
+    "truceYears": 10,
+    "defeatsToAnnex": 3,
+    "influence": 0.5,
+    "reparations": 0.1,
+    "reparationStocks": [
+      "uang",
+      "barang_industri",
+      "mineral",
+      "energi",
+      "pangan"
+    ]
   }
 }

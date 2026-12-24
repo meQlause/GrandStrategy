@@ -164,7 +164,7 @@ namespace GS.Sim
             return events;
         }
 
-        public double Territory(string countryId) => _field.Map.Share(countryId);
+        public double Territory(string countryId) => Sphere.Of(_field, countryId);
 
         public double DefenseAid(string countryId) => _field.DefenseAidOf(countryId);
 

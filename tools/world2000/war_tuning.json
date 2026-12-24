@@ -1,0 +1,15 @@
+{
+  "settlement": {
+    "truceYears": 10,
+    "defeatsToAnnex": 3,
+    "influence": 0.5,
+    "reparations": 0.1,
+    "reparationStocks": [
+      "uang",
+      "barang_industri",
+      "mineral",
+      "energi",
+      "pangan"
+    ]
+  }
+}
