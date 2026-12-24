@@ -17,6 +17,7 @@ namespace GS.Unity.Map
             _session = session;
             _session.WeekPassed += OnWeek;
             _session.StateChanged += OnJump;
+            OnJump();
         }
 
         public float Part => (float)(_session.Week % TickScheduler.WeeksPerYear) / TickScheduler.WeeksPerYear;
