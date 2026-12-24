@@ -261,7 +261,7 @@
       "attackPenalty": 0.35,
       "shoreDefence": 0.4,
       "fleetWear": 0.02,
-      "fuelCost": 0.2
+      "fuelCost": 0.02
     }
   },
   "missiles": {
