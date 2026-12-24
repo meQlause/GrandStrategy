@@ -31,7 +31,8 @@ namespace GS.Data
             double cost = ContentCheck.Fraction(section, "garrisonCost", Source);
             double troops = ContentCheck.Positive(section, "troopsPerPerson", Source);
             var garrison = new GarrisonRules(cost, troops, ContentCheck.Fraction(section, "garrisonHold", Source));
-            return new PostwarRules(years, income, garrison, ContentCheck.Fraction(section, "resistancePerYear", Source));
+            double resistance = ContentCheck.Fraction(section, "resistancePerYear", Source);
+            return new PostwarRules(years, income, garrison, resistance);
         }
     }
 }
