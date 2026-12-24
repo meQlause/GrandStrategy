@@ -1,7 +1,7 @@
 # Perbatasan dan laut tahun 2000
 
 Tujuan: tetangga darat dan laut tiap provinsi mengikuti peta asli per 1 Januari 2000 (D-02, D-15, D-97).
-Status 24 Des 2026: selesai di cabang `perbatasan-tahun-2000`, di atas `ekonomi-dolar` 446cfb6. Hanya data dan alat Python yang berubah, tanpa C#. **Belum dijalankan:** tes proyek lewat NUnit, linter, Unity.
+Status 24 Des 2026: selesai di cabang `perbatasan-tahun-2000`, di atas `ekonomi-dolar` 446cfb6. Putaran pertama hanya data dan alat Python. Putaran kedua, atas persetujuan Ardial, menambah pembagian 28 laut dan pembetulan pemisahan wilayah, jadi C# di `src/` ikut berubah dan DLL perlu dibangun ulang. **Belum dijalankan:** tes lewat NUnit asli, linter, Unity, ponsel.
 
 ## 1. Sebab kelirunya
 
@@ -24,12 +24,13 @@ Bagian itu dihapus. Konverter sekarang membaca `sources/world2000/normalized/bor
 | Isi ke data game | `python tools/world2000/convert_world2000.py` |
 | Periksa | `python sources/world2000/check_borders.py` |
 
-Dari data game, hanya `countries.json` di `data/world2000` dan `data/world2000_subset` yang berubah, dan hanya `neighbours` serta `seaZone` di dalamnya. Jumlah provinsi tetap 256. `centre` dan `units` di `borders_2000.json` bisa dipakai untuk panah serangan dan tekstur ID provinsi.
+Dari data game, hanya `countries.json` (`neighbours` dan `seaZones`) dan `war.json` (daftar `naval.zones`) yang berubah, di `data/world2000` dan `data/world2000_subset`. Jumlah provinsi tetap 256. `centre` dan `units` di `borders_2000.json` bisa dipakai untuk panah serangan dan tekstur ID provinsi.
 
 ## 3. Aturan yang dipakai
 
 - **Darat:** dua provinsi bertetangga bila batasnya di peta minimal 0,3 km. Sungai dan danau di garis batas dihitung. Titik temu (Botswana dan Zambia) tidak dihitung.
-- **Laut:** tetap empat laut yang sudah ada di game. Tiap provinsi masuk ke laut yang garis pantainya paling panjang; provinsi lain di negara yang sama boleh mengambil laut keduanya bila bagiannya minimal 40%. Laut Baltik dan Barents ikut Atlantik, Laut Hitam ikut mediterania, Laut Merah dan Teluk Persia ikut Hindia, perairan Indonesia selain sisi Samudra Hindia ikut Pasifik.
+- **Laut:** 28 laut, batasnya di `zones` dalam `rules_2000.json` (nama laut Natural Earth ditambah kotak lintang dan bujur). Satu provinsi bisa punya beberapa laut, diurutkan dari garis pantai terpanjang. Sebuah laut dihitung bila garis pantainya minimal 20 km atau 10% dari pantai provinsi itu.
+- **Serangan lewat laut:** hanya ke negara yang berbagi laut. Benin menjangkau 12 negara di sekitar Teluk Guinea, sebelumnya 66 negara. Inggris dan Argentina, misalnya, tidak lagi terhubung.
 - **Tanpa laut:** Kaspia dan Arktik.
 - **Pulau:** hanya terhubung lewat laut, kecuali pulau yang dibagi (Kalimantan, Papua, Irlandia, Hispaniola). Jembatan dan terowongan tidak dihitung. Tiga sambungan feri menjaga pulau satu negara tetap tersambung (Jawa dengan Sumatra dan Kalimantan, Semenanjung Malaysia dengan Sabah dan Sarawak).
 - **Eksklave:** Kaliningrad, Cabinda, Nakhchivan, dan Alaska ikut negaranya, jadi Rusia bertetangga dengan Polandia dan Lituania.
@@ -52,44 +53,57 @@ Dari data game, hanya `countries.json` di `data/world2000` dan `data/world2000_s
 3. **Taiwan, Somaliland, Siprus Utara:** Taiwan negara sendiri seperti di daftar game, dua lainnya ikut Somalia dan Siprus.
 4. **Wilayah seberang laut** seperti Guyana Prancis, Ceuta, dan Melilla tidak memberi tetangga. Kalau Guyana Prancis dihitung, Brasil bisa menyerang Prancis lewat darat.
 5. **Krimea di gambar peta.** Tekstur ID (`world_z0_id.png`) mewarnainya sebagai Rusia. Datanya sudah benar, gambarnya belum.
-6. **Empat laut itu lebar.** Benin masih bisa menyerang Latvia karena sama-sama di Atlantik. Laut yang lebih kecil butuh lebih dari satu laut per provinsi, jadi perlu perubahan C# (`ProvinceTraits.SeaZone`, `TerritoryMap`, `SeaRoutes`, `WarCandidates`, `ActivePartners`).
+6. **Perang laut yang macet**, lihat bagian 8.
 
 ## 6. Pemeriksaan
 
 - 299 pasangan negara cocok dengan daftar batas CIA World Factbook. Empat beda disengaja dan dicatat di `factbook_land_borders.json`. Pencocokan memakai edisi masa kini yang dipetakan ke negara tahun 2000, karena edisi 2000 tidak bisa dibuka dari cloud.
-- Konverter dijalankan ulang: berkas data selain `countries.json` isinya sama.
-- Data yang sama dan seed yang sama dijalankan dua kali: hasilnya sama persis. `proto3` tidak berubah.
-- Empat berkas tes yang memuat data 2000 (`StartRelationTests`, `StartRelationDriftTests`, `PlayerChoiceTests`, `World2000ScaleTests`) lulus lewat pengganti NUnit kecil di cloud.
+- Konverter dijalankan ulang: berkas data selain `countries.json` dan `war.json` isinya sama.
+- Data yang sama dan seed yang sama dijalankan dua kali: hasilnya sama persis. Data `proto3` tidak diubah.
+- Tes proyek dijalankan di cloud lewat pengganti NUnit kecil buatan sendiri: 752 lulus, 0 gagal (Core 124, Data 123, Trade 29, Actors 51, War 40, Economy 64, Events 15, Research 25, Society 44, Sim 222, Console 15).
+- Peta 16 negara (`world2000_subset`): perang 3 kali per percobaan sebelum, 2 sampai 3 sesudah. Output 2025 $42,6 sampai $49,5 triliun sebelum, $36,5 sampai $43,5 triliun sesudah.
+- Waktu hitung per minggu: naik sekitar 6% pada 6 tahun pertama, diukur di komputer cloud. Ukur di ponsel dengan `tools/bench`.
 
-Simulasi 192 negara, seed 1, 2, 3 selama 50 tahun:
+Simulasi 192 negara, seed 1, 2, 3 selama 50 tahun. Kolom kedua hanya membetulkan perbatasan darat dan pemisahan wilayah dengan empat laut lama, kolom ketiga memakai semuanya:
 
-| Hal | Sebelum | Sesudah |
-|---|---|---|
-| Perang yang dimulai sampai 2050 | 57 sampai 63 | 75 sampai 84 |
-| Di antaranya antartetangga darat di dunia nyata | 8 sampai 11 | 63 sampai 69 |
-| Di antaranya tidak terhubung darat maupun laut | 38 sampai 42 | 0 |
-| Provinsi direbut | 50 sampai 53 | 89 sampai 103 |
-| Negara yang masih hidup 2025 / 2050 | 155 / 146 sampai 149 | 142 sampai 147 / 129 sampai 137 |
-| Output dunia 2025 | $69,0 sampai $69,7 triliun | $68,7 sampai $69,5 triliun |
-| Output dunia 2050 | $130 sampai $143 triliun | $124 sampai $143 triliun |
-| Dagang per output dunia 2025 | 15,7 sampai 16,2% | 15,5 sampai 16,0% |
-| Krisis utang 2025 | 29 sampai 33 negara | 28 sampai 37 negara |
-| Indonesia 2025 | $410 sampai $430 miliar | $410 sampai $430 miliar |
-| Tiongkok 2050 | $16 sampai $18 triliun | $7 sampai $12 triliun |
-| Jerman 2050 | $4,9 sampai $5,2 triliun | $0,7 sampai $1,4 triliun |
+| Hal | Sebelum | Darat dan pemisahan | Semua, 28 laut |
+|---|---|---|---|
+| Perang yang dimulai sampai 2050 | 57 sampai 63 | 75 sampai 83 | 81 sampai 82 |
+| Di antaranya antartetangga darat di dunia nyata | 8 sampai 11 | 62 sampai 70 | 64 sampai 67 |
+| Di antaranya tidak terhubung darat maupun laut dekat | 41 sampai 46 | 11 sampai 13 | 0 |
+| Provinsi direbut | 50 sampai 53 | 93 sampai 101 | 85 sampai 102 |
+| Negara yang masih hidup 2050 | 146 sampai 149 | 128 sampai 137 | 128 sampai 134 |
+| Output dunia 2025 | $69,0 sampai $69,7 triliun | $68,7 sampai $69,5 triliun | $60,2 sampai $69,6 triliun |
+| Output dunia 2050 | $130 sampai $143 triliun | $148 sampai $151 triliun | $117 sampai $149 triliun |
+| Amerika Serikat 2025 | $21,7 sampai $22,5 triliun | $21,8 sampai $22,4 triliun | $12,8 sampai $22,7 triliun |
+| Dagang per output dunia 2025 | 15,7 sampai 16,2% | 15,5 sampai 16,0% | 16,8 sampai 17,7% |
+| Krisis utang 2025 | 29 sampai 33 negara | 28 sampai 37 negara | 29 sampai 35 negara |
+| Indonesia 2025 | $410 sampai $430 miliar | $410 sampai $430 miliar | $410 sampai $440 miliar |
+| Tiongkok 2050 | $16 sampai $18 triliun | $14 sampai $18 triliun | $22 sampai $24 triliun |
+| Jerman 2050 | $4,9 sampai $5,2 triliun | $2,0 sampai $3,0 triliun | $3,4 sampai $3,5 triliun, di seed 1 direbut Prancis sebelum 2025 |
 
-Ekonomi tidak disetel ulang. Peta 16 negara, 30 tahun: perang 3 kali per percobaan sebelum, 1 sampai 3 sesudah. Waktu per minggu naik sekitar 14% pada 12 tahun pertama, dan 2 tahun pertama hampir sama. Ukur di ponsel dengan `tools/bench`.
+Ekonomi tidak disetel ulang.
 
-## 7. Temuan lain: pemisahan wilayah terlalu mahal
+## 7. Pemisahan wilayah: sudah dibetulkan
 
-Jatuhnya Tiongkok dan Jerman setelah 2035 bertepatan dengan pemisahan wilayah kecil. `SecessionNaming.PopShare` menjumlah pangsa provinsi tanpa melihat ukuran negara asalnya, jadi Luksemburg dihitung sebesar satu negara penuh. Contoh: Prancis turun dari $2,1 ke $1,2 triliun setelah Luksemburg lepas, dan Tiongkok dari $13,4 ke $3,1 triliun setelah Laos dan Thailand lepas. Ini sudah ada sebelumnya (Rusia turun dari $1,2 ke $0,4 triliun setelah Swiss dan Vatikan lepas). Dengan perbatasan yang benar, jumlahnya naik dari 1 sampai 5 menjadi 6 sampai 7 kali per 50 tahun. Belum diperbaiki.
+`SecessionNaming.PopShare` dan `Annexation.Transfer` dulu menjumlah pangsa provinsi tanpa melihat ukuran negara asalnya, jadi Luksemburg dihitung sebesar satu negara penuh. Prancis turun dari $2,1 ke $1,2 triliun setelah Luksemburg lepas, dan Tiongkok dari $13,4 ke $3,1 triliun setelah Laos dan Thailand lepas. Sekarang tiap provinsi ditimbang dengan `HomeScale`, yaitu jumlah kapasitas negara asalnya. Dengan data yang sama, output Tiongkok tahun 2050 naik dari $7 sampai $12 triliun menjadi $14 sampai $18 triliun, dan Jerman dari $0,7 sampai $1,4 triliun menjadi $2,0 sampai $3,0 triliun.
 
-## 8. Pemasangan
+`OccupationLevy` memakai pangsa provinsi dengan cara serupa. Belum diperiksa lebih jauh dan tidak diubah.
 
-1. Gabungkan cabang ini setelah `ekonomi-dolar`. Bila `countries.json` konflik, ambil versi mana pun lalu jalankan konverter dan `check_borders.py`.
+## 8. Temuan yang belum dibetulkan: perang laut macet
+
+Pendaratan memakan bahan bakar `fuelCost` × armada tiap minggu (0,2 di `war.json`), sedangkan merebut provinsi butuh paling cepat 40 minggu. Makin besar armadanya, makin cepat bahan bakarnya habis. Contoh seed 1: Amerika Serikat menyerang Antigua dan Barbuda pada 2013 dengan bahan bakar 4.296, habis dalam setahun, lalu perangnya terbuka sampai 2050. Selama itu ekonominya tertahan.
+
+Perang macet ini sudah ada sebelum perubahan apa pun: 11 sampai 16 perang per percobaan berlangsung 8 tahun atau lebih, sekarang 10 sampai 12. Bedanya, dengan laut yang kecil tetangga terdekat Amerika Serikat adalah pulau-pulau Karibia, jadi di dua dari tiga seed negara itu ikut macet sejak 2013. Itulah sebab output dunia 2025 turun ke $60 triliun di seed 1 dan 3.
+
+Percobaan di luar cabang, `fuelCost` 0,2 menjadi 0,02 tanpa perubahan lain, seed 1, 2, 3 selama 50 tahun: output dunia 2025 kembali ke $68,0 sampai $68,8 triliun dan 2050 menjadi $160 sampai $168 triliun, perang yang berlangsung 8 tahun atau lebih turun ke 1 sampai 3, dan Jerman tidak direbut. Akibat sampingannya, negara yang masih hidup tahun 2050 turun dari 128 sampai 134 menjadi 111 sampai 116, karena pulau-pulau kecil lebih sering direbut. Ini mengubah aturan perang, jadi menunggu pilihan Ardial dan belum ada di cabang ini.
+
+## 9. Pemasangan
+
+1. Gabungkan cabang ini setelah `ekonomi-dolar`. Bila `countries.json` atau `war.json` konflik, ambil versi mana pun lalu jalankan konverter dan `check_borders.py`.
 2. Jalankan tes, linter, lalu `tools/sync/sync_sim_dlls.ps1`.
 3. Simpanan lama memutar ulang perintah, jadi berakhir di dunia yang berbeda.
-4. Tambah tes: tetangga selalu dua arah, negara tanpa pantai tidak punya `seaZone`, dan contoh pasangan (`afg` dan `alb` tidak, `idn` dan `mys` ya).
+4. Tes baru: `World2000BorderTests`, `SecessionScaleTests`, `ProvinceScaleTests`.
 
 ## Sumber
 
