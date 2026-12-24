@@ -148,6 +148,8 @@ Kategori hukum ekonomi (3.5) mencakup tuas berikut, semuanya paket modifier deng
 - Kebijakan darurat: pembekuan upah dan kontrol harga (krisis atau ekonomi komando); terkait kekuasaan darurat 3.10.
 - Upah pasar bukan hukum: ia harga tenaga kerja dari penawaran vs permintaan (block 8), dipengaruhi tak langsung.
 
+**Cara kerjanya di simulasi [USULAN, D-167]:** upah minimum menggeser bagian upah dan standar hidup Pekerja; tingkat tertinggi menahan sebagian orang di luar kerja. Hukum perburuhan menggeser rasa aman kerja, bagian upah, investasi, dan jumlah pekerja yang dibutuhkan pabrik. Kontrol harga hanya bisa dinaikkan dalam keadaan darurat: krisis utang, perang, inflasi tinggi, atau pemerintahan yang sangat otoriter.
+
 Siapa suka/benci tetap dihitung dari efek pada kebutuhan tiap kelompok (D-31). Rantai sebab contoh ada di [05](05-economy-resources.md) 3.9. Subsidi dan stimulus: [05](05-economy-resources.md) 3.10 (D-62).
 
 ### 3.14 Model layanan sosial: sisi hukum **[DISEPAKATI, D-61]**

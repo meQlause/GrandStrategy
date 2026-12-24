@@ -51,7 +51,7 @@ DALAM PERMAINAN
 └─ Layar akhir                akhir 2500 (lanjut boleh) · game over (negara pemain dianeksasi/runtuh)
 ```
 
-**Yang tampil sekarang 18 tab (D-160 DISEPAKATI):** Kelompok & Stabilitas masuk ke Ikhtisar, dan Subsidi & Stimulus disembunyikan sampai simulasinya ada. Bilah bawah juga mendapat dua alat bantu, Semua tuas dan Bandingkan. Pohon di atas tetap menjadi daftar lengkap isinya.
+**Yang tampil sekarang 18 tab (D-160 DISEPAKATI):** Kelompok & Stabilitas masuk ke Ikhtisar, dan Subsidi & Stimulus disembunyikan sampai simulasinya ada. Sejak D-167 simulasinya ada dan tab itu tampil. Bilah bawah juga mendapat dua alat bantu, Semua tuas dan Bandingkan. Pohon di atas tetap menjadi daftar lengkap isinya.
 
 Keterangan tambahan: seksi Koloni Antariksa (di Negara > Ikhtisar) dan peringatan separatisme (di Negara > Kelompok & Stabilitas) bukan layar baru; yang pertama baru muncul setelah teknologinya terbuka.
 
@@ -234,6 +234,8 @@ Setiap kebijakan menampilkan: biaya modal politik, lama transisi, kelompok yang 
 | Penyelamatan bank/perusahaan (bailout) | beri / tolak | cegah penularan, bisa memarahkan rakyat | D-62 |
 | BUMN / nasionalisasi | nasionalisasi / privatisasi | kendali negara vs efisiensi | D-62 |
 | Darurat: pembekuan upah / kontrol harga | aktifkan (krisis atau ekonomi komando) | menahan inflasi dengan biaya lain; tidak ada opsi selalu benar | D-60 |
+
+Yang sudah jalan di simulasi (D-167): subsidi pangan dan energi, subsidi empat sektor, tiga jenis stimulus, kepemilikan negara, dan kontrol harga. Belum ada: penyelamatan bank dan pembekuan upah.
 
 **Tab Utang & Cadangan** (gabungan Utang + Cadangan lama)
 

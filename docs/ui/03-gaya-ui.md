@@ -436,7 +436,7 @@ Urutan: **1 → (2 dan 3 barengan) → 4**. Semua langsung ke `main`. Bagian 2 d
 | Kebijakan integrasi provinsi | Serangan nuklir strategis |
 
 - Dua masalah yang ikut dibereskan: kelima bidang mulai dalam mode otomatis sehingga penasihat menggeser tuas pemain, dan pilihan krisis utang tidak pernah muncul bila ekonomi dipegang manual.
-- Subsidi, stimulus, upah minimum, dan BUMN belum ada di simulasi, jadi tidak dibuatkan tuas.
+- Subsidi, stimulus, upah minimum, dan BUMN waktu itu belum ada di simulasi, jadi tidak dibuatkan tuas. Sejak D-167 semuanya ada, lihat [handoff 22](../handoff/22-tuas-ekonomi.md).
 - Selesai bila semua tuas dan tindakan di bagian 10 jalan, pratinjau di kaki jendela berasal dari simulasi, dan save lama masih bisa dimuat.
 
 ### 11.4 Bagian 4: Poles
