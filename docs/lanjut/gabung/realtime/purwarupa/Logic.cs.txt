@@ -1,0 +1,12 @@
+using System; using System.Collections.Generic; using System.Linq; using GS.Core; using GS.Sim;
+// Fingerprint that does not depend on how histories are stored: whole state minus the three books, plus everything those books answer.
+public static class Logic {
+  static readonly HashSet<string> Skip=new(){"HistoryBook","ChartBook","RelationTally","TieredSeries","List`1:PlayerCommand"};
+  static ulong M(ulong h, ulong v){ h=(h^v)*1099511628211UL; return h^(h>>29); } static ulong D(double d)=>(ulong)BitConverter.DoubleToInt64Bits(d);
+  static ulong S(ulong h,string s){ foreach(char c in s??"") h=M(h,c); return M(h,3); }
+  public static (ulong state, ulong books) Hash(Simulation s){ ulong a=State.Hash(s,Skip); ulong h=99; var ids=s.Countries.Select(c=>c.CountryId).ToList();
+    foreach(var id in ids) foreach(var st in s.Stocks) foreach(var x in s.History(id,st.StockId)){ h=M(h,(ulong)x.Week); h=M(h,D(x.Value)); }
+    var ch=s.GetType().GetField("_charts",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(s); var ser=(System.Collections.IDictionary)ch.GetType().GetField("_series",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).GetValue(ch);
+    foreach(ValueTuple<string,string> k in ser.Keys){ h=S(S(h,k.Item1),k.Item2); foreach(var p in s.Chart(k.Item1,k.Item2)){ h=M(h,(ulong)p.Time); h=M(h,D(p.Value)); } }
+    foreach(var x in ids) foreach(var y in ids) if(x!=y){ var r=s.Relations.Read(x,y); h=M(h,D(r.Value)); foreach(var p in r.GetType().GetProperties()){ var v=p.GetValue(r); if(v is double d) h=M(h,D(d)); else if(v is RelationCause c){ h=S(S(h,c.Kind),c.ActorId); h=M(h,D(c.Amount)); } else h=S(h,v?.ToString()); } }
+    return (a,h); } }

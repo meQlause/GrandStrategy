@@ -1,0 +1,10 @@
+tests/Sim.Tests/PowerScoresTests.cs
+unity/Assets/Scripts/Map/War/AirActor.cs
+unity/Assets/Scripts/Map/War/ArrowActor.cs
+unity/Assets/Scripts/Map/War/ContourTracer.cs
+unity/Assets/Scripts/Map/War/GunFire.cs
+unity/Assets/Scripts/Map/War/ProvinceLayout.cs
+unity/Assets/Scripts/Map/War/RoutePlanner.cs
+unity/Assets/Scripts/Map/War/WarMomentFinder.cs
+unity/Assets/Scripts/Map/War/WarUnits.cs
+unity/Assets/Scripts/UI/Hud/HudNoticeSources.cs

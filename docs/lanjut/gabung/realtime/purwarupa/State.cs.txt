@@ -1,0 +1,43 @@
+using System; using System.Collections; using System.Collections.Generic; using System.Reflection; using System.Runtime.CompilerServices;
+// Reflection walk over the whole object graph: fingerprint + census. Content (immutable) is included too.
+public static class State {
+  sealed class RefEq : IEqualityComparer<object>{ public new bool Equals(object a, object b)=>ReferenceEquals(a,b); public int GetHashCode(object o)=>RuntimeHelpers.GetHashCode(o);}
+  static readonly Dictionary<Type, FieldInfo[]> F=new Dictionary<Type, FieldInfo[]>();
+  static FieldInfo[] Fields(Type t){ if(F.TryGetValue(t,out var r))return r; var l=new List<FieldInfo>(); for(var b=t;b!=null&&b!=typeof(object);b=b.BaseType) l.AddRange(b.GetFields(BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.DeclaredOnly)); l.Sort((x,y)=>{int c=string.CompareOrdinal(x.DeclaringType.FullName,y.DeclaringType.FullName); return c!=0?c:string.CompareOrdinal(x.Name,y.Name);}); return F[t]=l.ToArray(); }
+  public static Dictionary<string,(long n,long bytes)> Census;
+  public static ulong Hash(object root, HashSet<string> skipTypes, bool census=false){
+    ulong h=1469598103934665603UL; var ids=new Dictionary<object,int>(new RefEq()); var q=new Queue<object>();
+    if(census) Census=new Dictionary<string,(long,long)>();
+    void Mix(ulong v){ h=(h^v)*1099511628211UL; h^=h>>29; }
+    void Ref(object o){ if(o==null){Mix(7);return;} var t=o.GetType();
+      if(o is string s){ foreach(char c in s) Mix(c); Mix(3); return; }
+      if(o is Delegate||o is Type||o is MemberInfo){Mix(5);return;}
+      if(t.Namespace!=null&&(t.Namespace.StartsWith("System.Threading")||t.Namespace.StartsWith("System.Reflection"))){Mix(6);return;}
+      if(skipTypes!=null&&skipTypes.Contains(t.Name)){Mix(8);return;}
+      if(t.Name.Contains("Comparer")){Mix(9);return;} if(skipTypes!=null&&o is System.Collections.Generic.List<GS.Sim.PlayerCommand>&&skipTypes.Contains("List`1:PlayerCommand")){Mix(10);return;}
+      if(ids.TryGetValue(o,out int id)){Mix((ulong)id+1000);return;} ids[o]=ids.Count; Mix((ulong)ids.Count+77); q.Enqueue(o); }
+    void Val(object v, Type t){
+      if(t==typeof(double)) Mix((ulong)BitConverter.DoubleToInt64Bits((double)v));
+      else if(t==typeof(float)) Mix((ulong)BitConverter.DoubleToInt64Bits((float)v));
+      else if(t==typeof(bool)) Mix((bool)v?1UL:2UL);
+      else if(t==typeof(char)) Mix((char)v);
+      else if(t==typeof(ulong)) Mix((ulong)v);
+      else if(t.IsEnum) Mix((ulong)Convert.ToInt64(v));
+      else if(t.IsPrimitive) { if(t==typeof(IntPtr)||t==typeof(UIntPtr)) return; Mix((ulong)Convert.ToInt64(v)); }
+      else if(t.IsValueType){ foreach(var f in Fields(t)) Member(f.GetValue(v), f.FieldType);} 
+      else Ref(v); }
+    void Member(object v, Type t){ if(t.IsPointer) return; if(v==null){Mix(7);return;} Val(v, t.IsValueType? v.GetType():typeof(object)); }
+    Ref(root);
+    while(q.Count>0){ var o=q.Dequeue(); var t=o.GetType(); long bytes=16;
+      foreach(char c in t.Name) Mix(c);
+      if(t.Name.StartsWith("PairedSeries")){ int pc=(int)t.GetProperty("Count").GetValue(o); Mix((ulong)pc); var ta=(Func<int,long>)Delegate.CreateDelegate(typeof(Func<int,long>),o,"TimeAt"); var va=(Func<int,double>)Delegate.CreateDelegate(typeof(Func<int,double>),o,"ValueAt"); for(int i=0;i<pc;i++){ Mix((ulong)ta(i)); Mix((ulong)BitConverter.DoubleToInt64Bits(va(i))); } }
+      else if(t.IsArray){ var a=(Array)o; var et=t.GetElementType(); Mix((ulong)a.Length); bytes+=a.Length*8;
+        if(o is double[] da) foreach(var d in da) Mix((ulong)BitConverter.DoubleToInt64Bits(d));
+        else foreach(var e in a) Member(e, et); }
+      else if(o is IDictionary dict && t.IsGenericType && t.Namespace=="System.Collections.Generic"){ Mix((ulong)dict.Count); bytes+=dict.Count*40; var ta=t.GetGenericArguments(); foreach(DictionaryEntry e in dict){ Member(e.Key,ta[0]); Member(e.Value,ta[1]); } }
+      else if(t.IsGenericType && t.Namespace=="System.Collections.Generic" && (t.Name.StartsWith("List")||t.Name.StartsWith("HashSet")||t.Name.StartsWith("Sorted")||t.Name.StartsWith("Queue"))){ var et=t.GetGenericArguments(); int n=0; foreach(var e in (IEnumerable)o){ Member(e, e==null?typeof(object):e.GetType()); n++; } Mix((ulong)n); bytes+=n*16; }
+      else foreach(var f in Fields(t)){ if(f.IsDefined(typeof(ThreadStaticAttribute))) continue; if(f.FieldType==typeof(System.Threading.CancellationToken)) continue; bytes+=8; Member(f.GetValue(o), f.FieldType); }
+      if(census){ Census.TryGetValue(t.IsGenericType||t.IsArray?t.ToString():t.FullName,out var z); Census[t.IsGenericType||t.IsArray?t.ToString():t.FullName]=(z.n+1,z.bytes+bytes);} }
+    Mix((ulong)ids.Count); LastCount=ids.Count; return h; }
+  public static int LastCount;
+}

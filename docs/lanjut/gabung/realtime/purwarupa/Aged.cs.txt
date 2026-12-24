@@ -1,0 +1,15 @@
+using System; using System.Collections; using System.Collections.Generic; using System.Diagnostics; using System.Linq; using System.Reflection; using GS.Core; using GS.Sim;
+// Fills the append-only histories with the number of points they hold near 2500, then measures memory, collection pause and week time.
+public static class Aged {
+  const BindingFlags F=BindingFlags.Instance|BindingFlags.NonPublic; static object G(object o,string n)=>o.GetType().GetField(n,F).GetValue(o);
+  public static void Fill(Simulation s,int more){ var series=(IDictionary)G(G(s,"_charts"),"_series"); var keys=series.Keys.Cast<object>().ToList(); int n=0;
+    foreach(var k in keys){ var line=series[k]; if(((ValueTuple<string,string>)k).Item2==ChartKeys.Strength||((ValueTuple<string,string>)k).Item2==ChartKeys.Supply) continue;
+      if(line is List<ChartPoint> l){ for(int y=0;y<more;y++){ l.Add(new ChartPoint(3000+y,y*0.5)); n++; } } else { var w=line.GetType().GetMethod("With"); var f=(Func<long,double,object>)null; object cur=line; for(int y=0;y<more;y++){ cur=With(cur,w,3000+y,y*0.5); n++; } series[k]=cur; } }
+    var h=G(s,"_history"); var old=h.GetType().GetField("_series",F); int m=0;
+    if(old!=null){ foreach(TieredSeries t in ((IDictionary)old.GetValue(h)).Values){ var l=(List<StatSample>)G(t,"_yearly"); for(int y=0;y<more;y++){ l.Add(new StatSample(y,y*0.5)); m++; } } }
+    else { var row=typeof(ChartPoint).Assembly.GetReferencedAssemblies(); foreach(var c in (IEnumerable)G(h,"_cohorts")){ var cols=c.GetType().GetField("Item2").GetValue(c); var l=(IList)G(cols,"_yearly"); var recent=(IList)G(cols,"_recent"); int width=((IReadOnlyList<double>)recent[0].GetType().GetProperty("Values").GetValue(recent[0])).Count; for(int y=0;y<more;y++){ l.Add(Activator.CreateInstance(recent[0].GetType(),(long)y,new double[width])); m+=width; } } }
+    Console.WriteLine($"  added {n} chart points and {m} history samples"); }
+  static object With(object line,MethodInfo w,long t,double v)=>w.Invoke(line,new object[]{t,v});
+  public static void Report(Simulation s,string label){ GC.Collect(); GC.WaitForPendingFinalizers(); GC.Collect(); double mb=GC.GetTotalMemory(true)/1048576.0; var t=new List<double>(); for(int i=0;i<9;i++){ var sw=Stopwatch.StartNew(); GC.Collect(); t.Add(sw.Elapsed.TotalMilliseconds);} t.Sort(); int c0=GC.CollectionCount(0); var wk=Stopwatch.StartNew(); var each=new List<double>(); for(int i=0;i<12;i++){ var sw=Stopwatch.StartNew(); s.RunWeeks(1); each.Add(sw.Elapsed.TotalMilliseconds);} double tot=wk.Elapsed.TotalMilliseconds; each.Sort();
+    Console.WriteLine($"  {label}: live memory {mb:F0} MB, one full collection {t[4]:F0} ms, 12 weeks {tot:F0} ms (median week {each[6]:F1}, worst {each[11]:F0}), collections {GC.CollectionCount(0)-c0}"); }
+}

@@ -1,0 +1,40 @@
+using System; using System.Collections.Generic; using System.Diagnostics; using System.IO; using System.Linq; using System.Threading;
+using GS.Core; using GS.Data; using GS.Events; using GS.Sim;
+public static class P {
+  public static Simulation New(string dir,long seed,string player,out ContentSet c,out EventCatalog cat){ c=ContentLoader.Load(dir); cat=EventLoader.Load(dir,c); var s=new Simulation(c,seed,null,cat); if(player!="-"){ s.SetPlayerCountry(player); foreach(AdvisorDomain d in Enum.GetValues(typeof(AdvisorDomain))) s.Player.SetAutomation(player,d,false); s.Choices.HoldEvents(true);} return s; }
+  public static int Main(string[] a){
+    Cloner.Lean=typeof(StatSample).Assembly.GetType("GS.Core.SampleRow")!=null; string mode=a[0], dir=a[1]; long seed=long.Parse(a[2]); string player=a[3]; int years=int.Parse(a[4]); string outp=a[5];
+    System.Globalization.CultureInfo.CurrentCulture=System.Globalization.CultureInfo.InvariantCulture;
+    var sw0=Stopwatch.StartNew(); var s=New(dir,seed,player,out _,out _); double tNew=sw0.Elapsed.TotalSeconds;
+    YearSnapshotEventArgs last=null; s.YearCompleted+=(o,e)=>last=e;
+    var capv=Environment.GetEnvironmentVariable("CAP"); var tf=typeof(Simulation).Assembly.GetType("GS.Sim.CountryForecaster").GetProperty("Threads",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.Public); if(tf!=null&&capv!=null) ((System.Threading.Tasks.ParallelOptions)tf.GetValue(null)).MaxDegreeOfParallelism=int.Parse(capv);
+    using var w=new StreamWriter(outp);
+    if(mode=="time"){ w.WriteLine("week,ms,alloc_mb,gc0,gc2,heap_mb"); var sw=new Stopwatch(); long total=(long)years*52; long al=GC.GetTotalMemory(false); var wall=Stopwatch.StartNew();
+      for(long i=0;i<total;i++){ int g0=GC.CollectionCount(0),g2=GC.CollectionCount(2); long b=Alloc(); sw.Restart(); s.RunWeeks(1); sw.Stop(); w.WriteLine($"{i},{sw.Elapsed.TotalMilliseconds:F3},{(Alloc()-b)/1048576.0:F2},{GC.CollectionCount(0)-g0},{GC.CollectionCount(2)-g2},{GC.GetTotalMemory(false)/1048576.0:F1}"); }
+      Console.WriteLine($"new {tNew:F2}s, {years}y in {wall.Elapsed.TotalSeconds:F1}s, countries {s.Countries.Count}, ws {Process.GetCurrentProcess().WorkingSet64/1048576} MB"); }
+    else if(mode=="hash"){ int every=a.Length>6?int.Parse(a[6]):52; long total=(long)years*52; for(long i=0;i<total;i++){ s.RunWeeks(1); if((i+1)%every==0||i==0) w.WriteLine($"{i+1},{State.Hash(s,null):X16},{State.LastCount},{(last==null?0:State.Hash(last,null)):X16}"); } }
+    else if(mode=="logic"){ int every=a.Length>6?int.Parse(a[6]):52; long total=(long)years*52; for(long i=0;i<total;i++){ s.RunWeeks(1); if((i+1)%every==0||i==0){ var z=Logic.Hash(s); w.WriteLine($"{i+1},{z.state:X16},{z.books:X16},{(last==null?0:State.Hash(last,null)):X16}"); w.Flush(); } } }
+    else if(mode=="census"){ s.RunWeeks((long)years*52); var h=State.Hash(s,null,true); w.WriteLine($"objects {State.LastCount} hash {h:X16}"); foreach(var kv in State.Census.OrderByDescending(k=>k.Value.bytes).Take(70)) w.WriteLine($"{kv.Value.n,9} {kv.Value.bytes/1024,8} KB  {kv.Key}"); w.WriteLine("total KB "+State.Census.Values.Sum(v=>v.bytes)/1024); }
+#if RT
+    else if(mode=="live"){ Live.Run(dir,seed,player,years,w,a.Skip(6).ToArray()); }
+#endif
+    else if(mode=="today") Extra.Today(s,years,double.Parse(a[6]));
+    else if(mode=="levers") Extra.Levers(s,player,years);
+    else if(mode=="long"){ bool chain=a.Length>6&&a[6]=="chain"; HashSet<object> sh=null; var fk=new List<double>(); if(chain){ s=New(dir,seed,player,out var cs,out var ct2); sh=World.Shared(cs,ct2); s.YearCompleted+=(o,e)=>last=e; } var sw=new Stopwatch(); double acc=0; w.WriteLine("week,ms,alloc_mb,heap_mb,state,books,year"); int g=0; for(long i=0;i<(long)years*52;i++){ if(chain&&i%4==3){ var sf=Stopwatch.StartNew(); s=World.Fork(s,sh,out _); fk.Add(sf.Elapsed.TotalMilliseconds); s.YearCompleted+=(o,e)=>last=e; } long b=Alloc(); sw.Restart(); s.RunWeeks(1); double ms=sw.Elapsed.TotalMilliseconds; acc+=ms; string x=",,"; if((i+1)%520==0){ var z=Logic.Hash(s); x=$"{z.state:X16},{z.books:X16},{State.Hash(last,null):X16}"; Console.WriteLine($"{2000+(i+1)/52},{x},{acc/1000:F1},{GC.GetTotalMemory(true)/1048576}{(chain?$",copies {fk.Count} avg {fk.Skip(Math.Max(0,fk.Count-130)).Average():F1} ms":"")}"); Console.Out.Flush(); } w.WriteLine($"{i},{ms:F3},{(Alloc()-b)/1048576.0:F2},{(i%52==0?GC.GetTotalMemory(false)/1048576:0)},{x}"); if(i%520==0) w.Flush(); g++; } }
+    else if(mode=="save2") Extra.SaveTwice(dir,seed,player);
+    else if(mode=="late"){ s.RunWeeks(years*52+3); Aged.Report(s,"year "+(2000+years)); Aged.Fill(s,498-years); Aged.Report(s,"histories filled to year 2498"); }
+    else if(mode=="cloneprof"){ s=New(dir,seed,player,out var cs,out var cat2); var sh=World.Shared(cs,cat2); s.RunWeeks(years*52+7); Cloner.Prof=new Dictionary<Type,long>(); World.Fork(s,sh,out _); Console.WriteLine("arrays by bytes"); foreach(var kv in Cloner.Bytes.OrderByDescending(k=>k.Value.b).Take(14)) Console.WriteLine($"{kv.Value.b/1024,8} KB {kv.Value.n,7} {kv.Key}"); Cloner.Bytes.Clear(); foreach(var kv in Cloner.Prof.OrderByDescending(k=>k.Value).Take(400)) Console.WriteLine($"{kv.Value,8} {kv.Key}"); }
+    else if(mode=="clone"){ // fork test: original vs fork run on separately, both must match a plain run
+      var c2=ContentLoader.Load(dir); s=New(dir,seed,player,out var cs,out var cat2); var sh=World.Shared(cs,cat2); ulong rh=World.RulesHash(cs); s.RunWeeks(years*52+7);
+      ulong h0=State.Hash(s,null); var sw=new Stopwatch(); Simulation f=null; long n=0; var t=new List<double>(); long b0=0; for(int i=0;i<30;i++){ b0=Alloc(); sw.Restart(); f=World.Fork(s,sh,out n); t.Add(sw.Elapsed.TotalMilliseconds); b0=Alloc()-b0; } t.Sort();
+      var cc=World.CountryCopy(s,sh); Console.WriteLine($"192 countries: hand-written Clone {cc.hand:F2} ms, generic {cc.generic:F2} ms"); Console.WriteLine($"fork: objects {n}, ms median {t[15]:F1} p90 {t[27]:F1}, alloc {b0/1048576.0:F1} MB"); ulong h1=State.Hash(f,null); Console.WriteLine($"fork hash equal {h0==h1}  original untouched {State.Hash(s,null)==h0}");
+      f.RunWeeks(110); ulong hf=State.Hash(f,null); Console.WriteLine($"original untouched after fork ran 110 weeks: {State.Hash(s,null)==h0}"); s.RunWeeks(110); Console.WriteLine($"original catches up to same state: {State.Hash(s,null)==hf}  {hf:X16}"); Console.WriteLine($"rules unchanged: {World.RulesHash(cs)==rh}"); }
+    return 0; }
+  static long Alloc(){
+#if NET
+    return GC.GetTotalAllocatedBytes(false);
+#else
+    return 0;
+#endif
+  }
+}

@@ -1,0 +1,13 @@
+src/Core/NeedRule.cs: warning SA1009: Closing parenthesis should not be preceded by a space
+src/Core/NeedRule.cs: warning SA1111: Closing parenthesis should be on line of last parameter
+src/Economy/ComfortMarket.cs: warning S3267: Loops should be simplified using the "Where" LINQ method
+src/Sim/DiplomacyStep.cs: warning SA1214: Readonly fields should appear before non-readonly fields
+src/Sim/PlayerChoices.cs: warning CA1062: In externally visible method 'bool PlayerChoices.TakeWarMove(string countryId, WarMove move)', validate parameter 'move' is non-null before using it. If appropriate, throw an 'ArgumentNullException' when the argument is 'null'.
+src/Sim/PlayerChoicesCrisis.cs: warning CA1859: Change return type of method 'CrisisCandidates' from 'System.Collections.Generic.IReadOnlyList<GS.Actors.Candidate>' to 'System.Collections.Generic.List<GS.Actors.Candidate>' for improved performance
+src/Sim/PowerScores.cs: warning S3267: Loop should be simplified by calling Select(country => country.CountryId)
+src/Sim/PowerScores.cs: warning S3267: Loops should be simplified using the "Where" LINQ method
+src/Trade/ExchangeMarket.cs: warning SA1009: Closing parenthesis should not be preceded by a space
+src/Trade/ExchangeMarket.cs: warning SA1111: Closing parenthesis should be on line of last parameter
+src/Trade/TradeWorld.cs: warning CA1062: In externally visible method 'void TradeWorld.Respond(Participant who, Country country)', validate parameter 'country' is non-null before using it. If appropriate, throw an 'ArgumentNullException' when the argument is 'null'.
+src/Trade/TradeWorld.cs: warning CA1062: In externally visible method 'void TradeWorld.Respond(Participant who, Country country)', validate parameter 'who' is non-null before using it. If appropriate, throw an 'ArgumentNullException' when the argument is 'null'.
+tests/Sim.Tests/PlayerChoiceTests.cs: warning CA1826: Do not use Enumerable methods on indexable collections. Instead use the collection directly.

@@ -1,0 +1,13 @@
+using System; using System.Collections; using System.Collections.Generic; using System.Linq; using System.Reflection;
+public static class Diff { // first differing paths between two object graphs
+  sealed class RefEq : IEqualityComparer<object>{ public new bool Equals(object a, object b)=>ReferenceEquals(a,b); public int GetHashCode(object o)=>System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(o);}
+  public static List<string> Find(object a, object b, int max=12){ var res=new List<string>(); var seen=new HashSet<object>(new RefEq()); var q=new Queue<(object,object,string)>(); q.Enqueue((a,b,"sim"));
+    while(q.Count>0&&res.Count<max){ var (x,y,p)=q.Dequeue(); if(x==null&&y==null) continue; if(x==null||y==null){res.Add(p+": null vs value "+(x??y).GetType().Name);continue;} var t=x.GetType(); if(t!=y.GetType()){res.Add(p+": "+t.Name+" vs "+y.GetType().Name);continue;}
+      if(t.IsPrimitive||t.IsEnum||x is string){ if(!x.Equals(y)&&!(x is double d&&double.IsNaN(d)&&double.IsNaN((double)y))) res.Add($"{p}: {x} vs {y}"); continue; }
+      if(x is Delegate||x is Type||(t.Namespace??"").StartsWith("System.Threading")||t.Name.Contains("Comparer")) continue; if(!t.IsValueType&&!seen.Add(x)) continue;
+      if(t.Name.StartsWith("PairedSeries")) continue;
+      if(x is Array u){ var v=(Array)y; if(u.Length!=v.Length){res.Add($"{p}: length {u.Length} vs {v.Length}");continue;} int i=0; var ev=v.GetEnumerator(); foreach(var e in u){ ev.MoveNext(); q.Enqueue((e,ev.Current,p+"["+i+++"]")); } continue; }
+      if(x is IDictionary m&&t.IsGenericType){ var n=(IDictionary)y; if(m.Count!=n.Count){res.Add($"{p}: count {m.Count} vs {n.Count}");continue;} var k1=m.Keys.Cast<object>().ToList(); var k2=n.Keys.Cast<object>().ToList(); for(int i=0;i<k1.Count;i++){ if(!k1[i].Equals(k2[i])&&(k1[i].GetType().IsValueType||k1[i] is string)){res.Add($"{p}: key order {k1[i]} vs {k2[i]}");break;} q.Enqueue((m[k1[i]],n[k2[i]],p+"["+k1[i]+"]")); } continue; }
+      if(x is IEnumerable en&&t.IsGenericType&&t.Namespace=="System.Collections.Generic"){ var l1=en.Cast<object>().ToList(); var l2=((IEnumerable)y).Cast<object>().ToList(); if(l1.Count!=l2.Count){res.Add($"{p}: count {l1.Count} vs {l2.Count}");continue;} for(int i=0;i<l1.Count;i++) q.Enqueue((l1[i],l2[i],p+"["+i+"]")); continue; }
+      for(var c=t;c!=null&&c!=typeof(object);c=c.BaseType) foreach(var f in c.GetFields(BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.DeclaredOnly)) if(!f.FieldType.IsPointer) q.Enqueue((f.GetValue(x),f.GetValue(y),p+"."+f.Name.Replace("k__BackingField","")));
+    } return res; } }

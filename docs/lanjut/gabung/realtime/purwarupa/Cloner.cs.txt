@@ -1,0 +1,52 @@
+using System; using System.Collections.Generic; using System.Linq; using System.Reflection; using System.Reflection.Emit; using System.Runtime.CompilerServices;
+// Bench-only full-state copier. Emits one patch method per type. The game would use hand-written CopyFrom methods (IL2CPP has no Emit).
+public sealed class Cloner {
+  public delegate void Patch(object o, Cloner c);
+  sealed class RefEq : IEqualityComparer<object>{ public new bool Equals(object a, object b)=>ReferenceEquals(a,b); public int GetHashCode(object o)=>RuntimeHelpers.GetHashCode(o);}
+  static readonly Dictionary<Type,bool> Imm=new(); static readonly Dictionary<Type,Patch> Plans=new(); static readonly Dictionary<Type,MethodInfo> StructPlans=new();
+  static readonly object Gate=new();
+  static readonly Func<object,object> Mwc=(Func<object,object>)typeof(object).GetMethod("MemberwiseClone",BindingFlags.Instance|BindingFlags.NonPublic).CreateDelegate(typeof(Func<object,object>));
+  static readonly MethodInfo CloneM=typeof(Cloner).GetMethod("Clone");
+  readonly HashSet<object> _shared; readonly Dictionary<object,object> _map; public long Objects; public static Dictionary<Type,long> Prof; public Func<object,bool> Drop;
+  readonly HashSet<Type> _sharedTypes; static int _last=1024; public Cloner(HashSet<object> shared, HashSet<Type> types){_shared=shared; _sharedTypes=types; _map=new(_last,new RefEq()); }
+  public static HashSet<object> NewSet()=>new(new RefEq());
+  static IEnumerable<FieldInfo> Fields(Type t){ for(var b=t;b!=null&&b!=typeof(object)&&b!=typeof(ValueType);b=b.BaseType) foreach(var f in b.GetFields(BindingFlags.Instance|BindingFlags.Public|BindingFlags.NonPublic|BindingFlags.DeclaredOnly)) yield return f; }
+  public static bool Lean; static bool Skip(FieldInfo f)=>(Lean&&f.DeclaringType.Name=="RelationBook"&&(f.Name=="_baselines"||f.Name=="_start"||f.Name=="_before"||f.Name=="_last"));
+  static bool DropView(FieldInfo f)=>f.DeclaringType.IsGenericType&&(f.Name=="_keys"||f.Name=="_values")&&f.DeclaringType.Name.StartsWith("Dictionary");
+  public static bool IsImm(Type t){ if(t.IsPrimitive||t.IsEnum||t==typeof(string)||t==typeof(decimal)||t.IsPointer) return true; if(typeof(Delegate).IsAssignableFrom(t)) return false; if(Lean&&t.IsArray&&t.GetElementType().Name=="RelationCause") return true; if(t.IsArray||t.IsInterface||t==typeof(object)) return false;
+    if(Lean&&(t.Name.StartsWith("PairedSeries")||t.Name=="SeriesBlock"||t.Name=="SampleRow"||t.Name=="RelationTally[]")) return true; if(typeof(Type).IsAssignableFrom(t)||typeof(MemberInfo).IsAssignableFrom(t)||t.Name.Contains("Comparer")||(t.Namespace??"").StartsWith("System.Threading")) return true;
+    if(Imm.TryGetValue(t,out var r)) return r; Imm[t]=false; if(!t.IsValueType&&!t.IsSealed) return false;
+    bool ok=true; foreach(var f in Fields(t)) if((!f.IsInitOnly&&!t.IsValueType)||!IsImm(f.FieldType)){ok=false;break;} return Imm[t]=ok; }
+  static void EmitFields(ILGenerator il, Type t, Action load){ foreach(var f in Fields(t)){ var ft=f.FieldType; if(IsImm(ft)||Skip(f)) continue; if(DropView(f)){ load(); il.Emit(OpCodes.Ldnull); il.Emit(OpCodes.Stfld,f); continue; }
+      if(ft.IsValueType){ il_struct(il,ft,()=>{load(); il.Emit(OpCodes.Ldflda,f);}); }
+      else { load(); il.Emit(OpCodes.Ldarg_1); load(); il.Emit(OpCodes.Ldfld,f); il.Emit(OpCodes.Call,Call(f)); il.Emit(OpCodes.Castclass,ft); il.Emit(OpCodes.Stfld,f);} } }
+  static void il_struct(ILGenerator il, Type st, Action addr){ foreach(var f in Fields(st)){ var ft=f.FieldType; if(IsImm(ft)) continue; if(ft.IsValueType) il_struct(il,ft,()=>{addr(); il.Emit(OpCodes.Ldflda,f);}); else { addr(); il.Emit(OpCodes.Ldarg_1); addr(); il.Emit(OpCodes.Ldfld,f); il.Emit(OpCodes.Call,CloneM); il.Emit(OpCodes.Castclass,ft); il.Emit(OpCodes.Stfld,f);} } }
+  static readonly MethodInfo OwnM=typeof(Cloner).GetMethod("Own");
+  static MethodInfo Call(FieldInfo f)=>f.FieldType.IsArray&&f.DeclaringType.Namespace=="System.Collections.Generic"?OwnM:CloneM;
+  public static Dictionary<Type,(long b,int n)> Bytes=new(); public static int Size<T>()=>
+#if NET
+    Unsafe.SizeOf<T>();
+#else
+    8;
+#endif
+
+  public object Own(object o){ if(o==null) return null; if(((Array)o).Length==0) return o; if(_shared.Count<0) return null; var c=((Array)o).Clone(); Objects++; if(Prof!=null){ var a=(Array)o; int sz=a.GetType().GetElementType().IsValueType?(int)typeof(Cloner).GetMethod("Size").MakeGenericMethod(a.GetType().GetElementType()).Invoke(null,null):8; Bytes.TryGetValue(o.GetType(),out var z); Bytes[o.GetType()]=(z.b+24+(long)sz*a.Length,z.n+1);}  if(!OwnPlans.TryGetValue(o.GetType(),out var p)) lock(Gate){ p=Plan(o.GetType()); OwnPlans[o.GetType()]=p; } p?.Invoke(c,this); return c; }
+  public void Done(){ _last=_map.Count+64; }
+  static Patch Plan(Type t){ if(Plans.TryGetValue(t,out var p)) return p;
+      var dm=new DynamicMethod("p",typeof(void),new[]{typeof(object),typeof(Cloner)},typeof(Cloner).Module,true); var il=dm.GetILGenerator(); bool any=false;
+      if(t.IsArray){ var et=t.GetElementType(); if(!IsImm(et)){ any=true; var a=il.DeclareLocal(t); var i=il.DeclareLocal(typeof(int)); il.Emit(OpCodes.Ldarg_0); il.Emit(OpCodes.Castclass,t); il.Emit(OpCodes.Stloc,a); var top=il.DefineLabel(); var chk=il.DefineLabel(); il.Emit(OpCodes.Ldc_I4_0); il.Emit(OpCodes.Stloc,i); il.Emit(OpCodes.Br,chk); il.MarkLabel(top);
+          if(et.IsValueType) il_struct(il,et,()=>{il.Emit(OpCodes.Ldloc,a); il.Emit(OpCodes.Ldloc,i); il.Emit(OpCodes.Ldelema,et);});
+          else { il.Emit(OpCodes.Ldloc,a); il.Emit(OpCodes.Ldloc,i); il.Emit(OpCodes.Ldarg_1); il.Emit(OpCodes.Ldloc,a); il.Emit(OpCodes.Ldloc,i); il.Emit(OpCodes.Ldelem_Ref); il.Emit(OpCodes.Call,CloneM); il.Emit(OpCodes.Stelem_Ref); }
+          il.Emit(OpCodes.Ldloc,i); il.Emit(OpCodes.Ldc_I4_1); il.Emit(OpCodes.Add); il.Emit(OpCodes.Stloc,i); il.MarkLabel(chk); il.Emit(OpCodes.Ldloc,i); il.Emit(OpCodes.Ldloc,a); il.Emit(OpCodes.Ldlen); il.Emit(OpCodes.Conv_I4); il.Emit(OpCodes.Blt,top);} }
+      else { any=Fields(t).Any(f=>!IsImm(f.FieldType)); if(any){ var o=il.DeclareLocal(t); il.Emit(OpCodes.Ldarg_0); il.Emit(OpCodes.Castclass,t); il.Emit(OpCodes.Stloc,o); EmitFields(il,t,()=>il.Emit(OpCodes.Ldloc,o)); } }
+      il.Emit(OpCodes.Ret); p=any?(Patch)dm.CreateDelegate(typeof(Patch)):null; Plans[t]=p; return p; }
+  static readonly System.Collections.Concurrent.ConcurrentDictionary<Type,(bool imm,Patch p,bool rules)> Info=new(); static readonly System.Collections.Concurrent.ConcurrentDictionary<Type,Patch> OwnPlans=new();
+  public object Clone(object o){ if(o==null) return null; var t=o.GetType(); if(!Info.TryGetValue(t,out var inf)){ lock(Gate){ inf=IsImm(t)?(true,null,false):(false,typeof(Delegate).IsAssignableFrom(t)?null:Plan(t),_sharedTypes.Contains(t)); Info[t]=inf; } }
+    if(inf.imm) return o; if(inf.rules&&_shared.Contains(o)) return o; if(_map.TryGetValue(o,out var c)) return c;
+    if(o is Delegate d){ if(Drop!=null&&Drop(d.Target)) return null; var l=d.GetInvocationList(); Delegate res=null; foreach(var x in l){ var tg=x.Target; var nt=tg==null||tg.GetType().Name=="<>c"?tg:Clone(tg); if(tg!=null&&nt==null) continue; var nd=ReferenceEquals(nt,tg)?x:Delegate.CreateDelegate(x.GetType(),nt,x.Method); res=Delegate.Combine(res,nd);} _map[o]=res; return res; }
+    c=Mwc(o); _map[o]=c; Objects++; if(Prof!=null){Prof.TryGetValue(t,out var z); Prof[t]=z+1;} inf.p?.Invoke(c,this); return c; }
+  // everything reachable from roots, except through 'stop'
+  public static HashSet<object> Reach(IEnumerable<object> roots, Func<object,bool> stop){ var s=NewSet(); var q=new Stack<object>(roots.Where(r=>r!=null)); while(q.Count>0){ var o=q.Pop(); var t=o.GetType(); if(o is string||t.IsPrimitive||o is Delegate||o is Type||stop(o)||!s.Add(o)) continue;
+      if(o is Array a){ if(!t.GetElementType().IsPrimitive) foreach(var e in a) Push(e); } else foreach(var f in Fields(t)) if(!f.FieldType.IsPrimitive&&!f.FieldType.IsPointer) Push(f.GetValue(o)); }
+    void Push(object v){ if(v==null) return; if(v.GetType().IsValueType){ foreach(var f in Fields(v.GetType())) if(!f.FieldType.IsPrimitive&&!f.FieldType.IsPointer) Push(f.GetValue(v)); } else q.Push(v);} return s; }
+}

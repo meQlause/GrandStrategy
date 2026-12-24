@@ -1,0 +1,47 @@
+#if RT
+using System; using System.Collections.Generic; using System.Diagnostics; using System.Linq; using System.Threading; using GS.Core; using GS.Sim;
+// Prototype of the proposed clock.
+//   Front      the world on screen. At rest. Only the main thread reads it or gives it orders.
+//   Follower   thread that prepares the next one or two steps: copy the last world, run a few weeks.
+//   Pathfinder thread that starts early enough to have the heavy year change finished before the date gets there.
+// An order acts on Front at once; everything computed ahead without it is dropped.
+public sealed class Packet { public Simulation World; public long Week; public int Lent; public YearSnapshotEventArgs Year; public List<object> War=new(); }
+public sealed class RealTime : IDisposable {
+  readonly object _gate=new(); readonly Queue<Packet> _ready=new(); readonly Queue<Packet> _years=new(); readonly HashSet<object> _rules; readonly Thread[] _threads; CancellationTokenSource _cts=new();
+  int _epoch; bool _quit; double _clock; Packet _front; readonly Stopwatch _sw=Stopwatch.StartNew(); double _stepEta, _yearEta; bool _pathing; int _alive;
+  public double WeekCost=0.03, CloseCost=2.0, ForkCost=0.03, Speed; public bool Paused; public int Cancelled, Discarded, WorldsPeak, Deferred; public double Rate; public event Action<Packet> Shown;
+  public Simulation Front=>_front.World; public long Week=>_front.Week; public double Date=>_front.Week+_clock;
+  public RealTime(Simulation start, HashSet<object> rules){ _front=new Packet{World=start,Week=start.CurrentWeek}; _rules=rules; _threads=new[]{new Thread(Follow){IsBackground=true,Name="follower"},new Thread(Path){IsBackground=true,Name="pathfinder"}}; foreach(var t in _threads) t.Start(); }
+  int Stride=>Math.Max(1,(int)Math.Ceiling(Speed/4.0-1e-9)); // at most 4 new worlds per second, however fast the date moves
+  double Now=>_sw.Elapsed.TotalSeconds; static double Mix(double a,double b)=>a*0.8+b*0.2; static long NextClose(long week)=>(week/52)*52+52;
+  Packet Tail(){ Packet l=_front; foreach(var p in _ready) l=p; return l; }
+  Simulation Copy(Packet src){ double t=Now; try{ return World.Fork(src.World,_rules,out _); } finally{ ForkCost=Mix(ForkCost,Now-t); lock(_gate){ src.Lent--; Monitor.PulseAll(_gate);} } }
+  // Runs one world forward until 'end' on the calling thread. Returns null when an order made the work useless.
+  Packet Walk(Packet src,long end,CancellationToken ct,bool frames){ var pk=new Packet{World=Copy(src)}; EventHandler<YearSnapshotEventArgs> h=(o,y)=>pk.Year=y; var w=pk.World; w.YearCompleted+=h; w.StopWhen(ct); Interlocked.Increment(ref _alive);
+      try{ while(w.CurrentWeek<end){ bool close=w.CurrentWeek%52==51; double a=Now; w.RunWeeks(1); if(close) SeeClose(Now-a); else WeekCost=Mix(WeekCost,Now-a); if(frames||close) pk.War.Add(w.ReadFronts()); } }
+      catch(Exception x) when(x is OperationCanceledException||(x is AggregateException g&&g.InnerExceptions.All(i=>i is OperationCanceledException))){ Interlocked.Increment(ref Cancelled); return null; }
+      finally{ Interlocked.Decrement(ref _alive); }
+      w.YearCompleted-=h; w.StopWhen(default); pk.Week=w.CurrentWeek; return pk; }
+  // Year changes alternate between light and heavy, so plan for the heaviest of the last four.
+  readonly Queue<double> _closes=new(); void SeeClose(double cost){ _closes.Enqueue(cost); if(_closes.Count>4) _closes.Dequeue(); CloseCost=_closes.Max(); }
+  void Follow(){ while(true){ Packet src; int e; CancellationToken ct; long end;
+      lock(_gate){ while(true){ if(_quit) return; src=Tail(); long close=NextClose(src.Week); if(_ready.Count<2){ if(src.Week<close-1){ end=Math.Min(src.Week+Stride,close-1); break; } if(_years.Count>0&&_years.Peek().Week==close){ _ready.Enqueue(_years.Dequeue()); Count(); continue; } } Monitor.Wait(_gate,20); }
+        src.Lent++; e=_epoch; ct=_cts.Token; _stepEta=Now+ForkCost+(end-src.Week)*WeekCost; }
+      var pk=Walk(src,end,ct,true); lock(_gate){ if(pk==null) continue; if(e==_epoch){ _ready.Enqueue(pk); Count(); } else Discarded++; } } }
+  void Path(){ while(true){ Packet src; int e; CancellationToken ct; long end;
+      lock(_gate){ while(true){ if(_quit) return; src=Tail(); foreach(var y in _years) src=y; end=NextClose(src.Week); if(_years.Count<2&&(end-Date)/Math.Max(Speed,1e-6)<1.5*(CloseCost+(end-src.Week)*WeekCost+ForkCost)+0.5) break; Monitor.Wait(_gate,20); }
+        src.Lent++; e=_epoch; ct=_cts.Token; _pathing=true; _yearEta=Now+ForkCost+(end-1-src.Week)*WeekCost+1.25*CloseCost; }
+      var pk=Walk(src,end,ct,false); lock(_gate){ if(e==_epoch){ _pathing=false; if(pk!=null){ _years.Enqueue(pk); Count(); Monitor.PulseAll(_gate);} } else if(pk!=null) Discarded++; } } }
+  void Count(){ WorldsPeak=Math.Max(WorldsPeak,1+_ready.Count+_years.Count+_alive); }
+  // Main thread, once per frame. Never waits for the workers.
+  public void Frame(double dt){ if(Paused||Speed<=0){ Rate=0; return; }
+      lock(_gate){ var next=_ready.Count>0?_ready.Peek():null; long tail=Tail().Week, close=NextClose(_front.Week); double limit=1e9;
+        if(tail<close){ double wait=Math.Max(0,_stepEta-Now); if(tail<close-1) limit=Math.Max(0.0,tail-Date)/Math.Max(wait,1e-3); if(_years.Count==0){ double year=_pathing?Math.Max(0.0,_yearEta-Now):ForkCost+(close-1-tail)*WeekCost+1.25*CloseCost; limit=Math.Min(limit,(close-Date)/Math.Max(year,1e-3)); } }
+        Rate=Math.Min(Speed,Math.Max(limit,0.02*Speed)); _clock+=dt*Rate; }
+      while(true){ Packet p; lock(_gate){ p=_ready.Count>0?_ready.Peek():null; if(p==null){ _clock=Math.Min(_clock,0.999*(NextClose(_front.Week)-1==_front.Week?1:Stride)); return; } if(_front.Week+_clock<p.Week) return; _clock-=p.Week-_front.Week; _ready.Dequeue(); _front=p; Monitor.PulseAll(_gate); } Shown?.Invoke(p); } }
+  public bool TryOrder(Action<Simulation> act){ lock(_gate){ if(_front.Lent>0) return false; if(!Paused&&MustHold()){ Deferred++; return false; } act(_front.World); _epoch++; _pathing=false; Discarded+=_ready.Count+_years.Count; _ready.Clear(); _years.Clear(); _cts.Cancel(); _cts=new CancellationTokenSource(); Monitor.PulseAll(_gate); return true; } }
+  // Redoing the year change would make the date wait: such an order acts on the first week of the new year. Never while paused.
+  bool MustHold(){ long close=NextClose(_front.Week); if(!_pathing&&_years.Count==0&&Tail().Week<close) return false; double redo=(close-1-_front.Week)*WeekCost+CloseCost+2*ForkCost; return (close-Date)/Speed<0.7*redo; }
+  public void Dispose(){ lock(_gate){ _quit=true; _cts.Cancel(); Monitor.PulseAll(_gate);} foreach(var t in _threads) t.Join(); }
+}
+#endif

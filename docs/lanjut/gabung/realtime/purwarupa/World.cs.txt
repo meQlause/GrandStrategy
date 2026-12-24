@@ -1,0 +1,11 @@
+using System; using System.Collections.Generic; using System.Linq; using GS.Core; using GS.Data; using GS.Sim;
+public static class World {
+  // rules and static map data: never written after load (checked by RulesHash in the tests)
+  public static object[] Roots(ContentSet c)=>new object[]{c.World,c.Stocks,c.Recipes,c.Research,c.ProvinceFocus,c.Rankings,c.Climate,c.AiRules,c.Diplomacy,c.Identity,c.Dollars,c.Growth}.Concat(c.Countries.SelectMany(x=>new object[]{x.Capacities}.Concat(x.Provinces))).ToArray();
+  public static HashSet<object> Shared(ContentSet c, params object[] extra)=>Cloner.Reach(Roots(c).Concat(extra),o=>o is Country);
+  public static ulong RulesHash(ContentSet c){ ulong h=17; foreach(var r in Roots(c)) h=h*31+(r==null?0:State.Hash(r,new HashSet<string>{"Country"})); return h; }
+  static HashSet<object> _for; static HashSet<Type> _types; static readonly object Gate=new(); static HashSet<Type> Types(HashSet<object> s){ lock(Gate) if(_for!=s){ _types=new HashSet<Type>(s.Select(x=>x.GetType())); _for=s; } return _types; }
+  // the repo already has a hand-written copy for Country: used to estimate what hand-written copies cost
+  public static (double hand,double generic) CountryCopy(Simulation s,HashSet<object> sh){ var sw=System.Diagnostics.Stopwatch.StartNew(); for(int i=0;i<40;i++) foreach(var c in s.Countries) c.Clone(); double a=sw.Elapsed.TotalMilliseconds/40; sw.Restart(); for(int i=0;i<40;i++){ var k=new Cloner(sh,Types(sh)); foreach(var c in s.Countries) k.Clone(c);} return (a,sw.Elapsed.TotalMilliseconds/40); }
+  public static Simulation Fork(Simulation s, HashSet<object> shared, out long n){ var c=new Cloner(shared,Types(shared)){Drop=t=>t!=null&&t.GetType().Assembly==typeof(World).Assembly}; var r=(Simulation)c.Clone(s); n=c.Objects; c.Done(); return r; }
+}

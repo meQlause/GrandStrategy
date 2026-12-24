@@ -1,0 +1,42 @@
+#if RT
+using System; using System.Collections.Generic; using System.Diagnostics; using System.IO; using System.Linq; using System.Threading; using GS.Core; using GS.Data; using GS.Events; using GS.Sim;
+// Fake Unity main loop: 60 frames/s, panel reads, random player orders, speed changes, pauses. Then the same orders are replayed turn by turn and both worlds are compared bit by bit.
+public static class Live {
+  static string Gc(){
+#if NET
+    return GC.GetTotalPauseDuration().TotalMilliseconds.ToString("F0")+" ms, gen2 "+GC.CollectionCount(2);
+#else
+    return "n/a, collections "+GC.CollectionCount(0);
+#endif
+  }
+  static void Cap(int n){ var f=typeof(Simulation).Assembly.GetType("GS.Sim.CountryForecaster").GetProperty("Threads",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.Public); if(f!=null&&n>0) ((System.Threading.Tasks.ParallelOptions)f.GetValue(null)).MaxDegreeOfParallelism=n; }
+  static double UiRead(Simulation s,string p){ double x=0; foreach(HudM m in Enum.GetValues(typeof(HudM))) x+=s.Player.Hud.Value(Ids[(int)m]); x+=s.Explain(p,"stabilitas")==null?0:1; x+=s.PartnersOf(p,8).Count+s.ProvincesOf(p).Count+s.Choices.PendingEvents().Count+s.Choices.PeaceOffers(p).Count+s.PendingDiplomacyOffers(p).Count+s.ReadOccupations().Count+s.ResearchDirections(p).Count+s.Choices.CrisisOptions(p).Count; x+=s.EmissionsOf(p)+s.FinanceNow(p).Output; return x; }
+  enum HudM{A,B,C,D,E,F,G} static readonly string[] Ids={HudMetricIds.Stability,HudMetricIds.Satisfaction,HudMetricIds.Output,HudMetricIds.Budget,HudMetricIds.Trust,HudMetricIds.Rank,HudMetricIds.Capital};
+  static void Order(Simulation s,string p,Random r){ int k=r.Next(6); if(k<=2){ var lv=s.LeverRanges.Where(x=>x.Value.Levels.Count>0).OrderBy(x=>x.Key,StringComparer.Ordinal).ToList(); var l=lv[r.Next(lv.Count)]; s.Player.ApplyPolicy(p,new Dictionary<string,int>{{l.Key,r.Next(l.Value.Levels.Count)}}); }
+     else if(k==3){ var pv=s.ProvincesOf(p).OrderBy(x=>x,StringComparer.Ordinal).ToList(); var fr=s.ReadFocusRecipes().ToList(); if(pv.Count>0&&fr.Count>0) s.SetProvinceFocus(p,pv[r.Next(pv.Count)],fr[r.Next(fr.Count)]); }
+     else if(k==4){ var ev=s.Choices.PendingEvents(); if(ev.Count>0){ var e=ev[0]; var c=e.Choices[r.Next(e.Choices.Count)]; s.Choices.ChooseEvent(e.InstanceId,c.ChoiceId);} else s.Player.SetAutomation(p,AdvisorDomain.Diplomacy,r.Next(2)==0); }
+     else { var nb=s.NeighborsOf(p); if(nb.Count>0){ if(r.Next(3)==0) s.Player.DeclareWar(p,nb[r.Next(nb.Count)]); else { var wo=s.Choices.WarOptions(p); if(wo.Count>0) s.Choices.TakeWarMove(p,wo[r.Next(wo.Count)].Move); } } } }
+  public static void Run(string dir,long seed,string player,int years,StreamWriter w,string[] a){
+    double speed=double.Parse(a[0]); double ordersPerSec=double.Parse(a[1]); int startYears=int.Parse(a[2]); bool vary=a.Length>3&&a[3]=="vary"; int cap=a.Length>5?int.Parse(a[5]):0; Cap(cap); double maxSec=a.Length>4?double.Parse(a[4]):1e9;
+    var s=P.New(dir,seed,player,out var content,out var cat); var rules=World.Shared(content,cat); s.RunWeeks(startYears*52+1);
+    var rt=new RealTime(s,rules){Speed=speed}; long target=s.CurrentWeek+years*52; var rnd=new Random((int)seed*7+1); var frames=new List<double>(); var gaps=new List<double>(); var work=new List<double>(); var orderWait=new List<double>(); int warFrames=0,shown=0; rt.Shown+=p=>{ shown++; warFrames+=p.War.Count; };
+    int slowFrames=0,slowGc=0,over33=0,lastGc=GC.CollectionCount(0); string worstAt=""; int held=0; bool wasHeld=false; var clock=Stopwatch.StartNew(); double last=0, lastAdvance=0, lastDate=rt.Date, worst=0, nextUi=0, slow=0, run=0; double nextOrder=ordersPerSec>0?1.0/ordersPerSec:1e9; double pending=-1; double sink=0; double nextVary=3; int orders=0; double minRate=1e9; double start0=s.CurrentWeek; var speeds=new[]{1.0,2,4,8,16}; var orderToEffect=new List<double>(); double waitWeek=-1, waitAt=0;
+    while(rt.Week<target&&clock.Elapsed.TotalSeconds<maxSec){ double now=clock.Elapsed.TotalSeconds; double dt=now-last; last=now; frames.Add(dt*1000); int gc=GC.CollectionCount(0); if(frames.Count>5&&dt>0.025){ slowFrames++; if(gc!=lastGc) slowGc++; } if(dt>0.0334&&frames.Count>5) over33++; lastGc=gc; double t0=now;
+      if(now>2) minRate=Math.Min(minRate,rt.Rate/rt.Speed); rt.Frame(Math.Min(dt,0.1)); if(!rt.Paused){ run+=dt; if(rt.Rate<rt.Speed*0.98) slow+=dt; }
+      if(rt.Date>lastDate+1e-9||rt.Paused){ if(!rt.Paused&&rt.Rate<=0.021*rt.Speed){} else { lastAdvance=now; } lastDate=rt.Date; } if(now-lastAdvance>worst){ worst=now-lastAdvance; worstAt=$"week {rt.Week%52} of year {2000+rt.Week/52}, {now-waitAt:F1}s after an order, {now:F1}s into the run"; }
+      if(waitWeek>=0&&rt.Week>waitWeek){ orderToEffect.Add(now-waitAt); waitWeek=-1; }
+      if(now>=nextUi){ nextUi=now+0.25; sink+=UiRead(rt.Front,player); }
+      if(now>=nextOrder&&pending<0){ pending=now; } int df=rt.Deferred; if(pending>=0&&rt.TryOrder(f=>Order(f,player,rnd))){ orderWait.Add((clock.Elapsed.TotalSeconds-pending)*1000); waitWeek=rt.Week; waitAt=now; pending=-1; orders++; if(wasHeld) held++; wasHeld=false; nextOrder=now+(0.3+1.4*rnd.NextDouble())/ordersPerSec; }
+      if(rt.Deferred>df) wasHeld=true;
+      if(vary&&now>nextVary){ nextVary=now+0.5+rnd.NextDouble()*3; if(rnd.Next(4)==0) rt.Paused=!rt.Paused; else { rt.Paused=false; rt.Speed=speeds[rnd.Next(speeds.Length)]; } }
+      double used=clock.Elapsed.TotalSeconds-t0; work.Add(used*1000); double sleep=1.0/60-used; if(sleep>0) Thread.Sleep(TimeSpan.FromSeconds(sleep)); }
+    double wall=clock.Elapsed.TotalSeconds; rt.Paused=true; rt.Dispose(); var end=rt.Front;
+    double Q(List<double> v,double q){ if(v.Count==0) return 0; var o=v.OrderBy(x=>x).ToList(); return o[Math.Min(o.Count-1,(int)(q*o.Count))]; }
+    Console.WriteLine($"speed {speed}{(vary?" (varying)":"")} weeks/s, asked {years}y, played {(end.CurrentWeek-start0)} weeks in {wall:F1}s = {(end.CurrentWeek-start0)/wall:F2}/s; orders {orders} (held over new year {held}); worlds peak {rt.WorldsPeak}; cancelled {rt.Cancelled} discarded {rt.Discarded}, heap {GC.GetTotalMemory(false)/1048576} MB");
+    Console.WriteLine($"  frame ms: median {Q(frames,.5):F1} p99 {Q(frames,.99):F1} p99.9 {Q(frames,.999):F1} max {frames.Skip(5).Max():F1} | main-thread work ms: p99 {Q(work,.99):F2} max {work.Skip(5).Max():F1} | frames {frames.Count}, over 25 ms: {slowFrames} ({slowGc} with a collection), over 33 ms: {over33}");
+    Console.WriteLine($"  date: longest stop {worst*1000:F0} ms ({worstAt}), slowest rate {minRate*100:F0}% of chosen, time below chosen speed {100*slow/Math.Max(run,1e-9):F1}% | order wait ms p50 {Q(orderWait,.5):F1} max {(orderWait.Count>0?orderWait.Max():0):F1} | order to next week s p50 {Q(orderToEffect,.5):F2} max {(orderToEffect.Count>0?orderToEffect.Max():0):F2} | est week {rt.WeekCost*1000:F1} close {rt.CloseCost*1000:F0} fork {rt.ForkCost*1000:F1} ms");
+    // proof: replay the recorded orders turn by turn in a fresh world, as today's buttons would
+    var save=SaveService.Save(end); P.New(dir,seed,"-",out var c2,out var cat2); var re=SaveService.Load(ContentLoader.Load(dir),save,null,EventLoader.Load(dir,c2)); var x=Logic.Hash(end); var y=Logic.Hash(re);
+    Console.WriteLine($"  GC pause total {Gc()} | replayed turn by turn to week {re.CurrentWeek}, commands {save.Commands.Count}: state {(x.state==y.state?"IDENTICAL":"DIFFERENT")}, charts/history/relations {(x.books==y.books?"IDENTICAL":"DIFFERENT")}  {x.state:X16}"); if(x.state!=y.state) foreach(var d in Diff.Find(end,re)) Console.WriteLine("    diff "+d); w.WriteLine($"{speed},{x.state:X16},{y.state:X16},{x.books:X16},{y.books:X16}"); }
+}
+#endif
