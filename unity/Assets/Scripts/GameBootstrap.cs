@@ -4,6 +4,7 @@ using GS.Unity.Sim;
 using GS.Unity.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace GS.Unity
@@ -19,6 +20,15 @@ namespace GS.Unity
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void EnsureBootstrapped()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            SceneManager.sceneLoaded += OnSceneLoaded;
+            Spawn();
+        }
+
+        private static void OnSceneLoaded(Scene scene, LoadSceneMode mode) => Spawn();
+
+        private static void Spawn()
         {
             if (FindFirstObjectByType<GameBootstrap>() == null)
             {
@@ -85,14 +95,7 @@ namespace GS.Unity
                 LivingWorld3D living = gameObject.AddComponent<LivingWorld3D>();
                 living.Initialize(_map, _cameraRig, _session);
                 _hud = gameObject.AddComponent<HudController>();
-                _hud.Initialize(
-                    _session,
-                    _map,
-                    _cameraRig,
-                    markers,
-                    living,
-                    () => UnityEngine.SceneManagement.SceneManager.LoadScene(0)
-                );
+                _hud.Initialize(_session, _map, _cameraRig, markers, living, () => SceneManager.LoadScene(0));
                 _cameraRig.CountryTapped += _hud.ShowCountryCard;
                 _cameraRig.CountryLongPressed += entry => _hud.ShowExplainTooltip(entry.id, "stabilitas");
                 if (_map.Table != null && _map.Table.TryById(_session.PlayerCountryId, out WorldCountryEntry start))
