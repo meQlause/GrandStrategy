@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Linq;
 using GS.Core;
 using GS.Data;
+using GS.War;
 using Ledger = GS.Core.StockLedger;
 using Provinces = System.Collections.Generic.IReadOnlyList<string>;
 
@@ -72,11 +73,11 @@ namespace GS.Sim
             models.War.Book.MarkTruce(homeId, parentId, truceUntil);
         }
 
-        public static double PopShare(TerritoryMap map, string parentId, Provinces provinces, ProvinceLife? life = null)
+        public static double PopShare(ModelSet models, string parentId, Provinces provinces)
         {
-            var owned = map.OwnedBy(parentId).ToList();
-            double total = owned.Sum(id => life?.Share(id) ?? map.Province(id).PopulationShare);
-            double part = provinces.Sum(id => life?.Share(id) ?? map.Province(id).PopulationShare);
+            var owned = models.War.Map.OwnedBy(parentId).ToList();
+            double total = owned.Sum(id => People(models, id));
+            double part = provinces.Sum(id => People(models, id));
             return total > 0.0 ? part / total : (double)provinces.Count / owned.Count;
         }
 
@@ -84,6 +85,13 @@ namespace GS.Sim
         {
             relations.Nudge(firstId, secondId, new RelationCause(RelationKinds.Separatism, secondId, penalty));
             relations.Nudge(secondId, firstId, new RelationCause(RelationKinds.Separatism, firstId, penalty));
+        }
+
+        private static double People(ModelSet models, string provinceId)
+        {
+            TerritoryMap map = models.War.Map;
+            double share = models.Focus?.Life.Share(provinceId) ?? map.Province(provinceId).PopulationShare;
+            return share * HomeScale.Of(map, models.ById, provinceId);
         }
 
         private static string Tail(Provinces provinces)

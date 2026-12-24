@@ -12,9 +12,9 @@ namespace GS.War
             TerritoryMap world = map ?? throw new ArgumentNullException(nameof(map));
             string fromId = world.Owner(provinceId);
             string toId = world.Controller(provinceId);
-            double owned = world.OwnedBy(fromId).Sum(id => world.Province(id).PopulationShare);
-            double fraction = owned > 0.0 ? world.Province(provinceId).PopulationShare / owned : 0.0;
             Countries all = countries ?? throw new ArgumentNullException(nameof(countries));
+            double owned = world.OwnedBy(fromId).Sum(id => People(world, all, id));
+            double fraction = owned > 0.0 ? People(world, all, provinceId) / owned : 0.0;
             Country from = all[fromId];
             foreach (string stockId in (rules ?? throw new ArgumentNullException(nameof(rules))).AnnexStocks)
             {
@@ -23,5 +23,8 @@ namespace GS.War
 
             world.Annex(provinceId, toId);
         }
+
+        private static double People(TerritoryMap map, Countries countries, string provinceId) =>
+            map.Province(provinceId).PopulationShare * HomeScale.Of(map, countries, provinceId);
     }
 }

@@ -105,7 +105,7 @@ namespace GS.Sim
             CivilWarRules rules = _models.War.Rules.CivilWar;
             string parentId = parent.CountryId;
             string rebelId = NextRebelId(parentId);
-            double popShare = SecessionNaming.PopShare(_models.War.Map, parentId, provinces, _models.Focus!.Life);
+            double popShare = SecessionNaming.PopShare(_models, parentId, provinces);
             double fraction = Math.Clamp(popShare, 0.2, 0.65);
             StockLedger ledger = SecessionNaming.TransferStocks(parent.Ledger, fraction, sec, null);
             TransferMilitaryDefection(parent, ledger, rules);

@@ -1,0 +1,17 @@
+using System;
+using GS.Core;
+using Countries = System.Collections.Generic.IReadOnlyDictionary<string, GS.Core.Country>;
+
+namespace GS.War
+{
+    public static class HomeScale
+    {
+        public static double Of(TerritoryMap map, Countries countries, string provinceId)
+        {
+            string homeId = (map ?? throw new ArgumentNullException(nameof(map))).Home(provinceId);
+            Countries homes = countries ?? throw new ArgumentNullException(nameof(countries));
+            double scale = homes.TryGetValue(homeId, out Country? home) ? home.Scale : 0.0;
+            return scale > 0.0 ? scale : 1.0;
+        }
+    }
+}
