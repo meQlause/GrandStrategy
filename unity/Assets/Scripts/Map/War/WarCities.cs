@@ -73,6 +73,8 @@ namespace GS.Unity.Map
             return list;
         }
 
+        public Vector2 HomeOf(string countryId) => Home(countryId, Vector2.zero);
+
         private Vector2 Home(string countryId, Vector2 fallback) =>
             _table.TryById(countryId, out WorldCountryEntry entry) ? Place(entry.uvX, entry.uvY) : fallback;
 

@@ -23,10 +23,13 @@ Shader "GrandStrategy/AtlasCityLit"
             #pragma target 3.5
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Assets/Shaders/Include/AtlasCommon.hlsl"
+            #include "Assets/Shaders/Include/AtlasPropHeight.hlsl"
+            #include "Assets/Shaders/Include/AtlasCrisisLib.hlsl"
 
             TEXTURE2D(_IdTex); SAMPLER(sampler_IdTex);
             TEXTURE2D(_PaletteTex); SAMPLER(sampler_PaletteTex);
-            float4 _PropHeightMap;
+            TEXTURE2D(_CoastSdfTex); SAMPLER(sampler_CoastSdfTex);
+            float4 _SeaCoast;
             float4 _LightDir;
             float4 _TerrLook;
             float4 _PolFill;
@@ -108,10 +111,8 @@ Shader "GrandStrategy/AtlasCityLit"
                 return lerp(col, _BandColor.rgb, isFarm * lerp(0.18, stripe * 0.6, clear));
             }
 
-            float3 MapTint(float3 col, float3 positionWS)
+            float3 MapTint(float3 col, float3 positionWS, float idx)
             {
-                float2 uv = positionWS.xz * _PropHeightMap.xy + 0.5;
-                float idx = AtlasDecodeId(SAMPLE_TEXTURE2D_LOD(_IdTex, sampler_IdTex, uv, 0).rg);
                 if (idx >= 0.5 && _PolMode >= 0.5)
                 {
                     float2 spot = float2((idx + 0.5) / 256.0, 0.5);
@@ -123,6 +124,18 @@ Shader "GrandStrategy/AtlasCityLit"
                     col = lerp(col, pal * clamp(ratio, _PolShade.x, _PolShade.y), amount);
                 }
                 return AtlasSaturate(col * _TerrLook.y, _TerrLook.x);
+            }
+
+            float3 CrisisSite(float3 positionWS, float2 uv)
+            {
+                if (_CrisisView.x < 0.5)
+                {
+                    return float3(0.0, 0.0, 0.0);
+                }
+
+                float ground = PropGroundHeight(positionWS.xz);
+                float coast = (SAMPLE_TEXTURE2D_LOD(_CoastSdfTex, sampler_CoastSdfTex, uv, 0).r * 2.0 - 1.0) * _SeaCoast.x;
+                return float3(coast, max(ground, 0.0), positionWS.y - ground);
             }
 
             half4 frag(Varyings input) : SV_Target
@@ -142,7 +155,14 @@ Shader "GrandStrategy/AtlasCityLit"
                 lit += isGlass * (shine + edge) * float3(0.85, 0.95, 1.0);
                 float isGlow = step(2.5, input.skin) * step(input.skin, 3.5);
                 lit = lerp(lit, col * (1.0 + _Shade.w), isGlow);
-                return half4(MapTint(lit, input.positionWS), 1.0);
+                float2 uv = input.positionWS.xz * _PropHeightMap.xy + 0.5;
+                float idx = AtlasDecodeId(SAMPLE_TEXTURE2D_LOD(_IdTex, sampler_IdTex, uv, 0).rg);
+                float isLit = step(0.5, input.skin) * step(input.skin, 3.5) * (1.0 - saturate(normal.y * 4.0));
+                float2 cell = frac(input.wall / _CityLook.y);
+                float pane = isLit * (0.35 + 0.65 * step(0.45, cell.x) * step(0.4, cell.y));
+                lit = MapTint(lit, input.positionWS, idx);
+                float3 site = CrisisSite(input.positionWS, uv);
+                return half4(CrisisTown(lit, pane, input.positionWS, site, idx), 1.0);
             }
             ENDHLSL
         }

@@ -1,0 +1,2198 @@
+{
+  "scale": {
+    "headPoints": 7,
+    "headMin": 0.0135,
+    "headMax": 0.032,
+    "squareStep": 1.35,
+    "peopleFadeFrom": 5.5,
+    "peopleFadeTo": 8.0,
+    "landmarkFadeFrom": 12,
+    "landmarkFadeTo": 17,
+    "pulseFrom": 11,
+    "pulsePoints": 26,
+    "refugeeCrowd": 30
+  },
+  "budget": {
+    "scenesMobile": 3,
+    "scenesDesktop": 5,
+    "peopleMobile": 280,
+    "peopleDesktop": 480,
+    "particlesMobile": 420,
+    "particlesDesktop": 900,
+    "pulses": 10,
+    "zones": 8,
+    "reach": 1.15,
+    "ownBonus": 0.5
+  },
+  "pace": {
+    "idle": 0.45,
+    "restSeconds": 1.2,
+    "growSeconds": 5,
+    "fadeSeconds": 4,
+    "pulseSeconds": 2.4,
+    "particleDensity": 1
+  },
+  "ground": {
+    "night": 0.82,
+    "blockUnits": 0.16,
+    "blockSeconds": 9,
+    "crackPoints": 9,
+    "edge": 0.3
+  },
+  "scenes": [
+    {
+      "id": "gelombang_protes",
+      "traffic": 0.45,
+      "pull": "People",
+      "color": "#F2B632",
+      "square": 6.6,
+      "parts": [
+        {
+          "kind": "stand",
+          "layout": "center",
+          "least": 1,
+          "most": 1,
+          "pad": 6.6,
+          "isLandmark": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "bare",
+          "layout": "city",
+          "radius": 7.392,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "disc",
+          "models": [
+            "person_0",
+            "person_1",
+            "person_2",
+            "person_3",
+            "person_4",
+            "person_5",
+            "person_sign",
+            "person_flag",
+            "person_sign"
+          ],
+          "least": 50,
+          "most": 170,
+          "inner": 1.0,
+          "radius": 5.5,
+          "rate": 1.1,
+          "isFacing": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "move",
+          "layout": "walk",
+          "models": [
+            "person_0",
+            "person_1",
+            "person_2",
+            "person_3",
+            "person_4",
+            "person_5",
+            "person_sign",
+            "person_flag",
+            "person_sign"
+          ],
+          "least": 24,
+          "most": 90,
+          "speed": 0.9,
+          "arc": 2,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "flag"
+          ],
+          "least": 2,
+          "most": 4,
+          "angle": 90,
+          "arc": 200,
+          "radius": 4.6,
+          "size": 2.0,
+          "points": 15,
+          "isLandmark": true,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "officer"
+          ],
+          "least": 8,
+          "most": 24,
+          "angle": -70,
+          "arc": 130,
+          "radius": 7.0,
+          "isFacing": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "police_car"
+          ],
+          "least": 2,
+          "most": 5,
+          "angle": -70,
+          "arc": 110,
+          "radius": 8.8,
+          "size": 2.1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "water_cannon"
+          ],
+          "least": 1,
+          "most": 2,
+          "angle": -70,
+          "arc": 60,
+          "radius": 8.6,
+          "size": 2.6,
+          "isFacing": true,
+          "choices": [
+            "tindak_tegas"
+          ],
+          "until": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "tear",
+          "least": 2,
+          "most": 4,
+          "rate": 3.2,
+          "points": 9,
+          "layout": "scatter",
+          "inner": 5,
+          "radius": 7.5,
+          "choices": [
+            "tindak_tegas"
+          ],
+          "size": 1,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "pemogokan_buruh",
+      "traffic": 0.35,
+      "pull": "Industry",
+      "color": "#E08A2E",
+      "square": 7,
+      "parts": [
+        {
+          "kind": "stand",
+          "layout": "center",
+          "least": 1,
+          "most": 1,
+          "pad": 7,
+          "isLandmark": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "bare",
+          "layout": "city",
+          "radius": 7.840000000000001,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "disc",
+          "models": [
+            "person_1",
+            "person_2",
+            "person_sign",
+            "person_4",
+            "person_flag"
+          ],
+          "least": 26,
+          "most": 90,
+          "inner": 1.0,
+          "radius": 5.6,
+          "rate": 0.7,
+          "isFacing": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "move",
+          "layout": "walk",
+          "models": [
+            "person_0",
+            "person_1",
+            "person_2",
+            "person_3",
+            "person_4",
+            "person_5"
+          ],
+          "least": 10,
+          "most": 36,
+          "speed": 0.6,
+          "arc": 2,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "chain_gate"
+          ],
+          "least": 4,
+          "most": 7,
+          "angle": 90,
+          "arc": 150,
+          "radius": 6.9,
+          "size": 1.9,
+          "isFacing": true,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "barricade"
+          ],
+          "least": 4,
+          "most": 10,
+          "angle": -90,
+          "arc": 150,
+          "radius": 7.6,
+          "size": 1.5,
+          "isFacing": true,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "aid_truck"
+          ],
+          "least": 2,
+          "most": 5,
+          "angle": 90,
+          "arc": 130,
+          "radius": 9.4,
+          "size": 2.4,
+          "until": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "soot",
+          "least": 2,
+          "most": 3,
+          "rate": 1.4,
+          "points": 7,
+          "layout": "arc",
+          "angle": -90,
+          "arc": 120,
+          "radius": 7.6,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "flag"
+          ],
+          "least": 1,
+          "most": 3,
+          "angle": 90,
+          "arc": 200,
+          "radius": 5,
+          "size": 2.0,
+          "points": 15,
+          "isLandmark": true,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "disrupsi_otomasi",
+      "traffic": 0.35,
+      "pull": "Industry",
+      "color": "#C77BE0",
+      "square": 7,
+      "parts": [
+        {
+          "kind": "stand",
+          "layout": "center",
+          "least": 1,
+          "most": 1,
+          "pad": 7,
+          "isLandmark": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "bare",
+          "layout": "city",
+          "radius": 7.840000000000001,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "disc",
+          "models": [
+            "person_1",
+            "person_2",
+            "person_sign",
+            "person_4",
+            "person_flag"
+          ],
+          "least": 26,
+          "most": 90,
+          "inner": 1.0,
+          "radius": 5.6,
+          "rate": 0.7,
+          "isFacing": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "move",
+          "layout": "walk",
+          "models": [
+            "person_0",
+            "person_1",
+            "person_2",
+            "person_3",
+            "person_4",
+            "person_5"
+          ],
+          "least": 10,
+          "most": 36,
+          "speed": 0.6,
+          "arc": 2,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "chain_gate"
+          ],
+          "least": 4,
+          "most": 7,
+          "angle": 90,
+          "arc": 150,
+          "radius": 6.9,
+          "size": 1.9,
+          "isFacing": true,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "barricade"
+          ],
+          "least": 4,
+          "most": 10,
+          "angle": -90,
+          "arc": 150,
+          "radius": 7.6,
+          "size": 1.5,
+          "isFacing": true,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "aid_truck"
+          ],
+          "least": 2,
+          "most": 5,
+          "angle": 90,
+          "arc": 130,
+          "radius": 9.4,
+          "size": 2.4,
+          "until": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "soot",
+          "least": 2,
+          "most": 3,
+          "rate": 1.4,
+          "points": 7,
+          "layout": "arc",
+          "angle": -90,
+          "arc": 120,
+          "radius": 7.6,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "flag"
+          ],
+          "least": 1,
+          "most": 3,
+          "angle": 90,
+          "arc": 200,
+          "radius": 5,
+          "size": 2.0,
+          "points": 15,
+          "isLandmark": true,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "wabah_penyakit",
+      "traffic": 0.12,
+      "pull": "People",
+      "color": "#6FC2C9",
+      "square": 8,
+      "parts": [
+        {
+          "kind": "stand",
+          "layout": "center",
+          "least": 1,
+          "most": 1,
+          "pad": 8,
+          "isLandmark": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "bare",
+          "layout": "city",
+          "radius": 8.96,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "rows",
+          "models": [
+            "tent_white",
+            "tent_white",
+            "tent_blue"
+          ],
+          "least": 5,
+          "most": 12,
+          "radius": 5.4,
+          "size": 2.5,
+          "isLandmark": true,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "medic"
+          ],
+          "least": 3,
+          "most": 8,
+          "angle": -90,
+          "arc": 150,
+          "radius": 7,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "disc",
+          "models": [
+            "person_0",
+            "person_1",
+            "person_2",
+            "person_3",
+            "person_4",
+            "person_5",
+            "medic"
+          ],
+          "least": 8,
+          "most": 26,
+          "inner": 7.6,
+          "radius": 9.2,
+          "rate": 0.12,
+          "isFacing": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "ambulance"
+          ],
+          "least": 2,
+          "most": 4,
+          "angle": -90,
+          "arc": 90,
+          "radius": 9.0,
+          "size": 2.0,
+          "until": 1
+        },
+        {
+          "kind": "move",
+          "layout": "drive",
+          "models": [
+            "ambulance"
+          ],
+          "least": 2,
+          "most": 5,
+          "speed": 2.4,
+          "size": 1.9,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "pale",
+          "radius": 0.85,
+          "size": 0.8,
+          "until": 1
+        },
+        {
+          "kind": "move",
+          "layout": "walk",
+          "models": [
+            "medic",
+            "person_0",
+            "person_1",
+            "person_2",
+            "person_3",
+            "person_4",
+            "person_5"
+          ],
+          "least": 4,
+          "most": 16,
+          "speed": 0.5,
+          "arc": 1,
+          "from": 0.35,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "chain_gate"
+          ],
+          "least": 3,
+          "most": 6,
+          "angle": 90,
+          "arc": 150,
+          "radius": 9.6,
+          "size": 1.8,
+          "isFacing": true,
+          "choices": [
+            "karantina"
+          ],
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "gagal_panen",
+      "traffic": 0.8,
+      "pull": "Farms",
+      "color": "#D9A441",
+      "square": 6,
+      "parts": [
+        {
+          "kind": "zone",
+          "tone": "dry",
+          "radius": 1.0,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "center",
+          "least": 1,
+          "most": 1,
+          "pad": 6,
+          "isLandmark": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "bare",
+          "layout": "city",
+          "radius": 6.720000000000001,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "rows",
+          "models": [
+            "tent_blue",
+            "tent_grey"
+          ],
+          "least": 2,
+          "most": 6,
+          "radius": 3.4,
+          "size": 2.4,
+          "isLandmark": true,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "disc",
+          "models": [
+            "person_0",
+            "person_1",
+            "person_2",
+            "person_3",
+            "person_4",
+            "person_5",
+            "person_bag"
+          ],
+          "least": 8,
+          "most": 34,
+          "inner": 3.8,
+          "radius": 5.6,
+          "rate": 0.1,
+          "isFacing": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "aid_truck"
+          ],
+          "least": 1,
+          "most": 3,
+          "angle": -90,
+          "arc": 80,
+          "radius": 7,
+          "size": 2.5,
+          "until": 1
+        },
+        {
+          "kind": "move",
+          "layout": "drive",
+          "models": [
+            "aid_truck"
+          ],
+          "least": 1,
+          "most": 4,
+          "speed": 2.4,
+          "size": 1.9,
+          "until": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "dust",
+          "least": 3,
+          "most": 8,
+          "rate": 1.0,
+          "points": 14,
+          "layout": "scatter",
+          "radius": 0.8,
+          "size": 1,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "gelombang_panas",
+      "traffic": 0.8,
+      "pull": "Farms",
+      "place": "field",
+      "color": "#FF7A2A",
+      "parts": [
+        {
+          "kind": "zone",
+          "tone": "dry",
+          "radius": 1.0,
+          "size": 0.85,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "scorch",
+          "radius": 0.34,
+          "size": 0.75,
+          "until": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "fire",
+          "least": 6,
+          "most": 16,
+          "rate": 2.8,
+          "points": 24,
+          "layout": "scatter",
+          "radius": 0.42,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "soot",
+          "least": 2,
+          "most": 5,
+          "rate": 1.6,
+          "points": 34,
+          "layout": "scatter",
+          "radius": 0.34,
+          "size": 1,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "banjir_pesisir",
+      "traffic": 0.3,
+      "pull": "Coast",
+      "place": "coast",
+      "color": "#4C9AD6",
+      "square": 3,
+      "parts": [
+        {
+          "kind": "zone",
+          "tone": "tide",
+          "radius": 1.15,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "shore",
+          "models": [
+            "boat"
+          ],
+          "least": 10,
+          "most": 26,
+          "inner": 2,
+          "radius": 30,
+          "size": 2.4,
+          "rate": 0.18,
+          "until": 1
+        },
+        {
+          "kind": "storm",
+          "points": 95,
+          "rate": 20,
+          "until": 0.35,
+          "size": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "scatter",
+          "models": [
+            "ruin",
+            "frame",
+            "ruin"
+          ],
+          "least": 3,
+          "most": 8,
+          "inner": 9,
+          "radius": 30,
+          "size": 2.2,
+          "isLandmark": true,
+          "pad": 1.7,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "bencana_alam",
+      "traffic": 0.4,
+      "pull": "People",
+      "color": "#C96B4A",
+      "square": 6,
+      "parts": [
+        {
+          "kind": "stand",
+          "layout": "scatter",
+          "least": 6,
+          "most": 20,
+          "inner": 2.5,
+          "radius": 34,
+          "pad": 2.0,
+          "isLandmark": true,
+          "models": [
+            "ruin"
+          ],
+          "size": 2.7,
+          "until": 0.72
+        },
+        {
+          "kind": "stand",
+          "layout": "scatter",
+          "least": 6,
+          "most": 20,
+          "inner": 2.5,
+          "radius": 34,
+          "pad": 2.0,
+          "isLandmark": true,
+          "models": [
+            "frame",
+            "frame",
+            "crane"
+          ],
+          "size": 2.7,
+          "from": 0.3,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "center",
+          "least": 1,
+          "most": 1,
+          "pad": 6,
+          "isLandmark": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "bare",
+          "layout": "city",
+          "radius": 6.720000000000001,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "rows",
+          "models": [
+            "tent_white",
+            "tent_blue"
+          ],
+          "least": 4,
+          "most": 9,
+          "radius": 4.2,
+          "size": 2.5,
+          "isLandmark": true,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "person_0",
+            "person_1",
+            "person_2",
+            "person_3",
+            "person_4",
+            "person_5",
+            "medic"
+          ],
+          "least": 4,
+          "most": 12,
+          "angle": -90,
+          "arc": 170,
+          "radius": 5.4,
+          "isFacing": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "move",
+          "layout": "drive",
+          "models": [
+            "ambulance",
+            "aid_truck"
+          ],
+          "least": 2,
+          "most": 5,
+          "speed": 2.4,
+          "size": 1.9,
+          "until": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "dust",
+          "least": 3,
+          "most": 8,
+          "rate": 1.6,
+          "points": 13,
+          "layout": "scatter",
+          "inner": 4,
+          "radius": 32,
+          "until": 0.45,
+          "size": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "fire",
+          "least": 1,
+          "most": 4,
+          "rate": 2.2,
+          "points": 9,
+          "layout": "scatter",
+          "inner": 6,
+          "radius": 30,
+          "until": 0.25,
+          "size": 1
+        }
+      ]
+    },
+    {
+      "id": "bencana_alam/banjir bandang",
+      "traffic": 0.3,
+      "pull": "People",
+      "color": "#4C9AD6",
+      "square": 3,
+      "parts": [
+        {
+          "kind": "zone",
+          "tone": "flood",
+          "radius": 0.62,
+          "until": 0.6,
+          "size": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "scatter",
+          "models": [
+            "boat"
+          ],
+          "least": 3,
+          "most": 7,
+          "inner": 4,
+          "radius": 20,
+          "size": 2.6,
+          "rate": 0.18,
+          "until": 0.6
+        },
+        {
+          "kind": "storm",
+          "points": 85,
+          "rate": 18,
+          "until": 0.3,
+          "size": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "scatter",
+          "least": 3,
+          "most": 9,
+          "inner": 2.5,
+          "radius": 26,
+          "pad": 2.0,
+          "isLandmark": true,
+          "models": [
+            "ruin"
+          ],
+          "size": 2.6,
+          "until": 0.75
+        },
+        {
+          "kind": "stand",
+          "layout": "scatter",
+          "least": 3,
+          "most": 9,
+          "inner": 2.5,
+          "radius": 26,
+          "pad": 2.0,
+          "isLandmark": true,
+          "models": [
+            "frame",
+            "crane"
+          ],
+          "size": 2.6,
+          "from": 0.45,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "bencana_alam/letusan gunung",
+      "traffic": 0.5,
+      "pull": "People",
+      "place": "slope",
+      "color": "#FF5A2A",
+      "parts": [
+        {
+          "kind": "stand",
+          "layout": "center",
+          "models": [
+            "crater"
+          ],
+          "least": 1,
+          "most": 1,
+          "size": 11,
+          "points": 46,
+          "isLandmark": true,
+          "until": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "fire",
+          "least": 1,
+          "most": 1,
+          "rate": 7,
+          "points": 13,
+          "layout": "center",
+          "lift": 4.6,
+          "until": 0.5,
+          "size": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "soot",
+          "least": 1,
+          "most": 2,
+          "rate": 7,
+          "points": 40,
+          "layout": "center",
+          "lift": 5,
+          "until": 0.8,
+          "size": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "scorch",
+          "radius": 0.5,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "pale",
+          "radius": 0.9,
+          "size": 0.8,
+          "until": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "dust",
+          "least": 2,
+          "most": 5,
+          "rate": 1,
+          "points": 20,
+          "layout": "scatter",
+          "radius": 0.5,
+          "until": 0.6,
+          "size": 1
+        }
+      ]
+    },
+    {
+      "id": "bencana_alam/tanah longsor",
+      "traffic": 0.5,
+      "pull": "People",
+      "place": "slope",
+      "color": "#A8784A",
+      "square": 5,
+      "parts": [
+        {
+          "kind": "stand",
+          "layout": "center",
+          "least": 1,
+          "most": 1,
+          "pad": 6,
+          "isLandmark": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "mud",
+          "radius": 7,
+          "layout": "city",
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "mud",
+          "radius": 5.5,
+          "layout": "city",
+          "offset": 6,
+          "angle": -80,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "mud",
+          "radius": 4,
+          "layout": "city",
+          "offset": 11,
+          "angle": -60,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "scatter",
+          "models": [
+            "rock"
+          ],
+          "least": 6,
+          "most": 16,
+          "inner": 0.5,
+          "radius": 9,
+          "size": 1.8,
+          "isLandmark": true,
+          "until": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "dust",
+          "least": 2,
+          "most": 5,
+          "rate": 1.8,
+          "points": 15,
+          "layout": "scatter",
+          "inner": 2,
+          "radius": 14,
+          "until": 0.4,
+          "size": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "scatter",
+          "least": 3,
+          "most": 9,
+          "inner": 2.5,
+          "radius": 16,
+          "pad": 2.0,
+          "isLandmark": true,
+          "models": [
+            "ruin"
+          ],
+          "size": 2.6,
+          "until": 0.75
+        },
+        {
+          "kind": "stand",
+          "layout": "scatter",
+          "least": 3,
+          "most": 9,
+          "inner": 2.5,
+          "radius": 16,
+          "pad": 2.0,
+          "isLandmark": true,
+          "models": [
+            "frame",
+            "crane"
+          ],
+          "size": 2.6,
+          "from": 0.45,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "person_0",
+            "person_1",
+            "person_2",
+            "person_3",
+            "person_4",
+            "person_5",
+            "medic"
+          ],
+          "least": 4,
+          "most": 12,
+          "angle": -90,
+          "arc": 170,
+          "radius": 5.4,
+          "isFacing": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "move",
+          "layout": "drive",
+          "models": [
+            "ambulance",
+            "aid_truck"
+          ],
+          "least": 1,
+          "most": 4,
+          "speed": 2.4,
+          "size": 1.9,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "krisis_energi",
+      "traffic": 0.4,
+      "pull": "People",
+      "color": "#5B6BD6",
+      "parts": [
+        {
+          "kind": "zone",
+          "tone": "night",
+          "radius": 0.9,
+          "size": 1,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "resesi",
+      "traffic": 0.35,
+      "pull": "Industry",
+      "color": "#8D97A8",
+      "square": 5,
+      "parts": [
+        {
+          "kind": "stand",
+          "layout": "scatter",
+          "least": 4,
+          "most": 14,
+          "inner": 2.5,
+          "radius": 30,
+          "pad": 2.0,
+          "isLandmark": true,
+          "models": [
+            "frame",
+            "crane",
+            "frame"
+          ],
+          "size": 2.3,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "pale",
+          "radius": 0.6,
+          "size": 0.45,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "center",
+          "least": 1,
+          "most": 1,
+          "pad": 5,
+          "isLandmark": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "bare",
+          "layout": "city",
+          "radius": 5.6000000000000005,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "disc",
+          "models": [
+            "person_0",
+            "person_1",
+            "person_2",
+            "person_3",
+            "person_4",
+            "person_5"
+          ],
+          "least": 5,
+          "most": 24,
+          "inner": 1.5,
+          "radius": 4.4,
+          "rate": 0.08,
+          "isFacing": true,
+          "size": 1,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "gelembung_utang",
+      "traffic": 0.35,
+      "pull": "Industry",
+      "color": "#8D97A8",
+      "square": 5,
+      "parts": [
+        {
+          "kind": "stand",
+          "layout": "scatter",
+          "least": 4,
+          "most": 14,
+          "inner": 2.5,
+          "radius": 30,
+          "pad": 2.0,
+          "isLandmark": true,
+          "models": [
+            "frame",
+            "crane",
+            "frame"
+          ],
+          "size": 2.3,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "pale",
+          "radius": 0.6,
+          "size": 0.45,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "center",
+          "least": 1,
+          "most": 1,
+          "pad": 5,
+          "isLandmark": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "bare",
+          "layout": "city",
+          "radius": 5.6000000000000005,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "disc",
+          "models": [
+            "person_0",
+            "person_1",
+            "person_2",
+            "person_3",
+            "person_4",
+            "person_5"
+          ],
+          "least": 5,
+          "most": 24,
+          "inner": 1.5,
+          "radius": 4.4,
+          "rate": 0.08,
+          "isFacing": true,
+          "size": 1,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "krisis_utang",
+      "traffic": 0.25,
+      "pull": "Industry",
+      "color": "#8D97A8",
+      "square": 5,
+      "parts": [
+        {
+          "kind": "stand",
+          "layout": "scatter",
+          "least": 4,
+          "most": 14,
+          "inner": 2.5,
+          "radius": 30,
+          "pad": 2.0,
+          "isLandmark": true,
+          "models": [
+            "frame",
+            "crane",
+            "frame"
+          ],
+          "size": 2.3,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "pale",
+          "radius": 0.6,
+          "size": 0.45,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "center",
+          "least": 1,
+          "most": 1,
+          "pad": 5,
+          "isLandmark": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "bare",
+          "layout": "city",
+          "radius": 5.6000000000000005,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "disc",
+          "models": [
+            "person_0",
+            "person_1",
+            "person_2",
+            "person_3",
+            "person_4",
+            "person_5"
+          ],
+          "least": 5,
+          "most": 24,
+          "inner": 1.5,
+          "radius": 4.4,
+          "rate": 0.08,
+          "isFacing": true,
+          "size": 1,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "insiden_perbatasan",
+      "traffic": 1,
+      "place": "border",
+      "color": "#E0533D",
+      "square": 8.5,
+      "parts": [
+        {
+          "kind": "stand",
+          "layout": "center",
+          "least": 1,
+          "most": 1,
+          "pad": 8.5,
+          "isLandmark": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "bare",
+          "layout": "city",
+          "radius": 9.520000000000001,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "fight",
+          "angle": 90,
+          "least": 6,
+          "most": 15,
+          "inner": 2.4,
+          "radius": 6,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "flag"
+          ],
+          "least": 1,
+          "most": 2,
+          "angle": -90,
+          "arc": 120,
+          "radius": 7,
+          "size": 2.0,
+          "points": 15,
+          "side": "own",
+          "isLandmark": true,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "flag"
+          ],
+          "least": 1,
+          "most": 2,
+          "angle": 90,
+          "arc": 120,
+          "radius": 7,
+          "size": 2.0,
+          "points": 15,
+          "side": "foe",
+          "isLandmark": true,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "chain_gate"
+          ],
+          "least": 3,
+          "most": 3,
+          "arc": 360,
+          "radius": 1.4,
+          "size": 1.8,
+          "isFacing": true,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "konvoi_diblokade",
+      "traffic": 1,
+      "place": "coast",
+      "pull": "Coast",
+      "color": "#E0533D",
+      "parts": [
+        {
+          "kind": "fleet",
+          "least": 2,
+          "most": 4,
+          "points": 40,
+          "size": 1,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "pengungsi",
+      "traffic": 1,
+      "color": "#C9B78E",
+      "parts": [
+        {
+          "kind": "trek",
+          "models": [
+            "person_0",
+            "person_1",
+            "person_2",
+            "person_3",
+            "person_4",
+            "person_5",
+            "person_bag",
+            "person_child",
+            "person_bag"
+          ],
+          "least": 6,
+          "most": 22,
+          "speed": 0.75,
+          "size": 1,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "UnpaidArmy",
+      "traffic": 0.8,
+      "color": "#9A9A55",
+      "square": 6,
+      "parts": [
+        {
+          "kind": "move",
+          "layout": "walk",
+          "models": [
+            "soldier",
+            "person_bag",
+            "soldier"
+          ],
+          "least": 20,
+          "most": 70,
+          "speed": -0.8,
+          "arc": 2,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "center",
+          "least": 1,
+          "most": 1,
+          "pad": 6,
+          "isLandmark": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "bare",
+          "layout": "city",
+          "radius": 6.720000000000001,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "rows",
+          "models": [
+            "tent_grey"
+          ],
+          "least": 4,
+          "most": 9,
+          "radius": 4.2,
+          "size": 2.4,
+          "isLandmark": true,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "disc",
+          "models": [
+            "soldier"
+          ],
+          "least": 8,
+          "most": 22,
+          "inner": 4.2,
+          "radius": 5.7,
+          "rate": 0.15,
+          "isFacing": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "flag"
+          ],
+          "least": 1,
+          "most": 1,
+          "angle": 90,
+          "arc": 1,
+          "radius": 5.4,
+          "size": 2.0,
+          "points": 15,
+          "side": "own",
+          "isLandmark": true,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "RestlessRegions",
+      "traffic": 0.45,
+      "pull": "Separatism",
+      "color": "#E0533D",
+      "square": 8,
+      "parts": [
+        {
+          "kind": "stand",
+          "layout": "center",
+          "least": 1,
+          "most": 1,
+          "pad": 8,
+          "isLandmark": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "bare",
+          "layout": "city",
+          "radius": 8.96,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "disc",
+          "models": [
+            "rebel",
+            "person_flag",
+            "person_0",
+            "person_flag",
+            "person_sign",
+            "person_3",
+            "rebel"
+          ],
+          "least": 45,
+          "most": 140,
+          "inner": 1.0,
+          "radius": 6.6,
+          "rate": 1.1,
+          "isFacing": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "move",
+          "layout": "walk",
+          "models": [
+            "rebel",
+            "person_flag",
+            "person_0",
+            "person_flag",
+            "person_sign",
+            "person_3",
+            "rebel"
+          ],
+          "least": 24,
+          "most": 80,
+          "speed": 0.9,
+          "arc": 2,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "flag"
+          ],
+          "least": 2,
+          "most": 5,
+          "angle": 90,
+          "arc": 200,
+          "radius": 5.4,
+          "size": 2.3,
+          "points": 17,
+          "isLandmark": true,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "officer"
+          ],
+          "least": 6,
+          "most": 18,
+          "angle": -70,
+          "arc": 120,
+          "radius": 8.4,
+          "isFacing": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "police_car"
+          ],
+          "least": 1,
+          "most": 4,
+          "angle": -70,
+          "arc": 100,
+          "radius": 10.4,
+          "size": 2.1,
+          "until": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "soot",
+          "least": 1,
+          "most": 3,
+          "rate": 1.2,
+          "points": 9,
+          "layout": "arc",
+          "angle": 110,
+          "arc": 160,
+          "radius": 9.5,
+          "size": 1,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "Breaking",
+      "traffic": 0.15,
+      "pull": "Separatism",
+      "color": "#FF4A2A",
+      "square": 8,
+      "parts": [
+        {
+          "kind": "stand",
+          "layout": "center",
+          "least": 1,
+          "most": 1,
+          "pad": 8,
+          "isLandmark": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "bare",
+          "layout": "city",
+          "radius": 8.96,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "disc",
+          "models": [
+            "rebel",
+            "person_flag",
+            "person_0",
+            "person_flag",
+            "person_sign",
+            "person_3",
+            "rebel"
+          ],
+          "least": 40,
+          "most": 120,
+          "inner": 1.0,
+          "radius": 6.4,
+          "rate": 1.4,
+          "isFacing": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "move",
+          "layout": "walk",
+          "models": [
+            "rebel",
+            "person_flag",
+            "person_0",
+            "person_flag",
+            "person_sign",
+            "person_3",
+            "rebel"
+          ],
+          "least": 20,
+          "most": 60,
+          "speed": 0.9,
+          "arc": 2,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "flag"
+          ],
+          "least": 3,
+          "most": 6,
+          "angle": 90,
+          "arc": 200,
+          "radius": 5.4,
+          "size": 2.5,
+          "points": 19,
+          "isLandmark": true,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "barricade"
+          ],
+          "least": 8,
+          "most": 14,
+          "angle": -90,
+          "arc": 220,
+          "radius": 8.2,
+          "size": 1.6,
+          "isFacing": true,
+          "until": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "fire",
+          "least": 3,
+          "most": 7,
+          "rate": 2.2,
+          "points": 8,
+          "layout": "arc",
+          "angle": -90,
+          "arc": 210,
+          "radius": 8.4,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "soot",
+          "least": 2,
+          "most": 4,
+          "rate": 1.6,
+          "points": 22,
+          "layout": "scatter",
+          "inner": 9,
+          "radius": 22,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "scatter",
+          "least": 2,
+          "most": 8,
+          "inner": 2.5,
+          "radius": 24,
+          "pad": 2.0,
+          "isLandmark": true,
+          "models": [
+            "ruin"
+          ],
+          "size": 2.4,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "scorch",
+          "radius": 10.0,
+          "size": 0.8,
+          "layout": "city",
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "wilayah_pemberontak",
+      "traffic": 0.3,
+      "pull": "Separatism",
+      "color": "#FF4A2A",
+      "square": 7,
+      "parts": [
+        {
+          "kind": "stand",
+          "layout": "center",
+          "least": 1,
+          "most": 1,
+          "pad": 7,
+          "isLandmark": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "bare",
+          "layout": "city",
+          "radius": 7.840000000000001,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "disc",
+          "models": [
+            "rebel",
+            "rebel",
+            "person_flag",
+            "person_0"
+          ],
+          "least": 24,
+          "most": 60,
+          "inner": 1.0,
+          "radius": 5.4,
+          "rate": 0.5,
+          "isFacing": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "flag"
+          ],
+          "least": 3,
+          "most": 6,
+          "angle": 90,
+          "arc": 360,
+          "radius": 6.2,
+          "size": 3,
+          "points": 26,
+          "side": "foe",
+          "isLandmark": true,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "barricade",
+            "sandbag"
+          ],
+          "least": 5,
+          "most": 9,
+          "angle": -90,
+          "arc": 300,
+          "radius": 7.4,
+          "size": 1.6,
+          "isFacing": true,
+          "until": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "soot",
+          "least": 2,
+          "most": 3,
+          "rate": 1.2,
+          "points": 24,
+          "layout": "scatter",
+          "inner": 8,
+          "radius": 20,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "move",
+          "layout": "drive",
+          "models": [
+            "aid_truck"
+          ],
+          "least": 1,
+          "most": 3,
+          "speed": 2.4,
+          "size": 1.9,
+          "until": 1
+        }
+      ]
+    },
+    {
+      "id": "perang_ibu_kota",
+      "traffic": 0.05,
+      "color": "#FF3A24",
+      "square": 8.5,
+      "parts": [
+        {
+          "kind": "stand",
+          "layout": "center",
+          "least": 1,
+          "most": 1,
+          "pad": 8.5,
+          "isLandmark": true,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "bare",
+          "layout": "city",
+          "radius": 9.520000000000001,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "fight",
+          "angle": 65,
+          "least": 10,
+          "most": 22,
+          "inner": 2.7,
+          "radius": 7,
+          "rate": 9,
+          "speed": 0.55,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "scatter",
+          "models": [
+            "barricade",
+            "sandbag",
+            "ruin"
+          ],
+          "least": 8,
+          "most": 14,
+          "inner": 0.6,
+          "radius": 7.2,
+          "size": 1.5,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "flag"
+          ],
+          "least": 1,
+          "most": 3,
+          "angle": -115,
+          "arc": 80,
+          "radius": 8.2,
+          "size": 3,
+          "points": 24,
+          "side": "own",
+          "isLandmark": true,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "arc",
+          "models": [
+            "flag"
+          ],
+          "least": 1,
+          "most": 3,
+          "angle": 65,
+          "arc": 80,
+          "radius": 8.2,
+          "size": 3,
+          "points": 24,
+          "side": "foe",
+          "isLandmark": true,
+          "until": 1
+        },
+        {
+          "kind": "stand",
+          "layout": "scatter",
+          "least": 4,
+          "most": 14,
+          "inner": 2.5,
+          "radius": 30,
+          "pad": 2.0,
+          "isLandmark": true,
+          "models": [
+            "ruin"
+          ],
+          "size": 2.7,
+          "until": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "fire",
+          "least": 4,
+          "most": 9,
+          "rate": 2.4,
+          "points": 11,
+          "layout": "scatter",
+          "inner": 8,
+          "radius": 28,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "fume",
+          "tone": "soot",
+          "least": 3,
+          "most": 5,
+          "rate": 1.8,
+          "points": 34,
+          "layout": "scatter",
+          "inner": 8,
+          "radius": 26,
+          "size": 1,
+          "until": 1
+        },
+        {
+          "kind": "zone",
+          "tone": "scorch",
+          "radius": 11.0,
+          "layout": "city",
+          "size": 1,
+          "until": 1
+        }
+      ]
+    }
+  ]
+}

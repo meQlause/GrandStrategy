@@ -32,6 +32,8 @@ namespace GS.Unity.Map
         public Func<bool> IsSoundOn { get; set; } = () => true;
         public bool IsReady => _director != null;
 
+        internal WarTools Tools => _tools;
+
         public void Initialize(WorldMap25D map, MapCamera25D camera, GameSession session, LivingWorld3D living)
         {
             _map = map;

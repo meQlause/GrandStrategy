@@ -133,7 +133,7 @@ namespace GS.Unity.Map
             _dynamic.Clear();
             _movers.Animate(_plan.Registry, time);
             float plume = _plan.Config.levels[Mathf.Max(_lastLevel, 0)].plumeScale * _plan.Config.exaggeration.plume;
-            _plumes.Animate(_plan.Registry.Emitters, time, plume);
+            _plumes.Animate(_plan.Registry, time, plume);
             _plan.Statics.Draw();
             _dynamic.Draw();
         }

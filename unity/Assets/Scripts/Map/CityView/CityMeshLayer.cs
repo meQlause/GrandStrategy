@@ -49,6 +49,8 @@ namespace GS.Unity.Map
 
         public IReadOnlyCollection<string> Replaced => _config.view.replaced;
 
+        public CityStreetFinder Streets() => IsShown ? new CityStreetFinder(_plan, _works, _scenes.Now) : null;
+
         public static CityMeshLayer Start(LandGrowth land, CityLayerContext context, MapPropsLayer props)
         {
             CityFormConfig config = CityFormConfig.Load();
@@ -141,7 +143,7 @@ namespace GS.Unity.Map
 
         private void Order(CityChunk chunk)
         {
-            List<Vector3> keeps = _registry.Grounds.Where(keep => Touches(keep, chunk.Window)).ToList();
+            List<Vector3> keeps = _registry.Kept.Where(keep => Touches(keep, chunk.Window)).ToList();
             int sign = SignOf(keeps);
             float rested = Time.unscaledTime - _config.view.restSeconds;
             if (chunk.IsBusy || !chunk.IsStale(_scenes.Now, sign, rested))

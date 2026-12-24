@@ -11,6 +11,7 @@ namespace GS.Unity.Map
         private readonly PropBatch _batch;
         private readonly MapAnimConfig _anim;
         private readonly UnitDrawer _units;
+        private PropRegistry _registry;
 
         public MoverAnimator(PropMaterials materials, PropBatch batch, MapAnimConfig anim, UnitDrawer units)
         {
@@ -22,6 +23,7 @@ namespace GS.Unity.Map
 
         public void Animate(PropRegistry registry, float time)
         {
+            _registry = registry;
             foreach (PropMover mover in registry.Movers)
             {
                 AddMover(mover, time);
@@ -58,7 +60,8 @@ namespace GS.Unity.Map
                 return;
             }
 
-            float slide = Mathf.Sin((time * crane.Speed + crane.Phase) * Mathf.PI * 2f) * crane.Span * 0.5f;
+            float pace = _registry.Quiet(crane.Origin, crane.Phase) > 0f ? time * crane.Speed : 0f;
+            float slide = Mathf.Sin((pace + crane.Phase) * Mathf.PI * 2f) * crane.Span * 0.5f;
             Quaternion turn = Quaternion.Euler(0f, crane.Yaw, 0f);
             Vector3 position = crane.Origin + turn * new Vector3(slide, 0f, 0f);
             position.y = crane.Origin.y;
@@ -77,7 +80,8 @@ namespace GS.Unity.Map
             Vector3 right = new Vector3(heading.z, 0f, -heading.x);
             Vector3 position = mover.From + span * along + right * mover.Lateral;
             position.y = mover.Base + Height(mover, along);
-            if (!_batch.IsSeen(position))
+            float quiet = _registry.Quiet(position, mover.Phase);
+            if (quiet <= 0f || !_batch.IsSeen(position))
             {
                 return;
             }
@@ -89,7 +93,8 @@ namespace GS.Unity.Map
                 return;
             }
 
-            Matrix4x4 world = Matrix4x4.TRS(position, Quaternion.Euler(0f, yaw, 0f), Vector3.one * mover.Scale);
+            Vector3 size = Vector3.one * (mover.Scale * quiet);
+            Matrix4x4 world = Matrix4x4.TRS(position, Quaternion.Euler(0f, yaw, 0f), size);
             _batch.Add(mover.Mesh, mover.IsFree ? _materials.Free : _materials.Net, world);
         }
 
@@ -104,10 +109,12 @@ namespace GS.Unity.Map
             Vector3 right = new Vector3(heading.z, 0f, -heading.x) * turn;
             Vector3 position = Vector3.Lerp(mover.Path[index], mover.Path[index + 1], place - index);
             position += right * mover.Lateral;
-            if (_batch.IsSeen(position))
+            float quiet = _registry.Quiet(position, mover.Phase);
+            if (quiet > 0f && _batch.IsSeen(position))
             {
                 Quaternion facing = Quaternion.LookRotation(heading * turn) * Quaternion.Euler(0f, -90f, 0f);
-                _batch.Add(mover.Mesh, _materials.Free, Matrix4x4.TRS(position, facing, Vector3.one * mover.Scale));
+                Vector3 size = Vector3.one * (mover.Scale * quiet);
+                _batch.Add(mover.Mesh, _materials.Free, Matrix4x4.TRS(position, facing, size));
             }
         }
 

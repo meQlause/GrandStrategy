@@ -20,14 +20,14 @@ namespace GS.Unity.Map
             _batch = batch;
         }
 
-        public void Animate(List<PropEmitter> emitters, float time, float plumeScale)
+        public void Animate(PropRegistry registry, float time, float plumeScale)
         {
             Camera view = Camera.main;
             _facing = view != null ? view.transform.rotation : Quaternion.identity;
             _plumeScale = plumeScale;
-            foreach (PropEmitter emitter in emitters)
+            foreach (PropEmitter emitter in registry.Emitters)
             {
-                if (!_batch.IsSeen(emitter.Position))
+                if (!_batch.IsSeen(emitter.Position) || registry.Quiet(emitter.Position, emitter.Seed * 0.173f) <= 0f)
                 {
                     continue;
                 }

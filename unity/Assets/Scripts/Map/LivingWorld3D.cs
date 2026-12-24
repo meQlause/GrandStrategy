@@ -29,6 +29,10 @@ namespace GS.Unity.Map
 
         internal UnitLibrary Units => _props.Plan.Units;
 
+        internal PropRegistry Registry => _props.Plan.Registry;
+
+        internal CityStreetFinder Streets() => _towns?.Streets();
+
         public string Describe()
         {
             int tiles = _forests != null ? _forests.TileCount : 0;

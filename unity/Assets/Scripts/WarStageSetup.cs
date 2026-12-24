@@ -20,6 +20,7 @@ namespace GS.Unity
             host.GetComponent<LiveMapMarkers>().HideWarBeacons();
             stage.IsSoundOn = () => SoundSettings.IsEffectsOn;
             host.AddComponent<WarToast>().Initialize(stage, session, map.Table);
+            host.AddComponent<CrisisStage>().Initialize(map, camera, session, host.GetComponent<LivingWorld3D>());
         }
     }
 }
