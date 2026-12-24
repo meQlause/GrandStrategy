@@ -1,0 +1,1077 @@
+{
+ "versi": 1,
+ "catatan": "kait bertanda huruf kecil dengan titik dua adalah usulan nama; event:/video: = id di events.json dan nama klip; nama enum = kode yang ada",
+ "bunyi": [
+  {
+   "id": "mus_menu",
+   "berkas": "Musik/mus_menu.ogg",
+   "judul": "Tema utama",
+   "dipakai": "Menu utama. Tema ini muncul lagi dalam bentuk lain di lagu perang, krisis, dan duka.",
+   "kait": [
+    "layar:menu_utama"
+   ],
+   "volume": 0.8,
+   "berulang": true,
+   "detik": 132.0
+  },
+  {
+   "id": "mus_damai_1",
+   "berkas": "Musik/mus_damai_1.ogg",
+   "judul": "Damai 1",
+   "dipakai": "Bermain biasa saat negara tenang: harpa, suling, dan biola.",
+   "kait": [
+    "suasana:damai"
+   ],
+   "volume": 0.6,
+   "berulang": true,
+   "detik": 160.0
+  },
+  {
+   "id": "mus_damai_2",
+   "berkas": "Musik/mus_damai_2.ogg",
+   "judul": "Damai 2",
+   "dipakai": "Selang-seling dengan Damai 1 supaya nggak bosan: piano dan selo.",
+   "kait": [
+    "suasana:damai"
+   ],
+   "volume": 0.6,
+   "berulang": true,
+   "detik": 103.64
+  },
+  {
+   "id": "mus_ekonomi_tumbuh",
+   "berkas": "Musik/mus_ekonomi_tumbuh.ogg",
+   "judul": "Ekonomi tumbuh",
+   "dipakai": "Ekonomi naik atau layar Ekonomi dibuka: marimba dan petikan biola yang sibuk.",
+   "kait": [
+    "suasana:ekonomi_tumbuh",
+    "layar:ekonomi"
+   ],
+   "volume": 0.6,
+   "berulang": true,
+   "detik": 128.57
+  },
+  {
+   "id": "mus_ekonomi_krisis",
+   "berkas": "Musik/mus_ekonomi_krisis.ogg",
+   "judul": "Krisis ekonomi",
+   "dipakai": "Resesi, krisis utang, atau inflasi melonjak: detak jam dan piano rendah.",
+   "kait": [
+    "suasana:ekonomi_krisis",
+    "event:resesi",
+    "event:gelembung_utang",
+    "event:lonjakan_inflasi"
+   ],
+   "volume": 0.65,
+   "berulang": true,
+   "detik": 98.18
+  },
+  {
+   "id": "mus_tegang",
+   "berkas": "Musik/mus_tegang.ogg",
+   "judul": "Tegang",
+   "dipakai": "Hubungan memburuk atau ada ancaman, tapi perang belum pecah.",
+   "kait": [
+    "suasana:tegang",
+    "event:insiden_perbatasan"
+   ],
+   "volume": 0.65,
+   "berulang": true,
+   "detik": 96.0
+  },
+  {
+   "id": "mus_perang_maju",
+   "berkas": "Musik/mus_perang_maju.ogg",
+   "judul": "Perang: menyerang",
+   "dipakai": "Perang yang berjalan seimbang atau menang.",
+   "kait": [
+    "suasana:perang"
+   ],
+   "volume": 0.75,
+   "berulang": true,
+   "detik": 139.13
+  },
+  {
+   "id": "mus_perang_berat",
+   "berkas": "Musik/mus_perang_berat.ogg",
+   "judul": "Perang: terdesak",
+   "dipakai": "Perang yang berat atau hampir kalah.",
+   "kait": [
+    "suasana:perang_terdesak"
+   ],
+   "volume": 0.75,
+   "berulang": true,
+   "detik": 96.0
+  },
+  {
+   "id": "mus_duka",
+   "berkas": "Musik/mus_duka.ogg",
+   "judul": "Duka",
+   "dipakai": "Setelah bencana besar, kelaparan, nuklir, atau kekalahan.",
+   "kait": [
+    "suasana:duka"
+   ],
+   "volume": 0.65,
+   "berulang": true,
+   "detik": 94.29
+  },
+  {
+   "id": "mus_era_depan",
+   "berkas": "Musik/mus_era_depan.ogg",
+   "judul": "Era masa depan",
+   "dipakai": "Damai di era teknologi tinggi (D-121: musik ikut berubah per era).",
+   "kait": [
+    "suasana:era_depan"
+   ],
+   "volume": 0.6,
+   "berulang": true,
+   "detik": 96.0
+  },
+  {
+   "id": "stg_perang_dideklarasikan",
+   "berkas": "Momen/stg_perang_dideklarasikan.ogg",
+   "judul": "Perang dideklarasikan",
+   "dipakai": "Sekali saat perang dinyatakan.",
+   "kait": [
+    "WarEventKind.Declared"
+   ],
+   "volume": 0.95,
+   "berulang": false,
+   "detik": 8.7
+  },
+  {
+   "id": "stg_perdamaian",
+   "berkas": "Momen/stg_perdamaian.ogg",
+   "judul": "Damai ditandatangani",
+   "dipakai": "Sekali saat perang berakhir.",
+   "kait": [
+    "WarEventKind.Peace"
+   ],
+   "volume": 0.85,
+   "berulang": false,
+   "detik": 8.54
+  },
+  {
+   "id": "stg_kemenangan",
+   "berkas": "Momen/stg_kemenangan.ogg",
+   "judul": "Menang",
+   "dipakai": "Saat pemain menaklukkan lawan.",
+   "kait": [
+    "WarEventKind.Conquest (pemain menang)"
+   ],
+   "volume": 0.9,
+   "berulang": false,
+   "detik": 10.42
+  },
+  {
+   "id": "stg_kekalahan",
+   "berkas": "Momen/stg_kekalahan.ogg",
+   "judul": "Kalah",
+   "dipakai": "Saat pemain kehilangan perang.",
+   "kait": [
+    "WarEventKind.Conquest (pemain kalah)"
+   ],
+   "volume": 0.9,
+   "berulang": false,
+   "detik": 11.5
+  },
+  {
+   "id": "stg_krisis",
+   "berkas": "Momen/stg_krisis.ogg",
+   "judul": "Krisis",
+   "dipakai": "Krisis besar muncul, misalnya utang.",
+   "kait": [
+    "ActorEventKind.CrisisOptionAdopted",
+    "event:gelembung_utang",
+    "event:resesi"
+   ],
+   "volume": 0.85,
+   "berulang": false,
+   "detik": 7.15
+  },
+  {
+   "id": "stg_terobosan_riset",
+   "berkas": "Momen/stg_terobosan_riset.ogg",
+   "judul": "Terobosan riset",
+   "dipakai": "Penemuan besar selesai.",
+   "kait": [
+    "event:terobosan_riset"
+   ],
+   "volume": 0.8,
+   "berulang": false,
+   "detik": 7.94
+  },
+  {
+   "id": "stg_pemimpin_baru",
+   "berkas": "Momen/stg_pemimpin_baru.ogg",
+   "judul": "Pemimpin baru",
+   "dipakai": "Pergantian pemimpin.",
+   "kait": [
+    "ActorEventKind.LeaderStarted"
+   ],
+   "volume": 0.8,
+   "berulang": false,
+   "detik": 7.84
+  },
+  {
+   "id": "stg_negara_runtuh",
+   "berkas": "Momen/stg_negara_runtuh.ogg",
+   "judul": "Negara runtuh",
+   "dipakai": "Perang saudara atau permainan berakhir.",
+   "kait": [
+    "WarEventKind.CivilWar",
+    "layar:game_over"
+   ],
+   "volume": 0.95,
+   "berulang": false,
+   "detik": 15.9
+  },
+  {
+   "id": "sfx_ui_klik",
+   "berkas": "Efek/Antarmuka/sfx_ui_klik.wav",
+   "judul": "Klik tombol",
+   "dipakai": "Semua tombol biasa.",
+   "kait": [
+    "EraThemeAndAudio.PlayClick"
+   ],
+   "volume": 0.7,
+   "berulang": false,
+   "detik": 0.06
+  },
+  {
+   "id": "sfx_ui_takik",
+   "berkas": "Efek/Antarmuka/sfx_ui_takik.wav",
+   "judul": "Geser takik tuas",
+   "dipakai": "Tiap kali takik tuas naik atau turun.",
+   "kait": [
+    "tuas:takik"
+   ],
+   "volume": 0.6,
+   "berulang": false,
+   "detik": 0.07
+  },
+  {
+   "id": "sfx_ui_tab",
+   "berkas": "Efek/Antarmuka/sfx_ui_tab.wav",
+   "judul": "Ganti tab",
+   "dipakai": "Pindah tab di jendela.",
+   "kait": [
+    "jendela:tab"
+   ],
+   "volume": 0.6,
+   "berulang": false,
+   "detik": 0.11
+  },
+  {
+   "id": "sfx_ui_terapkan",
+   "berkas": "Efek/Antarmuka/sfx_ui_terapkan.wav",
+   "judul": "Terapkan",
+   "dipakai": "Tombol Terapkan: dentang logam rendah.",
+   "kait": [
+    "EraThemeAndAudio.PlaySeal",
+    "ActorEventKind.PolicyAdopted (pemain)"
+   ],
+   "volume": 0.85,
+   "berulang": false,
+   "detik": 1.79
+  },
+  {
+   "id": "sfx_ui_buka_jendela",
+   "berkas": "Efek/Antarmuka/sfx_ui_buka_jendela.wav",
+   "judul": "Buka jendela",
+   "dipakai": "Jendela baja muncul.",
+   "kait": [
+    "jendela:buka"
+   ],
+   "volume": 0.6,
+   "berulang": false,
+   "detik": 0.36
+  },
+  {
+   "id": "sfx_ui_tutup_jendela",
+   "berkas": "Efek/Antarmuka/sfx_ui_tutup_jendela.wav",
+   "judul": "Tutup jendela",
+   "dipakai": "Jendela baja ditutup.",
+   "kait": [
+    "jendela:tutup"
+   ],
+   "volume": 0.6,
+   "berulang": false,
+   "detik": 0.27
+  },
+  {
+   "id": "sfx_ui_batal",
+   "berkas": "Efek/Antarmuka/sfx_ui_batal.wav",
+   "judul": "Batal atau nggak bisa",
+   "dipakai": "Batal, atau tombol yang belum bisa dipakai.",
+   "kait": [
+    "tombol:batal"
+   ],
+   "volume": 0.65,
+   "berulang": false,
+   "detik": 0.28
+  },
+  {
+   "id": "sfx_ui_notifikasi",
+   "berkas": "Efek/Antarmuka/sfx_ui_notifikasi.wav",
+   "judul": "Pemberitahuan",
+   "dipakai": "Kabar biasa.",
+   "kait": [
+    "pemberitahuan:info"
+   ],
+   "volume": 0.6,
+   "berulang": false,
+   "detik": 1.69
+  },
+  {
+   "id": "sfx_ui_peringatan",
+   "berkas": "Efek/Antarmuka/sfx_ui_peringatan.wav",
+   "judul": "Peringatan",
+   "dipakai": "Kabar yang perlu diperhatikan.",
+   "kait": [
+    "pemberitahuan:peringatan"
+   ],
+   "volume": 0.7,
+   "berulang": false,
+   "detik": 1.84
+  },
+  {
+   "id": "sfx_ui_kritis",
+   "berkas": "Efek/Antarmuka/sfx_ui_kritis.wav",
+   "judul": "Bahaya",
+   "dipakai": "Keadaan genting, misalnya front kehabisan pasokan.",
+   "kait": [
+    "pemberitahuan:kritis",
+    "WarEventKind.FrontStarved",
+    "event:kekurangan_amunisi"
+   ],
+   "volume": 0.8,
+   "berulang": false,
+   "detik": 1.96
+  },
+  {
+   "id": "sfx_ui_simpan",
+   "berkas": "Efek/Antarmuka/sfx_ui_simpan.wav",
+   "judul": "Simpan permainan",
+   "dipakai": "Simpan berhasil.",
+   "kait": [
+    "menu:simpan"
+   ],
+   "volume": 0.6,
+   "berulang": false,
+   "detik": 0.9
+  },
+  {
+   "id": "sfx_ui_maju_waktu",
+   "berkas": "Efek/Antarmuka/sfx_ui_maju_waktu.wav",
+   "judul": "Maju waktu",
+   "dipakai": "Tombol maju minggu atau bulan.",
+   "kait": [
+    "HudTopBarEvents.Advance"
+   ],
+   "volume": 0.6,
+   "berulang": false,
+   "detik": 0.68
+  },
+  {
+   "id": "sfx_ui_ganti_tahun",
+   "berkas": "Efek/Antarmuka/sfx_ui_ganti_tahun.ogg",
+   "judul": "Ganti tahun",
+   "dipakai": "Tanggal 1 Januari.",
+   "kait": [
+    "waktu:tahun_baru"
+   ],
+   "volume": 0.6,
+   "berulang": false,
+   "detik": 3.66
+  },
+  {
+   "id": "sfx_ui_pilih_wilayah",
+   "berkas": "Efek/Antarmuka/sfx_ui_pilih_wilayah.wav",
+   "judul": "Pilih wilayah",
+   "dipakai": "Ketuk negara atau provinsi di peta.",
+   "kait": [
+    "peta:pilih"
+   ],
+   "volume": 0.55,
+   "berulang": false,
+   "detik": 0.12
+  },
+  {
+   "id": "sfx_perang_ledakan_1",
+   "berkas": "Efek/Perang/sfx_perang_ledakan_1.ogg",
+   "judul": "Ledakan kecil",
+   "dipakai": "Dampak kecil, dipakai bergantian.",
+   "kait": [
+    "peta:ledakan"
+   ],
+   "volume": 0.8,
+   "berulang": false,
+   "detik": 3.11
+  },
+  {
+   "id": "sfx_perang_ledakan_2",
+   "berkas": "Efek/Perang/sfx_perang_ledakan_2.ogg",
+   "judul": "Ledakan sedang",
+   "dipakai": "Dampak sedang.",
+   "kait": [
+    "peta:ledakan"
+   ],
+   "volume": 0.8,
+   "berulang": false,
+   "detik": 3.44
+  },
+  {
+   "id": "sfx_perang_ledakan_3",
+   "berkas": "Efek/Perang/sfx_perang_ledakan_3.ogg",
+   "judul": "Ledakan besar",
+   "dipakai": "Dampak besar.",
+   "kait": [
+    "peta:ledakan",
+    "video:kota_hancur_perang"
+   ],
+   "volume": 0.8,
+   "berulang": false,
+   "detik": 4.51
+  },
+  {
+   "id": "sfx_perang_ledakan_jauh",
+   "berkas": "Efek/Perang/sfx_perang_ledakan_jauh.ogg",
+   "judul": "Ledakan jauh",
+   "dipakai": "Rentetan ledakan dari kejauhan.",
+   "kait": [
+    "video:pengepungan"
+   ],
+   "volume": 0.7,
+   "berulang": false,
+   "detik": 6.31
+  },
+  {
+   "id": "sfx_perang_artileri_1",
+   "berkas": "Efek/Perang/sfx_perang_artileri_1.ogg",
+   "judul": "Artileri 1",
+   "dipakai": "Tembakan artileri, pilih acak dari tiga.",
+   "kait": [
+    "unit:artileri"
+   ],
+   "volume": 0.75,
+   "berulang": false,
+   "detik": 3.11
+  },
+  {
+   "id": "sfx_perang_artileri_2",
+   "berkas": "Efek/Perang/sfx_perang_artileri_2.ogg",
+   "judul": "Artileri 2",
+   "dipakai": "Tembakan artileri, pilih acak dari tiga.",
+   "kait": [
+    "unit:artileri"
+   ],
+   "volume": 0.75,
+   "berulang": false,
+   "detik": 3.2
+  },
+  {
+   "id": "sfx_perang_artileri_3",
+   "berkas": "Efek/Perang/sfx_perang_artileri_3.ogg",
+   "judul": "Artileri 3",
+   "dipakai": "Tembakan artileri, pilih acak dari tiga.",
+   "kait": [
+    "unit:artileri"
+   ],
+   "volume": 0.75,
+   "berulang": false,
+   "detik": 3.4
+  },
+  {
+   "id": "sfx_perang_senapan_mesin_1",
+   "berkas": "Efek/Perang/sfx_perang_senapan_mesin_1.wav",
+   "judul": "Senapan mesin panjang",
+   "dipakai": "Infanteri menembak.",
+   "kait": [
+    "unit:infanteri"
+   ],
+   "volume": 0.65,
+   "berulang": false,
+   "detik": 2.54
+  },
+  {
+   "id": "sfx_perang_senapan_mesin_2",
+   "berkas": "Efek/Perang/sfx_perang_senapan_mesin_2.ogg",
+   "judul": "Senapan mesin pendek",
+   "dipakai": "Infanteri menembak, dua semburan.",
+   "kait": [
+    "unit:infanteri"
+   ],
+   "volume": 0.65,
+   "berulang": false,
+   "detik": 3.0
+  },
+  {
+   "id": "sfx_perang_baku_tembak",
+   "berkas": "Efek/Perang/sfx_perang_baku_tembak.ogg",
+   "judul": "Baku tembak",
+   "dipakai": "Bentrokan jarak dekat.",
+   "kait": [
+    "event:insiden_perbatasan",
+    "event:gencatan_rapuh",
+    "video:perang_saudara",
+    "video:pemberontakan_pendudukan"
+   ],
+   "volume": 0.7,
+   "berulang": false,
+   "detik": 6.49
+  },
+  {
+   "id": "sfx_perang_tank_lewat",
+   "berkas": "Efek/Perang/sfx_perang_tank_lewat.ogg",
+   "judul": "Tank lewat",
+   "dipakai": "Pasukan tank bergerak.",
+   "kait": [
+    "unit:tank"
+   ],
+   "volume": 0.65,
+   "berulang": false,
+   "detik": 6.41
+  },
+  {
+   "id": "sfx_perang_jet_lewat",
+   "berkas": "Efek/Perang/sfx_perang_jet_lewat.ogg",
+   "judul": "Jet lewat",
+   "dipakai": "Pesawat tempur melintas.",
+   "kait": [
+    "unit:jet",
+    "video:superioritas_udara"
+   ],
+   "volume": 0.75,
+   "berulang": false,
+   "detik": 4.93
+  },
+  {
+   "id": "sfx_perang_helikopter_loop",
+   "berkas": "Efek/Perang/sfx_perang_helikopter_loop.ogg",
+   "judul": "Helikopter",
+   "dipakai": "Selama helikopter tampil.",
+   "kait": [
+    "unit:helikopter"
+   ],
+   "volume": 0.55,
+   "berulang": true,
+   "detik": 6.0
+  },
+  {
+   "id": "sfx_perang_rudal_luncur",
+   "berkas": "Efek/Perang/sfx_perang_rudal_luncur.ogg",
+   "judul": "Rudal diluncurkan",
+   "dipakai": "Peluncuran rudal.",
+   "kait": [
+    "video:rudal_konvensional",
+    "video:nuklir_antar_benua"
+   ],
+   "volume": 0.8,
+   "berulang": false,
+   "detik": 5.77
+  },
+  {
+   "id": "sfx_perang_rudal_hantam",
+   "berkas": "Efek/Perang/sfx_perang_rudal_hantam.ogg",
+   "judul": "Rudal menghantam",
+   "dipakai": "Rudal datang lalu meledak.",
+   "kait": [
+    "peta:rudal_kena"
+   ],
+   "volume": 0.85,
+   "berulang": false,
+   "detik": 4.87
+  },
+  {
+   "id": "sfx_perang_serangan_udara",
+   "berkas": "Efek/Perang/sfx_perang_serangan_udara.ogg",
+   "judul": "Serangan udara",
+   "dipakai": "Bom jatuh lalu meledak beruntun.",
+   "kait": [
+    "video:serangan_udara",
+    "video:serangan_udara_malam"
+   ],
+   "volume": 0.85,
+   "berulang": false,
+   "detik": 6.45
+  },
+  {
+   "id": "sfx_perang_meriam_kapal",
+   "berkas": "Efek/Perang/sfx_perang_meriam_kapal.ogg",
+   "judul": "Meriam kapal",
+   "dipakai": "Kapal perang menembak.",
+   "kait": [
+    "unit:kapal",
+    "event:konvoi_diblokade",
+    "video:blokade_laut",
+    "video:konvoi_blokade",
+    "video:invasi_amfibi"
+   ],
+   "volume": 0.8,
+   "berulang": false,
+   "detik": 8.38
+  },
+  {
+   "id": "sfx_perang_sirene_loop",
+   "berkas": "Efek/Perang/sfx_perang_sirene_loop.ogg",
+   "judul": "Sirene serangan udara",
+   "dipakai": "Ancaman nuklir atau kota diserang.",
+   "kait": [
+    "WarEventKind.NuclearThreat"
+   ],
+   "volume": 0.6,
+   "berulang": true,
+   "detik": 12.0
+  },
+  {
+   "id": "sfx_perang_nuklir",
+   "berkas": "Efek/Perang/sfx_perang_nuklir.ogg",
+   "judul": "Ledakan nuklir",
+   "dipakai": "Kilat, jeda, lalu gemuruh panjang.",
+   "kait": [
+    "WarEventKind.NuclearTactical",
+    "WarEventKind.NuclearStrategic",
+    "WarEventKind.SecondStrike",
+    "video:nuklir_serangan"
+   ],
+   "volume": 1.0,
+   "berulang": false,
+   "detik": 12.98
+  },
+  {
+   "id": "sfx_perang_front_loop",
+   "berkas": "Efek/Perang/sfx_perang_front_loop.ogg",
+   "judul": "Suasana front",
+   "dipakai": "Latar saat kamera dekat garis depan.",
+   "kait": [
+    "peta:zoom_front",
+    "event:kebuntuan_front",
+    "video:perang_front"
+   ],
+   "volume": 0.5,
+   "berulang": true,
+   "detik": 20.0
+  },
+  {
+   "id": "sfx_perang_barisan_loop",
+   "berkas": "Efek/Perang/sfx_perang_barisan_loop.ogg",
+   "judul": "Barisan pasukan",
+   "dipakai": "Pasukan berjalan.",
+   "kait": [
+    "unit:infanteri_jalan"
+   ],
+   "volume": 0.5,
+   "berulang": true,
+   "detik": 4.0
+  },
+  {
+   "id": "sfx_perang_wilayah_direbut",
+   "berkas": "Efek/Perang/sfx_perang_wilayah_direbut.ogg",
+   "judul": "Wilayah direbut",
+   "dipakai": "Provinsi berpindah tangan.",
+   "kait": [
+    "WarEventKind.Captured"
+   ],
+   "volume": 0.8,
+   "berulang": false,
+   "detik": 3.39
+  },
+  {
+   "id": "sfx_ekonomi_uang_masuk",
+   "berkas": "Efek/Ekonomi/sfx_ekonomi_uang_masuk.wav",
+   "judul": "Uang masuk",
+   "dipakai": "Pendapatan naik atau bantuan datang.",
+   "kait": [
+    "ekonomi:pemasukan",
+    "WarEventKind.AidSent"
+   ],
+   "volume": 0.65,
+   "berulang": false,
+   "detik": 0.92
+  },
+  {
+   "id": "sfx_ekonomi_uang_keluar",
+   "berkas": "Efek/Ekonomi/sfx_ekonomi_uang_keluar.wav",
+   "judul": "Uang keluar",
+   "dipakai": "Belanja besar atau denda.",
+   "kait": [
+    "ekonomi:pengeluaran"
+   ],
+   "volume": 0.65,
+   "berulang": false,
+   "detik": 0.84
+  },
+  {
+   "id": "sfx_ekonomi_mesin_kasir",
+   "berkas": "Efek/Ekonomi/sfx_ekonomi_mesin_kasir.wav",
+   "judul": "Mesin kasir",
+   "dipakai": "Kesepakatan dagang jadi.",
+   "kait": [
+    "DiplomacyMoveKind.ProposeTradePact (diterima)"
+   ],
+   "volume": 0.65,
+   "berulang": false,
+   "detik": 1.7
+  },
+  {
+   "id": "sfx_ekonomi_pasar_naik",
+   "berkas": "Efek/Ekonomi/sfx_ekonomi_pasar_naik.wav",
+   "judul": "Pasar naik",
+   "dipakai": "Angka ekonomi membaik.",
+   "kait": [
+    "ekonomi:membaik",
+    "ActorEventKind.AgendaMet"
+   ],
+   "volume": 0.65,
+   "berulang": false,
+   "detik": 1.93
+  },
+  {
+   "id": "sfx_ekonomi_pasar_turun",
+   "berkas": "Efek/Ekonomi/sfx_ekonomi_pasar_turun.wav",
+   "judul": "Pasar turun",
+   "dipakai": "Angka ekonomi memburuk.",
+   "kait": [
+    "ekonomi:memburuk",
+    "ActorEventKind.AgendaMissed"
+   ],
+   "volume": 0.65,
+   "berulang": false,
+   "detik": 2.23
+  },
+  {
+   "id": "sfx_ekonomi_lonceng_bursa",
+   "berkas": "Efek/Ekonomi/sfx_ekonomi_lonceng_bursa.ogg",
+   "judul": "Lonceng bursa",
+   "dipakai": "Kabar besar dari pasar.",
+   "kait": [
+    "video:krisis_keuangan",
+    "event:lonjakan_inflasi"
+   ],
+   "volume": 0.65,
+   "berulang": false,
+   "detik": 3.37
+  },
+  {
+   "id": "sfx_ekonomi_konstruksi",
+   "berkas": "Efek/Ekonomi/sfx_ekonomi_konstruksi.ogg",
+   "judul": "Pembangunan",
+   "dipakai": "Proyek dimulai atau selesai.",
+   "kait": [
+    "event:pembiayaan_rekonstruksi",
+    "video:megaproyek_selesai",
+    "video:kota_hangus_pulih"
+   ],
+   "volume": 0.65,
+   "berulang": false,
+   "detik": 5.1
+  },
+  {
+   "id": "sfx_ekonomi_pabrik_loop",
+   "berkas": "Efek/Ekonomi/sfx_ekonomi_pabrik_loop.ogg",
+   "judul": "Pabrik",
+   "dipakai": "Latar saat kamera dekat kawasan industri.",
+   "kait": [
+    "peta:zoom_industri",
+    "event:disrupsi_otomasi"
+   ],
+   "volume": 0.45,
+   "berulang": true,
+   "detik": 9.6
+  },
+  {
+   "id": "sfx_ekonomi_pelabuhan_loop",
+   "berkas": "Efek/Ekonomi/sfx_ekonomi_pelabuhan_loop.ogg",
+   "judul": "Pelabuhan",
+   "dipakai": "Latar saat kamera dekat pelabuhan.",
+   "kait": [
+    "peta:zoom_pelabuhan"
+   ],
+   "volume": 0.45,
+   "berulang": true,
+   "detik": 18.0
+  },
+  {
+   "id": "sfx_ekonomi_listrik_padam",
+   "berkas": "Efek/Ekonomi/sfx_ekonomi_listrik_padam.wav",
+   "judul": "Listrik padam",
+   "dipakai": "Krisis energi.",
+   "kait": [
+    "event:krisis_energi",
+    "video:guncangan_minyak"
+   ],
+   "volume": 0.75,
+   "berulang": false,
+   "detik": 2.24
+  },
+  {
+   "id": "sfx_ekonomi_panen",
+   "berkas": "Efek/Ekonomi/sfx_ekonomi_panen.wav",
+   "judul": "Panen",
+   "dipakai": "Kabar pangan yang baik.",
+   "kait": [
+    "ekonomi:panen"
+   ],
+   "volume": 0.6,
+   "berulang": false,
+   "detik": 2.52
+  },
+  {
+   "id": "sfx_diplomasi_telepon_masuk",
+   "berkas": "Efek/Diplomasi/sfx_diplomasi_telepon_masuk.wav",
+   "judul": "Telepon masuk",
+   "dipakai": "Ada tawaran dari negara lain.",
+   "kait": [
+    "WarEventKind.Offered",
+    "diplomasi:tawaran_masuk"
+   ],
+   "volume": 0.65,
+   "berulang": false,
+   "detik": 1.48
+  },
+  {
+   "id": "sfx_diplomasi_cap_perjanjian",
+   "berkas": "Efek/Diplomasi/sfx_diplomasi_cap_perjanjian.wav",
+   "judul": "Cap perjanjian",
+   "dipakai": "Aliansi atau perjanjian disahkan.",
+   "kait": [
+    "PactKind.Alliance (jadi)",
+    "DiplomacyMoveKind.CreateOrganization",
+    "DiplomacyMoveKind.JoinOrganization"
+   ],
+   "volume": 0.75,
+   "berulang": false,
+   "detik": 1.81
+  },
+  {
+   "id": "sfx_diplomasi_hubungan_putus",
+   "berkas": "Efek/Diplomasi/sfx_diplomasi_hubungan_putus.wav",
+   "judul": "Hubungan putus",
+   "dipakai": "Aliansi atau pakta dibatalkan.",
+   "kait": [
+    "DiplomacyMoveKind.BreakAlliance",
+    "DiplomacyMoveKind.BreakTradePact",
+    "DiplomacyMoveKind.LeaveOrganization"
+   ],
+   "volume": 0.75,
+   "berulang": false,
+   "detik": 2.48
+  },
+  {
+   "id": "sfx_diplomasi_sanksi",
+   "berkas": "Efek/Diplomasi/sfx_diplomasi_sanksi.wav",
+   "judul": "Sanksi",
+   "dipakai": "Sanksi dijatuhkan.",
+   "kait": [
+    "tuas:sanksi"
+   ],
+   "volume": 0.75,
+   "berulang": false,
+   "detik": 1.96
+  },
+  {
+   "id": "sfx_intel_operasi_rahasia",
+   "berkas": "Efek/Diplomasi/sfx_intel_operasi_rahasia.ogg",
+   "judul": "Operasi rahasia",
+   "dipakai": "Mata-mata, sabotase, atau propaganda.",
+   "kait": [
+    "DiplomacyMoveKind.RunEspionage",
+    "WarEventKind.ProxySent"
+   ],
+   "volume": 0.6,
+   "berulang": false,
+   "detik": 3.29
+  },
+  {
+   "id": "sfx_politik_protes_loop",
+   "berkas": "Efek/Politik/sfx_politik_protes_loop.ogg",
+   "judul": "Massa protes",
+   "dipakai": "Demonstrasi atau mogok.",
+   "kait": [
+    "event:gelombang_protes",
+    "event:pemogokan_buruh",
+    "video:separatisme_negara_baru"
+   ],
+   "volume": 0.55,
+   "berulang": true,
+   "detik": 12.0
+  },
+  {
+   "id": "sfx_politik_tepuk_tangan",
+   "berkas": "Efek/Politik/sfx_politik_tepuk_tangan.ogg",
+   "judul": "Tepuk tangan",
+   "dipakai": "Pidato atau agenda tercapai.",
+   "kait": [
+    "ActorEventKind.AgendaMet"
+   ],
+   "volume": 0.6,
+   "berulang": false,
+   "detik": 5.14
+  },
+  {
+   "id": "sfx_riset_selesai",
+   "berkas": "Efek/Riset/sfx_riset_selesai.wav",
+   "judul": "Riset selesai",
+   "dipakai": "Satu teknologi selesai.",
+   "kait": [
+    "riset:selesai"
+   ],
+   "volume": 0.65,
+   "berulang": false,
+   "detik": 2.11
+  },
+  {
+   "id": "sfx_riset_ai_aktif",
+   "berkas": "Efek/Riset/sfx_riset_ai_aktif.ogg",
+   "judul": "AI aktif",
+   "dipakai": "Naik tingkat AI atau kejadian AI.",
+   "kait": [
+    "riset:naik_tingkat_ai",
+    "video:insiden_ai"
+   ],
+   "volume": 0.65,
+   "berulang": false,
+   "detik": 3.06
+  },
+  {
+   "id": "sfx_kemajuan_roket",
+   "berkas": "Efek/Riset/sfx_kemajuan_roket.ogg",
+   "judul": "Roket meluncur",
+   "dipakai": "Peluncuran ke antariksa.",
+   "kait": [
+    "video:peluncuran_roket"
+   ],
+   "volume": 0.8,
+   "berulang": false,
+   "detik": 9.44
+  },
+  {
+   "id": "sfx_bencana_gempa",
+   "berkas": "Efek/Bencana/sfx_bencana_gempa.ogg",
+   "judul": "Gempa",
+   "dipakai": "Gempa bumi.",
+   "kait": [
+    "event:bencana_alam",
+    "video:gempa_tsunami"
+   ],
+   "volume": 0.85,
+   "berulang": false,
+   "detik": 7.42
+  },
+  {
+   "id": "sfx_bencana_badai_loop",
+   "berkas": "Efek/Bencana/sfx_bencana_badai_loop.ogg",
+   "judul": "Badai",
+   "dipakai": "Hujan, angin, dan guntur.",
+   "kait": [
+    "video:badai_topan"
+   ],
+   "volume": 0.65,
+   "berulang": true,
+   "detik": 18.0
+  },
+  {
+   "id": "sfx_bencana_banjir",
+   "berkas": "Efek/Bencana/sfx_bencana_banjir.ogg",
+   "judul": "Banjir",
+   "dipakai": "Air bah datang.",
+   "kait": [
+    "event:banjir_pesisir",
+    "video:banjir_naik_muka_laut"
+   ],
+   "volume": 0.75,
+   "berulang": false,
+   "detik": 6.2
+  },
+  {
+   "id": "sfx_bencana_kebakaran_loop",
+   "berkas": "Efek/Bencana/sfx_bencana_kebakaran_loop.ogg",
+   "judul": "Kebakaran",
+   "dipakai": "Api besar.",
+   "kait": [
+    "event:gelombang_panas",
+    "video:kebakaran_hutan"
+   ],
+   "volume": 0.6,
+   "berulang": true,
+   "detik": 10.0
+  },
+  {
+   "id": "sfx_bencana_gunung_api",
+   "berkas": "Efek/Bencana/sfx_bencana_gunung_api.ogg",
+   "judul": "Gunung meletus",
+   "dipakai": "Letusan gunung.",
+   "kait": [
+    "video:letusan_merapi",
+    "video:supervolcano"
+   ],
+   "volume": 0.85,
+   "berulang": false,
+   "detik": 8.94
+  },
+  {
+   "id": "sfx_bencana_ambulans",
+   "berkas": "Efek/Bencana/sfx_bencana_ambulans.ogg",
+   "judul": "Ambulans",
+   "dipakai": "Wabah atau korban banyak.",
+   "kait": [
+    "event:wabah_penyakit",
+    "video:pandemi"
+   ],
+   "volume": 0.6,
+   "berulang": false,
+   "detik": 6.97
+  },
+  {
+   "id": "sfx_suasana_laut_loop",
+   "berkas": "Efek/Suasana/sfx_suasana_laut_loop.ogg",
+   "judul": "Laut",
+   "dipakai": "Kamera dekat laut atau pantai.",
+   "kait": [
+    "peta:zoom_laut"
+   ],
+   "volume": 0.4,
+   "berulang": true,
+   "detik": 20.0
+  },
+  {
+   "id": "sfx_suasana_hutan_loop",
+   "berkas": "Efek/Suasana/sfx_suasana_hutan_loop.ogg",
+   "judul": "Hutan",
+   "dipakai": "Kamera dekat hutan atau desa.",
+   "kait": [
+    "peta:zoom_hutan"
+   ],
+   "volume": 0.4,
+   "berulang": true,
+   "detik": 24.0
+  },
+  {
+   "id": "sfx_suasana_kota_loop",
+   "berkas": "Efek/Suasana/sfx_suasana_kota_loop.ogg",
+   "judul": "Kota",
+   "dipakai": "Kamera dekat kota.",
+   "kait": [
+    "peta:zoom_kota"
+   ],
+   "volume": 0.4,
+   "berulang": true,
+   "detik": 22.0
+  },
+  {
+   "id": "sfx_suasana_angin_loop",
+   "berkas": "Efek/Suasana/sfx_suasana_angin_loop.ogg",
+   "judul": "Angin",
+   "dipakai": "Kamera jauh atau daerah kosong.",
+   "kait": [
+    "peta:zoom_jauh",
+    "event:gagal_panen",
+    "video:musim_dingin_nuklir"
+   ],
+   "volume": 0.35,
+   "berulang": true,
+   "detik": 18.0
+  }
+ ]
+}
