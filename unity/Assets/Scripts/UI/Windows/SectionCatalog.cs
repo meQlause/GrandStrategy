@@ -5,7 +5,7 @@ namespace GS.Unity.UI
 {
     internal static class SectionCatalog
     {
-        public static void Build(SectionSlot column, RectTransform parent)
+        public static void Build(SectionSlot column, RectTransform parent, SectionContext context)
         {
             var entries = ChartSections
                 .All.Concat(LeverSections.All)
@@ -13,7 +13,7 @@ namespace GS.Unity.UI
                 .OrderBy(entry => entry.Slot.Order);
             foreach (SectionEntry entry in entries)
             {
-                entry.Build(parent);
+                entry.Build(parent, context);
             }
         }
     }

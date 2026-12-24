@@ -54,6 +54,13 @@ namespace GS.Unity.UI
             _rightScroll.verticalNormalizedPosition = 1f;
         }
 
+        private static void Tighten(RectTransform column)
+        {
+            var layout = column.GetComponent<VerticalLayoutGroup>();
+            layout.padding = new RectOffset(0, 0, 0, 0);
+            layout.spacing = UiMetrics.Units(4f);
+        }
+
         private void AddRules()
         {
             var head = new Vector4(6f, -HeadHeight, -6f, 2f - HeadHeight);
@@ -76,7 +83,9 @@ namespace GS.Unity.UI
             Left = UiFactory.ScrollBox(_body, "Left", Color.clear, out _leftScroll);
             var left = _leftScroll.GetComponent<RectTransform>();
             UiPlace.Set(left, new Vector4(0f, 0f, 0.5f, 1f), new Vector4(18f, 12f, -14f, -6f));
+            Tighten(Left);
             Right = UiFactory.ScrollBox(_body, "Right", Color.clear, out _rightScroll);
+            Tighten(Right);
             var right = _rightScroll.GetComponent<RectTransform>();
             UiPlace.Set(right, new Vector4(0.5f, 0f, 1f, 1f), new Vector4(14f, 12f, -18f, -6f));
         }

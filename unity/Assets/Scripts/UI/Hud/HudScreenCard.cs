@@ -42,7 +42,8 @@ namespace GS.Unity.UI
             _window.Head.Automation.onClick.AddListener(ToggleAutomation);
             _window.Head.Close.onClick.AddListener(Close);
             _window.Root.gameObject.AddComponent<WindowBackKey>().Pressed = Close;
-            _policy = new PolicyPanelController(_session, _window, onApplied);
+            var context = new SectionContext(_session, _map, RefreshBody);
+            _policy = new PolicyPanelController(context, _window, onApplied);
             _window.Root.gameObject.SetActive(false);
         }
 
@@ -92,7 +93,7 @@ namespace GS.Unity.UI
             _window.Head.ShowAutomation(isAutomated);
         }
 
-        private void PickTab(int tab)
+        public void PickTab(int tab)
         {
             _tab = tab;
             _window.Rewind();

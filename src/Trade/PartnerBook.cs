@@ -45,6 +45,17 @@ namespace GS.Trade
                 .ToList();
         }
 
+        public IReadOnlyList<(string Country, double Share)> Shares(string countryId, int count)
+        {
+            if (!_last.TryGetValue(countryId, out Dictionary<string, double>? partners))
+            {
+                return new List<(string, double)>();
+            }
+
+            double total = partners.Values.Sum();
+            return Top(countryId, count).Select(id => (id, total > 0.0 ? partners[id] / total : 0.0)).ToList();
+        }
+
         public double Exposure(string countryId, Func<string, bool> isFlagged)
         {
             if (!_last.TryGetValue(countryId, out Dictionary<string, double>? partners))

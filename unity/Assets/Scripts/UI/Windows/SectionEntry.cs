@@ -5,7 +5,7 @@ namespace GS.Unity.UI
 {
     internal readonly struct SectionEntry
     {
-        public SectionEntry(SectionSlot slot, Action<RectTransform> build)
+        public SectionEntry(SectionSlot slot, Action<RectTransform, SectionContext> build)
         {
             Slot = slot;
             Build = build;
@@ -13,6 +13,6 @@ namespace GS.Unity.UI
 
         public SectionSlot Slot { get; }
 
-        public Action<RectTransform> Build { get; }
+        public Action<RectTransform, SectionContext> Build { get; }
     }
 }

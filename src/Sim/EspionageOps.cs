@@ -33,6 +33,21 @@ namespace GS.Sim
             return true;
         }
 
+        public static EspionageOutcome? Odds(ModelSet models, (string Actor, string Target) pair, string operationId)
+        {
+            EspionageRules rules = models.Content.Diplomacy.Espionage;
+            OpRule? operation = rules.IsActive ? rules.OperationOf(operationId) : null;
+            bool hasBoth = models.ById.ContainsKey(pair.Actor) && models.ById.ContainsKey(pair.Target);
+            if (operation == null || !hasBoth)
+            {
+                return null;
+            }
+
+            EspionageProfile attacker = ProfileOf(models, models.ById[pair.Actor]);
+            EspionageProfile defender = ProfileOf(models, models.ById[pair.Target]);
+            return EspionageMath.Estimate(rules, operation, attacker, defender);
+        }
+
         public static void ApplyForecast(DiplomacyStep step, DiplomacyMove move, string actorId, ModelSet models)
         {
             if (TryPrepare(step, move, actorId, models) is not Prepared prep)

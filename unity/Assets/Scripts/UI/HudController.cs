@@ -22,7 +22,8 @@ namespace GS.Unity.UI
         private HudDrawer _drawer;
         private HudTooltipPanel _tooltip;
         private HudAdvisorCard _advisor;
-        private KenapaPanel _kenapa;
+        private KenapaWindow _kenapa;
+        private CompareWindow _compare;
         private QuickSummary _summary;
         private ChronicleToast _toast;
         private readonly HudPanels _panels = new HudPanels();
@@ -111,14 +112,39 @@ namespace GS.Unity.UI
             _advisor = new HudAdvisorCard();
             _advisor.Build(root, ShowAdvisor);
             _bottomBar = new HudBottomBar();
-            _bottomBar.Build(root, ToggleScreen);
+            _bottomBar.Build(root, ToggleScreen, OpenCompare);
             _screenCard = new HudScreenCard(_session, _map) { Closed = () => _bottomBar.SetActive(-1) };
             _screenCard.Build(root, id => ShowExplainTooltip(id, "stabilitas"), OnPolicyApplied);
             _tooltip = new HudTooltipPanel(_session);
             _drawer = new HudDrawer(_session, _panels, CloseOverlays, ShowAdvisor);
             _drawer.Build(root);
-            _kenapa = new KenapaPanel(_readings, _summary, () => _topBar.Select(string.Empty));
-            _kenapa.Build(root);
+            BuildSheets(root);
+        }
+
+        private void BuildSheets(Transform root)
+        {
+            var own = new SectionContext(_session, _map, Refresh, true);
+            _kenapa = new KenapaWindow(root, own, _readings)
+            {
+                Closed = () => _topBar.Select(string.Empty),
+                OpenLevers = OpenLevers,
+            };
+            _compare = new CompareWindow(root, own);
+        }
+
+        private void OpenCompare()
+        {
+            _theme?.PlayClick();
+            CloseOverlays();
+            _screenCard.Close();
+            _kenapa.Hide();
+            _compare.Open();
+        }
+
+        private void OpenLevers(int screen, int tab)
+        {
+            OpenScreen(screen);
+            _screenCard.PickTab(tab);
         }
 
         private HudTopBarEvents TopBarEvents() =>
@@ -161,6 +187,7 @@ namespace GS.Unity.UI
             _theme?.PlayClick();
             CloseOverlays();
             _screenCard.Close();
+            _compare.Hide();
             _topBar.Select(def.id);
             _kenapa.Show(def);
         }
@@ -203,6 +230,7 @@ namespace GS.Unity.UI
                 _kenapa.Hide();
             }
 
+            _compare.Hide();
             _screenCard.Open(index);
             _bottomBar.SetActive(index);
         }
@@ -240,6 +268,11 @@ namespace GS.Unity.UI
             if (_kenapa.IsOpen)
             {
                 _kenapa.Show(_kenapa.Current);
+            }
+
+            if (_compare.IsOpen)
+            {
+                _compare.Refresh();
             }
 
             if (_screenCard.IsOpen)

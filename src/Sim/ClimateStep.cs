@@ -88,7 +88,7 @@ namespace GS.Sim
             SeaLevelMeters = _rules.Coastal.NextSeaLevel(SeaLevelMeters, TemperatureDelta);
         }
 
-        private double CountryEmissions(Country country, ModelSet models)
+        internal double CountryEmissions(Country country, ModelSet models)
         {
             int techTier = models.Research?.Tier(country.CountryId, _rules.CleanTechBranch) ?? 0;
             int taxStep = models.Finance.Policy(country.CountryId).Steps.GetValueOrDefault(ClimateKeys.CarbonTax);

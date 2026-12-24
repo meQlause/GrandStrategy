@@ -110,6 +110,7 @@ namespace GS.Unity.UI
             { "economy:quality_standard", "Standar Mutu Nasional" },
         };
 
+        private readonly SectionContext _context;
         private readonly GameSession _session;
         private readonly ScreenWindow _window;
         private readonly Action _onApplied;
@@ -118,9 +119,10 @@ namespace GS.Unity.UI
         private int _tabIndex;
         private string _warConfirmTarget = string.Empty;
 
-        internal PolicyPanelController(GameSession session, ScreenWindow window, Action onApplied)
+        internal PolicyPanelController(SectionContext context, ScreenWindow window, Action onApplied)
         {
-            _session = session;
+            _context = context;
+            _session = context.Session;
             _window = window;
             _onApplied = onApplied;
             _window.Foot.Apply.onClick.AddListener(ApplyStaged);
@@ -157,9 +159,10 @@ namespace GS.Unity.UI
                 return;
             }
 
-            BuildSummaryCard(_session.ReadCountry(_session.SelectedCountryId));
-            SectionCatalog.Build(new SectionSlot(_screenIndex, _tabIndex, ColumnSide.Left), _window.Left);
-            SectionCatalog.Build(new SectionSlot(_screenIndex, _tabIndex, ColumnSide.Right), _window.Right);
+            var left = new SectionSlot(_screenIndex, _tabIndex, ColumnSide.Left);
+            SectionCatalog.Build(left, _window.Left, _context);
+            var right = new SectionSlot(_screenIndex, _tabIndex, ColumnSide.Right);
+            SectionCatalog.Build(right, _window.Right, _context);
 
             if (_session.SelectedCountryId != _session.PlayerCountryId)
             {
@@ -181,64 +184,6 @@ namespace GS.Unity.UI
                     BuildSegmentedLever(target, range);
                 }
             }
-        }
-
-        private void BuildSummaryCard(CountrySnapshot snap)
-        {
-            RectTransform card = UiFactory.BorderedPanel(_window.Left, "SummaryCard", UiPalette.Well);
-            var layout = card.gameObject.AddComponent<VerticalLayoutGroup>();
-            layout.padding = new RectOffset(14, 14, 12, 12);
-            layout.spacing = 6f;
-            layout.childControlWidth = true;
-            layout.childControlHeight = true;
-            layout.childForceExpandWidth = true;
-            layout.childForceExpandHeight = false;
-
-            if (snap != null && _screenIndex == 0 && _tabIndex == 0)
-            {
-                BuildStabilityMeter(card, snap);
-            }
-            else if (_screenIndex == 2)
-            {
-                BuildMilitaryIconsStrip(card);
-            }
-
-            string text = DeepSystemsFormatter.FormatScreen(_screenIndex, snap, _session);
-            Text body = UiFactory.Label(card, "SummaryText", text, UiMetrics.Font(14f), TextAnchor.UpperLeft);
-            body.verticalOverflow = VerticalWrapMode.Overflow;
-        }
-
-        private static void BuildMilitaryIconsStrip(RectTransform parent)
-        {
-            var rowGo = new GameObject("UnitIcons", typeof(RectTransform));
-            rowGo.transform.SetParent(parent, false);
-            rowGo.AddComponent<LayoutElement>().preferredHeight = 46f;
-            var h = rowGo.AddComponent<HorizontalLayoutGroup>();
-            h.spacing = 6f;
-            h.childControlWidth = true;
-            h.childControlHeight = true;
-            h.childForceExpandWidth = true;
-            h.childForceExpandHeight = true;
-            string[] icons = { "infantry_128", "armour_128", "artillery_128", "air_128", "naval_128" };
-            for (int i = 0; i < icons.Length; i++)
-            {
-                UiFactory.Icon(rowGo.transform, "U_" + i, icons[i]);
-            }
-        }
-
-        private static void BuildStabilityMeter(RectTransform parent, CountrySnapshot snap)
-        {
-            RectTransform track = UiFactory.Panel(parent, "StabTrack", Color.white);
-            UiSkin.Sliced(track.GetComponent<Image>(), "batang_alur");
-            track.gameObject.AddComponent<LayoutElement>().preferredHeight = UiMetrics.Units(9f);
-            float ratio = Mathf.Clamp01((float)snap.Society.Stability);
-            RectTransform fill = UiFactory.Panel(track, "StabFill", Color.white);
-            UiSkin.Sliced(fill.GetComponent<Image>(), "batang_isi");
-            fill.GetComponent<Image>().color = ratio >= 0.55f ? UiPalette.Good : UiPalette.Bad;
-            fill.anchorMin = Vector2.zero;
-            fill.anchorMax = new Vector2(ratio, 1f);
-            fill.offsetMin = Vector2.zero;
-            fill.offsetMax = Vector2.zero;
         }
 
         private void BuildForeignActions(string target)

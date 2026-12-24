@@ -15,7 +15,7 @@ namespace GS.Unity.UI
 
         public static int Count => Names.Length;
 
-        public void Build(Transform root, Action<int> onPick)
+        public void Build(Transform root, Action<int> onPick, Action onCompare)
         {
             HudStyle style = HudStyle.Current;
             RectTransform bar = HudUi.Block(root, "BottomBar", style.colors.panel);
@@ -40,6 +40,21 @@ namespace GS.Unity.UI
                 HudUi.Anchor(mark, 0f, 0f, 1f, 0.1f);
                 _marks[index] = mark.GetComponent<Image>();
             }
+
+            Tool(bar, "Compare", "bandingkan", onCompare);
+        }
+
+        private static void Tool(RectTransform bar, string name, string icon, Action onClick)
+        {
+            Button button = UiFactory.ActionButton(bar, name, string.Empty, onClick);
+            float side = UiTouchSettings.Current.minTouchHeight;
+            HudUi.Size(button.gameObject, side, side);
+            Image image = UiFactory.Panel(button.transform, "Icon", Color.white).GetComponent<Image>();
+            UiSkin.Simple(image, "Ikon/" + icon);
+            image.color = UiPalette.Bronze;
+            image.raycastTarget = false;
+            var middle = new Vector4(0.5f, 0.5f, 0.5f, 0.5f);
+            UiPlace.Set(image.rectTransform, middle, new Vector4(-11f, -11f, 11f, 11f));
         }
 
         public void SetActive(int active)

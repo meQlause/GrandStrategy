@@ -80,6 +80,9 @@ namespace GS.Trade
             return _partners.Top(countryId, count);
         }
 
+        public IReadOnlyList<(string Country, double Share)> PartnerShares(string countryId, int count) =>
+            _partners.Shares(countryId, count);
+
         public double ContagionExposure(string countryId, Func<string, bool> isInCrisis)
         {
             Func<string, bool> check = isInCrisis ?? throw new ArgumentNullException(nameof(isInCrisis));
