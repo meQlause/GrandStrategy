@@ -30,7 +30,7 @@ Untuk tiap elemen: apa itu, bagaimana muncul, blok penghasil.
 - Blok: 4 (sifat sebagai modifier), 6 (aktor), 1 (progres agenda sebagai stok), 8 (acak rotasi, variasi sifat).
 
 ### 3.2 Event dipicu angka + template naratif
-- Event negara: krisis finansial atau krisis utang, pandemi, bencana alam, terobosan teknologi, tawaran diplomatik, dan (sangat langka) separatisme atau perang saudara. Event tampil sebagai **pop-up dengan dua atau tiga pilihan** dan menjadi sumber utama cerita **[DISEPAKATI, D-73]**.
+- Event negara: krisis finansial atau krisis utang, pandemi, bencana alam, terobosan teknologi, tawaran diplomatik, dan (sangat langka) separatisme atau perang saudara. Event tampil sebagai **pop-up dengan dua atau tiga pilihan** dan menjadi sumber utama cerita **[DISEPAKATI, D-73]**. Krisis yang sedang berjalan juga terlihat di peta sebagai adegan yang besarnya mengikuti parahnya (D-169).
 - Pemicu = kondisi angka (utang tinggi + suku bunga naik → peluang krisis; Stabilitas sangat rendah lama + identitas regional kuat → peluang separatisme). Akibat = paket modifier/perubahan stok.
 - Sejumlah kecil **template narasi** memberi teks dan nuansa; template bukan penentu kejadian. **[DISEPAKATI]** (dari prinsip blok 8).
 - Event yang menimpa banyak negara sekaligus dibahas di 3.15.
