@@ -113,6 +113,11 @@ namespace GS.Unity.Map
             ApplyPoliticalPalette();
         }
 
+        public int PaintSlot(string countryId) =>
+            Table.TryById(countryId, out WorldCountryEntry entry)
+                ? entry.index
+                : _palette.GuestSlot(countryId, _countryColors.Of(countryId));
+
         public bool PickCountry(Ray ray, out WorldCountryEntry entry)
         {
             entry = null;
