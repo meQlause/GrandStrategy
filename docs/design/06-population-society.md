@@ -81,7 +81,7 @@ Satu indikator **Stabilitas**: kepuasan tiap kelompok ditimbang kekuasaan kelomp
 3. Riset melambat.
 4. Brain drain dan emigrasi.
 5. Rekrutmen militer sulit.
-6. **Tingkat ekstrem, SANGAT LANGKA:** separatisme regional, perang saudara, atau runtuhnya negara. Tingkat ini dipertahankan sebagai rem anti-snowball (negara besar bisa pecah dari dalam, [12](12-procedural-future.md)); pemicunya angka (Stabilitas sangat rendah lama, wilayah beridentitas kuat, rezim lemah), bukan skrip.
+6. **Tingkat ekstrem, SANGAT LANGKA:** separatisme regional, perang saudara, atau runtuhnya negara. Tingkat ini dipertahankan sebagai rem anti-snowball (negara besar bisa pecah dari dalam, [12](12-procedural-future.md)); pemicunya angka (Stabilitas sangat rendah lama, wilayah beridentitas kuat, rezim lemah, atau negara bangkrut yang tidak lagi membayar tentaranya; D-166), bukan skrip.
 
 Prinsip:
 - Tidak ada protes, mogok, atau kerusuhan sebagai kejadian; tidak ada kudeta atau revolusi yang menukar sistem pemerintahan.

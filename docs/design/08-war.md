@@ -196,6 +196,8 @@ Tangga: konvensional → ancaman nuklir → nuklir taktis → nuklir strategis.
 
 **Perang saudara**: militer terbelah berdasarkan loyalitas komandan dan kelompok sosial; terjadi hanya pada tingkat ekstrem Stabilitas (sangat langka; D-70), ketika Stabilitas runtuh lama dan Militer tidak tunggal; kelompok Militer yang tidak puas memihak satu faksi. Menghasilkan dua pemerintah efektif; pihak asing dapat memihak.
 
+**Perang dalam negeri karena bangkrut [DISEPAKATI, D-166]**: beberapa provinsi memisahkan diri bersamaan dan masing-masing membuka front sendiri melawan pemerintah. **[USULAN]** Tentara terbagi ke semua front, semangat dan jumlahnya turun selama gaji menunggak, dan sebagian menyeberang ke pemberontak. Damai dengan satu pemberontak tidak menutup front yang lain.
+
 **Aktor non-negara**: pemberontak, kelompok teroris, PMC/tentara bayaran, milisi, kartel. Mereka adalah aktor dengan mesin keputusan yang sama, bobot pendukung berbeda, dan sumber daya kecil. Mereka bisa menguasai provinsi (D-100), memeras, bernegosiasi, atau menjadi negara baru ([12](12-procedural-future.md)).
 
 ### 3.12 Intelijen dan fog of war

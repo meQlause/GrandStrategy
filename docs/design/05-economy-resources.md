@@ -184,6 +184,7 @@ Merinci "defisit dan utang" di 3.4.
   - Cetak uang: inflasi, tabungan rusak.
   - Restrukturisasi: negosiasi, reputasi turun.
   - Default: tidak bisa meminjam bertahun-tahun, modal lari.
+- **Krisis yang dibiarkan bisa meruntuhkan negara [DISEPAKATI, D-166]:** janji belanja yang tidak terbayar menumpuk menjadi tunggakan, tentara kabur, dan negara akhirnya bisa pecah; rantainya di [12](12-procedural-future.md) 3.4. **[USULAN]** Selama daerah bergolak, pilihan di atas bisa diambil tiap bulan dan harganya tidak melebihi modal politik yang tersisa, jadi selalu ada jalan keluar.
 - **Utang sebagai senjata diplomasi:** negara pemberi pinjaman bisa menekan negara berutang secara politik (syarat, dukungan di forum internasional, akses pangkalan); lihat [07](07-politics-law.md) 3.15 dan [11](11-actors-decisions.md).
 - **Penyebaran krisis:** krisis utang menular lewat jaringan utang/dagang (3.6).
 

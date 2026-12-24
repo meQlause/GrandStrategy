@@ -79,6 +79,7 @@ Katalog ratusan event dibagi dua jenis, keduanya data (bukan kode) dan keduanya 
 
 ### 3.4 Keruntuhan, penggabungan, dan persatuan
 - **Keruntuhan**: negara terlalu melar, utang, perang, pemberontakan → Stabilitas runtuh lama pada tingkat ekstrem → pecah atau runtuh. Tidak ada skrip "keruntuhan"; ia adalah hasil Stabilitas (blok 5) dan satu-satunya rem anti-snowball dari dalam (D-70).
+- **Runtuh karena bangkrut [DISEPAKATI, D-166]**: utang yang dibiarkan → tentara tidak terbayar → beberapa provinsi memisahkan diri bersamaan → perang dalam negeri → kalah di provinsi terakhir berarti runtuh. **[USULAN]** Lima tahap berperingatan: gaji menunggak, daerah bergolak, di ambang pecah, perang dalam negeri, runtuh. Negara satu provinsi berperang di ibu kotanya sendiri.
 - **Penggabungan/persatuan** (seperti serikat regional, atau lebih jauh): aktor-aktor menilai aksi "gabung" memperbaiki kebutuhan pendukung (keamanan, perdagangan, skala riset) lebih daripada biaya kehilangan kedaulatan. Bentuk persatuan = bobot kekuasaan kolektif baru; federasi global di era akhir adalah kelanjutan.
 - Blok: 5, 6, 7 (jaringan aliansi/perdagangan sebagai dasar), 3.
 - Bila yang runtuh atau dianeksasi adalah negara pemain: GAME OVER, tanpa berpindah ke negara pengganti/suksesor **[DISEPAKATI, D-105]** (lihat 3.18). Peringatan dini separatisme/runtuh tampil di UI sebagai daftar provinsi berisiko dan mode peta (D-106); tidak ada mekanik baru.

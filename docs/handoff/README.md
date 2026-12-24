@@ -10,7 +10,7 @@ Catatan serah-terima dipecah per fase/periode. Dokumen ini hanya ringkasan statu
 - Lint penuh: `powershell -NoProfile -ExecutionPolicy Bypass -File tools/lint/lint.ps1` (3–5 menit; jalankan di background).
 
 ## Clone baru: langkah sebelum membuka Unity
-DLL `GS.*.dll` di `unity/Assets/Plugins/GS/` dan JSON skenario di `unity/Assets/StreamingAssets/data_world2000*` tidak di-track git (file `.meta` tetap). Jalankan `dotnet build src/Sim -c Release`, lalu `powershell -NoProfile -ExecutionPolicy Bypass -File tools/sync/sync_sim_dlls.ps1` (lihat [tools/README.md](../../tools/README.md)). Data mentah geo (`art/source`, GHSL pdf) diunduh ulang sesuai `art/source/README.md` dan `sources/geo/*/*.source.json`; aset hasil render yang tidak di-track dibangkitkan ulang oleh skrip di `tools/blender` dan `tools/svg`.
+DLL `GS.*.dll` di `unity/Assets/Plugins/GS/` dan JSON skenario di `unity/Assets/StreamingAssets/data_world2000*` tidak di-track git (file `.meta` tetap). Jalankan `dotnet build GrandStrategy.sln -c Release`, lalu `powershell -NoProfile -ExecutionPolicy Bypass -File tools/sync/sync_sim_dlls.ps1` (lihat [tools/README.md](../../tools/README.md)). Data mentah geo (`art/source`, GHSL pdf) diunduh ulang sesuai `art/source/README.md` dan `sources/geo/*/*.source.json`; aset hasil render yang tidak di-track dibangkitkan ulang oleh skrip di `tools/blender` dan `tools/svg`.
 
 ## Indeks
 1. [Konteks dan status kode](01-konteks-dan-status.md)
@@ -33,5 +33,6 @@ DLL `GS.*.dll` di `unity/Assets/Plugins/GS/` dan JSON skenario di `unity/Assets/
 18. [Animasi perang dan invasi](18-animasi-perang.md)
 19. [Pendudukan setelah kalah total](19-pendudukan.md)
 20. [Kecepatan simulasi saat maju waktu](20-kecepatan-simulasi.md)
+21. [Keruntuhan negara karena bangkrut](21-keruntuhan.md)
 23. [Semua nilai simulasi tampil di layar](23-nilai-simulasi-di-layar.md)
 25. [Kota prosedural per provinsi](25-kota-prosedural.md)

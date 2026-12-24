@@ -241,7 +241,7 @@ Setiap kebijakan menampilkan: biaya modal politik, lama transisi, kelompok yang 
 |---|---|---|---|
 | (Hanya lihat) kepercayaan pemberi pinjaman | indikator tunggal; bunga mengikuti otomatis | defisit otomatis jadi utang; tanpa mengelola obligasi | D-68, D-63 |
 | Tawaran pinjaman bersyarat (negara lain / lembaga fiktif) | terima / tolak | dana dengan syarat diplomatik | D-63, D-84 |
-| Opsi krisis utang: penghematan, cetak uang, restrukturisasi, default | pilih salah satu | HANYA muncul saat krisis utang (lewat pop-up, bagian 6) | D-68, D-63 |
+| Opsi krisis utang: penghematan, cetak uang, restrukturisasi, default | pilih salah satu | HANYA muncul saat krisis utang (lewat pop-up, bagian 6). Selama daerah bergolak bisa diambil tiap bulan **[USULAN]** | D-68, D-63, D-166 |
 | Surplus: bayar utang / cadangan / dana kekayaan negara | pilih tujuan | surplus tidak menganggur | D-75 |
 | Target cadangan per kategori (pangan, energi, mineral, barang industri, cip, senjata & amunisi) | rendah / sedang / tinggi | tahan embargo dan perang panjang vs mahal, modal tertahan, bisa usang | D-80, D-65 |
 
