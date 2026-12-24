@@ -10,8 +10,11 @@ namespace GS.Unity.Map
         private readonly PropMesh[] _lods = new PropMesh[LodCount];
         private readonly Texture2D[][] _maps = new Texture2D[LodCount][];
 
-        private UnitModel(UnitModelConfig config)
+        private readonly UnitModelConfig _config;
+
+        public UnitModel(UnitModelConfig config)
         {
+            _config = config;
             Id = config.id;
             Length = config.length;
         }
@@ -19,32 +22,32 @@ namespace GS.Unity.Map
         public string Id { get; }
         public float Length { get; }
 
-        public PropMesh Lod(int index) => _lods[index];
+        public PropMesh Lod(int index) => _lods[index] ??= LoadMesh(StemOf(index), _config);
 
-        public Texture2D Map(int lod, UnitMap map) => _maps[lod][(int)map];
+        public Texture2D Map(int lod, UnitMap map) => (_maps[lod] ??= LoadMaps(StemOf(lod)))[(int)map];
 
-        public static UnitModel Load(UnitModelConfig config)
+        private static Texture2D[] LoadMaps(string stem)
         {
-            var model = new UnitModel(config);
-            for (int lod = 0; lod < LodCount; lod++)
+            return new[]
             {
-                string stem = Folder + config.id + "_lod" + lod;
-                model._lods[lod] = LoadMesh(stem, config);
-                model._maps[lod] = new[]
-                {
-                    Resources.Load<Texture2D>(stem + "_mask"),
-                    Resources.Load<Texture2D>(stem + "_normal"),
-                    Resources.Load<Texture2D>(stem + "_ao"),
-                    Resources.Load<Texture2D>(stem + "_matid"),
-                };
-            }
-
-            return model;
+                Resources.Load<Texture2D>(stem + "_mask"),
+                Resources.Load<Texture2D>(stem + "_normal"),
+                Resources.Load<Texture2D>(stem + "_ao"),
+                Resources.Load<Texture2D>(stem + "_matid"),
+            };
         }
+
+        private string StemOf(int lod) => Folder + Id + "_lod" + lod;
 
         private static PropMesh LoadMesh(string path, UnitModelConfig config)
         {
-            GameObject temp = Object.Instantiate(Resources.Load<GameObject>(path));
+            var prefab = Resources.Load<GameObject>(path);
+            if (prefab == null)
+            {
+                return null;
+            }
+
+            GameObject temp = Object.Instantiate(prefab);
             Mesh mesh = UnitMeshMerger.Merge(temp, path);
             Object.Destroy(temp);
             Vector3 size = mesh.bounds.size;

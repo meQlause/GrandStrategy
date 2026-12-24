@@ -101,7 +101,7 @@
       "weapon": "gun"
     },
     {
-      "unit": "ifv",
+      "unit": "apc_wheeled",
       "side": 0.68,
       "ahead": -2.3,
       "size": 0.95,
@@ -122,11 +122,11 @@
       "weapon": "shell"
     },
     {
-      "unit": "spg",
+      "unit": "sam_mobile",
       "side": 0.95,
       "ahead": -3.6,
       "size": 0.95,
-      "weapon": "shell"
+      "weapon": "gun"
     },
     {
       "unit": "infantry_squad",

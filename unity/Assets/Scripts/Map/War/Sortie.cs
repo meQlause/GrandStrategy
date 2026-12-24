@@ -4,6 +4,8 @@ namespace GS.Unity.Map
 {
     internal sealed class Sortie
     {
+        private static readonly string[] Wings = { "fighter", "fighter", "strike", "strike", "bomber" };
+
         private readonly WarLine _path = new WarLine();
         private Vector2 _heading;
         private float _place;
@@ -25,7 +27,7 @@ namespace GS.Unity.Map
             Vector2 way = gap.sqrMagnitude > 0.0001f ? gap.normalized : Vector2.up;
             var side = new Vector2(-way.y, way.x) * (length * 4.5f * (Random.value < 0.5f ? 1f : -1f));
             Vector2 start = trip.Target - way * Mathf.Clamp(gap.magnitude, length * 8f, Mathf.Max(2.6f, length * 16f));
-            var sortie = new Sortie { IsAttack = isAttack, Unit = Random.value < 0.5f ? "fighter" : "strike" };
+            var sortie = new Sortie { IsAttack = isAttack, Unit = Wings[Random.Range(0, Wings.Length)] };
             Vector2[] points =
             {
                 start,

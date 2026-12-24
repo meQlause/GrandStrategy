@@ -1290,6 +1290,80 @@
             }
           ],
           "count": 3
+        },
+        {
+          "model": "",
+          "unit": "truck_logistics",
+          "speed": 0.14,
+          "perLength": 0.0,
+          "scale": 1.0,
+          "lateral": 0.0,
+          "requires": [
+            {
+              "source": "stock",
+              "key": "peralatan",
+              "min": 5
+            }
+          ],
+          "count": 1
+        },
+        {
+          "model": "",
+          "unit": "recon_light",
+          "speed": 0.2,
+          "perLength": 0.0,
+          "scale": 1.0,
+          "lateral": 0.0,
+          "requires": [
+            {
+              "source": "stock",
+              "key": "peralatan",
+              "min": 30
+            }
+          ],
+          "count": 1
+        },
+        {
+          "model": "",
+          "unit": "ifv",
+          "speed": 0.15,
+          "perLength": 0.0,
+          "scale": 1.0,
+          "lateral": 0.0,
+          "requires": [
+            {
+              "source": "war",
+              "key": "",
+              "min": 1
+            },
+            {
+              "source": "stock",
+              "key": "peralatan",
+              "min": 10
+            }
+          ],
+          "count": 1
+        },
+        {
+          "model": "",
+          "unit": "sam_mobile",
+          "speed": 0.1,
+          "perLength": 0.0,
+          "scale": 1.0,
+          "lateral": 0.0,
+          "requires": [
+            {
+              "source": "war",
+              "key": "",
+              "min": 1
+            },
+            {
+              "source": "stock",
+              "key": "pertahanan_udara",
+              "min": 5
+            }
+          ],
+          "count": 1
         }
       ],
       "padRelief": 0.05
@@ -1336,6 +1410,91 @@
           ],
           "count": 1,
           "altitude": 0.12
+        },
+        {
+          "model": "",
+          "unit": "fighter",
+          "speed": 0.55,
+          "perLength": 0.0,
+          "scale": 1.0,
+          "lateral": 0.0,
+          "requires": [
+            {
+              "source": "stock",
+              "key": "pesawat",
+              "min": 3
+            }
+          ],
+          "count": 1,
+          "altitude": 0.16
+        },
+        {
+          "model": "",
+          "unit": "heli_transport",
+          "speed": 0.25,
+          "perLength": 0.0,
+          "scale": 1.0,
+          "lateral": 0.0,
+          "requires": [
+            {
+              "source": "stock",
+              "key": "pesawat",
+              "min": 12
+            }
+          ],
+          "count": 1,
+          "altitude": 0.07
+        },
+        {
+          "model": "",
+          "unit": "transport_air",
+          "speed": 0.35,
+          "perLength": 0.0,
+          "scale": 1.0,
+          "lateral": 0.0,
+          "requires": [
+            {
+              "source": "stock",
+              "key": "pesawat",
+              "min": 25
+            }
+          ],
+          "count": 1,
+          "altitude": 0.14
+        },
+        {
+          "model": "",
+          "unit": "awacs",
+          "speed": 0.32,
+          "perLength": 0.0,
+          "scale": 1.0,
+          "lateral": 0.0,
+          "requires": [
+            {
+              "source": "stock",
+              "key": "pesawat",
+              "min": 60
+            }
+          ],
+          "count": 1,
+          "altitude": 0.2
+        },
+        {
+          "model": "",
+          "unit": "bomber",
+          "speed": 0.42,
+          "perLength": 0.0,
+          "scale": 1.0,
+          "lateral": 0.0,
+          "requires": [
+            {
+              "source": "stock",
+              "key": "pesawat",
+              "min": 90
+            }
+          ],
+          "count": 1,
+          "altitude": 0.18
         }
       ],
       "padRelief": 0.05
@@ -1544,6 +1703,104 @@
         "source": "stock",
         "key": "infrastruktur",
         "min": 3
+      }
+    ],
+    "patrols": [
+      {
+        "model": "",
+        "unit": "corvette_patrol",
+        "speed": 0.3,
+        "perLength": 0.0,
+        "scale": 0.35,
+        "lateral": 0.06,
+        "requires": [
+          {
+            "source": "stock",
+            "key": "armada",
+            "min": 2
+          }
+        ],
+        "count": 1
+      },
+      {
+        "model": "",
+        "unit": "frigate",
+        "speed": 0.26,
+        "perLength": 0.0,
+        "scale": 0.35,
+        "lateral": 0.06,
+        "requires": [
+          {
+            "source": "stock",
+            "key": "armada",
+            "min": 6
+          }
+        ],
+        "count": 1
+      },
+      {
+        "model": "",
+        "unit": "submarine",
+        "speed": 0.2,
+        "perLength": 0.0,
+        "scale": 0.35,
+        "lateral": 0.06,
+        "requires": [
+          {
+            "source": "stock",
+            "key": "armada",
+            "min": 10
+          }
+        ],
+        "count": 1
+      },
+      {
+        "model": "",
+        "unit": "destroyer",
+        "speed": 0.26,
+        "perLength": 0.0,
+        "scale": 0.35,
+        "lateral": 0.06,
+        "requires": [
+          {
+            "source": "stock",
+            "key": "armada",
+            "min": 20
+          }
+        ],
+        "count": 1
+      },
+      {
+        "model": "",
+        "unit": "amphibious_ship",
+        "speed": 0.2,
+        "perLength": 0.0,
+        "scale": 0.35,
+        "lateral": 0.06,
+        "requires": [
+          {
+            "source": "stock",
+            "key": "armada",
+            "min": 30
+          }
+        ],
+        "count": 1
+      },
+      {
+        "model": "",
+        "unit": "carrier",
+        "speed": 0.18,
+        "perLength": 0.0,
+        "scale": 0.35,
+        "lateral": 0.06,
+        "requires": [
+          {
+            "source": "stock",
+            "key": "armada",
+            "min": 50
+          }
+        ],
+        "count": 1
       }
     ]
   },

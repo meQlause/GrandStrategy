@@ -8,7 +8,7 @@ namespace GS.Unity.Map
         {
             foreach (MapVehicle vehicle in request.Network.vehicles)
             {
-                PropMesh mesh = context.Meshes.Get(vehicle.model);
+                PropMesh mesh = context.Meshes.Get(vehicle.model, request.Snap);
                 if (mesh == null || !context.State.Passes(request.Snap, vehicle.requires))
                 {
                     continue;
@@ -34,7 +34,7 @@ namespace GS.Unity.Map
                 + Mathf.RoundToInt(request.From * 1000f) * 13;
             return new PropMover
             {
-                Mesh = context.Meshes.Get(vehicle.model),
+                Mesh = context.Meshes.Get(vehicle.model, request.Snap),
                 From = link.Start + link.Direction * request.From,
                 End = link.Start + link.Direction * request.End,
                 Speed = vehicle.speed * context.Scale,

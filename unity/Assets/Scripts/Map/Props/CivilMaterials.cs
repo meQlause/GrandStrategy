@@ -20,14 +20,16 @@ namespace GS.Unity.Map
 
         public UnitLodConfig LodRule => _style.lod;
 
-        public CivilGround GroundOf(Material kit)
+        public CivilGround GroundOf(Material kit) => GroundOf(kit, _kit);
+
+        public static CivilGround GroundOf(Material kit, PropMaterials known)
         {
-            if (kit == _kit.Net)
+            if (kit == known.Net)
             {
                 return CivilGround.Drape;
             }
 
-            return kit == _kit.Site ? CivilGround.Origin : CivilGround.Fixed;
+            return kit == known.Site ? CivilGround.Origin : CivilGround.Fixed;
         }
 
         public Material Create(CivilEntry entry, (int lod, CivilGround ground) variant)

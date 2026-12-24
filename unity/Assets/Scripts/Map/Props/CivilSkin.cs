@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace GS.Unity.Map
 {
-    internal sealed class CivilSkin
+    internal sealed class CivilSkin : IPropSkin
     {
         private readonly PropMesh[] _lods;
         private readonly CivilMaterials _materials;
@@ -20,8 +20,6 @@ namespace GS.Unity.Map
 
         public bool HasCranes => System.Array.IndexOf(_entry.parts, "gantry_crane") >= 0;
 
-        public PropMesh Lod(int index) => _lods[index];
-
         public int LodAt(Matrix4x4 world, LodView view)
         {
             var position = new Vector3(world.m03, world.m13, world.m23);
@@ -30,7 +28,9 @@ namespace GS.Unity.Map
             return Mathf.Min(index, _lods.Length - 1);
         }
 
-        public Material Material(int lod, Material kit)
+        public PropBody Body(int lod, Material kit) => new PropBody(_lods[lod], Material(lod, kit));
+
+        private Material Material(int lod, Material kit)
         {
             var key = (lod, _materials.GroundOf(kit));
             if (!_cache.TryGetValue(key, out Material material))

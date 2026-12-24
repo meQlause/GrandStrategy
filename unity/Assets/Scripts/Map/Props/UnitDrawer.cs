@@ -25,14 +25,14 @@ namespace GS.Unity.Map
             float pixelWorld = new LodView(_camera).WorldPerPixel(lod, position);
             int index = lod.IndexFor(length / pixelWorld);
             Quaternion turn = Quaternion.Euler(0f, yaw, 0f);
-            if (index >= UnitModel.LodCount)
+            PropBody body = index < UnitModel.LodCount ? _library.Body(look, index, mover.IsFree) : default;
+            if (!body.IsReady)
             {
                 DrawToken(look, position, pixelWorld * lod.tokenWidthPixels);
                 return;
             }
 
-            Material material = _library.Materials.Unit(look.Model, index, look);
-            _batch.Add(look.Model.Lod(index), material, Matrix4x4.TRS(position, turn, Vector3.one * mover.Scale));
+            _batch.Add(body.Mesh, body.Material, Matrix4x4.TRS(position, turn, Vector3.one * mover.Scale));
             DrawShadow(position, turn, length);
         }
 

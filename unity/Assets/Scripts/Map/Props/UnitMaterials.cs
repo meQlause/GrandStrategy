@@ -17,6 +17,7 @@ namespace GS.Unity.Map
         public UnitMaterials(UnitStyleConfig style)
         {
             _style = style;
+            Forge = new ForgeMaterials(style);
             _eras = new Texture2D[style.eras.Length];
             for (int index = 0; index < _eras.Length; index++)
             {
@@ -29,6 +30,8 @@ namespace GS.Unity.Map
         }
 
         public Material Shadow => _shadow;
+
+        public ForgeMaterials Forge { get; }
 
         public Material Unit(UnitModel model, int lod, UnitLook look)
         {

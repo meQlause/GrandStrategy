@@ -112,6 +112,7 @@ namespace GS.Unity.Map
         public float scale = 1f;
         public float seaStep;
         public MapCondition[] requires = Array.Empty<MapCondition>();
+        public MapVehicle[] patrols = Array.Empty<MapVehicle>();
     }
 
     [Serializable]

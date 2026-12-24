@@ -163,5 +163,7 @@ namespace GS.Unity.Map
         public float lateral;
         public int tierFrom;
         public int tierTo;
+        public float stageFrom;
+        public float lift;
     }
 }

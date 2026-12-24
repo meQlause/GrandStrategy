@@ -4,7 +4,7 @@ namespace GS.Unity.Map
 {
     internal sealed class PropMesh
     {
-        public PropMesh(Mesh mesh, Matrix4x4 pre, CivilSkin skin = null)
+        public PropMesh(Mesh mesh, Matrix4x4 pre, IPropSkin skin = null)
         {
             Skin = skin;
             Mesh = mesh;
@@ -15,11 +15,17 @@ namespace GS.Unity.Map
 
         public Mesh Mesh { get; }
         public Matrix4x4 Pre { get; }
-        public CivilSkin Skin { get; }
+        public IPropSkin Skin { get; }
         public int Triangles { get; }
         public Bounds Bounds { get; }
         public float Radius => Mathf.Max(Bounds.extents.x, Bounds.extents.z);
-        public float Height => Bounds.max.y;
+        public float Height => TryForged(out PropMesh forged) ? forged.Bounds.max.y : Bounds.max.y;
+
+        private bool TryForged(out PropMesh forged)
+        {
+            forged = null;
+            return Skin is ForgeSkin skin && skin.Model.TrySettled(out forged, out _);
+        }
 
         private static Bounds Transform(Bounds source, Matrix4x4 matrix)
         {

@@ -291,6 +291,30 @@
         "lateral": 0,
         "tierFrom": 4,
         "tierTo": 9
+      },
+      {
+        "model": "air_drone",
+        "track": "sky",
+        "length": 0.004,
+        "speed": 0.07,
+        "perLength": 1.2,
+        "lateral": 0.004,
+        "tierFrom": 0,
+        "tierTo": 9,
+        "stageFrom": 2.0,
+        "lift": 0.045
+      },
+      {
+        "model": "air_evtol",
+        "track": "sky",
+        "length": 0.0072,
+        "speed": 0.09,
+        "perLength": 0.8,
+        "lateral": 0.006,
+        "tierFrom": 0,
+        "tierTo": 9,
+        "stageFrom": 3.0,
+        "lift": 0.06
       }
     ],
     "reachScale": 0.55,

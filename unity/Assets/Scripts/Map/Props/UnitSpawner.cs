@@ -9,8 +9,8 @@ namespace GS.Unity.Map
             foreach (MapVehicle unit in site.units)
             {
                 UnitLook look = context.Units.Look(unit.unit, info.Snap, hub.CountryId);
-                PropMesh mesh = look != null ? look.Model.Lod(0) : context.Meshes.Get(unit.model);
-                if (mesh == null || !context.State.Passes(info.Snap, unit.requires))
+                PropMesh mesh = look == null ? context.Meshes.Get(unit.model) : null;
+                if ((look == null && mesh == null) || !context.State.Passes(info.Snap, unit.requires))
                 {
                     continue;
                 }

@@ -67,7 +67,10 @@ namespace GS.Unity.Map
             }
 
             int pick = Mathf.FloorToInt(PropHash.Unit(from.Seed, plane, 59) * config.models.Length);
-            PropMesh mesh = _context.Meshes.Get(config.models[Mathf.Clamp(pick, 0, config.models.Length - 1)]);
+            PropMesh mesh = _context.Meshes.Get(
+                config.models[Mathf.Clamp(pick, 0, config.models.Length - 1)],
+                _context.State.Read(from.CountryId)
+            );
             if (mesh == null)
             {
                 return;

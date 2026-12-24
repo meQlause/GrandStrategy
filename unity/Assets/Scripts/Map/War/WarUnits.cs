@@ -67,7 +67,7 @@ namespace GS.Unity.Map
             if (!_looks.TryGetValue(key, out UnitLook burnt))
             {
                 UnitLook look = Look(unit, countryId);
-                burnt = look != null ? new UnitLook(look.Model, look.Era, Charred) : null;
+                burnt = look?.Burnt(Charred);
                 _looks[key] = burnt;
             }
 
@@ -94,10 +94,16 @@ namespace GS.Unity.Map
             }
 
             int level = LevelOf(pose.Length / _worldPerPixel);
-            Material material = _library.Materials.Unit(look.Model, level, look);
-            material = pose.IsFree ? Free(material, isShip) : material;
+            PropBody body = _library.Body(look, level);
+            if (!body.IsReady)
+            {
+                return;
+            }
+
+            bool isRepainted = isShip && (look.Forged == null || look.Forged.IsFailed);
+            Material material = pose.IsFree ? Free(body.Material, isRepainted) : body.Material;
             Vector3 size = Vector3.one * (pose.Length / look.Model.Length);
-            _batch.Add(look.Model.Lod(level), material, Matrix4x4.TRS(pose.Position, pose.Rotation, size));
+            _batch.Add(body.Mesh, material, Matrix4x4.TRS(pose.Position, pose.Rotation, size));
             if (!isShip)
             {
                 AddShadow(pose);
@@ -125,13 +131,13 @@ namespace GS.Unity.Map
             return pixels >= lod.lod0Pixels ? 0 : pixels >= lod.lod1Pixels ? 1 : 2;
         }
 
-        private Material Free(Material source, bool isShip)
+        private Material Free(Material source, bool isRepainted)
         {
             if (!_free.TryGetValue(source, out Material material))
             {
                 material = new Material(source);
                 material.EnableKeyword(FreeKeyword);
-                if (isShip)
+                if (isRepainted)
                 {
                     material.SetTexture("_EraTex", _navalPaint);
                 }

@@ -12,6 +12,14 @@ namespace GS.Unity.Map
 
         public List<Vector3> Find(PropMesh mesh, float topShare)
         {
+            if (
+                mesh.Skin is ForgeSkin skin
+                && skin.Model.TrySettled(out PropMesh body, out IReadOnlyList<Vector3> peaks)
+            )
+            {
+                return Pick(body, peaks, topShare);
+            }
+
             if (_cache.TryGetValue(mesh, out List<Vector3> found))
             {
                 return found;
@@ -24,6 +32,22 @@ namespace GS.Unity.Map
             }
 
             _cache[mesh] = found;
+            return found;
+        }
+
+        private static List<Vector3> Pick(PropMesh body, IReadOnlyList<Vector3> peaks, float topShare)
+        {
+            var found = new List<Vector3>();
+            float floor = Mathf.Lerp(body.Bounds.min.y, body.Bounds.max.y, topShare);
+            foreach (Vector3 peak in peaks)
+            {
+                Vector3 point = body.Pre.MultiplyPoint3x4(peak);
+                if (point.y >= floor && found.Count < MaxAnchors)
+                {
+                    found.Add(point);
+                }
+            }
+
             return found;
         }
 

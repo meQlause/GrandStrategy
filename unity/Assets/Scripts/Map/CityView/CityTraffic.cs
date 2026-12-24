@@ -53,8 +53,8 @@ namespace GS.Unity.Map
             float length = CityLine.LengthOf(road.Line);
             foreach (CityTrafficConfig item in _config.view.traffic)
             {
-                bool isAsked = item.track == "road" || IsRailed(item, scene);
-                PropMesh mesh = isAsked ? _context.Meshes.Get(item.model) : null;
+                bool isAsked = item.track == "road" || IsOpen(item, scene);
+                PropMesh mesh = isAsked ? _context.Meshes.GetAt(item.model, scene.Stage) : null;
                 if (mesh == null)
                 {
                     continue;
@@ -69,8 +69,13 @@ namespace GS.Unity.Map
             }
         }
 
-        private bool IsRailed(CityTrafficConfig item, CityScene scene)
+        private bool IsOpen(CityTrafficConfig item, CityScene scene)
         {
+            if (item.lift > 0f)
+            {
+                return scene.Stage >= item.stageFrom;
+            }
+
             bool isBuilt = item.track != "maglev" || scene.Stage >= _config.tracks.maglevStage;
             return isBuilt && scene.RailTier >= item.tierFrom && scene.RailTier <= item.tierTo;
         }
@@ -90,7 +95,7 @@ namespace GS.Unity.Map
             for (int index = 0; index < path.Length; index++)
             {
                 Vector2 spot = line[index] + (CityLine.Side(CityLine.HeadingAt(line, index)) * side);
-                path[index] = CityMesh.Raise(spot, heights[index] + RoadLift);
+                path[index] = CityMesh.Raise(spot, heights[index] + RoadLift + item.lift);
             }
 
             return path;

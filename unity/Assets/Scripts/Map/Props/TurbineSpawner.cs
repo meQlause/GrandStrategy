@@ -1,3 +1,4 @@
+using GS.Sim;
 using UnityEngine;
 
 namespace GS.Unity.Map
@@ -11,10 +12,10 @@ namespace GS.Unity.Map
             _context = context;
         }
 
-        public bool Spawn(MapSite site, SitePlacement place, float scale, bool isSea)
+        public bool Spawn(MapSite site, SitePlacement place, float scale, CountrySnapshot snap)
         {
-            PropMesh tower = _context.Meshes.Get(site.model);
-            PropMesh rotor = _context.Meshes.Get(site.rotor);
+            PropMesh tower = _context.Meshes.Get(site.model, snap);
+            PropMesh rotor = _context.Meshes.Get(site.rotor, snap);
             if (tower == null || rotor == null)
             {
                 return false;
@@ -26,7 +27,7 @@ namespace GS.Unity.Map
                 Rotor = rotor,
                 Yaw = place.Yaw,
                 Scale = scale,
-                IsSea = isSea,
+                IsSea = site.kind == "sea",
                 Name = site.id,
             };
             int columns = Mathf.CeilToInt(Mathf.Sqrt(site.cluster));

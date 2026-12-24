@@ -8,10 +8,12 @@ namespace GS.Unity.Map
         private const int SeaTries = 8;
 
         private readonly PlanContext _context;
+        private readonly SeaPatrols _patrols;
 
         public ShipPlanner(PlanContext context)
         {
             _context = context;
+            _patrols = new SeaPatrols(context);
         }
 
         public void Plan()
@@ -32,7 +34,12 @@ namespace GS.Unity.Map
                 float length = isOpen ? LaneLength(start, ports[index], config) : 0f;
                 for (int ship = 0; ship < Mathf.RoundToInt(config.perPort) && length > 0f; ship++)
                 {
-                    Add(start, start + ports[index].Direction * length, ports[index].Seed + ship);
+                    Add(start, start + ports[index].Direction * length, ports[index].Seed + ship, snap);
+                }
+
+                if (length > 0f)
+                {
+                    _patrols.Add(start, start + ports[index].Direction * length, ports[index].Seed, snap);
                 }
             }
         }
@@ -70,7 +77,7 @@ namespace GS.Unity.Map
             return length >= step ? length : 0f;
         }
 
-        private void Add(Vector3 from, Vector3 end, int seed)
+        private void Add(Vector3 from, Vector3 end, int seed, CountrySnapshot snap)
         {
             MapShipConfig config = _context.Config.ships;
             if (_context.Registry.Movers.Count >= _context.Profile.maxMovers)
@@ -79,7 +86,7 @@ namespace GS.Unity.Map
             }
 
             int pick = Mathf.FloorToInt(PropHash.Unit(seed, 7, 43) * config.models.Length);
-            PropMesh mesh = _context.Meshes.Get(config.models[Mathf.Clamp(pick, 0, config.models.Length - 1)]);
+            PropMesh mesh = _context.Meshes.Get(config.models[Mathf.Clamp(pick, 0, config.models.Length - 1)], snap);
             if (mesh == null)
             {
                 return;

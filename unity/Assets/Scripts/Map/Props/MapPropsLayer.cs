@@ -17,6 +17,7 @@ namespace GS.Unity.Map
         private Rect _planned;
         private object _lastStamp;
         private int _lastLevel = -1;
+        private int _lastSettled;
 
         public MapPropsLayer(CityLayerContext context, CityLayer cities)
         {
@@ -31,7 +32,7 @@ namespace GS.Unity.Map
                 Profile = config.Profile(ProfileMode.IsMobile),
                 State = context.State,
                 Terrain = new PropTerrain(context.Map, context.Grounding, context.Settings),
-                Meshes = new PropMeshes(new CivilLibrary(units.Style, materials)),
+                Meshes = new PropMeshes(new CivilLibrary(units.Style, materials), new ForgeWorkshop(units, materials)),
                 Units = units,
                 Materials = materials,
                 Statics = new PropBatch(context.Cull),
@@ -98,7 +99,10 @@ namespace GS.Unity.Map
         {
             int level = LevelOf(zoom);
             bool isStale =
-                level != _lastLevel || _plan.State.Stamp != _lastStamp || !ViewCull.Covers(_planned, _cull.Ground);
+                level != _lastLevel
+                || _plan.State.Stamp != _lastStamp
+                || _plan.Units.Forge.Settled != _lastSettled
+                || !ViewCull.Covers(_planned, _cull.Ground);
             if (!isStale)
             {
                 return;
@@ -106,6 +110,7 @@ namespace GS.Unity.Map
 
             _lastLevel = level;
             _lastStamp = _plan.State.Stamp;
+            _lastSettled = _plan.Units.Forge.Settled;
             _planned = _cull.Padded;
             Rebuild(_planned, _cull.Ground, level);
         }

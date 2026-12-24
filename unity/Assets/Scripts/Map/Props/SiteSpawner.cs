@@ -28,7 +28,7 @@ namespace GS.Unity.Map
                 aligned.IsValid
                 && (
                     site.rotor != ""
-                        ? _turbines.Spawn(site, aligned, scale, isSea)
+                        ? _turbines.Spawn(site, aligned, scale, info.Snap)
                         : SpawnModel(site, aligned, info, scale)
                 );
             if (placed)
@@ -106,7 +106,6 @@ namespace GS.Unity.Map
                 Scale = spot.Scale,
                 Base = spot.Position.y,
                 Look = look,
-                Mesh = look.Model.Lod(0),
             };
         }
 
@@ -138,7 +137,7 @@ namespace GS.Unity.Map
         private PropMesh ResolveMesh(MapSite site, SpawnInfo info)
         {
             string style = _context.Future.Applies(info.Snap) ? "future" : _context.Styles.StyleOf(info.CountryId);
-            PropMesh mesh = _context.Meshes.Get(site.model.Replace("{style}", style));
+            PropMesh mesh = _context.Meshes.Get(site.model.Replace("{style}", style), info.Snap);
             return mesh ?? _context.Meshes.Get(site.model.Replace("{style}", _context.Styles.StyleOf(info.CountryId)));
         }
     }

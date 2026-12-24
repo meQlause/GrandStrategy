@@ -7,6 +7,7 @@ namespace GS.Unity.Map
     internal sealed class PropBatch
     {
         private const int ChunkSize = 1023;
+        private const int MostLists = 512;
 
         private readonly Dictionary<(PropMesh, Material), List<Matrix4x4>> _lists =
             new Dictionary<(PropMesh, Material), List<Matrix4x4>>();
@@ -32,6 +33,11 @@ namespace GS.Unity.Map
 
         public void Clear()
         {
+            if (_lists.Count > MostLists)
+            {
+                _lists.Clear();
+            }
+
             foreach (List<Matrix4x4> list in _lists.Values)
             {
                 list.Clear();
@@ -71,7 +77,7 @@ namespace GS.Unity.Map
             }
         }
 
-        private void DrawSkinned(CivilSkin skin, Material kit, List<Matrix4x4> list)
+        private void DrawSkinned(IPropSkin skin, Material kit, List<Matrix4x4> list)
         {
             if (list.Count == 0)
             {
@@ -83,12 +89,22 @@ namespace GS.Unity.Map
             {
                 if (_buckets[lod].Count > 0)
                 {
-                    DrawList(skin.Lod(lod), skin.Material(lod, kit), _buckets[lod]);
+                    DrawBody(skin.Body(lod, kit), _buckets[lod]);
                 }
             }
         }
 
-        private void SortByLod(CivilSkin skin, List<Matrix4x4> list)
+        private void DrawBody(PropBody body, List<Matrix4x4> worlds)
+        {
+            for (int index = 0; index < worlds.Count; index++)
+            {
+                worlds[index] *= body.Mesh.Pre;
+            }
+
+            DrawList(body.Mesh, body.Material, worlds);
+        }
+
+        private void SortByLod(IPropSkin skin, List<Matrix4x4> list)
         {
             _camera = _camera != null ? _camera : Camera.main;
             var view = new LodView(_camera);
@@ -99,8 +115,7 @@ namespace GS.Unity.Map
 
             foreach (Matrix4x4 world in list)
             {
-                int lod = skin.LodAt(world, view);
-                _buckets[lod].Add(world * skin.Lod(lod).Pre);
+                _buckets[skin.LodAt(world, view)].Add(world);
             }
         }
 
