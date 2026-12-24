@@ -38,17 +38,10 @@ namespace GS.Sim
                 Fallback = old.Fallback,
                 Year = old.Year,
                 HadOccupation = old.HadOccupation,
+                Homes = old.Homes,
                 Tech = old.Tech,
             };
-            foreach (KeyValuePair<string, double> item in old.DefenseAid)
-            {
-                _field.DefenseAid[item.Key] = item.Value;
-            }
-
-            foreach (KeyValuePair<string, double> item in old.AnnexBurden)
-            {
-                _field.AnnexBurden[item.Key] = item.Value;
-            }
+            _field.TakeTallies(old);
         }
 
         public bool IsActive => _field.Rules.IsActive;
@@ -186,6 +179,8 @@ namespace GS.Sim
 
         public double Blockade(string countryId, ProvinceEconomy? focus) =>
             new NavalPressure(_field.Map, _field.Book, _field.Rules, _field.Countries).Read(countryId, focus);
+
+        public IReadOnlyList<OccupationReading> Occupations() => OccupationReader.Read(_field);
 
         public CountryWar Read(string countryId) => WarReading.Read(_field, countryId);
 

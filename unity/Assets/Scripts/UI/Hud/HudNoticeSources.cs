@@ -22,9 +22,27 @@ namespace GS.Unity.UI
                 found.Add(new HudNotice("front", "Sedang perang", enemy) { IsUrgent = true, Open = events.War });
             }
 
+            Occupations(context, events, found);
             found.Add(new HudNotice("peringatan", "Penasihat", "Lihat saran") { Open = events.Advisor });
             found.Add(new HudNotice("kronik", "Kronik", Latest(context)) { Open = events.Chronicle });
             return found;
+        }
+
+        private static void Occupations(SectionContext context, HudNoticeEvents events, List<HudNotice> found)
+        {
+            foreach (OccupationReading item in context.Sim.ReadOccupations())
+            {
+                if (item.OccupiedId == context.Player)
+                {
+                    string occupier = "Oleh " + context.NameOf(item.OccupierId);
+                    found.Add(new HudNotice("peringatan", "Diduduki", occupier) { IsUrgent = true, Open = events.Peace });
+                }
+                else if (item.OccupierId == context.Player)
+                {
+                    string title = "Menduduki " + context.NameOf(item.OccupiedId);
+                    found.Add(new HudNotice("sasaran", title, "Tentukan nasibnya") { Open = events.Peace });
+                }
+            }
         }
 
         private static void Decisions(SectionContext context, HudNoticeEvents events, List<HudNotice> found)

@@ -8,7 +8,9 @@ namespace GS.Sim
     {
         internal bool DeclareWarDirect(string id, string target)
         {
-            if (id == target || !_models.IsLive(id) || !_models.IsLive(target) || _models.War.Book.IsAtWar(id))
+            WarBook book = _models.War.Book;
+            bool isBarred = book.IsAtWar(id) || book.Postwar.IsOccupied(id) || book.Postwar.IsOccupied(target);
+            if (id == target || !_models.IsLive(id) || !_models.IsLive(target) || isBarred)
             {
                 return false;
             }

@@ -11,8 +11,21 @@ namespace GS.Sim
         public static IReadOnlyList<FrontReading> Read(WarStep war) =>
             war.Book.Fronts.Where(front => IsBound(war, front)).Select(front => Read(war, front)).ToList();
 
-        public static IReadOnlyList<GroundReading> Moved(TerritoryMap map) =>
-            map.Moved.Select(id => new GroundReading(id, map.Home(id), map.Owner(id), map.Controller(id))).ToList();
+        public static IReadOnlyList<GroundReading> Moved(WarStep war)
+        {
+            TerritoryMap map = war.Map;
+            PostwarBook postwar = war.Book.Postwar;
+            var occupied = postwar.All.SelectMany(item => Held(map, item));
+            return map
+                .Moved.Where(id => !postwar.IsOccupied(map.Controller(id)))
+                .Select(id => new GroundReading(id, map.Home(id), map.Owner(id), map.Controller(id)))
+                .Concat(occupied)
+                .ToList();
+        }
+
+        private static IEnumerable<GroundReading> Held(TerritoryMap map, PostwarOccupation item) =>
+            map.HeldBy(item.OccupiedId)
+                .Select(id => new GroundReading(id, map.Home(id), item.OccupiedId, item.OccupierId));
 
         private static bool IsBound(WarStep war, Front front) =>
             war.FindCountry(front.SideA) != null && war.FindCountry(front.SideB) != null;

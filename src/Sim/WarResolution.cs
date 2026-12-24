@@ -21,6 +21,10 @@ namespace GS.Sim
                 case WarMoveKind.ProxySupply:
                     ProxyAction.Execute(field, move, actorId);
                     break;
+                case WarMoveKind.AnnexOccupied:
+                case WarMoveKind.LeaveOccupied:
+                    Release(field, move, actorId);
+                    break;
                 case WarMoveKind.NuclearThreat:
                 case WarMoveKind.NuclearTactical:
                 case WarMoveKind.NuclearStrategic:
@@ -37,7 +41,8 @@ namespace GS.Sim
             bool hasTerritory = field.Map.Holds(actorId) && field.Map.Holds(move.TargetId);
             bool hasConflict = field.Book.IsAtWar(actorId) || field.Book.IsAtWar(move.TargetId);
             bool hasTruce = field.Book.HasTruce(actorId, move.TargetId, field.Year);
-            if (!hasTerritory || hasConflict || hasTruce)
+            bool isBarred = field.Book.Postwar.IsOccupied(actorId) || field.Book.Postwar.IsOccupied(move.TargetId);
+            if (!hasTerritory || hasConflict || hasTruce || isBarred)
             {
                 return;
             }
@@ -47,6 +52,24 @@ namespace GS.Sim
             double shock = field.Rules.Terms.Relations.Declare;
             field.Relations.Nudge(move.TargetId, actorId, new RelationCause(RelationKinds.War, actorId, shock));
             field.Events.Add(WarEvent.Declared(field.Year, move, actorId, motives));
+        }
+
+        private static void Release(WarField field, WarMove move, string actorId)
+        {
+            PostwarOccupation? occupation = field.Book.Postwar.Find(move.TargetId);
+            if (occupation == null || occupation.OccupierId != actorId)
+            {
+                return;
+            }
+
+            if (move.Kind == WarMoveKind.AnnexOccupied)
+            {
+                Victory.Annex(field, occupation);
+            }
+            else
+            {
+                PostwarStep.End(field, occupation);
+            }
         }
 
         private static void Settle(WarField field, WarMove move, string actorId)

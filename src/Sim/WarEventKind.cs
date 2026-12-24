@@ -15,5 +15,7 @@ namespace GS.Sim
         NuclearTactical,
         NuclearStrategic,
         SecondStrike,
+        OccupationStarted,
+        OccupationEnded,
     }
 }

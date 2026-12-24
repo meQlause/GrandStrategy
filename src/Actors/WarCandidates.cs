@@ -18,11 +18,11 @@ namespace GS.Actors
             }
 
             Front? front = world.Book.FrontOf(world.SelfId);
-            if (front == null)
+            if (front == null && !world.Book.Postwar.IsOccupied(world.SelfId))
             {
                 all.AddRange(Targets(world).Select(target => Declare(world, target, steps, costScale)));
             }
-            else
+            else if (front != null)
             {
                 string enemyId = front.Other(world.SelfId);
                 all.AddRange(Terms(world, enemyId).Select(item => Propose(world, item, costScale)));
@@ -62,6 +62,7 @@ namespace GS.Actors
         {
             return other != world.SelfId
                 && !world.Book.IsAtWar(other)
+                && !world.Book.Postwar.IsOccupied(other)
                 && !world.Book.HasTruce(world.SelfId, other, world.Year);
         }
 

@@ -6,6 +6,6 @@ namespace GS.Sim
     {
         public IReadOnlyList<FrontReading> ReadFronts() => FrontReader.Read(_models.War);
 
-        public IReadOnlyList<GroundReading> ReadMovedGround() => FrontReader.Moved(_models.War.Map);
+        public IReadOnlyList<GroundReading> ReadMovedGround() => FrontReader.Moved(_models.War);
     }
 }

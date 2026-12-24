@@ -171,7 +171,8 @@ Tangga: konvensional → ancaman nuklir → nuklir taktis → nuklir strategis.
 
 **Syarat damai** (daftar opsi data):
 - Aneksasi wilayah (memindahkan provinsi bernama, bersama pangsa penduduk/sumber dayanya) **[DISEPAKATI, D-100]**. Bawaan: tombol satu klik "Minta provinsi yang diduduki" mengisi syarat ini; mencentang provinsi tertentu di peta bersifat opsional **[DISEPAKATI, D-104]**. **Penalti aneksasi [DISEPAKATI, D-144]:** setiap provinsi yang dianeksasi (baik lewat damai maupun penaklukan total) secara proporsional menurunkan stok reputasi dan hubungan bilateral dengan negara-negara lain (memicu balancing/sanksi lewat mesin keputusan biasa, D-85, D-126), menekan Stabilitas dan biaya integrasi/garnisun sementara, serta mewariskan tekanan separatisme awal pada provinsi baru (D-142); konsekuensi ini terbaca oleh forecast AI sehingga tidak ada aneksasi gratis.
-- **Negara komputer jarang mencaplok [DISEPAKATI, D-163]:** setelah menang total, negara komputer biasanya mengambil ganti rugi lalu mundur, dan negara yang kalah tetap ada. Pencaplokan butuh sebab: kemenangan total berulang atas lawan yang sama, atau perang saudara. Pemain tetap bebas mencaplok.
+- **Negara komputer jarang mencaplok [DISEPAKATI, D-163]:** setelah menang total, negara komputer menduduki sementara lalu mundur, dan negara yang kalah tetap ada. Pencaplokan butuh sebab: kemenangan total berulang atas lawan yang sama, atau perang saudara. Pemain tetap bebas mencaplok.
+- **Pendudukan setelah kalah total [DISEPAKATI, D-164]:** negara yang kalah diduduki sementara, menyetor sebagian pendapatan, tidak bisa menyerang, lalu merdeka lagi. Penduduk membayar garnisun, dan perlawanan bisa mengakhirinya lebih cepat.
 - Negara boneka.
 - Perubahan rezim.
 - Reparasi (ganti rugi perang): pihak kalah membayar pemenang; dapat membiayai pembangunan ulang. Berbeda dari pemulihan/rekonstruksi, yaitu perbaikan kerusakan lewat resep di ekonomi **[DISEPAKATI, D-137]**.

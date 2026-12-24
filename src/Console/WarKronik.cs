@@ -11,7 +11,16 @@ namespace GS.Console
         public static IEnumerable<string> Lines(YearSnapshotEventArgs snapshot)
         {
             string year = snapshot.Year.ToString(CultureInfo.InvariantCulture);
-            return snapshot.WarEvents.Select(item => year + " perang: " + Text(item));
+            return snapshot.WarEvents.Select(item => year + " perang: " + Describe(item));
+        }
+
+        private static string Describe(WarEvent item) =>
+            item.Kind >= WarEventKind.OccupationStarted ? OccupationText(item) : Text(item);
+
+        private static string OccupationText(WarEvent item)
+        {
+            string verb = item.Kind == WarEventKind.OccupationStarted ? " menduduki " : " mengakhiri pendudukan ";
+            return item.CountryId + verb + item.OtherId;
         }
 
         private static string Text(WarEvent item)
@@ -34,10 +43,7 @@ namespace GS.Console
                     string starved = item.IsStarved ? " (front lawan kehabisan suplai)" : string.Empty;
                     return item.CountryId + " merebut " + item.ProvinceId + " dari " + item.OtherId + starved;
                 case WarEventKind.FrontStarved:
-                    return "front "
-                        + item.CountryId
-                        + " runtuh karena amunisi/bahan bakar menipis lawan "
-                        + item.OtherId;
+                    return $"front {item.CountryId} runtuh karena amunisi/bahan bakar menipis lawan {item.OtherId}";
                 case WarEventKind.Offered:
                     return item.CountryId + " menawarkan damai ke " + item.OtherId + " (" + item.Terms + ")";
                 case WarEventKind.Conquest:

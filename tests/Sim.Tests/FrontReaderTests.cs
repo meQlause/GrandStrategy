@@ -58,13 +58,25 @@ namespace GS.Tests.Sim
             ModelSet models = Models();
             models.War.Map.Occupy("ardenia_a3_1", "cyrenex");
 
-            GroundReading ground = FrontReader.Moved(models.War.Map).Single();
+            GroundReading ground = FrontReader.Moved(models.War).Single();
 
             Assert.That(ground.ProvinceId, Is.EqualTo("ardenia_a3_1"));
             Assert.That(ground.HomeId, Is.EqualTo("ardenia"));
             Assert.That(ground.OwnerId, Is.EqualTo("ardenia"));
             Assert.That(ground.ControllerId, Is.EqualTo("cyrenex"));
             Assert.That(ground.IsOccupied, Is.True);
+        }
+
+        [Test]
+        public void OccupiedCountryShowsAsControlledByTheOccupier()
+        {
+            ModelSet models = Models();
+            models.War.Book.Postwar.Open(new PostwarOccupation("ardenia", "bumira", 2000, 2003));
+
+            var ground = FrontReader.Moved(models.War);
+
+            Assert.That(ground.Select(item => item.ProvinceId), Is.EquivalentTo(models.War.Map.HeldBy("bumira")));
+            Assert.That(ground.All(item => item.OwnerId == "bumira" && item.ControllerId == "ardenia"), Is.True);
         }
 
         private static bool Touches(TerritoryMap map, string provinceId, string enemyId) =>

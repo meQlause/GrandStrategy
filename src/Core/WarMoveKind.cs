@@ -10,5 +10,7 @@ namespace GS.Core
         NuclearThreat,
         NuclearTactical,
         NuclearStrategic,
+        AnnexOccupied,
+        LeaveOccupied,
     }
 }

@@ -32,6 +32,7 @@ namespace GS.Unity.UI
             Incoming(column, context);
             SectionKit.Heading(column, "Tawarkan damai");
             Moves(column, context, WarMoveKind.Propose);
+            Occupation(column, context);
         }
 
         public static void Declare(RectTransform column, SectionContext context, string target)
@@ -67,6 +68,24 @@ namespace GS.Unity.UI
 
             ActionRow.Add(column, spec);
         }
+
+        private static void Occupation(RectTransform column, SectionContext context)
+        {
+            SectionKit.Heading(column, "Pendudukan");
+            var mine = context.Sim.ReadOccupations().Where(item => Involves(item, context)).ToList();
+            foreach (OccupationReading item in mine)
+            {
+                string unrest = item.Resistance.ToString("P0", ChartFormat.Culture);
+                string names = $"{context.NameOf(item.OccupierId)} menduduki {context.NameOf(item.OccupiedId)}";
+                SectionKit.Note(column, $"{names} sampai {item.EndYear}. Perlawanan {unrest}.");
+            }
+
+            Moves(column, context, WarMoveKind.LeaveOccupied);
+            Moves(column, context, WarMoveKind.AnnexOccupied);
+        }
+
+        private static bool Involves(OccupationReading item, SectionContext context) =>
+            item.OccupierId == context.Player || item.OccupiedId == context.Player;
 
         private static void Moves(RectTransform column, SectionContext context, WarMoveKind kind)
         {

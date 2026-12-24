@@ -32,12 +32,17 @@ namespace GS.Sim
             field.Damage.Month(field.Map, field.Countries, field.Focus?.RecipeIds);
             field.Winter.Apply(field.Countries.Values);
             AnnexPenalty.Monthly(field);
+            PostwarStep.Monthly(field);
+            SourFronts(field);
+            AllySupport.ApplyMonthlyRelations(field);
+        }
+
+        private static void SourFronts(WarField field)
+        {
             foreach (Front front in field.Book.Fronts)
             {
                 Sour(field, front.SideB, front.SideA);
             }
-
-            AllySupport.ApplyMonthlyRelations(field);
         }
 
         private static void Mobilize(WarField field, Country country)

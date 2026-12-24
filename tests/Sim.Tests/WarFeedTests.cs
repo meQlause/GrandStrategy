@@ -21,6 +21,7 @@ namespace GS.Tests.Sim
             Assert.That(sim.PendingWarEvents(), Is.EqualTo(first));
             Assert.That(sim.ReadFronts().Count, Is.EqualTo(1));
             Assert.That(sim.ReadMovedGround(), Is.Empty);
+            Assert.That(sim.ReadOccupations(), Is.Empty);
         }
     }
 }

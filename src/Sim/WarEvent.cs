@@ -59,6 +59,19 @@ namespace GS.Sim
             return new WarEvent(WarEventKind.Peace, year, actorId, move.TargetId) { Terms = move.Terms, Score = score };
         }
 
+        internal static WarEvent Occupied(int year, PostwarOccupation item)
+        {
+            return new WarEvent(WarEventKind.OccupationStarted, year, item.OccupierId, item.OccupiedId);
+        }
+
+        internal static WarEvent Freed(int year, PostwarOccupation item)
+        {
+            return new WarEvent(WarEventKind.OccupationEnded, year, item.OccupierId, item.OccupiedId)
+            {
+                Score = item.Resistance,
+            };
+        }
+
         internal static WarEvent Conquest(int year, string winnerId, string defeatedId)
         {
             return new WarEvent(WarEventKind.Conquest, year, winnerId, defeatedId);
