@@ -6,19 +6,19 @@ namespace GS.Core
 {
     public sealed class RelationTally
     {
-        private readonly Dictionary<string, Dictionary<string, RelationCause>> _causes =
-            new Dictionary<string, Dictionary<string, RelationCause>>();
+        private readonly Dictionary<string, RelationCause[]> _causes;
 
-        public RelationTally Copy()
+        public RelationTally()
         {
-            var copy = new RelationTally();
-            foreach (KeyValuePair<string, Dictionary<string, RelationCause>> pair in _causes)
-            {
-                copy._causes[pair.Key] = new Dictionary<string, RelationCause>(pair.Value);
-            }
-
-            return copy;
+            _causes = new Dictionary<string, RelationCause[]>();
         }
+
+        private RelationTally(RelationTally source)
+        {
+            _causes = new Dictionary<string, RelationCause[]>(source._causes);
+        }
+
+        public RelationTally Copy() => new RelationTally(this);
 
         public void Add(string holder, string target, RelationCause cause)
         {
@@ -29,27 +29,27 @@ namespace GS.Core
             }
 
             string pair = RelationRules.PairKey(holder, target);
-            if (!_causes.TryGetValue(pair, out Dictionary<string, RelationCause>? entry))
-            {
-                entry = new Dictionary<string, RelationCause>();
-                _causes[pair] = entry;
-            }
-
-            string key = added.Kind + "|" + added.ActorId;
-            double before = entry.TryGetValue(key, out RelationCause? known) ? known.Amount : 0.0;
-            entry[key] = new RelationCause(added.Kind, added.ActorId, before + added.Amount);
+            RelationCause[] old = _causes.TryGetValue(pair, out RelationCause[]? found)
+                ? found
+                : Array.Empty<RelationCause>();
+            int place = Array.FindIndex(old, item => item.Kind == added.Kind && item.ActorId == added.ActorId);
+            double before = place < 0 ? 0.0 : old[place].Amount;
+            var next = new RelationCause[place < 0 ? old.Length + 1 : old.Length];
+            Array.Copy(old, next, old.Length);
+            next[place < 0 ? old.Length : place] = new RelationCause(added.Kind, added.ActorId, before + added.Amount);
+            _causes[pair] = next;
         }
 
         public RelationCause? Top(string holder, string target, double direction)
         {
             string pair = RelationRules.PairKey(holder, target);
-            if (!_causes.TryGetValue(pair, out Dictionary<string, RelationCause>? entry))
+            if (!_causes.TryGetValue(pair, out RelationCause[]? entry))
             {
                 return null;
             }
 
             return entry
-                .Values.Where(cause => cause.Amount * direction > 0.0)
+                .Where(cause => cause.Amount * direction > 0.0)
                 .OrderByDescending(cause => cause.Amount * direction)
                 .ThenBy(cause => cause.Kind, StringComparer.Ordinal)
                 .ThenBy(cause => cause.ActorId, StringComparer.Ordinal)

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using GS.Core;
+using Line = GS.Core.PairedSeries<GS.Sim.ChartPoint>;
 using Series = System.Collections.Generic.IReadOnlyList<GS.Sim.ChartPoint>;
 
 namespace GS.Sim
@@ -10,11 +11,11 @@ namespace GS.Sim
     {
         private const int FrontWeeks = 26;
 
-        private readonly Dictionary<(string Country, string Metric), List<ChartPoint>> _series =
-            new Dictionary<(string, string), List<ChartPoint>>();
+        private readonly Dictionary<(string Country, string Metric), Line> _series =
+            new Dictionary<(string, string), Line>();
 
         public Series Read(string countryId, string metric) =>
-            _series.TryGetValue((countryId, metric), out List<ChartPoint>? found) ? found : Array.Empty<ChartPoint>();
+            _series.TryGetValue((countryId, metric), out Line? found) ? found : (Series)Array.Empty<ChartPoint>();
 
         public void RecordYear(YearSnapshotEventArgs args, IReadOnlyList<Country> live, ModelSet models)
         {
@@ -38,17 +39,15 @@ namespace GS.Sim
             foreach (string id in models.Countries.Select(country => country.CountryId).Where(models.War.Book.IsAtWar))
             {
                 CountryWar war = models.War.Read(id);
-                Trim(Add((id, ChartKeys.Strength), week, war.Strength));
-                Trim(Add((id, ChartKeys.Supply), week, war.Supply));
+                AddRecent((id, ChartKeys.Strength), week, war.Strength);
+                AddRecent((id, ChartKeys.Supply), week, war.Supply);
             }
         }
 
-        private static void Trim(List<ChartPoint> points)
+        private void AddRecent((string Country, string Metric) key, long time, double value)
         {
-            if (points.Count > FrontWeeks)
-            {
-                points.RemoveAt(0);
-            }
+            Line line = LineOf(key).With(time, value);
+            _series[key] = line.Count > FrontWeeks ? line.Skip(1) : line;
         }
 
         private void RecordCountry(int year, CountrySnapshot snap, DollarDesk dollars)
@@ -78,16 +77,12 @@ namespace GS.Sim
             }
         }
 
-        private List<ChartPoint> Add((string Country, string Metric) key, long time, double value)
-        {
-            if (!_series.TryGetValue(key, out List<ChartPoint>? points))
-            {
-                points = new List<ChartPoint>();
-                _series[key] = points;
-            }
+        private void Add((string Country, string Metric) key, long time, double value) =>
+            _series[key] = LineOf(key).With(time, value);
 
-            points.Add(new ChartPoint(time, value));
-            return points;
-        }
+        private Line LineOf((string Country, string Metric) key) =>
+            _series.TryGetValue(key, out Line? found)
+                ? found
+                : new Line((time, value) => new ChartPoint(time, value));
     }
 }

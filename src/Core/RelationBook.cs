@@ -11,7 +11,7 @@ namespace GS.Core
         private readonly RelationBook? _fallback;
         private readonly List<string> _ids;
         private readonly PairMap _values;
-        private readonly PairMap _baselines;
+        private PairMap _baselines;
         private readonly PairSet _dirty = new PairSet();
         private readonly List<(string Holder, string Target)> _settled = new List<(string, string)>();
         private PairMap _start;
@@ -67,6 +67,9 @@ namespace GS.Core
                 return;
             }
 
+            _baselines = new PairMap(_baselines);
+            _start = new PairMap(_start);
+            _before = new PairMap(_before);
             foreach (string other in _ids)
             {
                 AddPair(countryId, other);
