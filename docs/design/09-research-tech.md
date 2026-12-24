@@ -180,6 +180,8 @@ Menambah teknologi tahun 2300 = menambah satu data seperti ini. Data ini adalah 
 - Tanpa riset, tanpa tampilan, bahkan di tahun 2500. Per negara: negara yang meneliti lebih dulu tampak maju, tetangganya bisa tetap tradisional. Varian (3.11, D-76) memengaruhi rupa bangunan; difusi/lisensi (3.3) memungkinkan negara lain ikut memiliki dan menampilkannya.
 - Hanya presentasi di atas state; tanpa mekanik baru. Lihat [ui/01-menus](../ui/01-menus.md) 10.2.2.
 
+**Bentuk aset dan logo [DISEPAKATI, D-170]:** model di peta dan logo di pohon riset dibentuk dari rumus yang sama saat permainan berjalan. Teknologi baru cukup menambah data bentuk; caranya ada di [handoff 27](../handoff/27-aset-prosedural.md).
+
 ## 4. Bagaimana dibangun dari building block
 
 | Building block | Peran dalam riset & tech |
