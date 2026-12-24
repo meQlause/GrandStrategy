@@ -15,7 +15,7 @@ namespace GS.Unity.Map
 
         private readonly WarGrid _grid;
         private readonly ProvinceLayout _layout;
-        private readonly WorldIdTable _table;
+        private readonly WorldMap25D _map;
         private readonly Color32[] _codes;
         private readonly ushort[] _values;
         private readonly List<int> _painted = new List<int>();
@@ -23,11 +23,11 @@ namespace GS.Unity.Map
         private readonly Texture2D _codeTexture;
         private readonly Texture2D _fieldTexture;
 
-        public WarPaint(WarGrid grid, ProvinceLayout layout, WorldIdTable table)
+        public WarPaint(WarGrid grid, ProvinceLayout layout, WorldMap25D map)
         {
             _grid = grid;
             _layout = layout;
-            _table = table;
+            _map = map;
             _codes = new Color32[grid.Width * grid.Height];
             _values = new ushort[_codes.Length];
             _codeTexture = Create(TextureFormat.RGBA32, FilterMode.Point);
@@ -170,8 +170,7 @@ namespace GS.Unity.Map
             _covered.Clear();
         }
 
-        private byte IndexOf(string countryId) =>
-            _table.TryById(countryId, out WorldCountryEntry entry) ? (byte)entry.index : (byte)0;
+        private byte IndexOf(string countryId) => (byte)_map.PaintSlot(countryId);
 
         private Texture2D Create(TextureFormat format, FilterMode filter)
         {

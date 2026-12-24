@@ -19,6 +19,12 @@ namespace GS.Unity.Map
 
     public sealed class CountryColors
     {
+        private const float HueStep = 0.618034f;
+        private const float Strength = 0.66f;
+        private const float Brightness = 0.78f;
+        private const int HashPrime = 31;
+        private const int HueSteps = 997;
+
         private static readonly Color Fallback = new Color(0.62f, 0.62f, 0.62f, 1f);
 
         private readonly Dictionary<string, Color> _byId = new Dictionary<string, Color>();
@@ -37,7 +43,30 @@ namespace GS.Unity.Map
 
         public Color Of(string id)
         {
-            return id != null && _byId.TryGetValue(id, out Color color) ? color : Fallback;
+            if (string.IsNullOrEmpty(id))
+            {
+                return Fallback;
+            }
+
+            if (!_byId.TryGetValue(id, out Color color))
+            {
+                color = Invented(id);
+                _byId[id] = color;
+            }
+
+            return color;
+        }
+
+        private static Color Invented(string id)
+        {
+            int hash = 0;
+            foreach (char letter in id)
+            {
+                hash = unchecked((hash * HashPrime) + letter);
+            }
+
+            float hue = Mathf.Repeat(((hash & int.MaxValue) % HueSteps) * HueStep, 1f);
+            return Color.HSVToRGB(hue, Strength, Brightness);
         }
     }
 }

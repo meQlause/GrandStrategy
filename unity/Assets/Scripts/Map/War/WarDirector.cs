@@ -23,7 +23,7 @@ namespace GS.Unity.Map
             _replay = replay;
             _map = map;
             _tools = tools;
-            _paint = new WarPaint(tools.Grid, tools.Layout, map.Table);
+            _paint = new WarPaint(tools.Grid, tools.Layout, map);
             TerrainSurface surface = map.Surface;
             var reach = new ReachMap(tools.Grid, spot => surface.HeightAt(spot.x, spot.y), tools.Config.ground);
             _builder = new FrontFieldBuilder(tools.Grid, tools.Layout, reach, map.Land);
