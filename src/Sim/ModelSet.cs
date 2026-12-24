@@ -35,6 +35,7 @@ namespace GS.Sim
             Land = new ProvinceLandStep(content.ProvinceLand);
             Dollars = new DollarDesk(this, content.Dollars);
             Depletion = new DepletionStep(finance.Rules.Depletion, _countries);
+            Arrears = new ArrearsBook(content.Collapse);
             SyncInitialDiplomacy();
             if (content.ProvinceFocus != null)
             {
@@ -63,6 +64,7 @@ namespace GS.Sim
             Land = source.Land;
             Dollars = source.Dollars;
             Depletion = source.Depletion.Fork(activeIds);
+            Arrears = source.Arrears.Fork(countryId);
             Research = source.Research?.Fork(new[] { countryId });
             War.SetResearch(Research);
             Focus = source.Focus?.Fork(War, activeIds);
@@ -94,6 +96,8 @@ namespace GS.Sim
         public ClimateStep Climate { get; }
 
         public DepletionStep Depletion { get; }
+
+        public ArrearsBook Arrears { get; }
 
         public GrowthStep Growth { get; }
 

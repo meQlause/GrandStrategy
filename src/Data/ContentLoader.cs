@@ -111,6 +111,7 @@ namespace GS.Data
             content.Dollars = DollarLoader.Load(ContentFiles.ReadOptional(path, ContentFiles.Dollars), refs.CountryIds);
             content.Growth = GrowthLoader.Load(ContentFiles.ReadOptional(path, ContentFiles.Growth), refs.CountryIds);
             content.ProvinceLand = ProvinceLandLoader.Load(ContentFiles.ReadOptional(path, ContentFiles.ProvinceLand));
+            content.Collapse = CollapseLoader.Load(ContentFiles.ReadOptional(path, ContentFiles.Collapse));
             JToken? rankings = ContentFiles.ReadOptional(path, ContentFiles.Rankings);
             content.Rankings = RankingLoader.Load(rankings, refs.StockIds);
             JToken? diplomacy = ContentFiles.ReadOptional(path, ContentFiles.Diplomacy);

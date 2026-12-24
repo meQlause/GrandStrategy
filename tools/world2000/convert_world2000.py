@@ -14,7 +14,7 @@ SUBSET_ISO3 = [
 ]
 
 SHARED_FILES = [
-    "ai.json", "diplomacy.json", "events.json",
+    "ai.json", "collapse.json", "diplomacy.json", "events.json",
     "identity.json", "migration.json", "province-focus.json",
     "rankings.json", "recipes.json", "research.json", "stocks.json", "world.json",
 ]

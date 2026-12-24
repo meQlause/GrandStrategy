@@ -25,6 +25,7 @@ namespace GS.Sim
         private readonly HarvestWeather _weather;
         private readonly RankingBook _rankings;
         private readonly SecessionStep _secession;
+        private readonly CollapseStep _collapse;
         private readonly PlayerDesk _player;
         private readonly ChartBook _charts = new ChartBook();
         private long _week;
@@ -48,7 +49,11 @@ namespace GS.Sim
             _events = catalog == null ? null : new EventDesk(_models, _actors.Decisions, catalog, seed);
             _rankings = new RankingBook(_content.Rankings);
             _secession = new SecessionStep(_models, seed, RegisterCountry, _actors.ResetForRevival);
+            _collapse = new CollapseStep(_models, _secession.Breakaway);
+            _secession.IsCollapsing = _collapse.IsCollapsing;
+            _actors.IsCollapsing = _collapse.IsCollapsing;
             _player = new PlayerDesk(_models, _actors, () => _week, _rankings);
+            _player.Choices.IsCollapsing = _collapse.IsCollapsing;
             HoldPlayerEvents();
         }
 
@@ -90,6 +95,7 @@ namespace GS.Sim
                 _events?.Week(_week, info.Year, _models.Research);
                 CountryRun.StepAll(_runs, _models, info);
                 _models.War.Tick(info, 1.0);
+                _collapse.Tick(info);
                 _history.Record(_week);
                 _charts.RecordWeek(_week, _models);
                 _player.Hud.Record(info);
@@ -112,7 +118,7 @@ namespace GS.Sim
             _flows.Flows = MigrationNodes.Run(live, _models, _migration);
             _models.Focus?.ReviewYear(year, _models.LiveCountries, _models.Research);
             _models.Focus?.AdvanceLife(live);
-            var secessions = _secession.Step(year);
+            var secessions = _collapse.Drain().Concat(_secession.Step(year)).ToList();
             live = secessions.Count > 0 ? _models.LiveCountries() : live;
             live.ForEach(_market.Trim);
             _market.CloseYear();

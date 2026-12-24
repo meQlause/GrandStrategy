@@ -5,7 +5,7 @@ using GS.Core;
 
 namespace GS.Economy
 {
-    public sealed class FinanceModel
+    public sealed partial class FinanceModel
     {
         private readonly FinanceRules _rules;
         private readonly PopulationRules _population;

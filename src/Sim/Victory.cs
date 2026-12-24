@@ -15,6 +15,7 @@ namespace GS.Sim
             if (Annexes(field, winnerId, loserId))
             {
                 Conquer(field, winnerId, loserId);
+                CloseRest(field, loserId);
             }
             else
             {
@@ -58,6 +59,15 @@ namespace GS.Sim
 
             var moved = changes.Select(change => change.ProvinceId).ToList();
             field.Events.Add(WarEvent.Conquest(field.Year, winnerId, loserId).WithGround(moved, false));
+        }
+
+        private static void CloseRest(WarField field, string loserId)
+        {
+            foreach (Front front in field.Book.FrontsOf(loserId))
+            {
+                field.Book.Close(front);
+                Settle(field, (front.Other(loserId), loserId), PeaceTerms.KeepOccupied);
+            }
         }
 
         private static void Occupy(WarField field, string winnerId, string loserId)

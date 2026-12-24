@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using GS.Core;
 using GS.War;
@@ -11,6 +12,7 @@ namespace GS.Sim
         private readonly QualityLevel _quality;
         private readonly double _troopWeeks;
         private readonly double _occupationShare;
+        private readonly double _split;
 
         public FrontSide(WarField field, string countryId, string enemyId, double weeks)
         {
@@ -20,6 +22,7 @@ namespace GS.Sim
             Border = FrontLine.Border(field.Map, countryId, enemyId);
             _troopWeeks = _country.Ledger.Get(field.Rules.Stocks.TroopsId) * weeks;
             double supply = Supply.Ratio(_country.Ledger, field.Rules, _troopWeeks);
+            _split = 1.0 / Math.Max(1, field.Book.CountFronts(countryId));
             Ratio = _country.Modifiers.Resolve(MilitaryKeys.SupplyAccess, supply);
             _occupationShare =
                 OccupationModifiers.LostShare(field.Map, countryId)
@@ -37,7 +40,7 @@ namespace GS.Sim
             get
             {
                 double factor = Supply.Factor(Ratio, _field.Rules) * _field.TechOf(_country.CountryId);
-                return ForceRule.EffectiveStrength(_country, _field.Rules, _quality, factor);
+                return _split * ForceRule.EffectiveStrength(_country, _field.Rules, _quality, factor);
             }
         }
 
@@ -46,8 +49,8 @@ namespace GS.Sim
         public void Spend(double losses, double weeks)
         {
             WarRules rules = _field.Rules;
-            Supply.Consume(_country.Ledger, rules, _troopWeeks);
-            ForceRule.Wear(_country.Ledger, rules, _quality, weeks);
+            Supply.Consume(_country.Ledger, rules, _troopWeeks * _split);
+            ForceRule.Wear(_country.Ledger, rules, _quality, weeks * _split);
             double fallen = _country.Ledger.Remove(rules.Stocks.TroopsId, losses);
             var strain = new WarStrain(fallen, _occupationShare, weeks);
             ExhaustionRule.Accrue(_country.Ledger, rules.Terms.Exhaustion, _field.PopulationId, strain);

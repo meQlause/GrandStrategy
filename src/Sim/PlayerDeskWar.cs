@@ -22,7 +22,7 @@ namespace GS.Sim
 
         internal bool OfferPeaceDirect(string id, string target)
         {
-            if (_models.War.Book.FrontOf(id)?.Other(id) != target)
+            if (_models.War.Book.FrontBetween(id, target) == null)
             {
                 return false;
             }

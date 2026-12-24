@@ -134,7 +134,15 @@ namespace GS.Sim
             string id = country.CountryId;
             ForecastPlan plan = ForecastPlans.For(_models, country, key, meanPopulation);
             DecideIntegration(country, key, plan);
-            Decide(country, key, isInCrisis, plan);
+            if (MustRescue(id, isInCrisis))
+            {
+                Rescue(country, key, plan);
+            }
+            else
+            {
+                Decide(country, key, isInCrisis, plan);
+            }
+
             if (Automation.IsAutomated(id, AdvisorDomain.Diplomacy))
             {
                 _diplomacy.Decide(country, plan);
@@ -163,7 +171,8 @@ namespace GS.Sim
             int basis = coarse ? forecast.Scale.Coarse.IntervalYears : forecast.IntervalYears;
             int budget = forecast.Scale.Think.TurnBudget;
             int spread = Math.Max(basis, (_models.Countries.Count + budget - 1) / budget);
-            int interval = _models.War.Book.IsAtWar(country.CountryId) ? forecast.IntervalYears : spread;
+            bool isUrgent = _models.War.Book.IsAtWar(country.CountryId) || IsCollapsing(country.CountryId);
+            int interval = isUrgent ? forecast.IntervalYears : spread;
             int phase = interval > forecast.IntervalYears ? key.Index : 0;
             return (key.Year - TickScheduler.StartYear + phase) % interval == 0;
         }

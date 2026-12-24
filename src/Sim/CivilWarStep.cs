@@ -22,7 +22,7 @@ namespace GS.Sim
             _register = register;
         }
 
-        public List<string> Step(int year)
+        public List<string> Step(int year, Func<string, bool>? isCollapsing = null)
         {
             var events = new List<string>();
             CivilWarRules rules = _models.War.Rules.CivilWar;
@@ -32,7 +32,8 @@ namespace GS.Sim
                 return events;
             }
 
-            foreach (Country parent in _models.LiveCountries())
+            var calm = _models.LiveCountries().Where(item => isCollapsing?.Invoke(item.CountryId) != true);
+            foreach (Country parent in calm)
             {
                 string? note = TryCountry(parent, year, rules, secession);
                 if (note != null)

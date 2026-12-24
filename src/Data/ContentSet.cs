@@ -36,6 +36,8 @@ namespace GS.Data
 
         public ProvinceLandRules ProvinceLand { get; internal set; } = ProvinceLandRules.None;
 
+        public CollapseRules? Collapse { get; internal set; }
+
         public Stocks Stocks { get; }
 
         public Recipes Recipes { get; }
@@ -58,6 +60,7 @@ namespace GS.Data
                 Dollars = Dollars,
                 Growth = Growth,
                 ProvinceLand = ProvinceLand,
+                Collapse = Collapse,
             };
         }
     }

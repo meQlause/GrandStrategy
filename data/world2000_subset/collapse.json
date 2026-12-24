@@ -1,0 +1,37 @@
+{
+  "arrears": {
+    "tolerance": 0.5,
+    "brokenWeight": 0.0125,
+    "unpaidWeight": 0.0417,
+    "maxGain": 0.035,
+    "leak": 0.0208,
+    "recovery": 0.06
+  },
+  "stages": {
+    "unpaidArmy": 0.35,
+    "restlessRegions": 0.6,
+    "breaking": 0.8,
+    "release": 0.05
+  },
+  "effects": {
+    "from": 0.25,
+    "stability": 0.8,
+    "morale": 0.5,
+    "desertion": 0.3,
+    "separatism": 0.9
+  },
+  "revolt": {
+    "maxStability": 0.2,
+    "troopsPerPerson": 0.01,
+    "minSeparatism": 0.5,
+    "warningMonths": 12,
+    "maxFactions": 3,
+    "cooldownYears": 5,
+    "crisisWeeks": 4,
+    "recogniseBelow": 0.5,
+    "defection": 0.35,
+    "militiaShare": 0.003,
+    "newOrderTrust": 0.4,
+    "newOrderStability": 0.45
+  }
+}

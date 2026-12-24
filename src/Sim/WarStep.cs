@@ -11,7 +11,7 @@ using Seeder = System.Action<System.Collections.Generic.IEnumerable<string>, dou
 
 namespace GS.Sim
 {
-    internal sealed class WarStep
+    internal sealed partial class WarStep
     {
         private readonly WarField _field;
 
@@ -107,7 +107,10 @@ namespace GS.Sim
             {
                 foreach (Front front in _field.Book.Fronts.Where(item => IsBoundFront(item, _field.Countries)).ToList())
                 {
-                    FrontFight.Run(_field, front, weeks);
+                    if (_field.Book.Fronts.Contains(front))
+                    {
+                        FrontFight.Run(_field, front, weeks);
+                    }
                 }
             }
 

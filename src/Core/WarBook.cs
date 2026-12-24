@@ -96,6 +96,14 @@ namespace GS.Core
             return null;
         }
 
+        public Front? FrontBetween(string firstId, string secondId) =>
+            _fronts.Find(front => front.Involves(firstId) && front.Other(firstId) == secondId);
+
+        public IReadOnlyList<Front> FrontsOf(string countryId) =>
+            _fronts.Where(front => front.Involves(countryId)).ToList();
+
+        public int CountFronts(string countryId) => _fronts.Count(front => front.Involves(countryId));
+
         public bool IsAtWar(string countryId)
         {
             return FrontOf(countryId) != null;
@@ -111,12 +119,12 @@ namespace GS.Core
         public void Close(Front front)
         {
             _fronts.Remove(front);
-            _offers.RemoveAll(offer => front.Involves(offer.ProposerId));
+            _offers.RemoveAll(offer => front.Involves(offer.ProposerId) && front.Involves(offer.TargetId));
         }
 
         public void Offer(PeaceOffer offer)
         {
-            _offers.RemoveAll(old => old.ProposerId == offer.ProposerId);
+            _offers.RemoveAll(old => old.ProposerId == offer.ProposerId && old.TargetId == offer.TargetId);
             _offers.Add(offer);
         }
 

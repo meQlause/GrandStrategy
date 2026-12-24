@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using GS.Actors;
 using GS.Core;
+using GS.Data;
 
 namespace GS.Sim
 {
@@ -27,7 +28,7 @@ namespace GS.Sim
 
         private IReadOnlyList<Candidate> CrisisCandidates(string countryId)
         {
-            bool isWaiting = _week() - _lastCrisisChoice < TickScheduler.WeeksPerYear;
+            bool isWaiting = _week() - _lastCrisisChoice < CrisisWait(countryId);
             if (isWaiting || !_models.IsLive(countryId) || !_models.Finance.IsInCrisis(countryId))
             {
                 return new List<Candidate>();
@@ -36,10 +37,18 @@ namespace GS.Sim
             PolicyRules rules = _models.Content.World.Politics.Actors.Policy;
             var stance = new Stance(_models.Society.Read(countryId).Direction, 1.0);
             var steps = _models.Finance.Policy(countryId).Steps;
-            return CandidateBuilder
+            var options = CandidateBuilder
                 .Build(rules, steps, stance, new CandidateFilter(true, null))
-                .Where(item => item.Label.Kind == CandidateKind.Crisis)
-                .ToList();
+                .Where(item => item.Label.Kind == CandidateKind.Crisis);
+            return IsCollapsing(countryId) && _actors.TryGovernment(countryId, out Government? government)
+                ? CapitalGate.Within(options, government!.Capital)
+                : options.ToList();
+        }
+
+        private int CrisisWait(string countryId)
+        {
+            CollapseRules? rules = _models.Content.Collapse;
+            return rules != null && IsCollapsing(countryId) ? rules.Revolt.CrisisWeeks : TickScheduler.WeeksPerYear;
         }
     }
 }

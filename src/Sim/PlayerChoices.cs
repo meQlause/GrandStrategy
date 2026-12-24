@@ -27,6 +27,8 @@ namespace GS.Sim
 
         internal EventDesk? Events { get; set; }
 
+        internal Func<string, bool> IsCollapsing { get; set; } = _ => false;
+
         public IReadOnlyList<WarOption> WarOptions(string countryId)
         {
             if (!_actors.TryGovernment(countryId, out Government? government) || !_models.IsLive(countryId))

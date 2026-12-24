@@ -17,15 +17,15 @@ namespace GS.Actors
                 return all;
             }
 
-            Front? front = world.Book.FrontOf(world.SelfId);
-            if (front == null && !world.Book.Postwar.IsOccupied(world.SelfId))
+            IReadOnlyList<Front> fronts = world.Book.FrontsOf(world.SelfId);
+            if (fronts.Count == 0 && !world.Book.Postwar.IsOccupied(world.SelfId))
             {
                 all.AddRange(Targets(world).Select(target => Declare(world, target, steps, costScale)));
             }
-            else if (front != null)
+
+            foreach (string enemyId in fronts.Select(item => item.Other(world.SelfId)))
             {
-                string enemyId = front.Other(world.SelfId);
-                all.AddRange(Terms(world, enemyId).Select(item => Propose(world, item, costScale)));
+                all.AddRange(Terms(world, enemyId).Select(item => Propose(world, (enemyId, item), costScale)));
                 all.AddRange(NuclearMoves(world, enemyId, costScale));
             }
 
@@ -107,10 +107,9 @@ namespace GS.Actors
             return !local.IsEmpty && local.Relatedness(world.SelfIdentity, string.Empty, world.SelfId) >= threshold;
         }
 
-        private static Candidate Propose(WarContext world, PeaceTerms terms, double costScale)
+        private static Candidate Propose(WarContext world, (string EnemyId, PeaceTerms Terms) deal, double costScale)
         {
-            Front front = world.Book.FrontOf(world.SelfId)!;
-            var move = new WarMove(WarMoveKind.Propose, front.Other(world.SelfId), terms);
+            var move = new WarMove(WarMoveKind.Propose, deal.EnemyId, deal.Terms);
             double cost = world.Rules.Terms.Costs.PeaceCost * costScale;
             return Make(CandidateKind.Peace, move, cost, new Dictionary<string, int>());
         }

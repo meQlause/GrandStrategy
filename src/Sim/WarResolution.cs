@@ -74,8 +74,8 @@ namespace GS.Sim
 
         private static void Settle(WarField field, WarMove move, string actorId)
         {
-            Front? front = field.Book.FrontOf(actorId);
-            if (front == null || !front.Involves(move.TargetId))
+            Front? front = field.Book.FrontBetween(actorId, move.TargetId);
+            if (front == null)
             {
                 return;
             }

@@ -53,6 +53,7 @@ namespace GS.Sim
                 StepResearch();
                 double weeks = (double)TickScheduler.WeeksPerYear / TickScheduler.MonthsPerYear;
                 Models.War.Tick(info, weeks);
+                Models.Arrears.Month(Models, Country, null);
             }
         }
 
