@@ -1,19 +1,20 @@
 using System;
 using System.Collections.Generic;
+using GS.Core;
 
 namespace GS.Trade
 {
-    internal sealed class StockMarket
+    internal sealed class StockMarket : Forkable
     {
         private const double Tiny = 1e-9;
         private static readonly Comparison<Buyer> LargestWantFirst = CompareBuyers;
 
-        private readonly MarketContext _context;
-        private readonly Dictionary<(string From, string To), double> _distances =
+        private MarketContext _context;
+        private Dictionary<(string From, string To), double> _distances =
             new Dictionary<(string From, string To), double>();
 
-        private readonly List<Quote> _quotes = new List<Quote>();
-        private readonly List<Buyer> _buyers = new List<Buyer>();
+        private List<Quote> _quotes = new List<Quote>();
+        private List<Buyer> _buyers = new List<Buyer>();
 
         public StockMarket(MarketContext context)
         {
@@ -52,6 +53,14 @@ namespace GS.Trade
             }
 
             return held > 0.0 ? Math.Log(reference * basis / held) : 1.0;
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _context = map.Fork(_context);
+            _distances = map.Copy(_distances);
+            _quotes = new List<Quote>();
+            _buyers = new List<Buyer>();
         }
 
         private static int CompareBuyers(Buyer left, Buyer right)

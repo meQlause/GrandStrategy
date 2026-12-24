@@ -7,11 +7,11 @@ using ReserveMap = System.Collections.Generic.Dictionary<string, System.Collecti
 
 namespace GS.Sim
 {
-    internal sealed partial class DepletionStep
+    internal sealed partial class DepletionStep : Forkable
     {
         private readonly DepletionRules _rules;
-        private readonly ReserveMap _initial;
-        private readonly ReserveMap _remaining;
+        private ReserveMap _initial;
+        private ReserveMap _remaining;
 
         public DepletionStep(DepletionRules rules, IReadOnlyList<Country> countries)
         {

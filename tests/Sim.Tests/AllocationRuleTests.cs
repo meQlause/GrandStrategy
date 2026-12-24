@@ -12,9 +12,9 @@ namespace GS.Tests.Sim
         [Test]
         public void ScarceWorkersGoToTheLowerPriorityNumberFirst()
         {
-            Country country = Build(10);
-            var simulation = new Simulation(Content(country), 1);
+            var simulation = new Simulation(Content(Build(10)), 1);
             simulation.Run(1);
+            Country country = simulation.Countries[0];
             Assert.That(country.LastRuns["food"].Rate, Is.EqualTo(10).Within(1e-9));
             Assert.That(country.LastRuns["ore"].Rate, Is.EqualTo(0).Within(1e-9));
             Assert.That(country.LastRuns["ore"].LimitingStockId, Is.EqualTo("pekerja"));

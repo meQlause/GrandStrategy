@@ -1,14 +1,14 @@
 using System.Collections.Generic;
+using GS.Core;
 
 namespace GS.Trade
 {
-    internal sealed class PairFlows
+    internal sealed class PairFlows : Forkable
     {
-        private readonly HashSet<(string Buyer, string Seller, string Stock)> _bought =
-            new HashSet<(string, string, string)>();
+        private HashSet<(string Buyer, string Seller, string Stock)> _bought = new HashSet<(string, string, string)>();
 
-        private readonly HashSet<(string First, string Second)> _traded = new HashSet<(string, string)>();
-        private readonly Dictionary<(string Buyer, string Seller), double> _volumes =
+        private HashSet<(string First, string Second)> _traded = new HashSet<(string, string)>();
+        private Dictionary<(string Buyer, string Seller), double> _volumes =
             new Dictionary<(string Buyer, string Seller), double>();
 
         public IEnumerable<KeyValuePair<(string Buyer, string Seller), double>> Volumes => _volumes;
@@ -35,6 +35,13 @@ namespace GS.Trade
             _bought.Clear();
             _traded.Clear();
             _volumes.Clear();
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _bought = map.Copy(_bought);
+            _traded = map.Copy(_traded);
+            _volumes = map.Copy(_volumes);
         }
     }
 }

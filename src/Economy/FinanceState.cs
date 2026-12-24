@@ -4,7 +4,7 @@ using GS.Core;
 
 namespace GS.Economy
 {
-    internal sealed class FinanceState
+    internal sealed class FinanceState : Forkable
     {
         public FinanceState(FiscalPolicy policy, FlowBooks year, MoneyBook money)
         {
@@ -123,6 +123,14 @@ namespace GS.Economy
             Year.WrittenOff += written;
             Mint(relief.Mint);
             ApplyLoan(relief);
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            Prices = map.Fork(Prices);
+            Month = map.Fork(Month);
+            Year = map.Fork(Year);
+            Orders = map.Copy(Orders);
         }
 
         private void ApplyLoan(DebtRelief relief)

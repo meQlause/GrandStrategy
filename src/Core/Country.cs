@@ -5,11 +5,11 @@ using Amounts = System.Collections.Generic.IReadOnlyDictionary<string, double>;
 
 namespace GS.Core
 {
-    public sealed class Country
+    public sealed class Country : Forkable
     {
-        private readonly Dictionary<string, RecipeRun> _lastRuns = new Dictionary<string, RecipeRun>();
-        private readonly Dictionary<string, double> _poolUse = new Dictionary<string, double>();
-        private readonly Dictionary<string, double> _poolScale = new Dictionary<string, double>();
+        private Dictionary<string, RecipeRun> _lastRuns = new Dictionary<string, RecipeRun>();
+        private Dictionary<string, double> _poolUse = new Dictionary<string, double>();
+        private Dictionary<string, double> _poolScale = new Dictionary<string, double>();
 
         public Country(string id, StockLedger ledger, Amounts capacities, IReadOnlyList<Province> provinces)
         {
@@ -40,7 +40,7 @@ namespace GS.Core
 
         public string CountryId { get; }
 
-        public StockLedger Ledger { get; }
+        public StockLedger Ledger { get; private set; }
 
         public Amounts Capacities { get; }
 
@@ -52,9 +52,9 @@ namespace GS.Core
 
         public AgeStructure Age { get; private set; }
 
-        public ModifierSet Modifiers { get; }
+        public ModifierSet Modifiers { get; private set; }
 
-        public CoverageTracker Coverage { get; }
+        public CoverageTracker Coverage { get; private set; }
 
         public IReadOnlyDictionary<string, RecipeRun> LastRuns => _lastRuns;
 
@@ -99,6 +99,17 @@ namespace GS.Core
         {
             RecipeRun checkedRun = run ?? throw new ArgumentNullException(nameof(run));
             _lastRuns[checkedRun.RecipeId] = checkedRun;
+        }
+
+        protected internal override void Rewire(ForkMap map)
+        {
+            _lastRuns = map.Copy(_lastRuns);
+            _poolUse = map.Copy(_poolUse);
+            _poolScale = map.Copy(_poolScale);
+            Ledger = map.Fork(Ledger);
+            Age = map.Fork(Age);
+            Modifiers = map.Fork(Modifiers);
+            Coverage = map.Fork(Coverage);
         }
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
@@ -35,21 +36,22 @@ namespace GS.Core
         public TValue this[TKey key]
         {
             get => _slots[_places[key]].Item.Value;
-            set
-            {
-                var slot = (true, new KeyValuePair<TKey, TValue>(key, value));
-                if (_places.TryGetValue(key, out int place))
-                {
-                    _slots[place] = slot;
-                    return;
-                }
-
-                _places[key] = TakePlace();
-                _slots[_places[key]] = slot;
-            }
+            set => Put(key, value);
         }
 
         public SlotTable<TKey, TValue> Clone() => new SlotTable<TKey, TValue>(this);
+
+        public SlotTable<TKey, TValue> CloneWith(Func<TValue, TValue> copyValue)
+        {
+            Func<TValue, TValue> maker = copyValue ?? throw new ArgumentNullException(nameof(copyValue));
+            SlotTable<TKey, TValue> clone = Clone();
+            foreach (KeyValuePair<TKey, TValue> item in this)
+            {
+                clone[item.Key] = maker(item.Value);
+            }
+
+            return clone;
+        }
 
         public SlotTable<TKey, TValue> Packed()
         {
@@ -96,6 +98,17 @@ namespace GS.Core
         }
 
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
+
+        private void Put(TKey key, TValue value)
+        {
+            if (!_places.TryGetValue(key, out int place))
+            {
+                place = TakePlace();
+                _places[key] = place;
+            }
+
+            _slots[place] = (true, new KeyValuePair<TKey, TValue>(key, value));
+        }
 
         private int TakePlace()
         {

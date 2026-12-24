@@ -4,7 +4,7 @@ using GS.Core;
 
 namespace GS.Economy
 {
-    internal sealed class PriceState
+    internal sealed class PriceState : Forkable
     {
         private readonly MoneyBook _origin;
 

@@ -4,11 +4,11 @@ using System.Linq;
 
 namespace GS.Core
 {
-    public sealed class OrganizationBook
+    public sealed partial class OrganizationBook : Forkable
     {
-        private readonly List<Organization> _organizations = new List<Organization>();
-        private readonly Dictionary<string, int> _cooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
         private readonly long _seed;
+        private List<Organization> _organizations = new List<Organization>();
+        private Dictionary<string, int> _cooldowns = new Dictionary<string, int>(StringComparer.Ordinal);
         private int _nextSequence = 1;
 
         public OrganizationBook(OrganizationRules? rules = null, long seed = 0)

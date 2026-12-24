@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using GS.Core;
 using GS.Data;
 using GS.Economy;
@@ -8,7 +9,7 @@ using Seeder = System.Action<System.Collections.Generic.IEnumerable<string>, dou
 
 namespace GS.Sim
 {
-    internal sealed class WarField
+    internal sealed class WarField : Forkable
     {
         private IReadOnlyDictionary<string, Country>? _homes;
 
@@ -24,11 +25,11 @@ namespace GS.Sim
 
         public WarRules Rules { get; }
 
-        public TerritoryMap Map { get; }
+        public TerritoryMap Map { get; private set; }
 
-        public RelationBook Relations { get; }
+        public RelationBook Relations { get; private set; }
 
-        public FinanceModel Finance { get; }
+        public FinanceModel Finance { get; private set; }
 
         public ProvinceDamage Damage { get; set; }
 
@@ -58,13 +59,13 @@ namespace GS.Sim
             set => _homes = value;
         }
 
-        public List<WarEvent> Events { get; } = new List<WarEvent>();
+        public List<WarEvent> Events { get; private set; } = new List<WarEvent>();
 
-        public HashSet<string> Starved { get; } = new HashSet<string>();
+        public HashSet<string> Starved { get; private set; } = new HashSet<string>();
 
-        public Dictionary<string, double> DefenseAid { get; } = new Dictionary<string, double>();
+        public Dictionary<string, double> DefenseAid { get; private set; } = new Dictionary<string, double>();
 
-        public Dictionary<string, double> AnnexBurden { get; } = new Dictionary<string, double>();
+        public Dictionary<string, double> AnnexBurden { get; private set; } = new Dictionary<string, double>();
 
         public int Year { get; set; }
 
@@ -148,6 +149,27 @@ namespace GS.Sim
         public QualityLevel Quality(string countryId)
         {
             return Rules.Tables.QualityAt(StepOf(countryId, MilitaryKeys.Quality));
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            Map = map.Fork(Map);
+            Relations = map.Fork(Relations);
+            Finance = map.Fork(Finance);
+            Damage = map.Fork(Damage);
+            Winter = map.Fork(Winter);
+            Fallback = map.Fork(Fallback);
+            Book = map.Fork(Book);
+            Life = map.Fork(Life);
+            Research = map.Fork(Research);
+            Diplomacy = map.Fork(Diplomacy);
+            Countries = map.CopyEach((Dictionary<string, Country>)Countries, map.Fork);
+            _homes = _homes == null ? null : map.CopyEach((Dictionary<string, Country>)_homes, map.Fork);
+            Events = map.Copy(Events, list => list.ToList());
+            Starved = map.Copy(Starved);
+            DefenseAid = map.Copy(DefenseAid);
+            AnnexBurden = map.Copy(AnnexBurden);
+            Tech = map.View(Tech);
         }
     }
 }

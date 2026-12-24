@@ -11,20 +11,20 @@ using Stats = System.ValueTuple<double, double>;
 
 namespace GS.Sim
 {
-    internal sealed class ProvinceLife
+    internal sealed partial class ProvinceLife : Forkable
     {
         private const string Source = "ketimpangan";
         private readonly ProvinceLifeRules _rules;
         private readonly Shares _initial;
-        private readonly Shares _people;
-        private readonly Shares _pressure = new Shares();
-        private readonly Shares _campus = new Shares();
-        private readonly Shares _tourism = new Shares();
-        private readonly HashSet<string> _alarmed = new HashSet<string>();
-        private readonly ProvinceIntegrationBook _integration;
-        private readonly Readings _readings = new Readings();
-        private readonly Dictionary<string, List<string>> _notes = new Dictionary<string, List<string>>();
         private readonly Profiles _identities;
+        private Shares _people;
+        private Shares _pressure = new Shares();
+        private Shares _campus = new Shares();
+        private Shares _tourism = new Shares();
+        private HashSet<string> _alarmed = new HashSet<string>();
+        private ProvinceIntegrationBook _integration;
+        private Readings _readings = new Readings();
+        private Dictionary<string, List<string>> _notes = new Dictionary<string, List<string>>();
 
         public ProvinceLife(ProvinceLifeRules rules, Countries homes)
         {

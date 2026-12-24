@@ -5,15 +5,15 @@ using GS.Core;
 
 namespace GS.Trade
 {
-    internal sealed class ExchangeMarket
+    internal sealed class ExchangeMarket : Forkable
     {
         private static readonly Comparison<(Participant Other, double Weight)> HeaviestFirst = CompareWeights;
 
-        private readonly MarketContext _context;
-        private readonly Dictionary<(string First, string Second), double> _ties =
+        private MarketContext _context;
+        private Dictionary<(string First, string Second), double> _ties =
             new Dictionary<(string First, string Second), double>();
 
-        private readonly Dictionary<string, Participant> _seats = new Dictionary<string, Participant>();
+        private Dictionary<string, Participant> _seats = new Dictionary<string, Participant>();
 
         public ExchangeMarket(MarketContext context)
         {
@@ -60,6 +60,13 @@ namespace GS.Trade
                     Swap(first, second, tie.Value);
                 }
             }
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _context = map.Fork(_context);
+            _ties = map.Copy(_ties);
+            _seats = new Dictionary<string, Participant>();
         }
 
         private static int CompareWeights(

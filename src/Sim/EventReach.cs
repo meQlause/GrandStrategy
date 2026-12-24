@@ -6,14 +6,14 @@ using GS.Events;
 
 namespace GS.Sim
 {
-    internal sealed class EventReach
+    internal sealed class EventReach : Forkable
     {
         private const string RegionPrefix = "region:";
 
-        private readonly ModelSet _models;
-        private readonly List<string> _countryIds;
         private readonly List<string> _provinceIds;
         private readonly HashSet<string> _provinceSet;
+        private ModelSet _models;
+        private List<string> _countryIds;
 
         public EventReach(ModelSet models)
         {
@@ -73,6 +73,12 @@ namespace GS.Sim
             var all = new List<string> { hub };
             all.AddRange(Neighbours(hub));
             return all;
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _models = map.Fork(_models);
+            _countryIds = map.Copy(_countryIds, list => list.ToList());
         }
 
         private IEnumerable<string> Neighbours(string hub)

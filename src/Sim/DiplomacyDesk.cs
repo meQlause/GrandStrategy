@@ -4,17 +4,18 @@ using System.Linq;
 using GS.Actors;
 using GS.Core;
 using Candidates = System.Collections.Generic.IReadOnlyList<GS.Actors.Candidate>;
+using Governments = System.Collections.Generic.Dictionary<string, GS.Actors.Government>;
 
 namespace GS.Sim
 {
-    internal sealed class DiplomacyDesk
+    internal sealed class DiplomacyDesk : Forkable
     {
-        private readonly ModelSet _models;
-        private readonly Func<string, Government> _governments;
-        private readonly DecisionDesk _decisions;
         private readonly long _seed;
+        private ModelSet _models;
+        private Governments _governments;
+        private DecisionDesk _decisions;
 
-        public DiplomacyDesk(ModelSet models, Func<string, Government> governments, DecisionDesk decisions, long seed)
+        public DiplomacyDesk(ModelSet models, Governments governments, DecisionDesk decisions, long seed)
         {
             _models = models;
             _governments = governments;
@@ -31,7 +32,7 @@ namespace GS.Sim
             }
 
             diplomacy.SetYear(plan.Key.Year);
-            Government government = _governments(country.CountryId);
+            Government government = _governments[country.CountryId];
             Candidates built = DiplomacyMoveOps.BuildOptions(_models, country, plan, Scale(country.CountryId));
             Candidates options = CapitalGate.Within(built, government.Capital);
             if (options.Count < 2)
@@ -103,7 +104,7 @@ namespace GS.Sim
             }
 
             double cost = DiplomacyMoveOps.MoveCost(diplomacy, checkedMove, Scale(countryId));
-            Government government = _governments(countryId);
+            Government government = _governments[countryId];
             if (cost < 0.0 || !government.TrySpend(cost, CapitalReasons.Diplomacy))
             {
                 return false;
@@ -127,6 +128,13 @@ namespace GS.Sim
                 && _models.IsLive(offer.TargetId)
                 && _models.IsLive(offer.ProposerId)
                 && _models.Diplomacy.RespondOffer(offer, accept, year);
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _models = map.Fork(_models);
+            _governments = map.CopyEach(_governments, map.Fork);
+            _decisions = map.Fork(_decisions);
         }
 
         private static Candidate AcceptCandidate(PactOffer offer)

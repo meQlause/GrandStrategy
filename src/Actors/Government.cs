@@ -3,7 +3,7 @@ using GS.Core;
 
 namespace GS.Actors
 {
-    public sealed class Government
+    public sealed class Government : Forkable
     {
         private readonly CapitalRules _rules;
         private double _rateScale = 1.0;
@@ -25,9 +25,9 @@ namespace GS.Actors
 
         public double CapitalFill => MaxCap > 0.0 ? Math.Min(1.0, Capital / MaxCap) : 0.0;
 
-        public PolicyDesk Queue { get; } = new PolicyDesk();
+        public PolicyDesk Queue { get; private set; } = new PolicyDesk();
 
-        public CapitalLedger Ledger { get; } = new CapitalLedger();
+        public CapitalLedger Ledger { get; private set; } = new CapitalLedger();
 
         public void SetBureaucracy(double rateScale, double capBonus)
         {
@@ -74,6 +74,13 @@ namespace GS.Actors
         public void Replace(Leader next)
         {
             Leader = next;
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            ForkMap forks = map ?? throw new ArgumentNullException(nameof(map));
+            Queue = forks.Fork(Queue);
+            Ledger = forks.Fork(Ledger);
         }
     }
 }

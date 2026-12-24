@@ -5,19 +5,19 @@ using GS.Trade;
 
 namespace GS.Sim
 {
-    internal sealed class MarketStep
+    internal sealed class MarketStep : Forkable
     {
-        private readonly ModelSet _models;
         private readonly IReadOnlyList<Participant> _ghosts;
-        private readonly List<Participant> _ghostBuffer;
-        private readonly List<Participant> _seatsBuffer = new List<Participant>();
-        private readonly List<Participant> _allBuffer = new List<Participant>();
+        private ModelSet _models;
+        private List<Participant> _ghostBuffer;
+        private List<Participant> _seatsBuffer = new List<Participant>();
+        private List<Participant> _allBuffer = new List<Participant>();
 
         public MarketStep(ModelSet models, IReadOnlyList<Participant> ghosts)
         {
             _models = models;
             _ghosts = ghosts;
-            _ghostBuffer = ghosts.Select(item => item.Fresh()).ToList();
+            _ghostBuffer = Fresh(ghosts);
         }
 
         public void Settle(IReadOnlyList<Country> live)
@@ -68,6 +68,17 @@ namespace GS.Sim
         {
             _models.Trade.CloseYear();
         }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _models = map.Fork(_models);
+            _ghostBuffer = Fresh(_ghosts);
+            _seatsBuffer = new List<Participant>();
+            _allBuffer = new List<Participant>();
+        }
+
+        private static List<Participant> Fresh(IReadOnlyList<Participant> ghosts) =>
+            ghosts.Select(item => item.Fresh()).ToList();
 
         private void Report(Participant seat, Country country)
         {

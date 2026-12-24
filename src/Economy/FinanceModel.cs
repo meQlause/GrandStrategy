@@ -5,14 +5,14 @@ using GS.Core;
 
 namespace GS.Economy
 {
-    public sealed partial class FinanceModel
+    public sealed partial class FinanceModel : Forkable
     {
         private readonly FinanceRules _rules;
         private readonly PopulationRules _population;
         private readonly Need[] _primaryNeeds;
         private readonly List<Recipe> _monthly;
         private readonly SpendStep _spend;
-        private readonly Dictionary<string, FinanceState> _states;
+        private Dictionary<string, FinanceState> _states;
 
         public FinanceModel(FinanceSetup setup, IReadOnlyList<Recipe> recipes, PopulationRules population)
         {

@@ -3,12 +3,12 @@ using System.Linq;
 
 namespace GS.Core
 {
-    public sealed class TieredColumns
+    public sealed class TieredColumns : Forkable
     {
         private readonly HistoryRules _rules;
-        private readonly List<SampleRow> _recent = new List<SampleRow>();
-        private readonly List<SampleRow> _buckets = new List<SampleRow>();
-        private readonly List<SampleRow> _yearly = new List<SampleRow>();
+        private List<SampleRow> _recent = new List<SampleRow>();
+        private List<SampleRow> _buckets = new List<SampleRow>();
+        private List<SampleRow> _yearly = new List<SampleRow>();
 
         public TieredColumns(HistoryRules rules)
         {
@@ -31,6 +31,13 @@ namespace GS.Core
             {
                 Fold(_buckets, _yearly, perYear);
             }
+        }
+
+        protected internal override void Rewire(ForkMap map)
+        {
+            _recent = map.Copy(_recent, list => list.ToList());
+            _buckets = map.Copy(_buckets, list => list.ToList());
+            _yearly = map.Copy(_yearly, list => list.ToList());
         }
 
         private static void Fold(List<SampleRow> from, List<SampleRow> into, int size)

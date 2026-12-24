@@ -1,8 +1,9 @@
+using GS.Core;
 using GS.Events;
 
 namespace GS.Sim
 {
-    internal sealed class HeldEvent
+    internal sealed class HeldEvent : Forkable
     {
         public HeldEvent(EventInstance instance, EventRecord record, long deadline)
         {
@@ -13,8 +14,13 @@ namespace GS.Sim
 
         public EventInstance Instance { get; }
 
-        public EventRecord Record { get; }
+        public EventRecord Record { get; private set; }
 
         public long Deadline { get; }
+
+        protected override void Rewire(ForkMap map)
+        {
+            Record = map.Fork(Record);
+        }
     }
 }

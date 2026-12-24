@@ -11,25 +11,25 @@ using Sources = System.Func<string, GS.Actors.IDecisionSource?>;
 
 namespace GS.Sim
 {
-    public sealed partial class Simulation
+    public sealed partial class Simulation : Forkable
     {
         private readonly ContentSet _content;
-        private readonly List<CountryRun> _runs;
-        private readonly ModelSet _models;
-        private readonly ActorStep _actors;
-        private readonly MarketStep _market;
         private readonly MigrationStep _migration;
-        private readonly MigrationReader _flows = new MigrationReader();
-        private readonly HistoryBook _history;
         private readonly ScoringRules _scoring;
-        private readonly EventDesk? _events;
-        private readonly HarvestWeather _weather;
-        private readonly RankingBook _rankings;
-        private readonly SecessionStep _secession;
-        private readonly CollapseStep _collapse;
-        private readonly PlayerDesk _player;
-        private readonly ChartBook _charts = new ChartBook();
-        private long _week;
+        private List<CountryRun> _runs;
+        private ModelSet _models;
+        private ActorStep _actors;
+        private MarketStep _market;
+        private MigrationReader _flows = new MigrationReader();
+        private HistoryBook _history;
+        private EventDesk? _events;
+        private HarvestWeather _weather;
+        private RankingBook _rankings;
+        private SecessionStep _secession;
+        private CollapseStep _collapse;
+        private PlayerDesk _player;
+        private ChartBook _charts = new ChartBook();
+        private WeekCounter _week = new WeekCounter();
         private bool _hasPublishedStart;
 
         public Simulation(ContentSet content, long seed, Sources? sources = null, EventCatalog? catalog = null)
@@ -43,18 +43,16 @@ namespace GS.Sim
             _migration = new MigrationStep(world.Population, _content.Identity);
             _scoring = world.Politics.Actors.Scoring;
             var engine = new ForecastDecider(_scoring, world.Politics.Actors.Policy.Packages);
-            _actors = new ActorStep(_models, random, seed, id => sources?.Invoke(id) ?? engine);
+            _actors = new ActorStep(_models, random, seed, new SourceChooser(sources, engine).For);
             _weather = new HarvestWeather(world.Weather, random);
             _runs = _models.Countries.Select(NewRun).ToList();
-            _history = new HistoryBook(_scoring.Forecast.Scale.History, _content);
+            _history = new HistoryBook(_scoring.Forecast.Scale.History, _content, _models.Countries);
             _events = catalog == null ? null : new EventDesk(_models, _actors.Decisions, catalog, seed);
             _rankings = new RankingBook(_content.Rankings);
             _secession = new SecessionStep(_models, seed, RegisterCountry, _actors.ResetForRevival);
             _collapse = new CollapseStep(_models, _secession.Breakaway);
-            _secession.IsCollapsing = _collapse.IsCollapsing;
-            _actors.IsCollapsing = _collapse.IsCollapsing;
-            _player = new PlayerDesk(_models, _actors, () => _week, _rankings);
-            _player.Choices.IsCollapsing = _collapse.IsCollapsing;
+            _player = new PlayerDesk(_models, _actors, _week, _rankings);
+            WatchCollapses();
             HoldPlayerEvents();
         }
 
@@ -87,23 +85,23 @@ namespace GS.Sim
                 _hasPublishedStart = true;
             }
 
-            for (long endWeek = _week + weeks; _week < endWeek; _week++)
+            for (long endWeek = _week.Now + weeks; _week.Now < endWeek; _week.Advance())
             {
                 _models.Threads.CancellationToken.ThrowIfCancellationRequested();
-                TickInfo info = TickScheduler.Resolve(_week);
+                TickInfo info = TickScheduler.Resolve(_week.Now);
                 if (info.Fires(TickTier.Monthly))
                 {
                     SettleMonth();
                 }
 
-                _events?.Week(_week, info.Year, _models.Research);
+                _events?.Week(_week.Now, info.Year, _models.Research);
                 CountryRun.StepAll(_runs, _models, info);
                 _models.War.Tick(info, 1.0);
                 _collapse.Tick(info);
-                _history.Record(_week);
-                _charts.RecordWeek(_week, _models);
+                _history.Record(_week.Now);
+                _charts.RecordWeek(_week.Now, _models);
                 _player.Hud.Record(info);
-                TickInfo next = TickScheduler.Resolve(_week + 1);
+                TickInfo next = TickScheduler.Resolve(_week.Now + 1);
                 if (next.Fires(TickTier.Yearly))
                 {
                     CloseYear(next.Year);

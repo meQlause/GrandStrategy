@@ -1,10 +1,11 @@
 using System.Collections.Generic;
+using GS.Core;
 
 namespace GS.Events
 {
-    internal sealed class CooldownBook
+    internal sealed class CooldownBook : Forkable
     {
-        private readonly Dictionary<(string Family, string ScopeId), long> _last =
+        private Dictionary<(string Family, string ScopeId), long> _last =
             new Dictionary<(string Family, string ScopeId), long>();
 
         public bool IsCooling(string family, string scopeId, long tick, long cooldown)
@@ -15,6 +16,11 @@ namespace GS.Events
         public void Mark(string family, string scopeId, long tick)
         {
             _last[(family, scopeId)] = tick;
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _last = map.Copy(_last);
         }
     }
 }

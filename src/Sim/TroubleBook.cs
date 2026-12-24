@@ -1,14 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using GS.Core;
 using GS.Events;
 
 namespace GS.Sim
 {
-    internal sealed class TroubleBook
+    internal sealed class TroubleBook : Forkable
     {
         private readonly EventTuning _tuning;
-        private readonly List<TroubleReading> _active = new List<TroubleReading>();
+        private List<TroubleReading> _active = new List<TroubleReading>();
 
         public TroubleBook(EventTuning tuning)
         {
@@ -57,6 +58,11 @@ namespace GS.Sim
                 .Definition.Trigger.Conditions.Select(item => Excess(item, state.Read(instance.ScopeId, item.Metric)))
                 .DefaultIfEmpty(1.0)
                 .Max();
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _active = map.Copy(_active, list => list.ToList());
         }
 
         private static double Excess(EventCondition condition, double value)

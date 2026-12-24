@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -10,15 +9,15 @@ using GS.Trade;
 
 namespace GS.Sim
 {
-    internal sealed class ModelSet
+    internal sealed partial class ModelSet : Forkable
     {
-        private readonly List<Country> _countries;
-        private readonly Dictionary<string, Country> _byId;
+        private List<Country> _countries;
+        private Dictionary<string, Country> _byId;
 
         public ModelSet(ContentSet content, SocietyModel society, FinanceModel finance, TierRunner runner)
         {
             Content = content;
-            _countries = content.Countries.ToList();
+            _countries = content.Countries.Select(country => new ForkMap().Fork(country)).ToList();
             _byId = _countries.ToDictionary(item => item.CountryId);
             Society = society;
             Finance = finance;
@@ -42,8 +41,7 @@ namespace GS.Sim
             if (content.ProvinceFocus != null)
             {
                 Focus = new ProvinceEconomy(content.ProvinceFocus, War, _byId);
-                War.SetProvinceFocus(content.ProvinceFocus, Focus.Read, Focus.Life.SeedSeparatism);
-                War.SetProvinceLife(Focus.Life);
+                ConnectFocus(Focus);
             }
         }
 
@@ -70,10 +68,9 @@ namespace GS.Sim
             Research = source.Research?.Fork(new[] { countryId });
             War.SetResearch(Research);
             Focus = source.Focus?.Fork(War, activeIds);
-            if (Focus != null && Content.ProvinceFocus != null)
+            if (Focus != null)
             {
-                War.SetProvinceFocus(Content.ProvinceFocus, Focus.Read, Focus.Life.SeedSeparatism);
-                War.SetProvinceLife(Focus.Life);
+                ConnectFocus(Focus);
             }
         }
 
@@ -85,31 +82,31 @@ namespace GS.Sim
 
         public IReadOnlyDictionary<string, Country> ById => _byId;
 
-        public SocietyModel Society { get; }
+        public SocietyModel Society { get; private set; }
 
-        public FinanceModel Finance { get; }
+        public FinanceModel Finance { get; private set; }
 
-        public TierRunner Runner { get; }
+        public TierRunner Runner { get; private set; }
 
-        public TradeWorld Trade { get; }
+        public TradeWorld Trade { get; private set; }
 
         public DiplomacyStep Diplomacy { get; private set; }
 
-        public WarStep War { get; }
+        public WarStep War { get; private set; }
 
-        public ClimateStep Climate { get; }
+        public ClimateStep Climate { get; private set; }
 
-        public DepletionStep Depletion { get; }
+        public DepletionStep Depletion { get; private set; }
 
-        public ArrearsBook Arrears { get; }
+        public ArrearsBook Arrears { get; private set; }
 
-        public GrowthStep Growth { get; }
+        public GrowthStep Growth { get; private set; }
 
-        public ProvinceLandStep Land { get; }
+        public ProvinceLandStep Land { get; private set; }
 
-        public DollarDesk Dollars { get; }
+        public DollarDesk Dollars { get; private set; }
 
-        public ProvinceEconomy? Focus { get; }
+        public ProvinceEconomy? Focus { get; private set; }
 
         public ResearchStep? Research { get; internal set; }
 
@@ -177,8 +174,11 @@ namespace GS.Sim
             return _countries.Where(item => IsLive(item.CountryId)).ToList();
         }
 
-        private static ParallelOptions SpareThreads() =>
-            new ParallelOptions { MaxDegreeOfParallelism = Math.Max(1, Environment.ProcessorCount - 1) };
+        private void ConnectFocus(ProvinceEconomy focus)
+        {
+            War.SetProvinceFocus(focus.Rules, focus.Read, focus.Life.SeedSeparatism);
+            War.SetProvinceLife(focus.Life);
+        }
 
         private void SyncInitialDiplomacy()
         {

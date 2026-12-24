@@ -6,12 +6,12 @@ using GS.Economy;
 
 namespace GS.Sim
 {
-    public sealed class DollarDesk
+    public sealed class DollarDesk : Forkable
     {
         private static readonly string[] MoneyTopics = { "output", "defisit" };
 
-        private readonly ModelSet _models;
         private readonly DollarRules _rules;
+        private ModelSet _models;
 
         internal DollarDesk(ModelSet models, DollarRules rules)
         {
@@ -70,6 +70,12 @@ namespace GS.Sim
             }
 
             return units > 0.0 ? dollars / units : 0.0;
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            ForkMap forks = map ?? throw new ArgumentNullException(nameof(map));
+            _models = forks.Fork(_models);
         }
 
         private static CauseFactor Scaled(CauseFactor item, double scale) =>

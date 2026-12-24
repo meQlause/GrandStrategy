@@ -1,6 +1,8 @@
+using GS.Core;
+
 namespace GS.Sim
 {
-    internal sealed class ProvinceProfileValues
+    internal sealed class ProvinceProfileValues : Forkable
     {
         public double Education { get; set; }
 

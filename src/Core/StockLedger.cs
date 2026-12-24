@@ -3,9 +3,9 @@ using System.Collections.Generic;
 
 namespace GS.Core
 {
-    public sealed class StockLedger
+    public sealed class StockLedger : Forkable
     {
-        private readonly Dictionary<string, double> _quantities;
+        private Dictionary<string, double> _quantities;
 
         public StockLedger()
         {
@@ -54,6 +54,11 @@ namespace GS.Core
         public void Clear(string stockId)
         {
             _quantities.Remove(stockId);
+        }
+
+        protected internal override void Rewire(ForkMap map)
+        {
+            _quantities = map.Copy(_quantities);
         }
 
         private static void RequireValid(double amount)

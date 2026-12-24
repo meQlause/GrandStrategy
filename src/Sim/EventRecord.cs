@@ -1,6 +1,8 @@
+using GS.Core;
+
 namespace GS.Sim
 {
-    public sealed class EventRecord
+    public sealed class EventRecord : Forkable
     {
         public EventRecord(string countryId, string scopeId, string eventId, string label)
         {

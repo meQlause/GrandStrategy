@@ -30,7 +30,7 @@ namespace GS.Sim
         public PlayerDesk Player => _player;
         public DollarDesk Dollars => _player.Hud.Dollars;
         public long Seed { get; }
-        public long CurrentWeek => _week;
+        public long CurrentWeek => _week.Now;
         public string? PlayerCountryId => _player.PlayerCountryId;
         private ProvinceEconomy? Focus => _models.Focus;
 

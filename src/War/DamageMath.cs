@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using GS.Core;
+using Affected = GS.Core.SlotTable<string, bool>;
 using Kinds = System.Collections.Generic.IReadOnlyList<GS.Core.DamageKind>;
 using Losses = System.Collections.Generic.Dictionary<string, double>;
 using Outputs = System.Collections.Generic.IReadOnlyCollection<string>;
@@ -46,7 +47,7 @@ namespace GS.War
             return repairable.Count == 0 ? 0.0 : repairable.Average(kind => ledger.Get(kind.StockId));
         }
 
-        public static void ApplyLosses(Country country, Losses losses, HashSet<string> affected, string source)
+        public static void ApplyLosses(Country country, Losses losses, Affected affected, string source)
         {
             string id = country.CountryId;
             country.Modifiers.RemoveSource(source);
@@ -54,7 +55,7 @@ namespace GS.War
             foreach (KeyValuePair<string, double> loss in losses.Where(item => item.Value > 0.0))
             {
                 country.Modifiers.Put(source, loss.Key, Math.Max(0.0, 1.0 - loss.Value), 0.0);
-                affected.Add(id);
+                affected[id] = true;
             }
         }
 

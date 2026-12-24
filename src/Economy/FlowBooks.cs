@@ -3,7 +3,7 @@ using GS.Core;
 
 namespace GS.Economy
 {
-    internal sealed class FlowBooks
+    internal sealed class FlowBooks : Forkable
     {
         public double Output { get; set; }
 
@@ -107,6 +107,12 @@ namespace GS.Economy
                 double known = OutputParts.TryGetValue(part.Key, out double total) ? total : 0.0;
                 OutputParts[part.Key] = known + part.Value;
             }
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            Spending = map.Copy(Spending);
+            OutputParts = map.Copy(OutputParts);
         }
 
         private double SpendingSum()

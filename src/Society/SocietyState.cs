@@ -4,7 +4,7 @@ using GS.Core;
 
 namespace GS.Society
 {
-    internal sealed class SocietyState
+    internal sealed class SocietyState : Forkable
     {
         public SocietyState(SocialProfile profile, IReadOnlyList<GroupDefinition> groups, string band)
         {
@@ -35,9 +35,9 @@ namespace GS.Society
 
         public string ShownBand { get; set; }
 
-        public Dictionary<string, double> ShownSatisfaction { get; set; }
+        public IReadOnlyDictionary<string, double> ShownSatisfaction { get; set; }
 
-        public List<Contribution> ShownParts { get; set; } = new List<Contribution>();
+        public IReadOnlyList<Contribution> ShownParts { get; set; } = new List<Contribution>();
 
         public int ExtremeYears { get; set; }
 
@@ -45,23 +45,23 @@ namespace GS.Society
 
         public double Emigrants { get; set; }
 
-        public Dictionary<string, double> Flights { get; set; } = new Dictionary<string, double>();
+        public IReadOnlyDictionary<string, double> Flights { get; set; } = new Dictionary<string, double>();
 
         public double Unemployment { get; set; }
 
-        public Dictionary<string, Aspiration> Expectations { get; set; }
+        public IReadOnlyDictionary<string, Aspiration> Expectations { get; set; }
 
-        public Dictionary<string, double> Satisfaction { get; set; }
+        public IReadOnlyDictionary<string, double> Satisfaction { get; set; }
 
-        public Dictionary<string, double> Levels { get; set; }
+        public IReadOnlyDictionary<string, double> Levels { get; set; }
 
-        public List<Contribution> Trace { get; set; } = new List<Contribution>();
+        public IReadOnlyList<Contribution> Trace { get; set; } = new List<Contribution>();
 
-        public List<Contribution> Parts { get; set; } = new List<Contribution>();
+        public IReadOnlyList<Contribution> Parts { get; set; } = new List<Contribution>();
 
         public Appraisal Last { get; set; }
 
-        public Dictionary<string, double> Power { get; set; } = new Dictionary<string, double>();
+        public IReadOnlyDictionary<string, double> Power { get; set; } = new Dictionary<string, double>();
 
         public SocietyState Clone() => (SocietyState)MemberwiseClone();
     }

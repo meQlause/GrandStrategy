@@ -6,14 +6,14 @@ using PairSet = System.Collections.Generic.HashSet<(string Holder, string Target
 
 namespace GS.Core
 {
-    public sealed class RelationBook
+    public sealed partial class RelationBook : Forkable
     {
         private readonly RelationBook? _fallback;
-        private readonly List<string> _ids;
-        private readonly PairMap _values;
+        private List<string> _ids;
+        private PairMap _values;
         private PairMap _baselines;
-        private readonly PairSet _dirty = new PairSet();
-        private readonly List<(string Holder, string Target)> _settled = new List<(string, string)>();
+        private PairSet _dirty = new PairSet();
+        private List<(string Holder, string Target)> _settled = new List<(string, string)>();
         private PairMap _start;
         private PairMap _before;
         private RelationTally _year;

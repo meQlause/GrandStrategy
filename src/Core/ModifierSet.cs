@@ -3,10 +3,10 @@ using System.Collections.Generic;
 
 namespace GS.Core
 {
-    public sealed class ModifierSet
+    public sealed class ModifierSet : Forkable
     {
-        private readonly SlotTable<(string Source, string Target), Modifier> _modifiers;
-        private readonly Dictionary<string, (double Addend, double Multiplier)> _resolved;
+        private SlotTable<(string Source, string Target), Modifier> _modifiers;
+        private Dictionary<string, (double Addend, double Multiplier)> _resolved;
 
         public ModifierSet()
         {
@@ -100,6 +100,12 @@ namespace GS.Core
 
         public Modifier? Find(string source, string target) =>
             _modifiers.TryGetValue((source, target), out Modifier? found) ? found : null;
+
+        protected internal override void Rewire(ForkMap map)
+        {
+            _modifiers = map.Copy(_modifiers);
+            _resolved = map.Copy(_resolved);
+        }
 
         private bool IsHeld((string Source, string Target) key, double multiplier, double addend)
         {

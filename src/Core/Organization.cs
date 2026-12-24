@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace GS.Core
 {
-    public sealed class Organization
+    public sealed class Organization : Forkable
     {
-        private readonly List<string> _members = new List<string>();
+        private List<string> _members = new List<string>();
 
         public Organization(string organizationId, string name, string typeId, int foundedYear)
         {
@@ -46,6 +47,11 @@ namespace GS.Core
             var copy = new Organization(OrganizationId, Name, TypeId, FoundedYear);
             copy._members.AddRange(_members);
             return copy;
+        }
+
+        protected internal override void Rewire(ForkMap map)
+        {
+            _members = map.Copy(_members, list => list.ToList());
         }
     }
 }

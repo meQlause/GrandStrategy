@@ -5,15 +5,15 @@ using GS.Core;
 
 namespace GS.Events
 {
-    public sealed class EventEngine
+    public sealed class EventEngine : Forkable
     {
         private readonly EventCatalog _catalog;
         private readonly long _seed;
-        private readonly EffectLedger _ledger = new EffectLedger();
-        private readonly CooldownBook _cooldowns = new CooldownBook();
-        private readonly EventResolver _resolver;
-        private readonly List<EventInstance> _pending = new List<EventInstance>();
-        private readonly List<DueFollowUp> _due = new List<DueFollowUp>();
+        private EffectLedger _ledger = new EffectLedger();
+        private CooldownBook _cooldowns = new CooldownBook();
+        private EventResolver _resolver;
+        private List<EventInstance> _pending = new List<EventInstance>();
+        private List<DueFollowUp> _due = new List<DueFollowUp>();
 
         public EventEngine(EventCatalog catalog, long seed)
         {
@@ -80,6 +80,16 @@ namespace GS.Events
         public void Expire(long tick)
         {
             _ledger.Expire(tick);
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            ForkMap forks = map ?? throw new ArgumentNullException(nameof(map));
+            _ledger = forks.Fork(_ledger);
+            _cooldowns = forks.Fork(_cooldowns);
+            _resolver = forks.Fork(_resolver);
+            _pending = forks.Copy(_pending, list => list.ToList());
+            _due = forks.Copy(_due, list => list.ToList());
         }
 
         private List<DueFollowUp> TakeDue(long tick)

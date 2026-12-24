@@ -5,13 +5,13 @@ using GS.Core;
 
 namespace GS.Society
 {
-    public sealed class SocietyModel
+    public sealed class SocietyModel : Forkable
     {
         private readonly SocietyRules _rules;
         private readonly string _populationId;
         private readonly StabilityTrace _trace;
-        private readonly Dictionary<string, SocietyState> _states;
         private readonly IdentityRules _identityRules;
+        private Dictionary<string, SocietyState> _states;
 
         public SocietyModel(SocietySetup setup, string populationId, IdentityRules? identityRules = null)
         {
@@ -108,6 +108,12 @@ namespace GS.Society
             Appraise(checkedCountry, state, levels);
             UpdateStability(checkedCountry, state, used);
             ApplyConsequences(checkedCountry, state);
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            ForkMap forks = map ?? throw new ArgumentNullException(nameof(map));
+            _states = forks.CopyEach(_states, forks.Fork);
         }
 
         private static double Fly(Country country, FlightRule flight, Dictionary<string, double> metrics)

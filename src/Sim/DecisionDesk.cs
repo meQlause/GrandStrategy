@@ -1,19 +1,19 @@
-using System;
 using System.Collections.Generic;
 using GS.Actors;
 using GS.Core;
 using Amounts = System.Collections.Generic.IReadOnlyDictionary<string, double>;
-using Sources = System.Func<string, GS.Actors.IDecisionSource>;
+using Governments = System.Collections.Generic.Dictionary<string, GS.Actors.Government>;
+using Sources = System.Collections.Generic.Dictionary<string, GS.Actors.IDecisionSource>;
 
 namespace GS.Sim
 {
-    internal sealed class DecisionDesk
+    internal sealed class DecisionDesk : Forkable
     {
-        private readonly ModelSet _models;
-        private readonly Func<string, Government> _governments;
-        private readonly Sources _sources;
+        private ModelSet _models;
+        private Governments _governments;
+        private Sources _sources;
 
-        public DecisionDesk(ModelSet models, Func<string, Government> governments, Sources sources)
+        public DecisionDesk(ModelSet models, Governments governments, Sources sources)
         {
             _models = models;
             _governments = governments;
@@ -30,10 +30,17 @@ namespace GS.Sim
             return Run(country, all, plan, true);
         }
 
+        protected override void Rewire(ForkMap map)
+        {
+            _models = map.Fork(_models);
+            _governments = map.CopyEach(_governments, map.Fork);
+            _sources = map.Copy(_sources);
+        }
+
         private Verdict? Run(Country country, IReadOnlyList<Candidate> all, ForecastPlan plan, bool mustChoose)
         {
             string id = country.CountryId;
-            Government government = _governments(id);
+            Government government = _governments[id];
             IReadOnlyList<Candidate> affordable = CapitalGate.Within(all, government.Capital);
             if (affordable.Count < 2)
             {
@@ -44,7 +51,7 @@ namespace GS.Sim
             Amounts power = _models.Society.Read(id).Power;
             var standing = new Standing(power, government.Leader, plan.Key.Year, government.CapitalFill);
             var context = new DecisionContext(affordable, standing, forecaster, government.Capital);
-            return _sources(id).Decide(mustChoose ? context.WithMustChoose() : context);
+            return _sources[id].Decide(mustChoose ? context.WithMustChoose() : context);
         }
     }
 }

@@ -7,13 +7,13 @@ using GS.Economy;
 
 namespace GS.Sim
 {
-    internal sealed class CollapseStep
+    internal sealed partial class CollapseStep : Forkable
     {
-        private readonly ModelSet _models;
         private readonly CollapseRules? _rules;
-        private readonly Uprising _uprising;
-        private readonly Dictionary<string, CollapseState> _states = new Dictionary<string, CollapseState>();
-        private readonly List<string> _lines = new List<string>();
+        private ModelSet _models;
+        private Uprising _uprising;
+        private Dictionary<string, CollapseState> _states = new Dictionary<string, CollapseState>();
+        private List<string> _lines = new List<string>();
 
         public CollapseStep(ModelSet models, Breakaway breakaway)
         {

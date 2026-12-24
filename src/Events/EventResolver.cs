@@ -3,10 +3,10 @@ using GS.Core;
 
 namespace GS.Events
 {
-    internal sealed class EventResolver
+    internal sealed class EventResolver : Forkable
     {
         private readonly EventTuning _tuning;
-        private readonly EffectLedger _ledger;
+        private EffectLedger _ledger;
 
         public EventResolver(EventTuning tuning, EffectLedger ledger)
         {
@@ -33,6 +33,11 @@ namespace GS.Events
             }
 
             return grant;
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _ledger = map.Fork(_ledger);
         }
 
         private static Modifier Scaled(EventInstance instance, EffectSpec spec)

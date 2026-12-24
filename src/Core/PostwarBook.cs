@@ -3,9 +3,9 @@ using System.Linq;
 
 namespace GS.Core
 {
-    public sealed class PostwarBook
+    public sealed class PostwarBook : Forkable
     {
-        private readonly List<PostwarOccupation> _all = new List<PostwarOccupation>();
+        private List<PostwarOccupation> _all = new List<PostwarOccupation>();
 
         public IReadOnlyList<PostwarOccupation> All => _all;
 
@@ -30,5 +30,10 @@ namespace GS.Core
         }
 
         public void Close(PostwarOccupation occupation) => _all.Remove(occupation);
+
+        protected internal override void Rewire(ForkMap map)
+        {
+            _all = map.Copy(_all, list => list.ConvertAll(item => map.Fork(item)));
+        }
     }
 }

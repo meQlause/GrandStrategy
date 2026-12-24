@@ -6,10 +6,10 @@ using Countries = System.Collections.Generic.IReadOnlyList<GS.Core.Country>;
 
 namespace GS.Sim
 {
-    internal sealed class RankingBook
+    internal sealed class RankingBook : Forkable
     {
         private readonly RankingRules? _rules;
-        private readonly DominanceTracker? _tracker;
+        private DominanceTracker? _tracker;
 
         public RankingBook(RankingRules? rules)
         {
@@ -41,6 +41,11 @@ namespace GS.Sim
             Latest = ranked.ToDictionary(item => item.CountryId, item => item.Ranking);
             readers.Rankings = Latest;
             readers.DominanceEvents = _tracker.DrainEvents();
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _tracker = map.Fork(_tracker);
         }
     }
 }

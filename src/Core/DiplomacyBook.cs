@@ -5,13 +5,13 @@ using Pair = System.ValueTuple<string, string>;
 
 namespace GS.Core
 {
-    public sealed class DiplomacyBook
+    public sealed class DiplomacyBook : Forkable
     {
-        private readonly HashSet<Pair> _alliances = new HashSet<Pair>();
-        private readonly HashSet<Pair> _tradePacts = new HashSet<Pair>();
-        private readonly List<PactOffer> _offers = new List<PactOffer>();
-        private readonly Dictionary<Pair, int> _cooldowns = new Dictionary<Pair, int>();
-        private readonly Dictionary<Pair, int> _espionageCooldowns = new Dictionary<Pair, int>();
+        private HashSet<Pair> _alliances = new HashSet<Pair>();
+        private HashSet<Pair> _tradePacts = new HashSet<Pair>();
+        private List<PactOffer> _offers = new List<PactOffer>();
+        private Dictionary<Pair, int> _cooldowns = new Dictionary<Pair, int>();
+        private Dictionary<Pair, int> _espionageCooldowns = new Dictionary<Pair, int>();
 
         public DiplomacyBook(BilateralRules? rules = null)
         {
@@ -37,7 +37,7 @@ namespace GS.Core
 
         public BilateralRules Rules { get; }
 
-        public OrganizationBook Organizations { get; }
+        public OrganizationBook Organizations { get; private set; }
 
         public EspionageRules Espionage { get; }
 
@@ -132,6 +132,16 @@ namespace GS.Core
         {
             ISet<string> active = activeIds ?? throw new ArgumentNullException(nameof(activeIds));
             return CopyWith(Organizations.ForkForForecast(active), active);
+        }
+
+        protected internal override void Rewire(ForkMap map)
+        {
+            _alliances = map.Copy(_alliances);
+            _tradePacts = map.Copy(_tradePacts);
+            _offers = map.Copy(_offers, list => list.ToList());
+            _cooldowns = map.Copy(_cooldowns);
+            _espionageCooldowns = map.Copy(_espionageCooldowns);
+            Organizations = map.Fork(Organizations);
         }
 
         private DiplomacyBook CopyWith(OrganizationBook organizations, ISet<string>? active)

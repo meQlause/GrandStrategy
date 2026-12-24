@@ -5,13 +5,13 @@ using Pair = System.ValueTuple<string, string>;
 
 namespace GS.Core
 {
-    public sealed class WarBook
+    public sealed class WarBook : Forkable
     {
-        private readonly List<Front> _fronts = new List<Front>();
-        private readonly List<PeaceOffer> _offers = new List<PeaceOffer>();
-        private readonly Dictionary<Pair, int> _truces = new Dictionary<Pair, int>();
+        private List<Front> _fronts = new List<Front>();
+        private List<PeaceOffer> _offers = new List<PeaceOffer>();
+        private Dictionary<Pair, int> _truces = new Dictionary<Pair, int>();
         private SlotTable<Pair, int> _victories = new SlotTable<Pair, int>();
-        private readonly Dictionary<Pair, int> _defeats = new Dictionary<Pair, int>();
+        private Dictionary<Pair, int> _defeats = new Dictionary<Pair, int>();
 
         public PostwarBook Postwar { get; private set; } = new PostwarBook();
 
@@ -126,6 +126,16 @@ namespace GS.Core
         public void Withdraw(PeaceOffer offer)
         {
             _offers.Remove(offer);
+        }
+
+        protected internal override void Rewire(ForkMap map)
+        {
+            _fronts = map.Copy(_fronts, list => list.ConvertAll(item => map.Fork(item)));
+            _offers = map.Copy(_offers, list => list.ToList());
+            _truces = map.Copy(_truces);
+            _victories = map.Copy(_victories);
+            _defeats = map.Copy(_defeats);
+            Postwar = map.Fork(Postwar);
         }
     }
 }

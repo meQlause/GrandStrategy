@@ -4,11 +4,11 @@ using GS.Core;
 
 namespace GS.Sim
 {
-    internal sealed class HistoryCohort
+    internal sealed class HistoryCohort : Forkable
     {
-        private readonly List<Country> _members = new List<Country>();
-        private readonly TieredColumns _columns;
         private readonly string[] _stockIds;
+        private List<Country> _members = new List<Country>();
+        private TieredColumns _columns;
 
         public HistoryCohort(HistoryRules rules, string[] stockIds)
         {
@@ -43,6 +43,12 @@ namespace GS.Sim
             return column < 0
                 ? throw new KeyNotFoundException(stockId)
                 : _columns.Samples((row * _stockIds.Length) + column);
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _members = map.Copy(_members, list => list.ConvertAll(item => map.Fork(item)));
+            _columns = map.Fork(_columns);
         }
     }
 }

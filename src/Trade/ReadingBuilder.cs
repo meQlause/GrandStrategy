@@ -4,11 +4,11 @@ using GS.Core;
 
 namespace GS.Trade
 {
-    internal sealed class ReadingBuilder
+    internal sealed class ReadingBuilder : Forkable
     {
-        private readonly MarketContext _context;
-        private readonly Dictionary<string, double> _prices;
-        private readonly Dictionary<string, double> _premiums = new Dictionary<string, double>();
+        private MarketContext _context;
+        private Dictionary<string, double> _prices;
+        private Dictionary<string, double> _premiums = new Dictionary<string, double>();
 
         public ReadingBuilder(MarketContext context, Dictionary<string, double> prices)
         {
@@ -43,6 +43,13 @@ namespace GS.Trade
             }
 
             return new TradeReading(books, stocks, origin > 0.0 ? paid / origin : 1.0, Relations(who));
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _context = map.Fork(_context);
+            _prices = map.Copy(_prices);
+            _premiums = map.Copy(_premiums);
         }
 
         private Dictionary<string, RelationReading> Relations(Participant who)

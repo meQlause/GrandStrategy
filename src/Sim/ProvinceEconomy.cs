@@ -8,15 +8,15 @@ using Technology = System.Collections.Generic.IReadOnlyDictionary<string, int>;
 
 namespace GS.Sim
 {
-    internal sealed class ProvinceEconomy
+    internal sealed partial class ProvinceEconomy : Forkable
     {
         private readonly ProvinceFocusRules _rules;
-        private readonly WarStep _war;
-        private readonly IReadOnlyDictionary<string, Country> _homes;
-        private readonly ProvinceLife _life;
-        private readonly FocusMap _choices = new FocusMap();
-        private readonly Dictionary<string, string> _overrides = new Dictionary<string, string>();
-        private readonly List<ProvinceSample> _sampleBuffer = new List<ProvinceSample>();
+        private WarStep _war;
+        private IReadOnlyDictionary<string, Country> _homes;
+        private ProvinceLife _life;
+        private FocusMap _choices = new FocusMap();
+        private Dictionary<string, string> _overrides = new Dictionary<string, string>();
+        private List<ProvinceSample> _sampleBuffer = new List<ProvinceSample>();
 
         public ProvinceEconomy(ProvinceFocusRules rules, WarStep war, IReadOnlyDictionary<string, Country> homes)
         {

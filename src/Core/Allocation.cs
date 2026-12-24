@@ -3,12 +3,12 @@ using System.Collections.Generic;
 
 namespace GS.Core
 {
-    public sealed class Allocation
+    public sealed class Allocation : Forkable
     {
-        private readonly Dictionary<string, double> _used = new Dictionary<string, double>();
-        private readonly Dictionary<string, double> _pending = new Dictionary<string, double>();
-        private readonly Dictionary<string, double> _scales = new Dictionary<string, double>();
-        private readonly Dictionary<string, double> _withheld = new Dictionary<string, double>();
+        private Dictionary<string, double> _used = new Dictionary<string, double>();
+        private Dictionary<string, double> _pending = new Dictionary<string, double>();
+        private Dictionary<string, double> _scales = new Dictionary<string, double>();
+        private Dictionary<string, double> _withheld = new Dictionary<string, double>();
 
         public IReadOnlyDictionary<string, double> Totals => _used;
 
@@ -63,6 +63,14 @@ namespace GS.Core
         public void Claim(string stockId, double amount)
         {
             _used[stockId] = (_used.TryGetValue(stockId, out double claimed) ? claimed : 0.0) + amount;
+        }
+
+        protected internal override void Rewire(ForkMap map)
+        {
+            _used = map.Copy(_used);
+            _pending = map.Copy(_pending);
+            _scales = map.Copy(_scales);
+            _withheld = map.Copy(_withheld);
         }
     }
 }

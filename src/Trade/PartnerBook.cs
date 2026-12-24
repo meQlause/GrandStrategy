@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using GS.Core;
 using Book = System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, double>>;
 
 namespace GS.Trade
 {
-    internal sealed class PartnerBook
+    internal sealed class PartnerBook : Forkable
     {
         private Book _year = new Book();
         private Book _last = new Book();
@@ -80,6 +81,12 @@ namespace GS.Trade
             }
 
             return total > 0.0 ? flagged / total : 0.0;
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _year = map.CopyEach(_year, map.Copy);
+            _last = map.CopyEach(_last, map.Copy);
         }
 
         private static Book Copy(Book source)

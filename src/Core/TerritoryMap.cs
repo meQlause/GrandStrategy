@@ -4,7 +4,7 @@ using System.Linq;
 
 namespace GS.Core
 {
-    public sealed class TerritoryMap
+    public sealed class TerritoryMap : Forkable
     {
         private readonly Dictionary<string, Province> _provinces = new Dictionary<string, Province>();
         private readonly List<string> _order = new List<string>();
@@ -116,6 +116,15 @@ namespace GS.Core
         {
             int idx = _index[provinceId];
             return _controller[idx] != _owner[idx];
+        }
+
+        protected internal override void Rewire(ForkMap map)
+        {
+            _owner = map.Copy(_owner);
+            _controller = map.Copy(_controller);
+            _moved = map.Copy(_moved);
+            _heldBy = map.Fork(_heldBy);
+            _ownedBy = map.Fork(_ownedBy);
         }
 
         private void Register(Country country)

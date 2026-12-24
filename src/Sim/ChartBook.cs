@@ -7,12 +7,11 @@ using Series = System.Collections.Generic.IReadOnlyList<GS.Sim.ChartPoint>;
 
 namespace GS.Sim
 {
-    internal sealed class ChartBook
+    internal sealed class ChartBook : Forkable
     {
         private const int FrontWeeks = 26;
 
-        private readonly Dictionary<(string Country, string Metric), Line> _series =
-            new Dictionary<(string, string), Line>();
+        private Dictionary<(string Country, string Metric), Line> _series = new Dictionary<(string, string), Line>();
 
         public Series Read(string countryId, string metric) =>
             _series.TryGetValue((countryId, metric), out Line? found) ? found : (Series)Array.Empty<ChartPoint>();
@@ -42,6 +41,11 @@ namespace GS.Sim
                 AddRecent((id, ChartKeys.Strength), week, war.Strength);
                 AddRecent((id, ChartKeys.Supply), week, war.Supply);
             }
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _series = map.Copy(_series);
         }
 
         private void AddRecent((string Country, string Metric) key, long time, double value)
@@ -81,8 +85,6 @@ namespace GS.Sim
             _series[key] = LineOf(key).With(time, value);
 
         private Line LineOf((string Country, string Metric) key) =>
-            _series.TryGetValue(key, out Line? found)
-                ? found
-                : new Line((time, value) => new ChartPoint(time, value));
+            _series.TryGetValue(key, out Line? found) ? found : new Line((time, value) => new ChartPoint(time, value));
     }
 }

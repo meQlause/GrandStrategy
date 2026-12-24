@@ -7,10 +7,10 @@ using Lands = System.Collections.Generic.Dictionary<string, GS.Sim.ProvinceLandR
 
 namespace GS.Sim
 {
-    internal sealed class ProvinceLandStep
+    internal sealed class ProvinceLandStep : Forkable
     {
         private readonly ProvinceLandRules _rules;
-        private readonly Lands _lands = new Lands();
+        private Lands _lands = new Lands();
 
         public ProvinceLandStep(ProvinceLandRules rules)
         {
@@ -55,6 +55,8 @@ namespace GS.Sim
             double pace = target > current ? rules.GrowPace : rules.FadePace;
             return current + ((target - current) * pace);
         }
+
+        protected override void Rewire(ForkMap map) => _lands = map.CopyEach(_lands, land => land.Copy());
 
         private static double Clamp(double value) => Math.Min(1.0, Math.Max(0.0, value));
 

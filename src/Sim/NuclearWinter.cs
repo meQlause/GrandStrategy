@@ -5,7 +5,7 @@ using GS.Core;
 
 namespace GS.Sim
 {
-    internal sealed class NuclearWinter
+    internal sealed class NuclearWinter : Forkable
     {
         private const double SootFloor = 1e-6;
         private readonly NuclearWinterRules _rules;

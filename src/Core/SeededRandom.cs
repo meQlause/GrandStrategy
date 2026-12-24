@@ -2,7 +2,7 @@ using System;
 
 namespace GS.Core
 {
-    public sealed class SeededRandom
+    public sealed class SeededRandom : Forkable
     {
         private const ulong Increment = 0x9E3779B97F4A7C15UL;
         private const ulong MixFirst = 0xBF58476D1CE4E5B9UL;

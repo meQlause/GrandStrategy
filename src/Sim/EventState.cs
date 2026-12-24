@@ -8,14 +8,14 @@ using GS.Society;
 
 namespace GS.Sim
 {
-    internal sealed class EventState : IEventState
+    internal sealed class EventState : Forkable, IEventState
     {
-        private readonly ModelSet _models;
-        private readonly EventReach _reach;
         private readonly IReadOnlyDictionary<string, StockLevel> _levels;
-        private readonly Dictionary<string, Func<string, double>> _readers;
-        private readonly Dictionary<string, SocietyReading> _society = new Dictionary<string, SocietyReading>();
-        private readonly Dictionary<string, FinanceReading> _finance = new Dictionary<string, FinanceReading>();
+        private ModelSet _models;
+        private EventReach _reach;
+        private Dictionary<string, Func<string, double>> _readers;
+        private Dictionary<string, SocietyReading> _society = new Dictionary<string, SocietyReading>();
+        private Dictionary<string, FinanceReading> _finance = new Dictionary<string, FinanceReading>();
         private ResearchStep? _research;
 
         public EventState(ModelSet models, EventReach reach, EventTuning tuning)
@@ -23,32 +23,7 @@ namespace GS.Sim
             _models = models;
             _reach = reach;
             _levels = tuning.Levels;
-            _readers = new Dictionary<string, Func<string, double>>
-            {
-                { EventKeys.Stability, scope => Society(Chooser(scope)).Stability },
-                { EventKeys.LowestSatisfaction, scope => Society(Chooser(scope)).Satisfaction.Values.Min() },
-                { EventKeys.DebtRatio, scope => Finance(Chooser(scope)).DebtToOutput },
-                { EventKeys.WorstRelation, scope => WorstRelation(Chooser(scope)) },
-                { EventKeys.FrontPressure, scope => FrontPressure(Chooser(scope)) },
-                { EventKeys.BlockadePressure, scope => _models.War.Blockade(Chooser(scope), _models.Focus) },
-                {
-                    EventKeys.ResearchBreakthrough,
-                    scope => _research?.HasBreakthrough(Chooser(scope)) == true ? 1.0 : 0.0
-                },
-                { EventKeys.ProvinceShare, ProvinceShare },
-                {
-                    EventKeys.ProvinceDamage,
-                    scope => _models.War.Damage.MaxNonRadiation(_models.War.Map, Chooser(scope))
-                },
-                { EventKeys.GlobalTemperature, _ => _models.Climate.TemperatureDelta },
-                { EventKeys.SeaLevel, _ => _models.Climate.SeaLevelMeters },
-                { EventKeys.CoastalShare, scope => ClimateImpact.CoastalShare(_models.War.Map, Chooser(scope)) },
-                {
-                    EventKeys.AutomationLevel,
-                    scope => AiStep.AutomationLevel(_models.ById[Chooser(scope)], _models, _research)
-                },
-                { EventKeys.Inflation, scope => Finance(Chooser(scope)).Inflation },
-            };
+            _readers = Readers();
         }
 
         public void Begin(ResearchStep? research)
@@ -78,6 +53,44 @@ namespace GS.Sim
 
             return _readers[metric](scopeId);
         }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _models = map.Fork(_models);
+            _reach = map.Fork(_reach);
+            _readers = Readers();
+            _society = map.Copy(_society);
+            _finance = map.Copy(_finance);
+            _research = map.Fork(_research);
+        }
+
+        private Dictionary<string, Func<string, double>> Readers() =>
+            new Dictionary<string, Func<string, double>>
+            {
+                { EventKeys.Stability, scope => Society(Chooser(scope)).Stability },
+                { EventKeys.LowestSatisfaction, scope => Society(Chooser(scope)).Satisfaction.Values.Min() },
+                { EventKeys.DebtRatio, scope => Finance(Chooser(scope)).DebtToOutput },
+                { EventKeys.WorstRelation, scope => WorstRelation(Chooser(scope)) },
+                { EventKeys.FrontPressure, scope => FrontPressure(Chooser(scope)) },
+                { EventKeys.BlockadePressure, scope => _models.War.Blockade(Chooser(scope), _models.Focus) },
+                {
+                    EventKeys.ResearchBreakthrough,
+                    scope => _research?.HasBreakthrough(Chooser(scope)) == true ? 1.0 : 0.0
+                },
+                { EventKeys.ProvinceShare, ProvinceShare },
+                {
+                    EventKeys.ProvinceDamage,
+                    scope => _models.War.Damage.MaxNonRadiation(_models.War.Map, Chooser(scope))
+                },
+                { EventKeys.GlobalTemperature, _ => _models.Climate.TemperatureDelta },
+                { EventKeys.SeaLevel, _ => _models.Climate.SeaLevelMeters },
+                { EventKeys.CoastalShare, scope => ClimateImpact.CoastalShare(_models.War.Map, Chooser(scope)) },
+                {
+                    EventKeys.AutomationLevel,
+                    scope => AiStep.AutomationLevel(_models.ById[Chooser(scope)], _models, _research)
+                },
+                { EventKeys.Inflation, scope => Finance(Chooser(scope)).Inflation },
+            };
 
         private string Chooser(string scopeId)
         {

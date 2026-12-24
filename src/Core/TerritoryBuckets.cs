@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace GS.Core
 {
-    internal sealed class TerritoryBuckets
+    internal sealed class TerritoryBuckets : Forkable
     {
-        private readonly Dictionary<string, List<string>> _lists;
-        private readonly HashSet<string>? _owned;
+        private Dictionary<string, List<string>> _lists;
+        private HashSet<string>? _owned;
 
         public TerritoryBuckets()
         {
@@ -48,6 +49,12 @@ namespace GS.Core
 
             EnsureOwned(fromId).Remove(provinceId);
             EnsureOwned(toId).Add(provinceId);
+        }
+
+        protected internal override void Rewire(ForkMap map)
+        {
+            _lists = map.CopyEach(_lists, list => list.ToList());
+            _owned = _owned == null ? null : map.Copy(_owned);
         }
 
         private List<string> EnsureOwned(string countryId)

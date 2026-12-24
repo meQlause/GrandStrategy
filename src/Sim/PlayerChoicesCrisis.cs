@@ -22,13 +22,13 @@ namespace GS.Sim
             }
 
             government.Queue.Add(option.Edit, option.DelayMonths);
-            _lastCrisisChoice = _week();
+            _lastCrisisChoice = _week.Now;
             return true;
         }
 
         private IReadOnlyList<Candidate> CrisisCandidates(string countryId)
         {
-            bool isWaiting = _week() - _lastCrisisChoice < CrisisWait(countryId);
+            bool isWaiting = _week.Now - _lastCrisisChoice < CrisisWait(countryId);
             if (isWaiting || !_models.IsLive(countryId) || !_models.Finance.IsInCrisis(countryId))
             {
                 return new List<Candidate>();

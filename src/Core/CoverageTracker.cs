@@ -4,9 +4,9 @@ using Coverage = System.Collections.Generic.IReadOnlyDictionary<string, double>;
 
 namespace GS.Core
 {
-    public sealed class CoverageTracker
+    public sealed class CoverageTracker : Forkable
     {
-        private readonly Dictionary<string, double> _sums;
+        private Dictionary<string, double> _sums;
         private int _samples;
 
         public CoverageTracker()
@@ -44,6 +44,11 @@ namespace GS.Core
         {
             _sums.Clear();
             _samples = 0;
+        }
+
+        protected internal override void Rewire(ForkMap map)
+        {
+            _sums = map.Copy(_sums);
         }
     }
 }

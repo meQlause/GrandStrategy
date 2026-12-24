@@ -7,14 +7,14 @@ using GS.Research;
 
 namespace GS.Sim
 {
-    internal sealed partial class ResearchStep
+    internal sealed partial class ResearchStep : Forkable
     {
         private readonly ResearchCatalog _catalog;
         private readonly long _seed;
-        private readonly ResearchStep? _fallback;
-        private readonly Dictionary<string, ResearchState> _states = new Dictionary<string, ResearchState>();
-        private readonly HashSet<string> _breakthroughs = new HashSet<string>();
-        private readonly Dictionary<string, int> _leaders = new Dictionary<string, int>();
+        private ResearchStep? _fallback;
+        private Dictionary<string, ResearchState> _states = new Dictionary<string, ResearchState>();
+        private HashSet<string> _breakthroughs = new HashSet<string>();
+        private Dictionary<string, int> _leaders = new Dictionary<string, int>();
         private Dictionary<string, double> _powers = new Dictionary<string, double>();
         private bool _powersShared;
 

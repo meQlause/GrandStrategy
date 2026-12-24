@@ -1,6 +1,8 @@
+using GS.Core;
+
 namespace GS.Sim
 {
-    public sealed class DominanceEra
+    public sealed class DominanceEra : Forkable
     {
         public DominanceEra(string countryId, int startYear, int endYear)
         {

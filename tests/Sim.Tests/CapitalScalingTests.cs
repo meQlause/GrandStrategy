@@ -12,17 +12,20 @@ namespace GS.Tests.Sim
         [Test]
         public void InvestmentRaisesCapacityOverTime()
         {
-            Country country = Build();
-            new Simulation(Content(country, 0.5), 1).Run(3);
-            Assert.That(country.LastRuns["food"].Rate, Is.GreaterThan(30.0));
+            Assert.That(FoodRateAfterRunning(0.5), Is.GreaterThan(30.0));
         }
 
         [Test]
         public void ZeroElasticityKeepsCapacityFixed()
         {
-            Country country = Build();
-            new Simulation(Content(country, 0.0), 1).Run(3);
-            Assert.That(country.LastRuns["food"].Rate, Is.EqualTo(10.0).Within(1e-9));
+            Assert.That(FoodRateAfterRunning(0.0), Is.EqualTo(10.0).Within(1e-9));
+        }
+
+        private static double FoodRateAfterRunning(double elasticity)
+        {
+            var sim = new Simulation(Content(Build(), elasticity), 1);
+            sim.Run(3);
+            return sim.Countries[0].LastRuns["food"].Rate;
         }
 
         private static Country Build()

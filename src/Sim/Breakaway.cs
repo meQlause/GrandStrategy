@@ -7,17 +7,23 @@ using RegisterAction = System.Action<GS.Core.Country, string, GS.Data.SecessionR
 
 namespace GS.Sim
 {
-    internal sealed class Breakaway
+    internal sealed class Breakaway : Forkable
     {
-        private readonly ModelSet _models;
         private readonly long _seed;
-        private readonly RegisterAction _register;
-        private readonly Action<string>? _onRevive;
+        private ModelSet _models;
+        private RegisterAction _register;
+        private Action<string>? _onRevive;
 
         public Breakaway(ModelSet models, long seed, RegisterAction register, Action<string>? onRevive)
         {
             _models = models;
             _seed = seed;
+            _register = register;
+            _onRevive = onRevive;
+        }
+
+        public void Connect(RegisterAction register, Action<string>? onRevive)
+        {
             _register = register;
             _onRevive = onRevive;
         }
@@ -29,6 +35,8 @@ namespace GS.Sim
                 ? Revive(year, parent, homeId, provinces)
                 : Spawn(year, parent, triggerId, provinces);
         }
+
+        protected override void Rewire(ForkMap map) => _models = map.Fork(_models);
 
         private bool IsDeadHome(string homeId, string parentId) =>
             homeId != parentId && !_models.IsLive(homeId) && _models.ById.ContainsKey(homeId);

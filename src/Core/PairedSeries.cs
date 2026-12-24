@@ -4,16 +4,19 @@ using System.Collections.Generic;
 
 namespace GS.Core
 {
-    public sealed class PairedSeries<T> : IReadOnlyList<T>
+    public sealed class PairedSeries<TPoint> : IReadOnlyList<TPoint>
     {
-        private readonly Func<long, double, T> _shape;
+        private readonly Func<long, double, TPoint> _shape;
         private readonly SeriesBlock _block;
         private readonly int _first;
 
-        public PairedSeries(Func<long, double, T> shape)
-            : this(shape, new SeriesBlock(0), 0, 0) { }
+        public PairedSeries(Func<long, double, TPoint> shape)
+        {
+            _shape = shape;
+            _block = new SeriesBlock(0);
+        }
 
-        private PairedSeries(Func<long, double, T> shape, SeriesBlock block, int first, int count)
+        private PairedSeries(Func<long, double, TPoint> shape, SeriesBlock block, int first, int count)
         {
             _shape = shape;
             _block = block;
@@ -23,27 +26,28 @@ namespace GS.Core
 
         public int Count { get; }
 
-        public T this[int index] =>
+        public TPoint this[int index] =>
             index >= 0 && index < Count
                 ? _shape(_block.Times[_first + index], _block.Values[_first + index])
                 : throw new ArgumentOutOfRangeException(nameof(index));
 
-        public PairedSeries<T> With(long time, double value)
+        public PairedSeries<TPoint> With(long time, double value)
         {
             if (!_block.TryClaim(_first + Count))
             {
                 SeriesBlock roomy = _block.CopyWithRoom(_first, Count);
-                return new PairedSeries<T>(_shape, roomy, 0, Count).With(time, value);
+                return new PairedSeries<TPoint>(_shape, roomy, 0, Count).With(time, value);
             }
 
             _block.Times[_first + Count] = checked((int)time);
             _block.Values[_first + Count] = value;
-            return new PairedSeries<T>(_shape, _block, _first, Count + 1);
+            return new PairedSeries<TPoint>(_shape, _block, _first, Count + 1);
         }
 
-        public PairedSeries<T> Skip(int count) => new PairedSeries<T>(_shape, _block, _first + count, Count - count);
+        public PairedSeries<TPoint> Skip(int count) =>
+            new PairedSeries<TPoint>(_shape, _block, _first + count, Count - count);
 
-        public IEnumerator<T> GetEnumerator()
+        public IEnumerator<TPoint> GetEnumerator()
         {
             for (int index = 0; index < Count; index++)
             {

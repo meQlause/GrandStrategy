@@ -5,12 +5,12 @@ using GS.Core;
 
 namespace GS.Sim
 {
-    internal sealed class GrowthStep
+    internal sealed class GrowthStep : Forkable
     {
         private readonly GrowthRules _rules;
-        private readonly Dictionary<string, double> _levels = new Dictionary<string, double>();
-        private readonly Dictionary<string, double[]> _starts = new Dictionary<string, double[]>();
-        private readonly Dictionary<string, GrowthReading> _readings = new Dictionary<string, GrowthReading>();
+        private Dictionary<string, double> _levels = new Dictionary<string, double>();
+        private Dictionary<string, double[]> _starts = new Dictionary<string, double[]>();
+        private Dictionary<string, GrowthReading> _readings = new Dictionary<string, GrowthReading>();
         private int _years;
 
         public GrowthStep(GrowthRules rules)
@@ -44,6 +44,13 @@ namespace GS.Sim
             {
                 live.ToList().ForEach(country => Teach(country, models));
             }
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _levels = map.Copy(_levels);
+            _starts = map.CopyEach(_starts, map.Copy);
+            _readings = map.Copy(_readings);
         }
 
         private void Teach(Country country, ModelSet models)

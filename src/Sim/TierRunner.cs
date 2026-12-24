@@ -5,7 +5,7 @@ using GS.Data;
 
 namespace GS.Sim
 {
-    internal sealed class TierRunner
+    internal sealed class TierRunner : Forkable
     {
         private readonly CapacityScaling _scaling;
         private readonly PopulationRules _population;
@@ -15,7 +15,7 @@ namespace GS.Sim
         private readonly IReadOnlyDictionary<string, string> _workerKeys;
         private readonly Dictionary<TickTier, Recipe[]> _byTier;
         private readonly Dictionary<string, double> _decay;
-        private readonly Dictionary<string, double> _baseline;
+        private Dictionary<string, double> _baseline;
 
         public TierRunner(ContentSet content)
         {
@@ -73,6 +73,11 @@ namespace GS.Sim
             {
                 StockDecay.Apply(country.Ledger, _decay);
             }
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _baseline = map.Copy(_baseline);
         }
 
         private void HoldBack(Country country, Allocation allocation)

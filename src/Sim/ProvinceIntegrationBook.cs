@@ -5,13 +5,13 @@ using Profile = GS.Sim.ProvinceProfileValues;
 
 namespace GS.Sim
 {
-    internal sealed class ProvinceIntegrationBook
+    internal sealed partial class ProvinceIntegrationBook : Forkable
     {
         private readonly ProvinceLifeRules _rules;
-        private readonly Dictionary<string, string> _policies = new Dictionary<string, string>();
-        private readonly Dictionary<string, int> _annexedYear = new Dictionary<string, int>();
-        private readonly Dictionary<string, string> _owners = new Dictionary<string, string>();
-        private readonly Dictionary<string, Profile> _profiles = new Dictionary<string, Profile>();
+        private Dictionary<string, string> _policies = new Dictionary<string, string>();
+        private Dictionary<string, int> _annexedYear = new Dictionary<string, int>();
+        private Dictionary<string, string> _owners = new Dictionary<string, string>();
+        private Dictionary<string, Profile> _profiles = new Dictionary<string, Profile>();
 
         public ProvinceIntegrationBook(ProvinceLifeRules rules, IReadOnlyDictionary<string, Country> homes)
         {

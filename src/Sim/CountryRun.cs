@@ -5,13 +5,13 @@ using GS.Core;
 
 namespace GS.Sim
 {
-    internal sealed class CountryRun
+    internal sealed partial class CountryRun : Forkable
     {
-        private readonly Country _country;
-        private readonly ModelSet _models;
-        private readonly PolicyDesk _desk;
-        private readonly HarvestWeather _weather;
-        private readonly PopulationStep _population;
+        private Country _country;
+        private ModelSet _models;
+        private PolicyDesk _desk;
+        private HarvestWeather _weather;
+        private PopulationStep _population;
         private int _lastNuclear = -1;
         private int _lastBureaucracy = -1;
         private int _lastCarbonTax = -1;

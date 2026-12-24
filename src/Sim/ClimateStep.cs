@@ -3,10 +3,10 @@ using GS.Core;
 
 namespace GS.Sim
 {
-    internal sealed class ClimateStep
+    internal sealed class ClimateStep : Forkable
     {
         private readonly ClimateRules _rules;
-        private readonly Dictionary<string, double> _riskCache;
+        private Dictionary<string, double> _riskCache;
         private bool _hasActive;
 
         public ClimateStep(ClimateRules rules)
@@ -95,6 +95,11 @@ namespace GS.Sim
             }
 
             return country.Modifiers.Resolve(ProgramKeys.Emission, gross * (1.0 - cut));
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _riskCache = map.Copy(_riskCache);
         }
 
         private void AdvanceAtmosphere(double emissions)

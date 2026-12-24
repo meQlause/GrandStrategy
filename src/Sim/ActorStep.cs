@@ -7,19 +7,19 @@ using Amounts = System.Collections.Generic.IReadOnlyDictionary<string, double>;
 
 namespace GS.Sim
 {
-    internal sealed partial class ActorStep
+    internal sealed partial class ActorStep : Forkable
     {
-        private readonly ModelSet _models;
         private readonly ActorRules _rules;
         private readonly long _seed;
         private readonly Func<string, IDecisionSource> _sourceFactory;
-        private readonly Dictionary<string, IDecisionSource> _sources = new Dictionary<string, IDecisionSource>();
-        private readonly LeaderStep _leaders;
-        private readonly Dictionary<string, Government> _governments = new Dictionary<string, Government>();
-        private readonly Dictionary<string, List<ActorEvent>> _events = new Dictionary<string, List<ActorEvent>>();
-        private readonly DecisionDesk _decisions;
-        private readonly DiplomacyDesk _diplomacy;
-        private readonly WarDesk _war;
+        private ModelSet _models;
+        private Dictionary<string, IDecisionSource> _sources = new Dictionary<string, IDecisionSource>();
+        private LeaderStep _leaders;
+        private Dictionary<string, Government> _governments = new Dictionary<string, Government>();
+        private Dictionary<string, List<ActorEvent>> _events = new Dictionary<string, List<ActorEvent>>();
+        private DecisionDesk _decisions;
+        private DiplomacyDesk _diplomacy;
+        private WarDesk _war;
 
         public ActorStep(ModelSet models, SeededRandom random, long seed, Func<string, IDecisionSource> sources)
         {
@@ -28,12 +28,10 @@ namespace GS.Sim
             _seed = seed;
             _sourceFactory = sources;
             _leaders = new LeaderStep(_rules.Leaders, random);
-            _decisions = new DecisionDesk(models, id => _governments[id], id => _sources[id]);
-            _diplomacy = new DiplomacyDesk(models, id => _governments[id], _decisions, seed);
-            _war = new WarDesk(models, id => _governments[id], _decisions, seed)
-            {
-                IsManual = id => !Automation.IsAutomated(id, AdvisorDomain.Military),
-            };
+            _decisions = new DecisionDesk(models, _governments, _sources);
+            _diplomacy = new DiplomacyDesk(models, _governments, _decisions, seed);
+            _war = new WarDesk(models, _governments, _decisions, seed);
+            LeaveManualWarsAlone();
             foreach (Country country in models.Countries)
             {
                 Register(country);
@@ -43,7 +41,7 @@ namespace GS.Sim
         public DecisionDesk Decisions => _decisions;
         public DiplomacyDesk Diplomacy => _diplomacy;
         public WarDesk War => _war;
-        public DomainAutomation Automation { get; } = new DomainAutomation();
+        public DomainAutomation Automation { get; private set; } = new DomainAutomation();
 
         public bool TryGovernment(string countryId, out Government? government) =>
             _governments.TryGetValue(countryId, out government);
@@ -93,6 +91,9 @@ namespace GS.Sim
 
         private static bool IsReformist(Leader leader) =>
             leader.Traits.Any(item => item.TraitId == GovernanceKeys.ReformistTrait);
+
+        private void LeaveManualWarsAlone() =>
+            _war.IsManual = id => !Automation.IsAutomated(id, AdvisorDomain.Military);
 
         private Government Found(Country country)
         {

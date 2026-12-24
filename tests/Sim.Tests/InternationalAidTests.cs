@@ -124,13 +124,15 @@ namespace GS.Tests.Sim
             var leaders = new LeaderStep(rules.Leaders, random);
             var start = new TermStart(2000, 1, new Dictionary<string, double>());
             var governments = new Dictionary<string, Government>();
-            foreach (Country item in models.Content.Countries)
+            var sources = new Dictionary<string, IDecisionSource>();
+            foreach (Country item in models.Countries)
             {
                 governments[item.CountryId] = new Government(rules.Capital, leaders.Install(item, start));
+                sources[item.CountryId] = source;
             }
 
-            var decisions = new DecisionDesk(models, id => governments[id], _ => source);
-            var desk = new WarDesk(models, id => governments[id], decisions, 1);
+            var decisions = new DecisionDesk(models, governments, sources);
+            var desk = new WarDesk(models, governments, decisions, 1);
             desk.Decide(models.ById[donorId], new StreamKey(1, 2000, 0));
         }
 

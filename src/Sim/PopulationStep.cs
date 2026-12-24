@@ -6,15 +6,15 @@ using GS.Society;
 
 namespace GS.Sim
 {
-    internal sealed class PopulationStep
+    internal sealed class PopulationStep : Forkable
     {
         private const double YearFraction = 1.0 / TickScheduler.MonthsPerYear;
 
         private readonly PopulationRules _rules;
-        private readonly FinanceModel _finance;
-        private readonly SocietyModel _society;
         private readonly WarRules _war;
-        private readonly Dictionary<string, double> _coverage = new Dictionary<string, double>();
+        private FinanceModel _finance;
+        private SocietyModel _society;
+        private Dictionary<string, double> _coverage = new Dictionary<string, double>();
 
         public PopulationStep(PopulationRules rules, FinanceModel finance, SocietyModel society, WarRules war)
         {
@@ -24,7 +24,7 @@ namespace GS.Sim
             _war = war;
         }
 
-        public Allocation Pool { get; } = new Allocation();
+        public Allocation Pool { get; private set; } = new Allocation();
 
         public void Apply(Country country)
         {
@@ -43,6 +43,14 @@ namespace GS.Sim
             country.Coverage.Record(coverage);
             var living = new LivingConditions(food, plan.CostOfLiving, Schooling(country), standard);
             Demography.Step(country, WithModifiedDeath(country), living, YearFraction);
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _finance = map.Fork(_finance);
+            _society = map.Fork(_society);
+            _coverage = map.Copy(_coverage);
+            Pool = map.Fork(Pool);
         }
 
         private double Integration(Country country)

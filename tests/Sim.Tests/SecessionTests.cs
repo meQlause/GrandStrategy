@@ -69,7 +69,8 @@ namespace GS.Tests.Sim
         {
             ModelSet models = BuildModels(out ContentSet content);
             var actors = new ActorStep(models, new SeededRandom(3), 3, _ => new SilentSource());
-            var history = new HistoryBook(content.World.Politics.Actors.Scoring.Forecast.Scale.History, content);
+            HistoryRules kept = content.World.Politics.Actors.Scoring.Forecast.Scale.History;
+            var history = new HistoryBook(kept, content, models.Countries);
             List<string> provinces = models.War.Map.OwnedBy("ardenia").ToList();
             models.Focus!.Life.SeedSeparatism(provinces, 0.95);
             models.Society.ResetStability("ardenia", 0.25);

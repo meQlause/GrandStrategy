@@ -9,27 +9,27 @@ using Steps = System.Collections.Generic.IReadOnlyDictionary<string, int>;
 
 namespace GS.Sim
 {
-    public sealed partial class PlayerDesk
+    public sealed partial class PlayerDesk : Forkable
     {
-        private readonly ModelSet _models;
-        private readonly ActorStep _actors;
-        private readonly Func<long> _week;
-        private readonly List<PlayerCommand> _commands = new List<PlayerCommand>();
+        private ModelSet _models;
+        private ActorStep _actors;
+        private WeekCounter _week;
+        private List<PlayerCommand> _commands = new List<PlayerCommand>();
 
-        internal PlayerDesk(ModelSet models, ActorStep actors, Func<long> week, RankingBook rankings)
+        internal PlayerDesk(ModelSet models, ActorStep actors, WeekCounter week, RankingBook rankings)
         {
             _models = models;
             _actors = actors;
             _week = week;
             Hud = new HudDesk(models, actors, this, rankings);
-            Choices = new PlayerChoices(models, actors, week, _commands.Add);
+            Choices = new PlayerChoices(models, actors, week, _commands);
         }
 
         public string? PlayerCountryId { get; private set; }
 
-        public HudDesk Hud { get; }
+        public HudDesk Hud { get; private set; }
 
-        public PlayerChoices Choices { get; }
+        public PlayerChoices Choices { get; private set; }
 
         public bool IsAutomated(string countryId, AdvisorDomain domain) =>
             _actors.Automation.IsAutomated(countryId, domain);
@@ -37,7 +37,7 @@ namespace GS.Sim
         public void SetAutomation(string countryId, AdvisorDomain domain, bool enabled)
         {
             _actors.Automation.SetAutomated(countryId, domain, enabled);
-            _commands.Add(Cmd.ForAuto(_week(), countryId, domain, enabled));
+            _commands.Add(Cmd.ForAuto(_week.Now, countryId, domain, enabled));
         }
 
         public bool IsLeverOpen(string countryId, string target) =>
@@ -72,7 +72,7 @@ namespace GS.Sim
 
             var command = new PlayerCommand
             {
-                Week = _week(),
+                Week = _week.Now,
                 Kind = PlayerCommandKind.ApplyPolicy,
                 CountryId = countryId,
             };
@@ -89,10 +89,10 @@ namespace GS.Sim
             AdvisorEngine.Advise(_models, _actors, countryId, domain);
 
         public bool DeclareWar(string id, string target) =>
-            RecordIf(DeclareWarDirect(id, target), Cmd.ForWar(_week(), Kind.DeclareWar, id, target));
+            RecordIf(DeclareWarDirect(id, target), Cmd.ForWar(_week.Now, Kind.DeclareWar, id, target));
 
         public bool OfferPeace(string id, string target) =>
-            RecordIf(OfferPeaceDirect(id, target), Cmd.ForWar(_week(), Kind.OfferPeace, id, target));
+            RecordIf(OfferPeaceDirect(id, target), Cmd.ForWar(_week.Now, Kind.OfferPeace, id, target));
 
         internal IReadOnlyList<PlayerCommand> RecordedCommands() => _commands;
 
@@ -108,24 +108,24 @@ namespace GS.Sim
         internal void SetPlayer(string? id)
         {
             SetPlayerDirect(id);
-            _commands.Add(PlayerCommandReplay.ForPlayer(_week(), id));
+            _commands.Add(PlayerCommandReplay.ForPlayer(_week.Now, id));
         }
 
         internal bool SetFocus(string id, string prov, string focus) =>
-            RecordIf(SetFocusDirect(id, prov, focus), PlayerCommandReplay.ForFocus(_week(), id, prov, focus));
+            RecordIf(SetFocusDirect(id, prov, focus), PlayerCommandReplay.ForFocus(_week.Now, id, prov, focus));
 
         internal bool SetIntegration(string id, string prov, string pol) =>
-            RecordIf(SetIntegrationDirect(id, prov, pol), PlayerCommandReplay.ForIntegration(_week(), id, prov, pol));
+            RecordIf(SetIntegrationDirect(id, prov, pol), PlayerCommandReplay.ForIntegration(_week.Now, id, prov, pol));
 
         internal bool ProposeDiplomacy(string id, DiplomacyMove move) =>
-            RecordIf(ProposeDiplomacyDirect(id, move), PlayerCommandReplay.ForDiplomacy(_week(), id, move));
+            RecordIf(ProposeDiplomacyDirect(id, move), PlayerCommandReplay.ForDiplomacy(_week.Now, id, move));
 
         internal bool RespondDiplomacy(string id, bool accept) =>
-            RecordIf(RespondDiplomacyDirect(id, accept), PlayerCommandReplay.ForRespond(_week(), id, accept));
+            RecordIf(RespondDiplomacyDirect(id, accept), PlayerCommandReplay.ForRespond(_week.Now, id, accept));
 
         internal bool ChooseResearch(string id, string branch, int tier, string dir)
         {
-            PlayerCommand cmd = PlayerCommandReplay.ForResearch(_week(), id, branch, tier);
+            PlayerCommand cmd = PlayerCommandReplay.ForResearch(_week.Now, id, branch, tier);
             cmd.ExtraId = dir;
             return RecordIf(ChooseResearchDirect(id, branch, tier, dir), cmd);
         }
@@ -146,10 +146,10 @@ namespace GS.Sim
             _actors.SetProvinceIntegration(id, prov, policy);
 
         internal bool ProposeDiplomacyDirect(string id, DiplomacyMove move) =>
-            _actors.Diplomacy.ProposeDirect(id, move, TickScheduler.Resolve(_week()).Year);
+            _actors.Diplomacy.ProposeDirect(id, move, _week.Year);
 
         internal bool RespondDiplomacyDirect(string offerId, bool accept) =>
-            _actors.Diplomacy.RespondOffer(offerId, accept, TickScheduler.Resolve(_week()).Year);
+            _actors.Diplomacy.RespondOffer(offerId, accept, _week.Year);
 
         internal bool ChooseResearchDirect(string id, string branch, int tier, string direction) =>
             _models.Research?.ChooseDirection(id, branch, tier, direction) ?? false;
@@ -173,6 +173,17 @@ namespace GS.Sim
             valid = AdvisorEngine.ValidChanges(rules, _models.Finance.Policy(countryId).Steps, allowed);
             government.Queue.Add(new PolicyEdit(valid, null), preview.MaxDelayMonths);
             return true;
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            ForkMap forks = map ?? throw new ArgumentNullException(nameof(map));
+            _models = forks.Fork(_models);
+            _actors = forks.Fork(_actors);
+            _week = forks.Fork(_week);
+            _commands = forks.Copy(_commands, list => list.ToList());
+            Hud = forks.Fork(Hud);
+            Choices = forks.Fork(Choices);
         }
 
         private bool RecordIf(bool applied, PlayerCommand command)

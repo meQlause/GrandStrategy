@@ -11,9 +11,9 @@ using Seeder = System.Action<System.Collections.Generic.IEnumerable<string>, dou
 
 namespace GS.Sim
 {
-    internal sealed partial class WarStep
+    internal sealed partial class WarStep : Forkable
     {
-        private readonly WarField _field;
+        private WarField _field;
 
         public WarStep(WarRules rules, TerritoryMap map, RelationBook relations, FinanceModel finance)
         {

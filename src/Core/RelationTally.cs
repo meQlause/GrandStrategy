@@ -4,9 +4,9 @@ using System.Linq;
 
 namespace GS.Core
 {
-    public sealed class RelationTally
+    public sealed class RelationTally : Forkable
     {
-        private readonly Dictionary<string, RelationCause[]> _causes;
+        private Dictionary<string, RelationCause[]> _causes;
 
         public RelationTally()
         {
@@ -54,6 +54,11 @@ namespace GS.Core
                 .ThenBy(cause => cause.Kind, StringComparer.Ordinal)
                 .ThenBy(cause => cause.ActorId, StringComparer.Ordinal)
                 .FirstOrDefault();
+        }
+
+        protected internal override void Rewire(ForkMap map)
+        {
+            _causes = map.Copy(_causes);
         }
     }
 }

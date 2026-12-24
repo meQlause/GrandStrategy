@@ -8,12 +8,12 @@ using RegisterAction = System.Action<GS.Core.Country, string, GS.Data.SecessionR
 
 namespace GS.Sim
 {
-    internal sealed class SecessionStep
+    internal sealed partial class SecessionStep : Forkable
     {
-        private readonly ModelSet _models;
-        private readonly Breakaway _breakaway;
-        private readonly CivilWarStep _civilWar;
-        private readonly Dictionary<string, int> _lastYear = new Dictionary<string, int>();
+        private ModelSet _models;
+        private Breakaway _breakaway;
+        private CivilWarStep _civilWar;
+        private Dictionary<string, int> _lastYear = new Dictionary<string, int>();
 
         public SecessionStep(ModelSet models, long seed, RegisterAction register, Action<string>? onRevive = null)
         {

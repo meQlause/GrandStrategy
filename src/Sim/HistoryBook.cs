@@ -5,19 +5,19 @@ using GS.Data;
 
 namespace GS.Sim
 {
-    internal sealed class HistoryBook
+    internal sealed class HistoryBook : Forkable
     {
         private readonly HistoryRules _rules;
         private readonly string[] _stockIds;
-        private readonly List<HistoryCohort> _cohorts = new List<HistoryCohort>();
-        private readonly Dictionary<string, (HistoryCohort Cohort, int Row)> _places =
+        private List<HistoryCohort> _cohorts = new List<HistoryCohort>();
+        private Dictionary<string, (HistoryCohort Cohort, int Row)> _places =
             new Dictionary<string, (HistoryCohort, int)>();
 
-        public HistoryBook(HistoryRules rules, ContentSet content)
+        public HistoryBook(HistoryRules rules, ContentSet content, IReadOnlyList<Country> countries)
         {
             _rules = rules;
             _stockIds = content.Stocks.Select(stock => stock.StockId).ToArray();
-            foreach (Country country in content.Countries)
+            foreach (Country country in countries)
             {
                 Register(country);
             }
@@ -46,6 +46,12 @@ namespace GS.Sim
         {
             (HistoryCohort cohort, int row) = _places[countryId];
             return cohort.Read(row, stockId);
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _cohorts = map.Copy(_cohorts, list => list.ConvertAll(item => map.Fork(item)));
+            _places = map.CopyEach(_places, place => (map.Fork(place.Cohort), place.Row));
         }
 
         private HistoryCohort OpenCohort()

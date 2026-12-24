@@ -4,10 +4,10 @@ using GS.Core;
 
 namespace GS.Sim
 {
-    internal sealed class LeaderStep
+    internal sealed class LeaderStep : Forkable
     {
         private readonly LeaderRules _rules;
-        private readonly SeededRandom _random;
+        private SeededRandom _random;
 
         public LeaderStep(LeaderRules rules, SeededRandom random)
         {
@@ -46,6 +46,11 @@ namespace GS.Sim
                 ActorEvent.AgendaResult(stamp, old, isMet, _rules.AgendaBonus),
                 ActorEvent.LeaderStarted(stamp, government.Leader),
             };
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _random = map.Fork(_random);
         }
     }
 }

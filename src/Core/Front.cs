@@ -1,6 +1,6 @@
 namespace GS.Core
 {
-    public sealed class Front
+    public sealed class Front : Forkable
     {
         public Front(string sideA, string sideB, int startYear)
         {

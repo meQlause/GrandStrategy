@@ -1,6 +1,6 @@
 namespace GS.Core
 {
-    public sealed class PostwarOccupation
+    public sealed class PostwarOccupation : Forkable
     {
         public PostwarOccupation(string occupierId, string occupiedId, int startYear, int endYear)
         {

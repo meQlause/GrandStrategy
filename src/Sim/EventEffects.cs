@@ -5,13 +5,13 @@ using GS.Events;
 
 namespace GS.Sim
 {
-    internal sealed class EventEffects
+    internal sealed class EventEffects : Forkable
     {
-        private readonly ModelSet _models;
-        private readonly EventEngine _engine;
-        private readonly EventReach _reach;
-        private readonly SortedSet<string> _scopes = new SortedSet<string>();
-        private readonly Dictionary<string, List<Modifier>> _applied = new Dictionary<string, List<Modifier>>();
+        private ModelSet _models;
+        private EventEngine _engine;
+        private EventReach _reach;
+        private SortedSet<string> _scopes = new SortedSet<string>();
+        private SlotTable<string, List<Modifier>> _applied = new SlotTable<string, List<Modifier>>();
 
         public EventEffects(ModelSet models, EventEngine engine, EventReach reach)
         {
@@ -55,11 +55,20 @@ namespace GS.Sim
             }
         }
 
+        protected override void Rewire(ForkMap map)
+        {
+            _models = map.Fork(_models);
+            _engine = map.Fork(_engine);
+            _reach = map.Fork(_reach);
+            _scopes = map.Copy(_scopes);
+            _applied = map.CopyEach(_applied, list => list.ToList());
+        }
+
         private void Replace(Country country, List<Modifier>? modifiers)
         {
-            foreach (Modifier old in _applied.GetValueOrDefault(country.CountryId) ?? new List<Modifier>())
+            if (_applied.TryGetValue(country.CountryId, out List<Modifier>? held))
             {
-                country.Modifiers.RemoveSource(old.Source);
+                held.ForEach(old => country.Modifiers.RemoveSource(old.Source));
             }
 
             foreach (Modifier modifier in modifiers ?? new List<Modifier>())

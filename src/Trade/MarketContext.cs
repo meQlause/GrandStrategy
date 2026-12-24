@@ -7,7 +7,7 @@ using Pair = System.ValueTuple<string, string>;
 
 namespace GS.Trade
 {
-    internal sealed class MarketContext
+    internal sealed class MarketContext : Forkable
     {
         private const double Active = 0.5;
 
@@ -15,8 +15,8 @@ namespace GS.Trade
         private readonly Dictionary<string, string> _tariffKeys;
         private readonly Dictionary<string, string> _banKeys;
         private readonly Dictionary<string, string> _reserveKeys;
-        private readonly Dictionary<string, string> _sanctionKeys;
-        private readonly Dictionary<Pair, Affinity> _affinities = new Dictionary<Pair, Affinity>();
+        private Dictionary<string, string> _sanctionKeys;
+        private Dictionary<Pair, Affinity> _affinities = new Dictionary<Pair, Affinity>();
 
         public MarketContext(TradeSetup setup, LinkMap links, DemandBasis demand, Dictionary<string, TradeBooks> books)
         {
@@ -36,13 +36,13 @@ namespace GS.Trade
 
         public MoneyBook Money { get; }
 
-        public LinkMap Links { get; }
+        public LinkMap Links { get; private set; }
 
-        public DemandBasis Demand { get; }
+        public DemandBasis Demand { get; private set; }
 
-        public Dictionary<string, TradeBooks> Books { get; }
+        public Dictionary<string, TradeBooks> Books { get; private set; }
 
-        public PairFlows Flows { get; } = new PairFlows();
+        public PairFlows Flows { get; private set; } = new PairFlows();
 
         public DiplomacyBook? Diplomacy { get; internal set; }
 
@@ -112,6 +112,17 @@ namespace GS.Trade
         public bool IsCheap(string stockId, double price)
         {
             return price <= Money.Prices[stockId] * Rules.Reserve.CheapBelow;
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _sanctionKeys = map.Copy(_sanctionKeys);
+            _affinities = map.Copy(_affinities);
+            Links = map.Fork(Links);
+            Demand = map.Fork(Demand);
+            Books = map.CopyEach(Books, map.Fork);
+            Flows = map.Fork(Flows);
+            Diplomacy = map.Fork(Diplomacy);
         }
 
         private (double Link, double Tariff) TradeDiscounts(Participant first, Participant second)

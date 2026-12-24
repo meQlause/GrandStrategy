@@ -6,12 +6,12 @@ using Rankings = System.Collections.Generic.IReadOnlyDictionary<string, GS.Sim.P
 
 namespace GS.Sim
 {
-    internal sealed class DiplomacyStep
+    internal sealed partial class DiplomacyStep : Forkable
     {
-        private readonly Dictionary<string, int> _propagandaExpires;
+        private Dictionary<string, int> _propagandaExpires;
         private Dictionary<string, double> _powerScores;
-        private readonly List<DiplomacyRecord> _records = new List<DiplomacyRecord>();
-        private readonly SeededRandom? _random;
+        private List<DiplomacyRecord> _records = new List<DiplomacyRecord>();
+        private SeededRandom? _random;
 
         public DiplomacyStep(DiplomacyRules rules, long seed)
         {

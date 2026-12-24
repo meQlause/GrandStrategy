@@ -7,10 +7,10 @@ using Group = System.Collections.Generic.List<string>;
 
 namespace GS.Sim
 {
-    internal sealed class Uprising
+    internal sealed class Uprising : Forkable
     {
-        private readonly ModelSet _models;
-        private readonly Breakaway _breakaway;
+        private ModelSet _models;
+        private Breakaway _breakaway;
 
         public Uprising(ModelSet models, Breakaway breakaway)
         {
@@ -60,6 +60,12 @@ namespace GS.Sim
                 .OrderByDescending(life.Separatism)
                 .ThenBy(id => id, StringComparer.Ordinal)
                 .ToList();
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _models = map.Fork(_models);
+            _breakaway = map.Fork(_breakaway);
         }
 
         private List<Group> Groups(string parentId)

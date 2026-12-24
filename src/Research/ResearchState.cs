@@ -5,19 +5,18 @@ using GS.Core;
 
 namespace GS.Research
 {
-    public sealed class ResearchState
+    public sealed class ResearchState : Forkable
     {
-        private readonly Dictionary<string, double> _focus = new Dictionary<string, double>();
-        private readonly Dictionary<string, Dictionary<int, string>> _choices =
+        private readonly long _seed;
+        private Dictionary<string, double> _focus = new Dictionary<string, double>();
+        private Dictionary<string, Dictionary<int, string>> _choices =
             new Dictionary<string, Dictionary<int, string>>();
 
-        private readonly Dictionary<(string Branch, int Tier), Dictionary<string, double>> _realised =
+        private Dictionary<(string Branch, int Tier), Dictionary<string, double>> _realised =
             new Dictionary<(string Branch, int Tier), Dictionary<string, double>>();
 
-        private readonly Dictionary<string, Dictionary<string, double>> _merged =
-            new Dictionary<string, Dictionary<string, double>>();
-
-        private readonly long _seed;
+        private SlotTable<string, Dictionary<string, double>> _merged =
+            new SlotTable<string, Dictionary<string, double>>();
 
         private StockLedger _knowledge = new StockLedger();
 
@@ -167,6 +166,16 @@ namespace GS.Research
             }
 
             byAxis[axis] = value;
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            ForkMap forks = map ?? throw new ArgumentNullException(nameof(map));
+            _focus = forks.Copy(_focus);
+            _choices = forks.CopyEach(_choices, forks.Copy);
+            _realised = forks.CopyEach(_realised, forks.Copy);
+            _merged = forks.CopyEach(_merged, forks.Copy);
+            _knowledge = forks.Fork(_knowledge);
         }
 
         private static long KeyOf(string text)

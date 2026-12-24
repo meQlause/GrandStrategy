@@ -1,15 +1,16 @@
 using System.Collections.Generic;
 using System.Linq;
+using GS.Core;
 
 namespace GS.Trade
 {
-    internal sealed class TradeBooks
+    internal sealed class TradeBooks : Forkable
     {
-        public Dictionary<string, double> Imports { get; } = new Dictionary<string, double>();
+        public Dictionary<string, double> Imports { get; private set; } = new Dictionary<string, double>();
 
-        public Dictionary<string, double> Exports { get; } = new Dictionary<string, double>();
+        public Dictionary<string, double> Exports { get; private set; } = new Dictionary<string, double>();
 
-        public Dictionary<string, double> Shipped { get; } = new Dictionary<string, double>();
+        public Dictionary<string, double> Shipped { get; private set; } = new Dictionary<string, double>();
 
         public double Customs { get; private set; }
 
@@ -75,6 +76,13 @@ namespace GS.Trade
         public double ShippedOf(string stockId)
         {
             return ValueOf(Shipped, stockId);
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            Imports = map.Copy(Imports);
+            Exports = map.Copy(Exports);
+            Shipped = map.Copy(Shipped);
         }
 
         private static double ValueOf(Dictionary<string, double> values, string stockId)

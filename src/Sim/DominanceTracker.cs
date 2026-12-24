@@ -7,15 +7,15 @@ using Entries = System.Collections.Generic.IReadOnlyList<(string CountryId, GS.S
 
 namespace GS.Sim
 {
-    internal sealed class DominanceTracker
+    internal sealed class DominanceTracker : Forkable
     {
         private readonly RankingRules _rules;
-        private readonly List<DominanceEra> _eras = new List<DominanceEra>();
-        private readonly Dictionary<string, int> _peakYears = new Dictionary<string, int>();
-        private readonly Dictionary<string, double> _scoreSum = new Dictionary<string, double>();
-        private readonly Dictionary<string, int> _scoreCount = new Dictionary<string, int>();
-        private readonly Dictionary<string, PowerRanking> _last = new Dictionary<string, PowerRanking>();
-        private readonly List<string> _events = new List<string>();
+        private List<DominanceEra> _eras = new List<DominanceEra>();
+        private Dictionary<string, int> _peakYears = new Dictionary<string, int>();
+        private Dictionary<string, double> _scoreSum = new Dictionary<string, double>();
+        private Dictionary<string, int> _scoreCount = new Dictionary<string, int>();
+        private Dictionary<string, PowerRanking> _last = new Dictionary<string, PowerRanking>();
+        private List<string> _events = new List<string>();
         private DominanceEra? _current;
         private string? _lastDominant;
 
@@ -67,6 +67,17 @@ namespace GS.Sim
                 .ThenByDescending(item => item.AverageScore)
                 .ThenBy(item => item.CountryId, StringComparer.Ordinal)
                 .ToList();
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _eras = map.Copy(_eras, list => list.ToList());
+            _peakYears = map.Copy(_peakYears);
+            _scoreSum = map.Copy(_scoreSum);
+            _scoreCount = map.Copy(_scoreCount);
+            _last = map.Copy(_last);
+            _events = map.Copy(_events, list => list.ToList());
+            _current = map.Fork(_current);
         }
 
         private static string EraLine(int year, DominanceEra era)

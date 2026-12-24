@@ -1,11 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using GS.Core;
 using Steps = System.Collections.Generic.IReadOnlyDictionary<string, int>;
 
 namespace GS.Sim
 {
-    public sealed class HudDesk
+    public sealed class HudDesk : Forkable
     {
         private static readonly string[] Metrics =
         {
@@ -19,11 +20,11 @@ namespace GS.Sim
             HudMetricIds.Capital,
         };
 
-        private readonly ModelSet _models;
-        private readonly ActorStep _actors;
-        private readonly PlayerDesk _player;
-        private readonly RankingBook _rankings;
-        private readonly Dictionary<string, List<double>> _series = new Dictionary<string, List<double>>();
+        private ModelSet _models;
+        private ActorStep _actors;
+        private PlayerDesk _player;
+        private RankingBook _rankings;
+        private Dictionary<string, List<double>> _series = new Dictionary<string, List<double>>();
         private string? _seriesOwner;
 
         internal HudDesk(ModelSet models, ActorStep actors, PlayerDesk player, RankingBook rankings)
@@ -35,7 +36,7 @@ namespace GS.Sim
             _player = player;
         }
 
-        public DollarDesk Dollars { get; }
+        public DollarDesk Dollars { get; private set; }
 
         public IReadOnlyList<double> Series(string metric) =>
             _series.TryGetValue(metric, out List<double>? found) ? found : Array.Empty<double>();
@@ -98,6 +99,17 @@ namespace GS.Sim
                     list.RemoveAt(0);
                 }
             }
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            ForkMap forks = map ?? throw new ArgumentNullException(nameof(map));
+            _models = forks.Fork(_models);
+            _actors = forks.Fork(_actors);
+            _player = forks.Fork(_player);
+            _rankings = forks.Fork(_rankings);
+            Dollars = forks.Fork(Dollars);
+            _series = forks.CopyEach(_series, list => list.ToList());
         }
 
         private double Reading(string id, string metric)

@@ -6,10 +6,9 @@ using GS.Core;
 
 namespace GS.Sim
 {
-    internal sealed class DomainAutomation
+    internal sealed class DomainAutomation : Forkable
     {
-        private readonly Dictionary<string, HashSet<AdvisorDomain>> _manual =
-            new Dictionary<string, HashSet<AdvisorDomain>>();
+        private Dictionary<string, HashSet<AdvisorDomain>> _manual = new Dictionary<string, HashSet<AdvisorDomain>>();
 
         public static AdvisorDomain DomainOfTarget(string target)
         {
@@ -67,6 +66,11 @@ namespace GS.Sim
             }
 
             return candidate.Edit.Changes.Keys.All(target => IsAutomated(countryId, DomainOfTarget(target)));
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _manual = map.CopyEach(_manual, map.Copy);
         }
 
         private static bool IsTradeTarget(string target)

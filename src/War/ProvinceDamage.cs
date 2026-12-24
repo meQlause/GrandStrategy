@@ -9,12 +9,12 @@ using Sensitivity = System.Collections.Generic.IReadOnlyDictionary<string, doubl
 
 namespace GS.War
 {
-    public sealed class ProvinceDamage
+    public sealed partial class ProvinceDamage : Forkable
     {
         private const string ModifierSource = "province_damage";
         private readonly IReadOnlyList<DamageKind> _kinds;
-        private readonly SlotTable<string, StockLedger> _damage = new SlotTable<string, StockLedger>();
-        private readonly HashSet<string> _affected = new HashSet<string>();
+        private SlotTable<string, StockLedger> _damage = new SlotTable<string, StockLedger>();
+        private SlotTable<string, bool> _affected = new SlotTable<string, bool>();
 
         public ProvinceDamage(IReadOnlyList<DamageKind> kinds)
         {
@@ -42,7 +42,7 @@ namespace GS.War
                 }
             }
 
-            copy._affected.UnionWith(_affected);
+            copy._affected = _affected.Packed();
             return copy;
         }
 
@@ -136,7 +136,7 @@ namespace GS.War
             TerritoryMap world = map ?? throw new ArgumentNullException(nameof(map));
             Countries live = countries ?? throw new ArgumentNullException(nameof(countries));
             var controllers = _damage.Keys.ToLookup(world.Controller);
-            foreach (string id in _affected.Union(controllers.Select(group => group.Key)).ToList())
+            foreach (string id in _affected.Keys.Union(controllers.Select(group => group.Key)).ToList())
             {
                 if (live.TryGetValue(id, out Country? country))
                 {

@@ -8,21 +8,21 @@ using GS.Events;
 
 namespace GS.Sim
 {
-    internal sealed partial class EventDesk
+    internal sealed partial class EventDesk : Forkable
     {
         private const int HoldWeeks = 12;
 
-        private readonly ModelSet _models;
-        private readonly EventEngine _engine;
-        private readonly EventReach _reach;
-        private readonly EventState _state;
-        private readonly DecisionDesk _decisions;
-        private readonly EventEffects _effects;
-        private readonly TroubleBook _troubles;
         private readonly long _seed;
         private readonly int _horizonYears;
-        private readonly Dictionary<string, int> _indexById;
-        private readonly List<HeldEvent> _held = new List<HeldEvent>();
+        private ModelSet _models;
+        private EventEngine _engine;
+        private EventReach _reach;
+        private EventState _state;
+        private DecisionDesk _decisions;
+        private EventEffects _effects;
+        private TroubleBook _troubles;
+        private Dictionary<string, int> _indexById;
+        private List<HeldEvent> _held = new List<HeldEvent>();
         private List<EventRecord> _records = new List<EventRecord>();
 
         public EventDesk(ModelSet models, DecisionDesk decisions, EventCatalog catalog, long seed)
@@ -89,6 +89,20 @@ namespace GS.Sim
             }
 
             _effects.Refresh(week);
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _models = map.Fork(_models);
+            _engine = map.Fork(_engine);
+            _reach = map.Fork(_reach);
+            _state = map.Fork(_state);
+            _decisions = map.Fork(_decisions);
+            _effects = map.Fork(_effects);
+            _troubles = map.Fork(_troubles);
+            _indexById = map.Copy(_indexById);
+            _held = map.Copy(_held, list => list.ConvertAll(item => map.Fork(item)));
+            _records = map.Copy(_records, list => list.ConvertAll(item => map.Fork(item)));
         }
 
         private static Candidate Option(EventInstance instance, EventChoice choice)

@@ -3,11 +3,11 @@ using GS.Core;
 
 namespace GS.Trade
 {
-    internal sealed class DemandBasis
+    internal sealed class DemandBasis : Forkable
     {
         private readonly Dictionary<string, double> _perCapita = new Dictionary<string, double>();
-        private readonly Dictionary<(string, string), double> _industry = new Dictionary<(string, string), double>();
         private readonly string _populationId;
+        private Dictionary<(string, string), double> _industry = new Dictionary<(string, string), double>();
 
         public DemandBasis(PopulationRules population, IReadOnlyList<Recipe> recipes, IReadOnlyList<Country> countries)
         {
@@ -46,6 +46,11 @@ namespace GS.Trade
         public double Weight(string stockId)
         {
             return _perCapita.TryGetValue(stockId, out double rate) ? rate : 0.0;
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _industry = map.Copy(_industry);
         }
 
         private static double PerMonth(TickTier tier)

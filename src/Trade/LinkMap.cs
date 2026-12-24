@@ -5,9 +5,9 @@ using GS.Core;
 
 namespace GS.Trade
 {
-    internal sealed class LinkMap
+    internal sealed class LinkMap : Forkable
     {
-        private readonly HashSet<(string, string)> _borders;
+        private HashSet<(string, string)> _borders;
 
         public LinkMap(IReadOnlyList<Country> countries, RelationRules rules)
         {
@@ -41,7 +41,7 @@ namespace GS.Trade
             Relations = source.Relations.ForkForForecast(activeIds);
         }
 
-        public RelationBook Relations { get; }
+        public RelationBook Relations { get; private set; }
 
         public LinkMap Fork()
         {
@@ -78,6 +78,12 @@ namespace GS.Trade
         public double Cost(string from, string target, LinkCosts costs)
         {
             return Math.Max(0.0, Distance(from, target, costs) + Relations.Extra(from, target));
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _borders = map.Copy(_borders);
+            Relations = map.Fork(Relations);
         }
 
         private void AddBorders(Country country, Dictionary<string, string> owners)

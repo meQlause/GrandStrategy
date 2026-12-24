@@ -7,20 +7,20 @@ using Kind = GS.Sim.PlayerCommandKind;
 
 namespace GS.Sim
 {
-    public sealed partial class PlayerChoices
+    public sealed partial class PlayerChoices : Forkable
     {
-        private readonly ModelSet _models;
-        private readonly ActorStep _actors;
-        private readonly Func<long> _week;
-        private readonly Action<PlayerCommand> _record;
+        private ModelSet _models;
+        private ActorStep _actors;
+        private WeekCounter _week;
+        private List<PlayerCommand> _commands;
         private long _lastCrisisChoice = long.MinValue / 2;
 
-        internal PlayerChoices(ModelSet models, ActorStep actors, Func<long> week, Action<PlayerCommand> record)
+        internal PlayerChoices(ModelSet models, ActorStep actors, WeekCounter week, List<PlayerCommand> commands)
         {
             _models = models;
             _actors = actors;
             _week = week;
-            _record = record;
+            _commands = commands;
         }
 
         public bool HoldsEvents { get; private set; }
@@ -37,7 +37,7 @@ namespace GS.Sim
             }
 
             return _actors
-                .War.PlayerMoves(_models.ById[countryId], Year())
+                .War.PlayerMoves(_models.ById[countryId], _week.Year)
                 .Select(item => new WarOption(item, government!.Capital, MoneyFor(item)))
                 .ToList();
         }
@@ -50,7 +50,7 @@ namespace GS.Sim
         public IReadOnlyList<CrisisChoiceOption> CrisisOptions(string countryId) =>
             CrisisCandidates(countryId).Select(item => new CrisisChoiceOption(item.Label.Subject, item.Cost)).ToList();
 
-        public IReadOnlyList<PendingChoice> PendingEvents() => Events?.Pending(_week()) ?? new List<PendingChoice>();
+        public IReadOnlyList<PendingChoice> PendingEvents() => Events?.Pending(_week.Now) ?? new List<PendingChoice>();
 
         public bool TakeWarMove(string countryId, WarMove move) =>
             Record(TakeWarDirect(countryId, move), WarCommand(countryId, move));
@@ -74,7 +74,7 @@ namespace GS.Sim
         public void HoldEvents(bool isHeld)
         {
             HoldsEvents = isHeld;
-            _record(Flagged(Kind.HoldEvents, string.Empty, string.Empty, isHeld));
+            _commands.Add(Flagged(Kind.HoldEvents, string.Empty, string.Empty, isHeld));
         }
 
         internal void Replay(PlayerCommand command)
@@ -101,6 +101,16 @@ namespace GS.Sim
             }
         }
 
+        protected override void Rewire(ForkMap map)
+        {
+            ForkMap forks = map ?? throw new ArgumentNullException(nameof(map));
+            _models = forks.Fork(_models);
+            _actors = forks.Fork(_actors);
+            _week = forks.Fork(_week);
+            _commands = forks.Copy(_commands, list => list.ToList());
+            Events = forks.Fork(Events);
+        }
+
         private double MoneyFor(Candidate candidate)
         {
             switch (candidate.Edit.War!.Kind)
@@ -117,7 +127,7 @@ namespace GS.Sim
         private bool TakeWarDirect(string countryId, WarMove move) =>
             _actors.TryGovernment(countryId, out _)
             && _models.IsLive(countryId)
-            && _actors.War.TakePlayerMove(_models.ById[countryId], move, Year());
+            && _actors.War.TakePlayerMove(_models.ById[countryId], move, _week.Year);
 
         private bool AnswerPeaceDirect(string countryId, string proposerId, bool isAccepted)
         {
@@ -130,7 +140,7 @@ namespace GS.Sim
             if (isAccepted)
             {
                 var move = new WarMove(WarMoveKind.Accept, offer.ProposerId, offer.Terms);
-                _models.War.SetYear(Year());
+                _models.War.SetYear(_week.Year);
                 _models.War.Apply(move, countryId, new List<ScoreTerm>());
             }
 
@@ -139,12 +149,12 @@ namespace GS.Sim
         }
 
         private bool ChooseEventDirect(string instanceId, string choiceId) =>
-            Events?.Choose(instanceId, choiceId, _week()) ?? false;
+            Events?.Choose(instanceId, choiceId, _week.Now) ?? false;
 
         private PlayerCommand Command(Kind kind, string countryId, string target) =>
             new PlayerCommand
             {
-                Week = _week(),
+                Week = _week.Now,
                 Kind = kind,
                 CountryId = countryId,
                 TargetId = target,
@@ -169,12 +179,10 @@ namespace GS.Sim
         {
             if (isApplied)
             {
-                _record(command);
+                _commands.Add(command);
             }
 
             return isApplied;
         }
-
-        private int Year() => TickScheduler.Resolve(_week()).Year;
     }
 }

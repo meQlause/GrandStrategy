@@ -2,7 +2,7 @@ using System;
 
 namespace GS.Core
 {
-    public sealed class AgeStructure
+    public sealed class AgeStructure : Forkable
     {
         public AgeStructure(double young, double working, double elderly)
         {

@@ -5,10 +5,10 @@ using GS.Economy;
 
 namespace GS.Sim
 {
-    internal sealed class ArrearsBook
+    internal sealed class ArrearsBook : Forkable
     {
         private readonly CollapseRules? _rules;
-        private readonly Dictionary<string, double> _levels = new Dictionary<string, double>();
+        private Dictionary<string, double> _levels = new Dictionary<string, double>();
 
         public ArrearsBook(CollapseRules? rules)
         {
@@ -48,5 +48,7 @@ namespace GS.Sim
 
             return stress;
         }
+
+        protected override void Rewire(ForkMap map) => _levels = map.Copy(_levels);
     }
 }

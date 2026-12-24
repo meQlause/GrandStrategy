@@ -10,17 +10,19 @@ using Registrar = System.Action<GS.Core.Country, string, GS.Data.SecessionRules>
 
 namespace GS.Sim
 {
-    internal sealed class CivilWarStep
+    internal sealed class CivilWarStep : Forkable
     {
-        private readonly ModelSet _models;
-        private readonly Registrar _register;
-        private readonly Dictionary<string, int> _lastYear = new Dictionary<string, int>();
+        private ModelSet _models;
+        private Registrar _register;
+        private Dictionary<string, int> _lastYear = new Dictionary<string, int>();
 
         public CivilWarStep(ModelSet models, Registrar register)
         {
             _models = models;
             _register = register;
         }
+
+        public void Connect(Registrar register) => _register = register;
 
         public List<string> Step(int year, Func<string, bool>? isCollapsing = null)
         {
@@ -43,6 +45,12 @@ namespace GS.Sim
             }
 
             return events;
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _models = map.Fork(_models);
+            _lastYear = map.Copy(_lastYear);
         }
 
         private string? TryCountry(Country parent, int year, CivilWarRules rules, SecessionRules secession)

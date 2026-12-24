@@ -5,19 +5,19 @@ using GS.Core;
 
 namespace GS.Trade
 {
-    public sealed class TradeWorld
+    public sealed partial class TradeWorld : Forkable
     {
         private readonly TradeSetup _setup;
-        private readonly Dictionary<string, double> _prices;
-        private readonly Dictionary<string, TradeBooks> _month;
-        private readonly Dictionary<string, TradeBooks> _year;
-        private readonly Dictionary<string, TradeBooks> _last;
-        private readonly MarketContext _context;
-        private readonly StockMarket _market;
-        private readonly ExchangeMarket _exchange;
-        private readonly ReadingBuilder _reading;
         private readonly bool _trackHistory;
-        private readonly PartnerBook _partners;
+        private Dictionary<string, double> _prices;
+        private Dictionary<string, TradeBooks> _month;
+        private Dictionary<string, TradeBooks> _year;
+        private Dictionary<string, TradeBooks> _last;
+        private MarketContext _context;
+        private StockMarket _market;
+        private ExchangeMarket _exchange;
+        private ReadingBuilder _reading;
+        private PartnerBook _partners;
         private bool _isNewYear = true;
 
         public TradeWorld(TradeSetup setup, IReadOnlyList<Country> countries, DiplomacyBook? diplomacy = null)

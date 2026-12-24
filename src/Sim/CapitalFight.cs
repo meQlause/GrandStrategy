@@ -3,10 +3,10 @@ using GS.War;
 
 namespace GS.Sim
 {
-    internal sealed class CapitalFight
+    internal sealed class CapitalFight : Forkable
     {
-        private readonly StockLedger _rebels = new StockLedger();
         private readonly double _captureAt;
+        private StockLedger _rebels = new StockLedger();
 
         public CapitalFight(double captureAt)
         {
@@ -53,6 +53,8 @@ namespace GS.Sim
             Move(_rebels, country.Ledger, rules.Stocks.TroopsId, 1.0);
             Move(_rebels, country.Ledger, rules.Stocks.EquipmentId, 1.0);
         }
+
+        protected override void Rewire(ForkMap map) => _rebels = map.Fork(_rebels);
 
         private static void Move(StockLedger source, StockLedger target, string stockId, double share) =>
             target.Add(stockId, source.Remove(stockId, source.Get(stockId) * share));

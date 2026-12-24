@@ -3,19 +3,20 @@ using System.Collections.Generic;
 using System.Linq;
 using GS.Actors;
 using GS.Core;
+using Governments = System.Collections.Generic.Dictionary<string, GS.Actors.Government>;
 using Steps = System.Collections.Generic.IReadOnlyDictionary<string, int>;
 
 namespace GS.Sim
 {
-    internal sealed partial class WarDesk
+    internal sealed partial class WarDesk : Forkable
     {
-        private readonly ModelSet _models;
-        private readonly Func<string, Government> _governments;
-        private readonly DecisionDesk _decisions;
         private readonly long _seed;
-        private readonly HashSet<PeaceOffer> _awaiting = new HashSet<PeaceOffer>();
+        private ModelSet _models;
+        private Governments _governments;
+        private DecisionDesk _decisions;
+        private HashSet<PeaceOffer> _awaiting = new HashSet<PeaceOffer>();
 
-        public WarDesk(ModelSet models, Func<string, Government> governments, DecisionDesk decisions, long seed)
+        public WarDesk(ModelSet models, Governments governments, DecisionDesk decisions, long seed)
         {
             _models = models;
             _governments = governments;
@@ -162,7 +163,7 @@ namespace GS.Sim
 
         private bool Adopt(Country country, Candidate chosen, IReadOnlyList<ScoreTerm> motives, int year)
         {
-            Government government = _governments(country.CountryId);
+            Government government = _governments[country.CountryId];
             WarMove? move = chosen.Edit.War;
             if (move == null || !government.TrySpend(chosen.Cost, CapitalReasons.War))
             {

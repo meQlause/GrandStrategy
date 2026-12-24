@@ -4,9 +4,9 @@ using GS.Core;
 
 namespace GS.Events
 {
-    internal sealed class EffectLedger
+    internal sealed class EffectLedger : Forkable
     {
-        private readonly List<ActiveEffect> _effects = new List<ActiveEffect>();
+        private List<ActiveEffect> _effects = new List<ActiveEffect>();
 
         public void Add(ActiveEffect effect)
         {
@@ -24,6 +24,11 @@ namespace GS.Events
                 .Where(effect => effect.ScopeId == scopeId && !effect.IsExpired(tick))
                 .Select(effect => effect.ResolveAt(tick))
                 .ToList();
+        }
+
+        protected override void Rewire(ForkMap map)
+        {
+            _effects = map.Copy(_effects, list => list.ToList());
         }
     }
 }
