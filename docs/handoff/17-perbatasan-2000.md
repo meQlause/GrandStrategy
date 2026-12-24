@@ -103,6 +103,8 @@ Dengan perang yang bisa selesai, negara lebih sering direbut. Itu ditangani di b
 
 ## 9. Negara komputer jarang mencaplok (D-163)
 
+Di cabang `pendudukan-negara-kalah`, ganti rugi di bagian ini sudah diganti masa pendudukan; lihat [handoff 19](19-pendudukan.md).
+
 Ardial memilih "Lebih jarang" pada 24 Des 2026. Sebab lamanya ada dua:
 
 - Mesin keputusan menilai wilayah dari `ResourceShare`, yang jumlahnya 1 di setiap negara. Liechtenstein jadi bernilai sebesar satu negara penuh, dan hampir semua perang dimulai karena itu.

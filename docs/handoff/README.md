@@ -30,3 +30,4 @@ DLL `GS.*.dll` di `unity/Assets/Plugins/GS/` dan JSON skenario di `unity/Assets/
 15. [Musik dan efek suara](15-musik-dan-efek-suara.md)
 16. [Ekonomi dolar](16-ekonomi-dolar.md)
 17. [Perbatasan dan laut tahun 2000](17-perbatasan-2000.md)
+19. [Pendudukan setelah kalah total](19-pendudukan.md)
