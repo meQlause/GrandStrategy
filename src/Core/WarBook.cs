@@ -55,7 +55,9 @@ namespace GS.Core
 
         public IEnumerable<string> BeatenBy(string winnerId, int year)
         {
-            return _victories.Where(item => item.Key.Item1 == winnerId && year < item.Value).Select(item => item.Key.Item2);
+            return _victories
+                .Where(item => item.Key.Item1 == winnerId && year < item.Value)
+                .Select(item => item.Key.Item2);
         }
 
         public void MarkTruce(string firstId, string secondId, int untilYear)
